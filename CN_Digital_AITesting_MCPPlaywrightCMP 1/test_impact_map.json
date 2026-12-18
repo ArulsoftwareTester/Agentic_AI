@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T03:57:00.650228Z",
+  "generated_at": "2026-12-18T11:33:44.491948Z",
   "template_hash": "9e1d0f4876273dcc6dbbc2e92f5d513c5fe9339b6b4d726728f21f2adc71c609",
   "helpers": {
     "_accept_select_in_modal_scope": [],
@@ -291,8 +291,8 @@
   },
   "templates": {
     "testing_coworker.form": [],
-    "shared_ui_helpers.py.tpl": [],
     "oneforma.form": [],
+    "shared_ui_helpers.py.tpl": [],
     "flow.form": [],
     "dealforce.form": [],
     "verify_engine.verify_runtime": [],
@@ -300,8 +300,8 @@
     "flow.page": [],
     "oneforma.page": [],
     "ups.page": [],
-    "centrifuge_pricing.modal": [],
     "dealforce.modal": [],
+    "centrifuge_pricing.modal": [],
     "centrifuge_pricing.page": [],
     "dealforce.page": [],
     "centrifuge_pricing.form": [],
@@ -310,13 +310,13 @@
     "ups.table": [],
     "flow.table": [],
     "ups.form": [],
-    "oneforma.modal": [],
-    "ups.modal": [],
-    "centrifuge_pricing.table": [],
     "flow.modal": [],
-    "dealforce.table": [],
     "intune.modal": [],
+    "oneforma.modal": [],
     "testing_coworker.modal": [],
+    "centrifuge_pricing.table": [],
+    "ups.modal": [],
+    "dealforce.table": [],
     "intune.page": [],
     "intune.form": []
   },
@@ -329,12 +329,12 @@
     "helper_count": 286,
     "template_count": 29,
     "four_tuple_count": 0,
-    "project_count": 0,
+    "project_count": 8,
     "testcase_count": 0,
     "capability_learned_count": 0,
     "data_source_status": {
       "capability_learned": "empty_or_failed",
-      "projects": "empty_or_failed",
+      "projects": "ok",
       "testcases": "empty_or_failed"
     }
   }

@@ -32,6 +32,7 @@ logger = setup_logger(log_level="INFO")
 ALLOWED_CORS_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    "http://172.16.23.252:5173",
 ]
 
 # ─── audit_dom JSON log cleanup (keep 1 day) ──────────────────────────────
