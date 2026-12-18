@@ -1,0 +1,102 @@
+.versionTabsContainer {
+  border-width: 0px 0px 1px 0px;
+  border-style: solid;
+  border-color: #D8D8D8;
+  border-radius: 12px;
+  overflow: hidden;
+  /* 左/上/右保持与原 10px 模糊相近的立体感；去掉原 4px 向下偏移带来的底部投影 */
+  box-shadow:
+    -8px 0 10px -8px rgba(0, 0, 0, 0.1),
+    8px 0 10px -8px rgba(0, 0, 0, 0.1),
+    0 -8px 10px -8px rgba(0, 0, 0, 0.1);
+}
+
+// 自定义 Tabs 样式
+.customTabs {
+
+  .tabsNav {
+    display: flex;
+    margin-bottom: 0;
+    position: relative;
+  }
+
+  .tabItem {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.65);
+    transition: all 0.3s;
+    position: relative;
+    font-weight: bold;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: #CD128A;
+    }
+
+    &.active {
+      font-size: 14px;
+      color: #CD128A;
+      border-bottom: none;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: #CD128A;
+        border-radius: 7px;
+      }
+    }
+
+  }
+}
+
+.releaseTag {
+  display: flex;
+  align-items: center;
+  padding: 0 70px 0 20px;
+  position: relative;
+}
+
+// All 标签的容器样式
+.allTabLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  height: 50px;
+}
+
+// Tag 公共样式
+.tag {
+  margin: 0;
+  font-size: 10px;
+  padding: 0 6px;
+  line-height: 16px;
+  color: white;
+  border: none;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+// Tag 绝对定位样式
+.tagAbsolute {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border-radius: 8px 0px 8px 0px;
+}
+
+// 不同状态的背景色
+.tagCompleted {
+  background-color: #0452bf;
+}
+
+.tagNotStart {
+  background-color: #ADAFAF;
+}

@@ -1,0 +1,41 @@
+# Flow TMS project configuration for semantic harness.
+# Paths are relative to the CMP repo root.
+#
+# Flow TMS is an EXTERNAL SUT (https://flow-qa.centific.com) — there is no
+# local FE/BE source code in this repo. The cases-driven entry
+# (--cases-only, scenario="cases_only") never reads source paths, so the
+# FE/BE/entity path keys below are intentionally left EMPTY.
+# ProjectConfig.load() accepts empty paths: _resolve("") returns Path()
+# without raising (project_config.py), so no placeholder values are needed.
+#
+# project_id: Flow TMS (QA) DB id in the clone DB
+# AIMCPPlaywrightV2_Flow_prod_clone. At runtime HarnessBLL overrides this
+# via the HARNESS_PROJECT_ID env var.
+project_name: flow_tms
+project_id: 939193856824451072
+
+# Frontend source (external SUT — intentionally empty, cases-only never reads it)
+fe_src_path: ""
+routes_config_path: ""
+layout_path: ""
+
+# Backend source (external SUT — intentionally empty)
+be_src_path: ""
+
+# Entity source (external SUT — intentionally empty)
+entity_src_path: ""
+
+# Output directory (within CMP repo: notes/flow_tms/harness)
+output_dir: notes/flow_tms/harness
+
+# Login configuration (external SUT)
+login_url: https://flow-qa.centific.com/lds/login
+dashboard_url: https://flow-qa.centific.com/tms
+
+# Census auth mode (spec migrate-census-probe-async Task 4.2): Flow TMS is an
+# external SUT whose session cannot be restored from storage_state (three-round
+# session probe: cookie/sessionStorage injection still renders the login page),
+# so the census logs in IN-CONTEXT via the harness login adapter — the SAME
+# chain as case execution and precheck (LoginRouter → project strategy, DB
+# credentials, OTP auto-fetched inside the strategy).
+census_auth_mode: adapter_login

@@ -1,0 +1,2401 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>YiSha.Admin.WebApi</name>
+    </assembly>
+    <members>
+        <member name="T:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController">
+            <summary>
+            创 建：admin
+            日 期：2025-11-11 15:10
+            描 述：平台账号信息控制器类
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController.GetListJson(YiSha.Model.Param.AIMCPPlaywright.AgentAccountSecretListParam)">
+            <summary>
+            查询账号信息
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController.GetPageListJson(YiSha.Model.Param.AIMCPPlaywright.AgentAccountSecretListParam,YiSha.Util.Model.Pagination)">
+            <summary>
+            分页查询账号信息
+            </summary>
+            <param name="param"></param>
+            <param name="pagination"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController.GetFormJson(System.Int64)">
+            <summary>
+            查询单个账号信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController.SaveFormJson(YiSha.Entity.AIMCPPlaywright.AgentAccountSecretEntity)">
+            <summary>
+            增加或更新账号信息
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.AgentAccountSecretController.DeleteFormJson(System.String)">
+            <summary>
+            删除账号信息
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController">
+            <summary>
+            创 建：admin
+            日 期：2025-11-11 15:13
+            描 述：环境信息控制器类
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController.GetListJson(YiSha.Model.Param.AIMCPPlaywright.EnvironmentListParam)">
+            <summary>
+            查询环境信息列表
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController.GetPageListJson(YiSha.Model.Param.AIMCPPlaywright.EnvironmentListParam,YiSha.Util.Model.Pagination)">
+            <summary>
+            分页查询环境信息列表
+            </summary>
+            <param name="param"></param>
+            <param name="pagination"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController.GetFormJson(System.Int64)">
+            <summary>
+            单个查询环境信息
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController.SaveFormJson(YiSha.Entity.AIMCPPlaywright.EnvironmentEntity)">
+            <summary>
+            增加或更新环境信息
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.Web.Areas.AIMCPPlaywright.Controllers.EnvironmentController.DeleteFormJson(System.String)">
+            <summary>
+            删除环境信息
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.GetList(YiSha.Model.Param.AIMCPPlaywright.BatchRunListParam)">
+            <summary>
+            获取批量运行列表和数据汇总
+            </summary>
+            <param name="param">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityExtended">
+            <summary>
+            批量运行实体扩展模型（包含测试阶段名称和环境URL）
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityExtended.TestingPhaseName">
+            <summary>
+            测试阶段名称
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityExtended.URL">
+            <summary>
+            环境URL
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.GetEntity(System.Int64)">
+            <summary>
+            获取批量运行详情
+            </summary>
+            <param name="id">主键ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.SaveForm(YiSha.Entity.AIMCPPlaywright.BatchRunEntity)">
+            <summary>
+            保存批量运行（新增/修改）
+            </summary>
+            <param name="entity">批量运行实体</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityWithSelectedCases">
+            <summary>
+            批量运行实体扩展模型（包含选中的测试用例ID列表）
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityWithSelectedCases.SelectedTestCaseIds">
+            <summary>
+            用户勾选的测试用例ID列表，多个ID用逗号分隔
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.SaveFormWithSelectedCases(YiSha.Admin.WebApi.Controllers.BatchRunController.BatchRunEntityWithSelectedCases)">
+            <summary>
+            保存批量运行（新增/修改），包含选中的测试用例
+            </summary>
+            <param name="entity">批量运行实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.DeleteForm(System.String)">
+            <summary>
+            删除批量运行
+            </summary>
+            <param name="ids">主键ID集合，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.GetAllModuleInfo(System.Int64,System.Int64)">
+             <summary>
+            第二步中获取module列表： 获取所有Module信息，包括根据BatchRunId查询到的Module
+             </summary>
+             <param name="batchRunId">批量运行ID</param>
+             <param name="projectId">项目ID</param>
+             <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.BatchRunController.ModuleWithLockedCount">
+            <summary>
+            带有锁定case数量的Module模型
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.ModuleWithLockedCount.Module">
+            <summary>
+            模块名称
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.ModuleWithLockedCount.LockedCount">
+            <summary>
+            锁定状态的测试用例数量
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.ModuleWithLockedCount.Tester">
+            <summary>
+            测试人员
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunController.ModuleWithLockedCount.Id">
+            <summary>
+            绑定的moduleId
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunController.GetLockedTestCasesByBatchId(System.Int64,System.String)">
+            <summary>
+            根据BatchId获取锁定状态的测试用例运行历史
+            </summary>
+            <param name="batchId">批次ID</param>
+            <param name="environmentId">环境ID</param>
+            <returns>锁定状态的测试用例运行历史列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.GetList(YiSha.Model.Param.AIMCPPlaywright.BatchRunRelationShipListParam)">
+            <summary>
+            获取批量运行关系列表
+            </summary>
+            <param name="param">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.GetPageList(YiSha.Model.Param.AIMCPPlaywright.BatchRunRelationShipListParam,YiSha.Util.Model.Pagination)">
+            <summary>
+            获取批量运行关系分页列表
+            </summary>
+            <param name="param">查询参数</param>
+            <param name="pagination">分页参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.GetEntity(System.Int64)">
+            <summary>
+            获取批量运行关系详情
+            </summary>
+            <param name="id">主键ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.SaveForm(YiSha.Entity.AIMCPPlaywright.BatchRunRelationShipEntity)">
+            <summary>
+            保存批量运行关系（新增/修改）
+            </summary>
+            <param name="entity">批量运行关系实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.BatchSaveForm(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.BatchRunRelationShipEntity})">
+            <summary>
+            批量保存批量运行关系
+            </summary>
+            <param name="entities">批量运行关系实体列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteForm(System.String)">
+            <summary>
+            删除批量运行关系
+            </summary>
+            <param name="ids">主键ID集合，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteByModule(YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteByModuleInput)">
+            <summary>
+            根据模块删除批量运行关系
+            </summary>
+            <param name="module">模块名称</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteByModuleInput">
+            <summary>
+            删除模块的输入模型
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteByModuleInput.Module">
+            <summary>
+            模块名称
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.BatchRunRelationShipController.DeleteByModuleInput.BatchId">
+            <summary>
+            批次ID
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.BreakingChangeController">
+            <summary>
+            BreakingChange控制器
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.GetVersionList(System.String)">
+            <summary>
+            查询所有版本号
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.GetHistoryVersionList(System.String)">
+            <summary>
+            查询所有历史版本号版本号
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.DownLoadTemplate">
+            <summary>
+            下载模板BreakingchangesTemplate
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.UploadBreakingChange(Microsoft.AspNetCore.Http.IFormFile,System.String,System.String)">
+            <summary>
+            上传BreakingChange
+            </summary>
+            <param name="file">Excel文件</param>
+            <param name="releaseVersion">版本号</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.GetBreakingChangeStatistics(System.String,System.String)">
+            <summary>
+            查询BreakingChange统计结果
+            </summary>
+            <param name="batchId">批次id</param>
+            <param name="releaseVersion">版本号</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.DeleteFormModuleAndVersion(System.String,System.String)">
+            <summary>
+            删除BreakingChange
+            </summary>
+            <param name="BatchId">BatchId</param>
+             <param name="Type">Type</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.RollBack(System.String,System.String)">
+            <summary>
+            Roll Back操作：根据releaseVersion和batchId从历史表查询数据并替换到当前表
+            </summary>
+            <param name="releaseVersion">版本号</param>
+            <param name="batchId">批次ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.GetHistoryList(System.String,System.String)">
+            <summary>
+            获取历史版本数据
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.DownloadHistoryData(System.String,System.String)">
+            <summary>
+            下载历史版本数据（Excel格式）
+            </summary>
+            <param name="releaseVersion">版本号</param>
+            <param name="batchId">批次id</param>
+            <returns>Excel文件</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.BreakingChangeController.ConfirmImportBreakingChange(YiSha.Model.Param.AIMCPPlaywright.BreakingChangeConfirmParam)">
+            <summary>
+            确认导入BreakingChange数据
+            </summary>
+            <param name="param">数据集合</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempAndArchive">
+            <summary>
+            CaseTemp和CaseArchive的组合数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempAndArchive.CaseTemp">
+            <summary>
+            CaseTemp数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempAndArchive.CaseArchive">
+            <summary>
+            CaseArchive数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempAndArchive.OptimizeInsight">
+            <summary>
+            OptimizeInsight数据
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempStatusSummaryModel">
+            <summary>
+            测试用例状态汇总模型
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempStatusSummaryModel.Optimized">
+            <summary>
+            已优化数量（Status=2）
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempStatusSummaryModel.NotOptimized">
+            <summary>
+            未优化数量（Status=0或1）
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseTempStatusSummaryModel.Total">
+            <summary>
+            总数量
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.ApplyBatchToLibrary(System.Int64,System.String,System.String)">
+            <summary>
+            根据批次ID将CaseTemp数据应用到Library
+            </summary>
+            <param name="batchId">批次ID</param>
+            <param name="libraryId">LibraryID</param>
+            <param name="projectId">ProjectID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetBatchesByProjectId(System.Int64)">
+            <summary>
+            根据项目ID获取所有处理批次
+            </summary>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetCaseTempByBatchId(YiSha.Model.Param.AIMCPPlaywright.CaseTempListParam)">
+            <summary>
+            根据批次ID获取数据，根据IsTestCases字段决定查询哪个表
+            </summary>
+            <param name="input">查询参数，包含批次ID和IsTestCases字段</param>
+            <param name="pagination">分页参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetCaseArchiveByCaseTempId(System.Int64)">
+            <summary>
+            根据CaseTemp ID获取CaseTemp、CaseArchive和OptimizeInsight数据
+            </summary>
+            <param name="caseTempId">CaseTemp ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.RevokeBatchFromLibrary(System.Int64,System.String)">
+            <summary>
+            撤销批次应用，从Library中删除相关测试用例
+            </summary>
+            <param name="batchId">批次ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetCaseTempStatusSummary(System.Int64)">
+            <summary>
+            根据批次ID获取CaseTemp表中Status字段的数据汇总信息
+            </summary>
+            <param name="batchId">批次ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.OptimizePostTestCaseToAIAgent(System.Int64)">
+            <summary>
+             调用AI 工作流优化case
+            </summary>
+            <param name="Id">用例ID</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetCaseArchiveModuleList(System.String)">
+            <summary>
+            获取所有测试用例的Module列表（去重并按字母顺序排列）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseArchiveToAiFlow(YiSha.Entity.AIMCPPlaywright.TestCaseEntity)">
+            <summary>
+            调用AI 工作流相关
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.IsValid(YiSha.Model.Result.AIMCPPlaywright.TestCase.TestCaseAiFlowOutput)">
+            <summary>
+            检查TestCaseAiFlowOutput是否包含有效数据
+            </summary>
+            <param name="output"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetAIWorkFlowEntity(System.Int64)">
+            <summary>
+            获取CaseArchive专用的AIWorkFlowEntity
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.SaveOptimizedTestCase(YiSha.Model.APIInput.CaseArchive.SaveOptimizedTestCaseInput)">
+            <summary>
+            保存优化后的测试用例，先将原始case保存到CaseArchive表，再更新优化后的内容到TestCaseEntity表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.SaveCaseArchive(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.CaseArchiveEntity},System.Int64)">
+            <summary>
+            PRD生成case批量保存数据到CaseArchive表
+            </summary>
+            <param name="entities">CaseArchive数据列表</param>
+            <param name="projectId">项目ID</param>
+            <returns>保存结果</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.GetCaseDetailByTestCaseId(System.Int64)">
+            <summary>
+            根据TestCaseEntity Id获取case详情，包括CaseArchive和OptimizeInsight数据
+            </summary>
+            <param name="testCaseId">TestCaseEntity Id</param>
+            <returns>包含TestCase、CaseArchive和OptimizeInsight数据的组合对象</returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseDetailModel">
+            <summary>
+            案例详情模型，包含TestCase、CaseArchive、CaseTemp和OptimizeInsight数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseDetailModel.TestCase">
+            <summary>
+            TestCaseEntity数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseDetailModel.CaseArchive">
+            <summary>
+            CaseArchiveEntity数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseDetailModel.CaseTemp">
+            <summary>
+            CaseTempEntity数据
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.CaseArchiveController.CaseDetailModel.OptimizeInsight">
+            <summary>
+            OptimizeInsightEntity数据
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CaseArchiveController.UpdateBatchPreprocessingName(System.Int64,System.String)">
+            <summary>
+            更新OptimizeBatchLogEntity表中的PreprocessingName字段
+            </summary>
+            <param name="batchId">批次ID</param>
+            <param name="preprocessingName">新的预处理名称</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.CloudServiceController">
+            <summary>
+            CloudServiceController
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CloudServiceController.CreateOrUpdateContainer(YiSha.Model.APIInput.CloudService.CreateOrUpdateContainerInput)">
+            <summary>
+             CreateOrUpdateContainer
+            </summary>
+            <param name="createOrUpdateContainerInput">createOrUpdateContainerInput</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CloudServiceController.GetContainerList(System.String)">
+            <summary>
+            GetContainerList
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.CloudServiceController.GetContainerGroup(System.String)">
+            <summary>
+            GetContainerGroup
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.FileController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.FileController.UploadFileTxt(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传单个文件
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.FileController.DeleteFile(System.Int32,System.String)">
+            <summary>
+            删除文件
+            </summary>
+            <param name="fileModule"></param>
+            <param name="filePath"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.FileController.DownloadFile(System.String)">
+            <summary>
+            下载文件
+            </summary>
+            <param name="filePath"></param>
+            <param name="delete"></param>
+            <returns></returns>
+            <exception cref="T:System.Exception"></exception>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.IntentController">
+            <summary>
+            Intent接口
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.GetAllIntentList(System.String)">
+            <summary>
+            获取所有Intent列表（不分页）
+            </summary>
+            <param name="caseId">用例ID（可选）</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.GetIntentEntity(System.String)">
+            <summary>
+            获取Intent详情
+            </summary>
+            <param name="id">意图ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.CreateOrUpdateIntent(YiSha.Entity.AIMCPPlaywright.IntentEntity)">
+            <summary>
+            创建或更新Intent
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.DeleteIntent(System.String)">
+            <summary>
+            删除Intent（同时删除关联的意图映射）
+            </summary>
+            <param name="ids">意图ID，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.GetIntentWithMappings(System.String)">
+            <summary>
+            获取Intent详情及其关联的测试步骤
+            </summary>
+            <param name="intentName">意图名称（可选，用于模糊查询）</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.GetAllIntentMappingList(System.String)">
+            <summary>
+            获取所有绑定Intent的测试步骤（不分页）
+            </summary>
+            <param name="intentId">意图ID（可选）</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.GetIntentMappingEntity(System.String)">
+            <summary>
+            获取测试步骤详情
+            </summary>
+            <param name="id">意图映射ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.BatchCreateOrUpdateIntentMapping(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.IntentMappingEntity})">
+            <summary>
+            批量创建或更新测试步骤
+            </summary>
+            <param name="entities">意图映射实体列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.IntentController.DeleteIntentMapping(System.String)">
+            <summary>
+            删除绑定的测试步骤
+            </summary>
+            <param name="ids">意图映射ID，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.LibraryController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.LibraryController.GetList(YiSha.Model.Param.AIMCPPlaywright.LibraryListParam)">
+            <summary>
+            (首页)分页获取Library List
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.LibraryController.CreateOrUpdate(YiSha.Model.APIInput.Library.LibraryCreateOrUpdateInput)">
+            <summary>
+            （Library页面）创建或更新Library
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.LibraryController.DeleteLibrary(System.String)">
+            <summary>
+            （Library页面）删除 Library
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.MCPToolController">
+            <summary>
+            MCPTool控制器
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.GetMCPToolListWithCaseCount(System.String,System.Int32,System.String)">
+            <summary>
+            查询 MCP Tool 并统计被引用的 case 数量
+            </summary>
+            <param name="projectId">项目ID</param>
+            <param name="allmcptool">是否查询所有 MCP Tool (1=是, 0=否)</param>
+            <param name="testcaseid">测试用例ID（当 allmcptool=0 时使用）</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.GetMCPToolScreenshotList(System.String)">
+            <summary>
+            根据 MCPToolId 查询 MCPToolScreenshot 数据（包含 Tool 详情）
+            </summary>
+            <param name="mcpToolId">MCP Tool ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.AddMCPToolScreenshot(YiSha.Entity.AIMCPPlaywright.MCPToolScreenshotEntity)">
+            <summary>
+            添加 MCP Tool 截图
+            </summary>
+            <param name="entity">MCP Tool 截图实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.UpdateMCPToolScreenshot(YiSha.Entity.AIMCPPlaywright.MCPToolScreenshotEntity)">
+            <summary>
+            更新 MCP Tool 截图
+            </summary>
+            <param name="entity">MCP Tool 截图实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.DeleteMCPToolScreenshot(System.String)">
+            <summary>
+            删除 MCP Tool 截图
+            </summary>
+            <param name="ids">ID 字符串，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.GetCasesByMCPToolId(System.String)">
+            <summary>
+            查询引用了指定 MCP Tool 的 case 数据
+            </summary>
+            <param name="mcpToolId">MCP Tool ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.UploadMCPToolImage(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传 MCP Tool 图片
+            </summary>
+            <param name="file">图片文件</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MCPToolController.RunMCPToolsUpdateJob">
+            <summary>
+            执行 MCP Tools 更新任务
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MetaDataController.Get(System.Int64)">
+            <summary>
+             根据id获取MetaData详情
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MetaDataController.CreateOrUpdate(YiSha.Model.APIInput.MetaData.MetaDataCreateOrUpdateInput)">
+            <summary>
+             添加或修改MetaData内容
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.MetaDataController.Delete(System.String)">
+            <summary>
+            删除MetaData内容
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController">
+            <summary>
+            创 建：admin
+            日 期：2022-04-01
+            描 述：页面爬虫信息表
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.GetPageList(YiSha.Model.Param.AIMCPPlaywright.PageCrawlingInformationListParam)">
+            <summary>
+            获取页面爬虫信息列表
+            </summary>
+            <param name="param">查询参数</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.GetInfo(System.Int64)">
+            <summary>
+            获取页面爬虫信息详情
+            </summary>
+            <param name="id">主键ID</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.SaveForm(YiSha.Entity.AIMCPPlaywright.PageCrawlingInformationEntity)">
+            <summary>
+            保存页面爬虫信息
+            </summary>
+            <param name="entity">实体对象</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.SaveFormBatch(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.PageCrawlingInformationEntity})">
+            <summary>
+            批量保存页面爬虫信息
+            </summary>
+            <param name="entities">实体对象列表</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.Delete(System.String)">
+            <summary>
+            删除页面爬虫信息
+            </summary>
+            <param name="ids">主键ID列表，用逗号分隔</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.DeleteAll">
+            <summary>
+            删除所有页面爬虫信息
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.PageCrawlingInformationController.ExistsByPageUrl(System.String,System.String)">
+            <summary>
+            根据PageUrl查询数据库是否存在数据
+            </summary>
+            <param name="pageUrl">页面URL</param>
+            <returns>存在返回true，否则返回false</returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.ProjectController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.ProjectController.Get">
+            <summary>
+            获取project
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.ProjectController.CreateOrUpdate(YiSha.Model.APIInput.Project.ProjectCreateOrUpdateInput)">
+            <summary>
+            创建Project
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.ProjectController.Delete(System.String)">
+            <summary>
+            删除Project
+            </summary>
+            <param name="Id"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.SuiteController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.Get(System.Int64)">
+            <summary>
+            （Suit页面）根据Id获取test case suite 中setting详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.CreateOrUpdate(YiSha.Model.APIInput.Suite.SuiteCreateOrUpdateInput)">
+             <summary>
+            （Suit页面）添加或修改test case suite 中setting内容
+            </summary>  
+            <param name="entity"></param>   
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.GetSuiteList(YiSha.Model.Param.AIMCPPlaywright.SuiteListParam)">
+            <summary>
+            （首页）获取 suite 列表
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteSuite(System.String)">
+            <summary>
+            （Suit页面）删除 test case suite  
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.GetExecutionPlan(System.Int64,System.Int64)">
+            <summary>
+            获取执行计划
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="batchRunId">批量运行ID，0表示获取所有测试用例的执行计划</param>
+            <returns>执行计划</returns>
+            <remarks>
+            功能说明：根据Suite ID生成执行计划，包含测试用例的执行顺序和打平的变量依赖关系
+            前端使用场景：SuiteDetail页面，用户点击"查看执行计划"按钮时调用
+            数据来源：
+            - TestCaseVariableEntity：获取变量契约信息，直接获取依赖关系
+            - TestCaseEntity：获取测试用例的名称和TestId
+            输入：
+            - suiteId：Suite的ID
+            - batchRunId：批量运行ID，0表示获取所有测试用例的执行计划，非0表示只获取用户勾选的测试用例的执行计划
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：执行计划对象，包含执行顺序（打平的结构，每个测试用例包含其依赖关系）
+            测试场景：
+            1. 正常场景：Suite包含多个测试用例，生成执行计划
+            2. 空场景：Suite不包含测试用例，返回空执行计划
+            3. 依赖场景：测试用例之间存在依赖关系，生成正确的执行顺序
+            4. 变量传递场景：测试用例之间存在变量传递，生成正确的执行顺序
+            Mock数据：
+            输入：
+            { "suiteId": 1, "batchRunId": 0 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "",
+              "Data": {
+                "SuiteId": 1,
+                "ExecutionOrder": [
+                  {
+                    "TestCaseId": 1,
+                    "TestCaseName": "登录测试",
+                    "TestId": "TC001",
+                    "Dependencies": []
+                  },
+                  {
+                    "TestCaseId": 2,
+                    "TestCaseName": "下单测试",
+                    "TestId": "TC002",
+                    "Dependencies": [
+                      {
+                        "TestCaseId": 1,
+                        "TestCaseName": "登录测试",
+                        "TestId": "TC001",
+                        "VariableName": "token"
+                      }
+                    ]
+                  }
+                ],
+                "VariablePool": {
+                  "variable1": "value1",
+                  "variable2": "value2"
+                }
+              }
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.UpdateExecutionPlan(System.Int64,System.Int64,System.Collections.Generic.Dictionary{System.String,System.String},System.Boolean)">
+            <summary>
+            更新执行计划变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="testCaseId">测试用例ID</param>
+            <param name="outputVariables">输出变量</param>
+            <param name="isPreExecution">是否为执行前调用</param>
+            <returns>更新后的执行计划</returns>
+            <remarks>
+            功能说明：更新执行计划中的变量，支持执行前和执行后调用
+            使用场景：
+            1. 执行后调用：当测试用例执行完成且有输出变量时，调用此接口更新执行计划
+            2. 执行前调用：当准备执行下一个测试用例时，调用此接口确保输入变量获取到最新值
+            输入：
+            - suiteId：Suite的ID
+            - testCaseId：测试用例ID
+            - outputVariables：测试用例执行后的输出变量（执行后调用时传入，执行前调用时可传null）
+            - isPreExecution：是否为执行前调用
+            输出：
+            - 更新后的执行计划，包含最新的变量值
+            - OutVariables：包含套件中所有测试用例的输出变量，只包含suite中case的out部分
+            - InVariables：包含套件中所有测试用例的输入变量，会获取到最新的变量值
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.GetBatchRunExecutionPlan(System.Int64,System.Int64)">
+            <summary>
+            获取批量运行的执行计划
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="batchRunId">批量运行ID</param>
+            <returns>执行计划</returns>
+            <remarks>
+            功能说明：根据用户勾选的测试用例列表和依赖关系，生成最优执行顺序的执行计划
+            使用场景：
+            - 批量运行时，获取只包含用户勾选的测试用例的执行计划
+            输入：
+            - suiteId：Suite的ID
+            - batchRunId：批量运行ID
+            输出：
+            - 执行计划，只包含用户勾选的测试用例
+            - OutVariables：只包含勾选的测试用例的输出变量
+            - InVariables：只包含勾选的测试用例的输入变量
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.SetVariableOverride(YiSha.Admin.WebApi.Controllers.SuiteController.SetVariableOverrideParam)">
+            <summary>
+            设置变量覆盖
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="variableName">变量名</param>
+            <param name="value">变量值</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：设置变量覆盖值，优先级高于自动解析的值
+            前端使用场景：
+            - SuiteDetail页面，用户在Global Variable Override弹窗中设置变量覆盖值后调用
+            - TestCase管理页面，用户在右侧全局变量窗口中设置变量覆盖值后调用
+            数据来源：
+            - 临时存储：变量覆盖值存储在内存中，不持久化到数据库
+            输入：
+            - suiteId：Suite的ID
+            - variableName：变量名
+            - value：变量值
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：设置单个变量覆盖值
+            2. 多个变量场景：设置多个变量覆盖值
+            3. 覆盖场景：覆盖已存在的变量值
+            4. 特殊字符场景：变量名或值包含特殊字符
+            Mock数据：
+            输入：
+            { "suiteId": 1, "variableName": "testVariable", "value": "testValue" }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "设置变量覆盖成功"
+            }
+            缓存处理：
+            - 调用ExecutionPlanService.SetVariableOverride方法，该方法会自动清除所有缓存
+            - 确保下次获取变量时能读取到最新的覆盖值
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.ResetVariableOverrides(YiSha.Admin.WebApi.Controllers.SuiteController.ResetVariableOverridesParam)">
+            <summary>
+            Reset variable overrides for a suite
+            </summary>
+            <param name="param">Reset parameters</param>
+            <returns>Operation result</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.AddGlobalVariable(YiSha.Admin.WebApi.Controllers.SuiteController.AddGlobalVariableParam)">
+            <summary>
+            Add a global variable for a suite (debug mode)
+            </summary>
+            <param name="param">Variable parameters</param>
+            <returns>Operation result</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.GetVariablePoolStatus(System.Int64)">
+            <summary>
+            获取变量池状态
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <returns>变量池状态</returns>
+            <remarks>
+            功能说明：获取当前变量池的状态，包括所有变量及其值
+            前端使用场景：
+            - SuiteDetail页面，执行计划弹窗中显示变量状态
+            - TestCase管理页面，右侧全局变量窗口显示变量状态
+            数据来源：
+            - 变量池：内存中的变量池存储
+            输入：
+            - suiteId：Suite的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：变量池状态对象，包含变量列表和变量数量
+            测试场景：
+            1. 空池场景：变量池为空，返回空变量列表
+            2. 单变量场景：变量池中只有一个变量
+            3. 多变量场景：变量池中有多个变量
+            4. 变量覆盖场景：变量池中包含被覆盖的变量
+            Mock数据：
+            输入：
+            { "suiteId": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "",
+              "Data": {
+                "Variables": {
+                  "variable1": "value1",
+                  "variable2": "value2",
+                  "variable3": "value3"
+                },
+                "VariableCount": 3
+              }
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.ResetGlobalVariables(System.Int64)">
+            <summary>
+            重置全局变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：重置全局变量，恢复从test case里面拿out参数值的初始状态，同时还原变量表中的对应值
+            前端使用场景：
+            - SuiteDetail页面，用户点击"重置全局变量"按钮时调用
+            - 重新执行Suite前，自动重置全局变量
+            数据来源：
+            - 变量池：内存中的变量池存储
+            - TestCaseVariableEntity：存储变量信息
+            输入：
+            - suiteId：Suite的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：重置非空变量池
+            2. 空池场景：重置已空的变量池
+            3. 多次重置场景：连续多次重置全局变量
+            4. 还原变量表场景：重置时还原变量表中的值
+            Mock数据：
+            输入：
+            { "suiteId": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "重置全局变量成功"
+            }
+            缓存处理：
+            - 重置完成后调用ExecutionPlanService.ResetGlobalVariables更新缓存
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.UpdateDebugMode(System.Int64,System.Byte)">
+            <summary>
+            更新DebugMode
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="debugMode">DebugMode值</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：更新Suite的DebugMode值，控制全局变量的启用
+            前端使用场景：SuiteDetail页面，用户在Suite设置中切换DebugMode开关时调用
+            数据来源：
+            - SuiteEntity：更新DebugMode字段
+            输入：
+            - suiteId：Suite的ID
+            - debugMode：DebugMode值，0=正常模式，1=调试模式
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常模式场景：设置DebugMode为0
+            2. 调试模式场景：设置DebugMode为1
+            3. 无效值场景：设置DebugMode为无效值
+            4. 不存在Suite场景：更新不存在的Suite的DebugMode
+            Mock数据：
+            输入：
+            { "suiteId": 1, "debugMode": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "更新DebugMode成功"
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.PreCheckExecution(System.Int64)">
+            <summary>
+            执行前检查
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <returns>检查结果</returns>
+            <remarks>
+            功能说明：执行前检查所有In变量是否有值，避免因变量缺失导致的执行失败
+            前端使用场景：SuiteDetail页面，用户点击"执行"按钮前调用
+            数据来源：
+            - SuiteEntity：获取Suite基本信息
+            - TestCaseEntity：获取测试用例列表
+            - TestCaseVariableEntity：获取变量契约信息
+            输入：
+            - suiteId：Suite的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：所有In变量都有值，检查通过
+            2. 缺失变量场景：存在In变量没有值，检查失败
+            3. 空Suite场景：Suite不包含测试用例，检查通过
+            4. 不存在Suite场景：检查不存在的Suite，检查失败
+            Mock数据：
+            输入：
+            { "suiteId": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "检查通过"
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.CheckBatchRunDependencies(System.Int64,System.String)">
+            <summary>
+            批量运行前的参数依赖检查
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="testCaseIds">测试用例ID列表</param>
+            <returns>依赖检查报告</returns>
+            <remarks>
+            功能说明：批量运行前检查测试用例的参数依赖关系，确保 in 参数有对应的供给方
+            前端使用场景：SuiteDetail页面，用户点击"batch run"或"batch run with log"按钮前调用
+            数据来源：
+            - TestCaseVariableEntity：获取变量契约信息
+            输入：
+            - suiteId：Suite的ID
+            - testCaseIds：测试用例ID列表，多个ID用逗号分隔
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：依赖检查报告，包含缺失的参数供给方
+            测试场景：
+            1. 正常场景：所有In变量都有供给方，检查通过
+            2. 缺失变量场景：存在In变量没有供给方，检查失败
+            3. 空列表场景：测试用例ID列表为空，检查通过
+            4. 不存在Suite场景：检查不存在的Suite，检查失败
+            Mock数据：
+            输入：
+            { "suiteId": 1, "testCaseIds": "1,2,3" }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "检查完成",
+              "Data": {
+                "HasMissingDependencies": false,
+                "TotalTestCases": 3,
+                "TestCasesWithMissingDependencies": 0,
+                "TestCases": [
+                  {
+                    "TestCaseId": 1,
+                    "MissingDependencies": []
+                  },
+                  {
+                    "TestCaseId": 2,
+                    "MissingDependencies": []
+                  },
+                  {
+                    "TestCaseId": 3,
+                    "MissingDependencies": []
+                  }
+                ]
+              }
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.GetGlobalVariables(System.Int64)">
+            <summary>
+            获取全局变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <returns>全局变量</returns>
+            <remarks>
+            功能说明：从TestCaseVariableEntity表查询SuiteId对应的Out参数，作为全局变量
+            前端使用场景：
+            - SuiteDetail页面，全局变量窗口显示全局变量列表
+            - TestCase管理页面，右侧全局变量窗口显示全局变量列表
+            数据来源：
+            - TestCaseVariableEntity：获取变量契约信息
+            - 变量池：获取用户临时添加的变量（用于Debug模式）
+            输入：
+            - suiteId：Suite的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：全局变量列表，包含用户变量名、值和来源
+            测试场景：
+            1. 正常场景：Suite包含多个测试用例，返回全局变量列表
+            2. 空场景：Suite不包含测试用例，返回空全局变量列表
+            3. 无Out参数场景：Suite包含测试用例但没有Out参数，返回空全局变量列表
+            4. 不存在Suite场景：查询不存在的Suite，返回空全局变量列表
+            5. Debug模式场景：包含用户临时添加的变量
+            Mock数据：
+            输入：
+            { "suiteId": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "",
+              "Data": [
+                {
+                  "UserVarName": "projectId",
+                  "Value": "12345",
+                  "Source": 1
+                },
+                {
+                  "UserVarName": "userId",
+                  "Value": "67890",
+                  "Source": 1
+                },
+                {
+                  "UserVarName": "token",
+                  "Value": "abcdef123456",
+                  "Source": 2
+                }
+              ]
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.SaveGlobalVariable(System.Int64,System.Collections.Generic.List{YiSha.Service.AIMCPPlaywright.GlobalVariableInfo})">
+            <summary>
+            保存全局变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="variables">变量列表</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：保存全局变量，支持批量保存，包含用户临时变量和从变量表中来的数据
+            前端使用场景：
+            - SuiteDetail页面，用户在Global Variable弹窗中点击"添加临时变量"按钮时调用
+            - 批量更新多个变量时调用
+            - 保存从变量表中修改的变量值
+            数据来源：
+            - TestCaseVariableEntity：存储变量信息
+            输入：
+            - suiteId：Suite的ID
+            - variables：变量列表，包含用户变量名、值、来源等信息
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：成功保存临时变量
+            2. 重复变量名场景：变量名已存在，覆盖原有值
+            3. 空值场景：变量值为空
+            4. 批量保存场景：一次保存多个临时变量
+            5. 保存变量表中的变量：保存从变量表中修改的变量值
+            Mock数据：
+            输入：
+            {
+              "suiteId": 1,
+              "variables": [
+                { "userVarName": "token", "value": "abcdef123", "source": 2 },
+                { "userVarName": "userId", "value": "12345", "source": 1 }
+              ]
+            }
+            输出：
+            { "Tag": 1, "Message": "" }
+            缓存处理：
+            - 保存完成后调用ExecutionPlanService.SaveGlobalVariables更新缓存
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariable(System.Int64,System.String)">
+            <summary>
+            删除全局变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <param name="userVarName">用户变量名</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：删除全局变量，支持删除用户临时添加的变量
+            前端使用场景：
+            - SuiteDetail页面，用户在Global Variable弹窗中点击"删除"按钮时调用
+            数据来源：
+            - TestCaseVariableEntity：存储变量信息
+            输入：
+            - suiteId：Suite的ID
+            - userVarName：用户变量名
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：成功删除临时变量
+            2. 不存在场景：删除不存在的变量
+            3. 非临时变量场景：尝试删除非临时变量
+            Mock数据：
+            输入：
+            { "suiteId": 1, "userVarName": "token" }
+            输出：
+            { "Tag": 1, "Message": "删除成功" }
+            缓存处理：
+            - 删除完成后调用ExecutionPlanService.DeleteGlobalVariable更新缓存
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariableByParam(YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariableParam)">
+            <summary>
+            删除全局变量（接受参数对象）
+            </summary>
+            <param name="param">删除参数</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：删除全局变量，支持删除用户临时添加的变量（接受参数对象格式）
+            前端使用场景：
+            - TestCaseDetail页面，用户点击"Run from Start"按钮前调用
+            - Suite页面，用户点击batch run按钮前调用
+            数据来源：
+            - TestCaseVariableEntity：存储变量信息
+            输入：
+            - suiteId：Suite的ID
+            - variableName：变量名
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：成功删除临时变量
+            2. 不存在场景：删除不存在的变量
+            3. 非临时变量场景：尝试删除非临时变量
+            Mock数据：
+            输入：
+            { "suiteId": 1, "variableName": "token" }
+            输出：
+            { "Tag": 1, "Message": "删除成功" }
+            缓存处理：
+            - 删除完成后调用ExecutionPlanService.DeleteGlobalVariable更新缓存
+            </remarks>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariableParam">
+            <summary>
+            删除全局变量参数
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariableParam.SuiteId">
+            <summary>
+            Suite ID
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.SuiteController.DeleteGlobalVariableParam.VariableName">
+            <summary>
+            变量名
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteController.HasSetVariables(System.Int64)">
+            <summary>
+            检查是否有已设定的变量
+            </summary>
+            <param name="suiteId">Suite ID</param>
+            <returns>检查结果</returns>
+            <remarks>
+            功能说明：检查指定套件是否有已设定的变量（包括用户临时添加的变量和测试用例的Out参数）
+            前端使用场景：
+            - TestCaseDetail页面，用户点击"Run from Start"按钮前调用
+            - 当用户已经设定了变量，Run from Start会覆盖这些变量，需要给出提醒
+            输入：
+            - suiteId：Suite的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：布尔值，表示是否有已设定的变量
+            测试场景：
+            1. 有变量场景：Suite有已设定的变量，返回true
+            2. 无变量场景：Suite没有已设定的变量，返回false
+            3. 不存在Suite场景：检查不存在的Suite，返回false
+            Mock数据：
+            输入：
+            { "suiteId": 1 }
+            输出：
+            { "Tag": 1, "Message": "", "Data": true }
+            </remarks>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.SuiteDetailController">
+            <summary>
+            套件详情接口
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.BatchDownloadLockedTestCaseScripts(System.String,System.String,System.String)">
+            <summary>
+            第三步：批量下载套件中锁定状态的测试用例脚本
+            </summary>
+            <param name="module">模块名称</param>
+            <param name="environmentId">环境ID</param>
+            <param name="projectId">项目ID</param>
+            <returns>压缩包路径</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.PythonScriptFormat(System.String,System.String)">
+            <summary>
+            Python脚本格式化
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetLockedTestCasesByBatchRunId(System.Int64,System.String,System.Nullable{System.Int32},System.String,System.String)">
+             <summary>
+            第三步:根据BatchRunId获取锁定状态的测试用例数据列表
+             </summary>
+             <param name="batchRunId">批次运行ID</param>
+             <param name="environmentId">环境ID</param>
+             <param name="status">筛选状态：1=pass, 2=fail, 3=Request resolution不为空</param>
+             <param name="tester">测试员</param>
+             <param name="module">模块</param>
+             <returns>锁定状态的测试用例数据列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetSuiteExecutionStatus(YiSha.Model.Param.AIMCPPlaywright.SuiteDetailsParam)">
+            <summary>
+            第三步：页面左侧module统计
+            </summary>
+            <param name="inputBatchRun">查询参数：BatchRunId+EnvironmentId</param>
+            <returns>模块执行状态统计列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetProblemsResultTopTenStatistics(YiSha.Model.Param.AIMCPPlaywright.SuiteDetailsParam)">
+            <summary>
+            第四步：统计失败用例（RunResult=2）的problemsResult出现次数，返回TOP10
+            </summary>
+            <param name="inputBatchRun">查询参数：BatchRunId+EnvironmentId</param>
+            <returns>problemsResult统计结果（TOP10）</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetTesterTestStatistics(YiSha.Model.Param.AIMCPPlaywright.SuiteDetailsParam)">
+            <summary>
+            第四步：获取按测试员分组的测试用例统计数据
+            </summary>
+            <param name="inputBatchRun">查询参数：BatchRunId+EnvironmentId</param>
+            <returns>按测试员分组的测试用例统计数据列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetModuleTestCaseStatistics(YiSha.Model.Param.AIMCPPlaywright.SuiteDetailsParam)">
+            <summary>
+            第四步：获取按模块分组的测试用例统计数据
+            </summary>
+            <param name="inputBatchRun">查询参数：BatchRunId+EnvironmentId</param>
+            <returns>按模块分组的测试用例统计数据列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.GetProblemTestCasesByCategory(System.Int64,System.String,System.String)">
+            <summary>
+            根据ProblemCategory和batchId查询问题测试用例列表
+            </summary>
+            <param name="batchId">批次ID</param>
+            <param name="problemCategory">问题类别</param>
+            <param name="environmentId">环境ID</param>
+            <returns>问题测试用例列表</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.SuiteDetailController.UpdateTestCaseRequestResolution(YiSha.Admin.WebApi.Controllers.SuiteDetailController.UpdateRequestResolutionInput)">
+            <summary>
+            更新测试用例的Requestresolution字段
+            </summary>
+            <param name="input">更新请求</param>
+            <returns>更新结果</returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.SuiteDetailController.UpdateRequestResolutionInput">
+            <summary>
+            更新Requestresolution的输入模型
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.SuiteDetailController.UpdateRequestResolutionInput.CaseId">
+            <summary>
+            测试用例ID
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.SuiteDetailController.UpdateRequestResolutionInput.Requestresolution">
+            <summary>
+            请求解决内容
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TerminologyController">
+            <summary>
+            术语库增删改查
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TerminologyController.GetList(YiSha.Model.Param.AIMCPPlaywright.TerminologyListParam)">
+            <summary>
+            获取术语列表（包含术语库和意图数据）
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TerminologyController.Get(System.Int64)">
+            <summary>
+            
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TerminologyController.Del(System.String)">
+            <summary>
+            
+            </summary>
+            <param name="ids"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TerminologyController.CreateOrUpdate(YiSha.Model.APIInput.Terminology.CreateOrUpdateParam)">
+            <summary>
+            
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TermKnowledgeController">
+            <summary>
+             描述:该模块所有接口已作废
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestAccountController">
+            <summary>
+            测试账号管理控制器
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestAccountController.Create(YiSha.Model.Param.AIMCPPlaywright.AccountListParam)">
+            <summary>
+            （*）创建和修改测试账号信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestAccountController.GetAccount(System.String)">
+            <summary>
+            （*）根据Id获取测试账号信息
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestCaseController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestCaseModuleList(System.String)">
+            <summary>
+            获取所有测试用例的Module列表（去重并按字母顺序排列）
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.DownLoadTemplate">
+            <summary>
+            （首页）下载导入模板
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestSteps(System.String)">
+            <summary>
+            安全地获取测试步骤，处理可能的JSON解析错误
+            </summary>
+            <param name="testStepComplete">Base64编码的测试步骤JSON</param>
+            <returns>格式化后的测试步骤字符串，如"1.步骤1 2.步骤2"</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.AddTestCaseToSuiteFromLibrary(YiSha.Model.APIInput.TestCase.AddTestCaseToSuiteFromLibraryInput)">
+            <summary>
+            （首页）从Library将Testcase 添加到 Suite
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UpdatePrePorcessTestCase(YiSha.Entity.AIMCPPlaywright.TestCasePreProcessEntity)">
+            <summary>
+            （首页）导入界面 调整单个testcase 内容
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCaseToArchive(Microsoft.AspNetCore.Http.IFormFile,System.Int64)">
+            <summary>
+            上传测试用例文件并将数据写入CaseArchiveEntity表
+            </summary>
+            <param name="file"></param>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MakeSurePreProcessTestCase(System.String,System.String,System.String,System.String)">
+            <summary>
+            （首页）确认预处理测试用例
+            </summary>
+            <param name="ProjectId"></param>
+            <param name="FileUploadId"></param>
+            <param name="TestAccountId"></param>
+            <param name="PreprocessingName"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCase(Microsoft.AspNetCore.Http.IFormFile,System.Int64)">
+            <summary>
+            （首页）通过文件上传TestCase 文件需要包含以下列头，导入时会根据ProjectId、TestName、ExpectedResult、TestCaseDetail进行去重
+            </summary>
+            <param name="file"></param>
+            <param name="projectId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MakeSureImportBatchTestCase(System.String,System.String,System.String,System.String)">
+            <summary>
+            （首页）确认导入当前case数据
+            </summary>
+            <param name="ProjectId"></param>
+            <param name="FileUploadId"></param>
+            <param name="TestAccountId"></param>
+            <param name="LibraryId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.DeleteTestCase(System.String)">
+            <summary>
+            （Suit页面）删除test case
+            </summary>
+            <param name="TestCaseId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestCasePageList(YiSha.Model.Param.AIMCPPlaywright.TestCaseListParam)">
+            <summary>
+            （Library页面）获取testcase 列表
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetSuiteTestCasePageList(YiSha.Model.Param.AIMCPPlaywright.TestCaseListParam)">
+            <summary>
+            （Suit页面）获取testcase 列表,增加环境Id入参
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetSuiteTestCasePageListWithTestStep(YiSha.Model.Param.AIMCPPlaywright.TestCaseListParam)">
+            <summary>
+            获取套件测试用例列表（含标准化步骤）
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateSuiteNamesMapping(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.SuiteEntity})">
+            <summary>
+            创建测试用例ID到套件名称的映射
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MapToTestCaseModel(YiSha.Entity.AIMCPPlaywright.TestCaseEntity,System.String,YiSha.Entity.AIMCPPlaywright.BreakingChangeAndTestCaseMappingEntity)">
+            <summary>
+            将TestCaseEntity映射到TestCaseModel
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MapToTempTestCaseModel(YiSha.Entity.AIMCPPlaywright.TestCaseTempEntity,YiSha.Entity.AIMCPPlaywright.BreakingChangeAndTestCaseMappingEntity,System.String)">
+            <summary>
+            将TestCaseTempEntity映射到TestCaseModel
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UpdateBreakingChangeMappingType(System.Int64,System.Int64)">
+            <summary>
+            更新BreakingChangeAndTestCaseMappingEntity表中对应数据的type值为4
+            </summary>
+            <param name="testCaseId">测试用例ID</param>
+            <param name="breakingChangeId">测试用例ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestCaseVariables(System.Int64)">
+            <summary>
+            获取TestCase变量
+            </summary>
+            <param name="testCaseId">TestCase ID</param>
+            <returns>变量列表</returns>
+            <remarks>
+            功能说明：获取指定TestCase的所有变量契约
+            前端使用场景：
+            - TestCaseDetail页面，变量契约管理面板显示变量列表
+            - 执行计划生成时，解析变量依赖关系
+            数据来源：
+            - TestCaseVariableEntity：获取变量契约信息
+            输入：
+            - testCaseId：TestCase的ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：变量契约列表，包含In和Out参数
+            - Total：变量契约总数
+            测试场景：
+            1. 正常场景：获取存在的TestCase的变量契约
+            2. 不存在场景：获取不存在的TestCase的变量契约
+            3. 多变量场景：获取包含多个变量契约的TestCase
+            4. 无变量场景：获取不包含变量契约的TestCase
+            Mock数据：
+            输入：
+            { "testCaseId": 1 }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "",
+              "Data": [
+                {
+                  "Id": 1,
+                  "TestCaseId": 1,
+                  "ContractType": "In",
+                  "UserVarName": "inputVar",
+                  "McpParamName": "param1",
+                  "OriginalValue": "defaultValue"
+                },
+                {
+                  "Id": 2,
+                  "TestCaseId": 1,
+                  "ContractType": "Out",
+                  "UserVarName": "outputVar",
+                  "McpParamName": "result",
+                  "OriginalValue": ""
+                }
+              ],
+              "Total": 2
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UpdateTestCaseParameters(System.Int64,System.String)">
+            <summary>
+            更新TestCase参数
+            </summary>
+            <param name="testCaseId">TestCase ID</param>
+            <param name="parameters">参数JSON</param>
+            <returns>操作结果</returns>
+            <remarks>
+            功能说明：更新TestCase的参数信息
+            前端使用场景：TestCase编辑界面，用户点击"保存参数"按钮时调用
+            数据来源：
+            - TestCaseEntity：更新TestCase基本信息
+            输入：
+            - testCaseId：TestCase的ID
+            - parameters：参数JSON字符串，包含TestCase的各种参数
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            测试场景：
+            1. 正常场景：更新存在的TestCase的参数
+            2. 不存在场景：更新不存在的TestCase的参数
+            3. 空参数场景：更新TestCase的空参数
+            4. 复杂参数场景：更新TestCase的复杂参数
+            Mock数据：
+            输入：
+            { "testCaseId": 1, "parameters": "{\"key\": \"value\", \"anotherKey\": \"anotherValue\"}" }
+            输出：
+            {
+              "Tag": 1,
+              "Message": "更新参数成功"
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.SaveVariableContracts(System.Int64,System.Int64,System.String)">
+            <summary>
+            保存变量契约
+            </summary>
+            <param name="testCaseId">测试用例ID</param>
+            <param name="suiteId">套件ID</param>
+            <param name="variableContracts">变量契约JSON</param>
+            <returns>保存结果</returns>
+            <remarks>
+            功能说明：保存测试用例的变量契约
+            输入：
+            - testCaseId：测试用例ID
+            - suiteId：套件ID
+            - variableContracts：变量契约JSON字符串
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            页面使用：TestCaseDetail页面调用，保存测试用例的变量契约
+            Mock数据：
+            输入：
+            { "testCaseId": 1, "suiteId": 1, "variableContracts": "{\"Variables\": [{\"ContractType\": \"Out\", \"UserVarName\": \"projectId\", \"McpParamName\": \"projectId\", \"OriginalValue\": \"12345\"}]}" }
+            输出：
+            { "Tag": 1, "Message": "", "Data": null }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.SyncVariablesFromSteps(YiSha.Model.APIInput.TestCase.SyncVariablesFromStepsInput)">
+            <summary>
+            从标准步骤同步变量（后端解析内置变量，前端不解析）
+            </summary>
+            <param name="testCaseId">测试用例ID</param>
+            <param name="suiteId">套件ID</param>
+            <returns>同步结果</returns>
+            <remarks>
+            功能说明：
+            - 从 TestStepComplete 中提取用户变量（{New}）
+            - 后端解析内置变量（{guid}, {datetime} 等）
+            - 将解析后的值保存到 TestCaseVariableEntity 表
+            - 前端无需解析，只需传递 testCaseId 和 suiteId
+            
+            输入参数：
+            - testCaseId：测试用例ID（必填）
+            - suiteId：套件ID（必填）
+            
+            输出格式：
+            - Tag：1 表示成功，0 表示失败
+            - Message：操作消息，如 "同步 3 个变量"
+            - Data：null
+            
+            Mock数据：
+            输入：POST /TestCase/SyncVariablesFromSteps?testCaseId=123&amp;suiteId=456
+            输出：{ "Tag": 1, "Message": "同步 3 个变量", "Data": null }
+            
+            页面使用：
+            - TestCaseDetail 页面点击 Save 按钮时调用
+            - 保存步骤后自动同步变量值
+            
+            变量解析示例：
+            - 输入步骤 action: "Navigate to {New}{guid}"
+            - 提取用户变量: New
+            - 解析内置变量: {guid} → a1b2c3d4-e5f6-7890-abcd-ef1234567890
+            - 最终 OriginalValue: "Navigate to {New}a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            
+            前端调用示例：
+            POST api/TestCase/SyncVariablesFromSteps
+            Body: { "testCaseId": 123, "suiteId": 456, "steps": [...], "variableContracts": "..." }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetVariableContracts(System.Int64)">
+            <summary>
+            获取变量契约
+            </summary>
+            <param name="testCaseId">测试用例ID</param>
+            <returns>变量契约</returns>
+            <remarks>
+            功能说明：获取测试用例的变量契约
+            输入：
+            - testCaseId：测试用例ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：变量契约JSON结构
+            页面使用：TestCaseDetail页面调用，获取测试用例的变量契约
+            Mock数据：
+            输入：
+            { "testCaseId": 1 }
+            输出：
+            { 
+              "Tag": 1, 
+              "Message": "", 
+              "Data": {
+                "Variables": [
+                  {
+                    "ContractType": "Out", 
+                    "UserVarName": "projectId", 
+                    "McpParamName": "projectId", 
+                    "OriginalValue": "12345"
+                  }
+                ]
+              }
+            }
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateStandardTestCaseBatch(YiSha.Model.APIInput.TestCase.CreateTestCaseRunBatchInput)">
+            <summary>
+            （Suit页面）创建Test case 批量标准化
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateStandardTestCase(System.String)">
+            <summary>
+            （Suit页面）单独标准化某一条testcase
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateTestCaseRunBatch(YiSha.Model.APIInput.TestCase.CreateTestCaseRunBatchInput)">
+            <summary>
+            （Suit页面）创建Test Case 运行批次
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.ProcessTestCaseVariables(YiSha.Entity.AIMCPPlaywright.TestCaseEntity,System.Int64,System.Int64,YiSha.Service.AIMCPPlaywright.ExecutionPlanService)">
+            <summary>
+            处理测试用例变量替换
+            
+            【核心设计原则】
+            Run From Start = 标准化 + Run From Standard
+            不管从哪里启动，Run From Start 都会先把 Case 标准化，然后执行 Run From Standard
+            
+            【执行模式判断逻辑】
+            - IsLockQuery == true → Lock 模式（不进行变量替换，使用原始 TestStepComplete）
+              Lock 模式的脚本执行在 PostTestCaseToAIAgentJob 中处理
+              那里会从 LockTestCaseQueryEntity 获取 GenPhase_TestScript 并用全局变量替换
+            - IsLockQuery == false → RunFromStandard 模式（使用 TestStepComplete）
+              （RunFromStart 的 Case 会先被标准化，标准化后 TestStepComplete 不为空）
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.Base64Decode(System.String)">
+            <summary>
+            Base64 解码
+            </summary>
+            <param name="base64String">Base64编码字符串</param>
+            <returns>解码后的字符串</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.Base64Encode(System.String)">
+            <summary>
+            Base64 编码
+            </summary>
+            <param name="plainText">原始字符串</param>
+            <returns>Base64编码后的字符串</returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateTestCaseRun(System.String,System.String,System.String,System.String)">
+            <summary>
+            (TestCase页面)直接run testcase
+            [Run from start]
+            </summary>
+            <param name="TestCaseId">测试用例ID</param>
+            <param name="environmentId">环境ID</param>
+            <param name="variableContracts">变量契约JSON</param>
+            <param name="suiteId">套件ID</param>
+            <returns></returns>
+            <remarks>
+            功能说明：运行测试用例，支持变量契约的保存
+            输入：
+            - TestCaseId：测试用例ID
+            - environmentId：环境ID
+            - variableContracts：变量契约JSON字符串（可选）
+            - suiteId：套件ID（可选）
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：运行历史ID
+            页面使用：TestCase页面调用，运行测试用例
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateTestCaseMonitorRun(System.String,System.String,System.Boolean)">
+            <summary>
+            (Monitor页面)Monitor页面直接run testcase 
+            [Run from start]
+            </summary>
+            <param name="TestCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <param name="IsMandatoryExecution">是否强制执行</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateTestCaseStandardRun(YiSha.Model.APIInput.TestCase.CreateTestCaseStandardRunInput)">
+            <summary>
+            标准化运行测试用例
+            [Run from Standardized Steps]
+            </summary>
+            <param name="input">运行参数</param>
+            <returns></returns>
+            <remarks>
+            功能说明：标准化运行测试用例，支持变量契约的保存
+            输入：
+            - input：运行参数，包含测试用例ID、环境ID、标准化步骤、变量契约和套件ID
+            输出：
+            - Tag：操作结果，1表示成功，0表示失败
+            - Message：操作消息
+            - Data：运行历史ID
+            页面使用：TestCaseDetail页面调用，标准化运行测试用例
+            </remarks>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MarkAsMonitorRun(System.Collections.Generic.List{System.String})">
+            <summary>
+            将testcase 标记为监视模式，只对本次运行起作用，运行完后状态会重置
+            </summary>
+            <param name="TestCaseIds"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetLockTestCaseScript(System.String)">
+            <summary>
+            获取锁定脚本
+            </summary>
+            <param name="testCaseId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.LockTestCaseQuery(System.String,System.String)">
+            <summary>
+            （Suit页面）锁定testcase 的脚本
+            </summary>
+            <param name="testCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UnlockTestCaseQuery(System.String,System.String)">
+            <summary>
+            （Suit页面）解锁testcase 的脚本
+            </summary>
+            <param name="testCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.DownLoadTestCaseQuery(System.String,System.String)">
+            <summary>
+            （Suit页面）下载test case 的可执行脚本
+            </summary>
+            <param name="testCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestcase(System.String,System.String)">
+            <summary>
+            根据Id获取testcase详情
+            </summary>
+            <param name="TestCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CreateOrUpdateTestcase(YiSha.Model.APIInput.Suite.TestCaseCreateOrUpdateInput)">
+            <summary>
+            修改保存test case详情
+            </summary>
+            <param name="entity"></param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.CancelRunTestcase(System.Collections.Generic.List{YiSha.Admin.WebApi.Controllers.TestCaseController.CancelRunTestcaseInput})">
+            <summary>
+            强制取消运行的testcase
+            </summary>
+            <param name="testCaseId">testCaseId</param>
+            <param name="environmentId">环境ID</param>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCaseByPRD(Microsoft.AspNetCore.Http.IFormFile,System.String,System.String)">
+            <summary>
+            （首页）通过文件PRD上传TestCase
+            </summary>
+            <param name="file"></param>
+            <param name="testPhase">多选逗号分隔，例如：TestPhase=Unit Testing,System Testing</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCasePRDParam">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCasePRDParam.UploadFileobj">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCasePRDParam.testPhase">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="P:YiSha.Admin.WebApi.Controllers.TestCaseController.UploadTestCasePRDParam.ProjectId">
+            <summary>
+            项目ID
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.MakeSureImportTestCases(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.TestCaseEntity})">
+            <summary>
+            （首页）通过PRD上传TestCase保存到数据库
+            </summary>
+            <param name="testCasePreProcesses"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetTestCaseByBreakingChangeId(System.String,System.Int32,System.String)">
+            <summary>
+            根据breaking change id 获取关联的testcase和breaking详情
+            </summary>
+            <param name="breakingChangeId"></param>
+            <param name="type"></param>
+            <param name="testcaseid"></param>
+            <returns></returns>
+        </member>
+        <!-- Badly formed XML comment ignored for member "M:YiSha.Admin.WebApi.Controllers.TestCaseController.SaveDraft(System.Collections.Generic.List{YiSha.Model.APIInput.Suite.TestCaseCreateOrUpdateInput})" -->
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.Apply(System.Collections.Generic.List{YiSha.Model.APIInput.Suite.TestCaseCreateOrUpdateInput})">
+            <summary>
+            Apply(library和suite页面通用)
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.DelSuite(System.String,System.String)">
+            <summary>
+            suite页面删除按钮
+            </summary>
+            <param name="param"></param>
+            <returns></returns>
+            <summary>
+            删除测试用例
+            1. 根据逗号截取ids
+            2. 在suite表中查找TestCaseIds列包含该Id且suite表主键id等于suiteId的记录
+            3. 从TestCaseIds中移除指定的ids，但保留其他内容
+            4. 返回操作结果
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.SiteAwareRun(YiSha.Model.Param.AIMCPPlaywright.SiteAwareParam)">
+            <summary>
+            （首页）SiteAware运行功能
+            </summary>
+            <param name="siteAwareParam">入参</param>
+            <returns></returns>
+            <summary>
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetSiteAwareUpdateOutput(System.String)">
+            <summary>
+            （首页）获取SiteAware更新信息
+            </summary>
+            <param name="projectId">入参</param>
+            <returns></returns>
+            <summary>
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.KnowledgeBaseAiFlowVector(YiSha.Model.Param.AIMCPPlaywright.SiteAwareParam,System.String)">
+            <summary>
+            （首页）SiteAware知识库运行功能
+            </summary>
+            <param name="siteAwareParam">入参</param>
+            <returns></returns>
+            <summary>
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetGrabHistoryPageList(YiSha.Model.Param.AIMCPPlaywright.GrabHistoryListParam)">
+            <summary>
+            （首页）获取SiteAware历史记录 分页
+            </summary>
+            <param name="grabHistoryListParam">入参</param>
+            <returns></returns>
+            <summary>
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.DeleteCaseData(System.Int64,System.Int32)">
+            <summary>
+            删除case数据
+            </summary>
+            <param name="id">记录ID</param>
+            <param name="type">删除类型：1=删除CaseArchiveEntity表数据，2=删除TestCasePreProcessEntity表数据</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.GetWriteBackPreview(System.String,System.String)">
+            <summary>
+            Get write-back preview data for user review
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseController.WriteBackStandardSteps(YiSha.Model.APIInput.TestCase.WriteBackStandardStepsInput)">
+            <summary>
+            Execute write-back: replace original steps with standard steps
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController">
+             <summary>
+            
+             </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.Create(YiSha.Model.APIInput.TestCaseResult.TestCaseRunResultCreateInput)">
+            <summary>
+            插入运行结果
+            </summary>
+            <param name="input"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.GetLastDomeFileUrl(System.String)">
+            <summary>
+            获取当前批次最后一条记录的 dome url
+            </summary>
+            <param name="BatchDetailId"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.GetList(YiSha.Model.Param.AIMCPPlaywright.TestCaseRunResultListParam)">
+            <summary>
+            获取运行结果列表
+            </summary>
+            <param name="param">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.GetTestCaseRunResult(System.String,System.String)">
+            <summary>
+            获取运行结果
+            </summary>
+            <param name="TestCaseId"></param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.UploadFileTxt(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传视频文件
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestCaseRunResultController.UploadFileScreenshot(Microsoft.AspNetCore.Http.IFormFile)">
+            <summary>
+            上传截图文件
+            </summary>
+            <param name="file"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestGroupCaseMappingController">
+            <summary>
+            case绑定关系接口
+            </summary>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestGroupController">
+            <summary>
+            测试组接口
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetAllGroupList(System.String,System.String)">
+            <summary>
+            获取所有测试组（不分页）
+            </summary>
+            <param name="projectId">项目ID（可选）</param>
+            <param name="status">状态（可选）</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetEntity(System.Int64)">
+            <summary>
+            获取测试组详情
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.CreateOrUpdateGroup(YiSha.Entity.AIMCPPlaywright.TestGroupEntity)">
+            <summary>
+            创建或更新测试组
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.DeleteTestGroup(System.Int64)">
+            <summary>
+            删除测试组（同时删除关联的用例映射）
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetCaseMappingList(System.Int64)">
+            <summary>
+            获取测试组用例映射列表
+            </summary>
+            <param name="testGroupId">测试组ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.CreateOrUpdateCaseMapping(YiSha.Entity.AIMCPPlaywright.TestGroupCaseMappingEntity)">
+            <summary>
+            创建或更新测试组用例映射
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.BatchCreateCaseMapping(System.Collections.Generic.List{YiSha.Entity.AIMCPPlaywright.TestGroupCaseMappingEntity})">
+            <summary>
+            批量创建测试组用例映射
+            </summary>
+            <param name="mappings">用例映射列表</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.DeleteCaseMapping(System.String)">
+            <summary>
+            删除测试组用例映射
+            </summary>
+            <param name="ids">映射ID，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetTestStepsWithParameter(System.Int64,System.Int64)">
+            <summary>
+            根据caseId和EnvironmentId查询TestCaseRunHistoryEntity，返回TestStepComplete中parameter不为空的步骤
+            </summary>
+            <param name="caseId">用例ID</param>
+            <param name="environmentId">环境ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.BatchAddCasesAndCreateGroup(YiSha.Model.Param.AIMCPPlaywright.BatchAddCasesRequest)">
+            <summary>
+            批量添加case到TestCaseEntity表中，并根据casename自动创建一个组，把这一次批次的case都绑定到这个组里
+            </summary>
+            <param name="request">批量添加请求</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetGroupTestCasePageList(YiSha.Model.Param.AIMCPPlaywright.TestCaseListParam)">
+            <summary>
+            获取测试组用例列表（与GetSuiteTestCasePageList接口保持一致）
+            </summary>
+            <param name="input">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.CreateTestGroupRunHistory(System.String,System.String)">
+            <summary>
+            创建或更新测试组运行历史
+            </summary>
+            <param name="testGroupId">测试组ID</param>
+            <param name="totalCaseCount">用例总数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestGroupController.GetGroupsByCaseId(System.String)">
+            <summary>
+            根据用例ID查询绑定的测试组
+            </summary>
+            <param name="caseId">用例ID</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.TestGroupRunHistoryController">
+            <summary>
+            分组运行记录接口
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestingPhaseController.GetList(YiSha.Model.Param.AIMCPPlaywright.TestingPhaseListParam)">
+            <summary>
+            获取测试阶段列表
+            </summary>
+            <param name="param">查询参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestingPhaseController.GetPageList(YiSha.Model.Param.AIMCPPlaywright.TestingPhaseListParam,YiSha.Util.Model.Pagination)">
+            <summary>
+            获取测试阶段分页列表
+            </summary>
+            <param name="param">查询参数</param>
+            <param name="pagination">分页参数</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestingPhaseController.GetEntity(System.Int64)">
+            <summary>
+            获取测试阶段详情
+            </summary>
+            <param name="id">主键ID</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestingPhaseController.SaveForm(YiSha.Entity.AIMCPPlaywright.TestingPhaseEntity)">
+            <summary>
+            保存测试阶段（新增/修改）
+            </summary>
+            <param name="entity">测试阶段实体</param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.TestingPhaseController.DeleteForm(System.String)">
+            <summary>
+            删除测试阶段
+            </summary>
+            <param name="ids">主键ID集合，多个用逗号分隔</param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.UploadFileController">
+            <summary>
+            获取上传文件的接口
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.UploadFileController.GetFilesByProjectId(System.Int64)">
+            <summary>
+            根据ProjectId查询文件列表
+            </summary>
+            <param name="projectId">项目ID</param>
+            <returns>文件列表</returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.UserController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.UserController.Login(System.String,System.String)">
+            <summary>
+            Login
+            </summary>
+            <param name="userName"></param>
+            <param name="password"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.WorkFlowController">
+            <summary>
+            
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.WorkFlowController.Get(System.Int64)">
+            <summary>
+            查询workflow
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.WorkFlowController.CreateOrUpdate(YiSha.Model.APIInput.Workflow.WorkFlowCreateOrUpdateInput)">
+            <summary>
+            
+            </summary>
+            <param name="entity"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.AuthorizeFilterAttribute">
+            <summary>
+            验证token和记录日志
+            </summary>
+        </member>
+        <member name="F:YiSha.Admin.WebApi.Controllers.AuthorizeFilterAttribute.IgnoreToken">
+            <summary>
+            忽略token的方法
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.AuthorizeFilterAttribute.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)">
+            <summary>
+            异步接口日志
+            </summary>
+            <param name="context"></param>
+            <param name="next"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Controllers.LogCollectionFilterAttribute">
+            <summary>
+            验证token和记录日志
+            </summary>
+        </member>
+        <member name="M:YiSha.Admin.WebApi.Controllers.LogCollectionFilterAttribute.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)">
+            <summary>
+            异步接口日志
+            </summary>
+            <param name="context"></param>
+            <param name="next"></param>
+            <returns></returns>
+        </member>
+        <member name="T:YiSha.Admin.WebApi.Filter.FileUploadOperationFilter">
+            <summary>
+            
+            </summary>
+        </member>
+    </members>
+</doc>

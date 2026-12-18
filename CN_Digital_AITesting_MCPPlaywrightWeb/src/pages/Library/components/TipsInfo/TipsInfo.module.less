@@ -1,0 +1,26 @@
+.tipsInfo {
+  .alertContainer {
+    :global(.ant-alert-message) {
+      margin: 0;
+      padding: 0;
+    }
+
+    :global(.ant-alert-content) {
+      padding: 0;
+    }
+
+    &:hover {
+      background-color: #d6e9ff !important;
+      transition: background-color 0.3s ease;
+    }
+  }
+}
+
+// 全局样式覆盖
+:global(.ant-alert-info) {
+  border: none;
+  
+  .ant-alert-icon {
+    display: none;
+  }
+}

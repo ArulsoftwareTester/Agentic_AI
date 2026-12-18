@@ -1,0 +1,142 @@
+.test-item {
+    width: 17%;
+    background: #FFFFFF;
+    border: 1px solid #D4D4D4;
+    box-shadow: 0px 5px 7px 0px rgba(0, 0, 0, 0.19);
+    display: inline-block;
+    margin-left: 20px;
+}
+
+.test-item:first-child ~ .test-item {
+    margin-left: 40px;
+}
+
+.header {
+    height: 156px;
+    width: 100%;
+    background-image: url(@/assets/home/bbg.jpg);
+    background-size: cover;
+    // padding: 18px;
+}
+
+.title {
+    font-family: Source Han Sans;
+    font-size: 19px;
+    color: #006BD3;
+    padding: 18px;
+    height: 96px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 300px;
+    display: inline-block;
+    min-width: 0;
+    /* 如果在 flex 容器中 */
+}
+
+.author {
+    color: #606060;
+    font-size: 14px;
+    padding: 0 18px;
+}
+
+.date {
+    color: #C0C4CC;
+    font-size: 14px;
+    padding: 0 18px;
+    margin-top: 2px;
+}
+
+.total-case {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    color: #3D3D3D;
+    font-weight: bold;
+    height: 20px;
+    padding: 3px 10px;
+}
+
+.wrap {
+    display: flex;
+    font-size: 14px;
+    height: 20px;
+    line-height: 20px;
+    color: #C0C4CC;
+    margin: 10px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wrapItem {
+    color: #B8B8B8;
+    font-size: 12px;
+
+    &::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        display: inline-block;
+        vertical-align: text-top;
+        margin-right: 2px;
+    }
+
+    &:nth-child(1) {
+        &::before {
+            background-image: url(@/assets/icon/pass.png);
+            background-size: 100% 100%;
+        }
+    }
+
+    &:nth-child(2) {
+        &::before {
+            background-image: url(@/assets/icon/fail.png);
+            background-size: 100% 100%;
+        }
+    }
+
+    &:nth-child(3) {
+        &::before {
+            background-image: url(@/assets/icon/pause.png);
+            background-size: 100% 100%;
+        }
+    }
+}
+
+
+@media screen and (max-width: 1344px) {
+    .test-item {
+        width: 16%;
+        
+    }
+
+    .date {
+        font-size: 12px;
+        padding: 0 14px;
+    }
+
+    .title {
+    font-size: 17px;
+    padding: 15px;
+    max-width: 180px;
+    /* 如果在 flex 容器中 */
+}
+}
+
+@media screen and (max-width: 1536px) {
+    .test-item {
+        width: 16%;
+        
+    }
+
+    .date {
+        font-size: 12px;
+        padding: 0 14px;
+    }
+
+    .title {
+        font-size: 17px;
+        padding: 15px;
+        max-width: 180px;
+        /* 如果在 flex 容器中 */
+   }
+}

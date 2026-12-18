@@ -1,0 +1,484 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  WCX (Windows 365 Cloud PC) 项目扫描配置 (WCX Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 windows365.microsoft.com / cloudpc.microsoft.com /
+#  windows.cloud.microsoft 时，会自动加载这个文件，和 default.yaml 深度合并。
+#
+#  【WCX 与 Intune 的关系】
+#  WCX (Windows 365 Cloud PC) 与 Intune 共用 FxDashboard + Fluent UI 前端框架，
+#  DOM 结构基本相同。但 WCX 是独立的产品线，权限 scope 不同：
+#    - WCX 专注于 Cloud PC 的生命周期管理（创建、镜像、分配、网络）
+#    - 侧边栏菜单项与 Intune 完全不同（Cloud PCs / Provisioning / Gallery images 等）
+#    - 业务操作不同（如 Provisioning Policy 向导、镜像管理等）
+#  因此 WCX 需要独立的扫描配置，不能复用 intune.yaml。
+#
+#  【WCX DOM 特征】（与 Intune 相同的 FxDashboard 框架）
+#    - 侧边栏：nav.fxs-sidebar-bar > ul.fxs-sidebar-favorites > li.fxs-sidebar-item > a.fxs-sidebar-item-link
+#    - 顶部栏：div.fxs-topbar > a.fxs-topbar-button / button.fxs-topbar-wafflemenu
+#    - Blade：div.fxs-blade > div.fxs-blade-title > div.fxs-blade-actions
+#    - 表格：div.ms-DetailsList > div.ms-DetailsList-headerWrapper + div.ms-DetailsList-contentWrapper
+#    - 下拉：div.ms-Dropdown / div.ms-ContextualMenu-Callout
+#    - 输入：div.ms-TextField > input.ms-TextField-field / div.ms-SearchBox > input.ms-SearchBox-field
+#    - 弹窗：div.ms-Dialog / div.ms-Modal
+#    - 按钮：button.fui-Button / button.ms-Button
+#
+#  【合并规则】
+#  - categories 下的新类别：直接追加到 default 的 categories
+#  - 同名类别：WCX 的配置覆盖 default 的
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: wcx
+extends: default
+
+categories:
+  # ── 框架检测：WCX 使用与 Intune 相同的 FxDashboard + Fluent UI ──
+  # 用途：判断页面是否使用 FxDashboard / Fluent UI（与 Intune 共用框架）
+  wcx_framework_counts:
+    description: "WCX FxDashboard + Fluent UI component counts"
+    selectors: []
+    static_counts:
+      fxs-sidebar: [".fxs-sidebar-bar", false]
+      fxs-topbar: [".fxs-topbar", false]
+      fxs-blade: [".fxs-blade", false]
+      ms-DetailsList: [".ms-DetailsList", false]
+      ms-Dropdown: [".ms-Dropdown", false]
+      ms-TextField: [".ms-TextField", false]
+      ms-SearchBox: [".ms-SearchBox", false]
+      ms-Toggle: [".ms-Toggle", false]
+      ms-ChoiceGroup: [".ms-ChoiceGroup", false]
+      ms-Dialog: [".ms-Dialog", true]
+      ms-Callout: [".ms-Callout", true]
+      ms-ContextualMenu: [".ms-ContextualMenu-Callout", true]
+      fui-Button: ["button.fui-Button", false]
+      ms-Button: ["button.ms-Button", false]
+      azc-toolbarButton: [".azc-toolbarButton", false]
+      azc-listView: [".azc-listView", false]
+      azc-grid: [".azc-grid", false]
+      fxs-async-fileupload: [".fxs-async-fileupload-overlay", false]
+      fxs-popup: [".fxs-popup", true]
+      fxs-blade-actions: [".fxs-blade-actions", false]
+      ms-Dropdown-items: [".ms-Dropdown-items", true]
+      fui-Dropdown: [".fui-Dropdown", false]
+      ms-Spinner: [".ms-Spinner", true]
+
+  # ── WCX 侧边栏导航项 ──
+  # 用途：提取 WCX 侧边栏导航链接，供 LLM 路由导航步骤
+  # 注意：WCX 菜单项与 Intune 不同（Cloud PC 专属业务）
+  wcx_sidebar_items:
+    description: "WCX sidebar navigation items (fxs-sidebar-item-link)"
+    selectors: ["a.fxs-sidebar-item-link"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: href, attr: "href", max_length: 150 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── WCX 顶部栏按钮 ──
+  # 用途：提取顶部工具栏按钮（Search, Notifications, Settings 等）
+  wcx_topbar_buttons:
+    description: "WCX topbar buttons (fxs-topbar-button)"
+    selectors: ["a.fxs-topbar-button", "button.fxs-topbar-button"]
+    filters:
+      max_count: 15
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 40 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  # ── WCX Blade 操作按钮 ──
+  # 用途：提取 blade 标题栏的操作按钮（Close, Pin, Share, Edit, More actions）
+  wcx_blade_actions:
+    description: "WCX blade action buttons (fxs-blade-button / fui-Button)"
+    selectors: ["button.fxs-blade-button", "button.fui-Button", "button.fxs-dropmenu-button"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 60 }
+      - { name: title, attr: "title", max_length: 60 }
+      - { name: class, expr: "el.className", max_length: 120 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── WCX Command Bar 按钮 ──
+  # 用途：提取 blade 内命令栏按钮（Add, Edit, Delete, Refresh, Provision 等）
+  wcx_command_bar:
+    description: "WCX command bar buttons (azc-toolbarButton / fxs-commandBar)"
+    selectors: [".azc-toolbarButton", ".fxs-commandBar-item", "button.ms-Button--commandBar"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  # ── WCX Fluent UI 下拉框 ──
+  # 用途：提取 ms-Dropdown 组件的标签/当前值
+  wcx_ms_dropdowns:
+    description: "WCX Fluent UI Dropdown (ms-Dropdown)"
+    selectors: [".ms-Dropdown"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: current_value, expr: "titleText", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: is_placeholder, expr: "isPlaceholder ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const titleEl = el.querySelector('.ms-Dropdown-title');
+      const titleText = titleEl ? (titleEl.innerText || '').trim() : '';
+      const isPlaceholder = titleEl ? titleEl.classList.contains('ms-Dropdown-titleIsPlaceHolder') : false;
+      let labelText = '';
+      let parent = el.parentElement;
+      for (let i = 0; i < 3 && parent; i++) {
+        const lbl = parent.querySelector('label');
+        if (lbl) { labelText = (lbl.innerText || '').trim().substring(0, 50); break; }
+        parent = parent.parentElement;
+      }
+
+  # ── WCX Fluent UI 输入框 ──
+  # 用途：提取 ms-TextField / ms-SearchBox 组件
+  wcx_ms_inputs:
+    description: "WCX Fluent UI inputs (ms-TextField / ms-SearchBox)"
+    selectors: [".ms-TextField input", ".ms-SearchBox input", "input.ms-TextField-field", "input.ms-SearchBox-field"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: placeholder, attr: "placeholder", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: value, expr: "(el.value || '').substring(0, 30)" }
+      - { name: class, expr: "(el.className || '')", max_length: 80 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let labelText = '';
+      const fieldParent = el.closest('.ms-TextField, .ms-SearchBox');
+      if (fieldParent) {
+        const lbl = fieldParent.querySelector('label');
+        if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+      }
+
+  # ── WCX ms-DetailsList 表格 ──
+  # 用途：提取 ms-DetailsList 的表头列名和首行数据（如 Cloud PC 列表、镜像列表等）
+  wcx_details_list:
+    description: "WCX ms-DetailsList table headers and first row"
+    selectors: [".ms-DetailsList"]
+    filters:
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: headers, expr: "headers.join(', ')", max_length: 200 }
+      - { name: header_count, expr: "headers.length" }
+      - { name: row_count, expr: "rowCount" }
+      - { name: first_row_text, expr: "firstRow.substring(0, 200)" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const headerEls = el.querySelectorAll('.ms-DetailsHeader-cellName');
+      const headers = [];
+      headerEls.forEach(h => headers.push((h.innerText || '').trim()));
+      const rows = el.querySelectorAll('.ms-List-cell');
+      const rowCount = rows.length;
+      const firstRow = rowCount > 0 ? (rows[0].innerText || '').trim() : '';
+
+  # ── WCX ms-DetailsList 表格行操作 ──
+  # 用途：扫描 ms-DetailsList 每行的操作按钮（如 Restart, Reconnect, Resize 等）
+  wcx_table_row_actions:
+    description: "WCX ms-DetailsList row action buttons"
+    selectors: [".ms-DetailsList-contentWrapper .ms-List-cell"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    row_hover: true
+    action_selectors: ["i[data-icon-name]", "button.ms-Button", "a", "svg", "[role='button']", ".ms-DetailsRow-cell i", ".ms-DetailsRow-cell a"]
+
+  # ── WCX 弹窗/对话框 ──
+  # 用途：检测 Fluent UI 弹窗 (ms-Dialog / ms-Modal)
+  wcx_modals:
+    description: "WCX Fluent UI modals (ms-Dialog / ms-Modal / fxs-popup)"
+    selectors: [".ms-Dialog", ".ms-Modal", ".fxs-popup:visible", "[role='dialog']:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 100 }
+      - { name: title, expr: "(m.querySelector('.ms-Dialog-title, .ms-Modal-title, .fxs-popup-title')?.innerText || '').substring(0, 50)" }
+      - { name: has_form, expr: "m.querySelector('input, select, textarea') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(m)" }
+
+  # ── WCX ContextualMenu 下拉菜单 ──
+  # 用途：检测已展开的 ContextualMenu
+  wcx_contextual_menus:
+    description: "WCX visible ContextualMenu / Callout"
+    selectors: [".ms-ContextualMenu-Callout:visible", ".ms-Callout:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 80 }
+      - { name: option_count, expr: "opts.length" }
+      - { name: option_texts, expr: "optTexts" }
+    pre_compute: |
+      const opts = m.querySelectorAll('.ms-ContextualMenu-item, .ms-ContextualMenu-link');
+      const optTexts = [];
+      opts.forEach(o => { if (optTexts.length < 10) optTexts.push((o.innerText || '').trim()); });
+
+  # ── WCX Toggle/Switch 组件 ──
+  # 用途：提取 ms-Toggle 组件状态（如启用/禁用 Cloud PC 策略）
+  wcx_toggles:
+    description: "WCX Fluent UI Toggle switches (ms-Toggle)"
+    selectors: [".ms-Toggle"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: state, expr: "isChecked ? 'on' : 'off'" }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const toggleBtn = el.querySelector('.ms-Toggle, button[role="switch"]');
+      const isChecked = toggleBtn ? (toggleBtn.getAttribute('aria-checked') === 'true' || toggleBtn.classList.contains('is-checked')) : false;
+      const lbl = el.querySelector('label, .ms-Toggle-label');
+      const labelText = lbl ? (lbl.innerText || '').trim().substring(0, 50) : '';
+
+  # ── WCX Spinner/加载状态 ──
+  # 用途：检测页面加载状态（ms-Spinner / fxs-progress）
+  wcx_spinners:
+    description: "WCX loading spinners (ms-Spinner / fxs-progress)"
+    selectors: [".ms-Spinner", ".ms-Spinner-label", ".fxs-progress"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "(s.querySelector('.ms-Spinner-label')?.innerText || '').substring(0, 50)" }
+      - { name: class, expr: "s.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(s)" }
+
+  # ── WCX iframe 检测 ──
+  # 用途：WCX blade 可能使用 iframe 加载扩展内容
+  wcx_iframes:
+    description: "WCX blade iframes"
+    selectors: ["iframe"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: id, attr: "id", max_length: 50 }
+      - { name: src, attr: "src", max_length: 150 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: width, expr: "el.offsetWidth" }
+      - { name: height, expr: "el.offsetHeight" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  WCX 操作知识库 (Operation Knowledge Base)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【用途】
+#  这部分沉淀 WCX (Windows 365 Cloud PC) 页面的操作知识，供 LLM 生成
+#  StructuredIntent 时参考。WCX 是独立产品线，权限 scope 与 Intune 不同，
+#  菜单结构和业务操作完全独立。
+#
+#  【WCX 业务场景】
+#  WCX 专注于 Windows 365 Cloud PC 的生命周期管理：
+#    1. Cloud PCs — 查看/管理已分配的 Cloud PC 实例
+#    2. Provisioning — 创建 Provisioning Policy（向导式表单）
+#    3. Gallery images — 管理可用的操作系统镜像
+#    4. Network connections — 配置 Azure/On-premises 网络连接
+#    5. Devices — 设备同步与状态
+#    6. Users / Groups — 用户和组管理（与 Intune 共用 Entra ID）
+#    7. Reports — 报表与监控
+#
+#  【WCX 导航架构】（与 Intune 相同的 FxDashboard 三级导航）
+#  Level 1: 侧边栏 (fxs-sidebar) → Cloud PCs / Provisioning / Gallery images / ...
+#  Level 2: Blade子菜单 (fxc-menu-item) → All Cloud PCs / Provisioning policies / ...
+#  Level 3: Blade内容区 (fxc-menu-item) → 具体操作页面
+# ═══════════════════════════════════════════════════════════════════════
+
+operation_knowledge:
+
+  # ── WCX 侧边栏菜单项 → aria-label 映射 ──
+  # 注意：WCX 菜单项与 Intune 完全不同（Cloud PC 专属业务）
+  sidebar_items:
+    Home: { aria_label: "Home", selector: "a.fxs-sidebar-item-link[aria-label='Home']" }
+    Cloud PCs: { aria_label: "Cloud PCs", selector: "a.fxs-sidebar-item-link[aria-label='Cloud PCs']" }
+    Provisioning: { aria_label: "Provisioning", selector: "a.fxs-sidebar-item-link[aria-label='Provisioning']" }
+    Gallery images: { aria_label: "Gallery images", selector: "a.fxs-sidebar-item-link[aria-label='Gallery images']" }
+    Network: { aria_label: "Network", selector: "a.fxs-sidebar-item-link[aria-label='Network']" }
+    Devices: { aria_label: "Devices", selector: "a.fxs-sidebar-item-link[aria-label='Devices']" }
+    Users: { aria_label: "Users", selector: "a.fxs-sidebar-item-link[aria-label='Users']" }
+    Groups: { aria_label: "Groups", selector: "a.fxs-sidebar-item-link[aria-label='Groups']" }
+    Reports: { aria_label: "Reports", selector: "a.fxs-sidebar-item-link[aria-label='Reports']" }
+    Service health: { aria_label: "Service health", selector: "a.fxs-sidebar-item-link[aria-label='Service health']" }
+    Security: { aria_label: "Security", selector: "a.fxs-sidebar-item-link[aria-label='Security']" }
+
+  # ── WCX Blade 子菜单 → data-itemid 映射 ──
+  # 点击侧边栏项后，blade 内的子菜单用 li:has(div[data-itemid='xxx']) > a.fxc-menu-item 定位
+  # 注意：以下 data-itemid 基于已知 WCX blade 结构，实际值需通过 DOM 审计确认
+  blade_submenu_items:
+    # Cloud PCs 下的子菜单
+    All Cloud PCs: { data_itemid: "allCloudPCs", parent_sidebar: "Cloud PCs" }
+    Cloud PC connections: { data_itemid: "cloudpcConnections", parent_sidebar: "Cloud PCs" }
+    # Provisioning 下的子菜单
+    Provisioning policies: { data_itemid: "provisioningPolicies", parent_sidebar: "Provisioning" }
+    Azure network connections: { data_itemid: "azureNetworkConnections", parent_sidebar: "Provisioning" }
+    On-premises network connections: { data_itemid: "onPremisesNetworkConnections", parent_sidebar: "Provisioning" }
+    Gallery images: { data_itemid: "galleryImages", parent_sidebar: "Provisioning" }
+    # Devices 下的子菜单（WCX 视角）
+    All devices: { data_itemid: "allDevices", parent_sidebar: "Devices" }
+    Device query: { data_itemid: "DeviceQuery", parent_sidebar: "Devices" }
+    Monitor: { data_itemid: "monitor", parent_sidebar: "Devices" }
+    # Reports 下的子菜单
+    Overview: { data_itemid: "overview", parent_sidebar: "Reports" }
+    Cloud PC reports: { data_itemid: "cloudpcReports", parent_sidebar: "Reports" }
+    # 其他
+    Help and support: { data_itemid: "helpSupport", parent_sidebar: "Devices" }
+
+  # ── WCX 向导式表单操作知识 ──
+  # WCX 的 "Create provisioning policy" 使用向导式表单
+  wizard_form_patterns:
+    # Step 1: 输入 Provisioning policy 基础信息
+    # DOM: ms-TextField + ms-Dropdown（如 Policy name, Region, Language）
+    provisioning_basic_info:
+      description: "输入 Provisioning policy 基础信息（名称、地区、语言等）"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Policy name", note: "Provisioning policy 名称" }
+        - { field: "Region", note: "选择 Azure 区域（下拉框）" }
+        - { field: "Language", note: "选择操作系统语言（下拉框）" }
+
+    # Step 2: 选择镜像（Gallery image selection）
+    # DOM: div[role='button'] 或 div.fui-Card 包含镜像名称
+    gallery_image_selection:
+      description: "选择 Gallery image（卡片式 UI 而非传统 radio）"
+      context: "form"
+      action: "select"
+      target_type: "card"
+      examples:
+        - { value: "Windows 11 Enterprise", note: "选择 Windows 11 镜像卡片" }
+        - { value: "Windows 10 Enterprise", note: "选择 Windows 10 镜像卡片" }
+      dom_selectors:
+        - "div[role='button']:has-text('Windows 11')"
+        - "div[role='option']:has-text('Windows 11')"
+        - "div.fui-Card[aria-label*='Windows 11']"
+        - "div.ms-DocumentCard:has-text('Windows 11')"
+
+    # Step 3: 配置网络连接（Network connection）
+    # DOM: ms-Dropdown + ms-Toggle（选择 Azure/On-premises 网络、带宽配置）
+    network_config:
+      description: "配置网络连接（Azure network / On-premises network）"
+      context: "form"
+      action: "select"
+      target_type: "dropdown"
+      examples:
+        - { field: "Network connection", note: "选择已配置的网络连接" }
+        - { field: "Bandwidth", note: "配置带宽限制（Toggle + 输入框）" }
+
+    # Step 4: 分配用户/组（Assignment）
+    # DOM: ms-SearchBox + ms-DetailsList（搜索用户/组并选择）
+    assignment_step:
+      description: "分配用户或用户组到 Cloud PC 策略"
+      context: "form"
+      action: "assign"
+      target_type: "search_list"
+      examples:
+        - { field: "Search users", note: "搜索用户或组" }
+        - { field: "Selected users", note: "确认已选中的用户/组" }
+
+  # ── WCX Cloud PC 行操作知识 ──
+  # 用途：Cloud PC 列表中每行的操作按钮
+  cloudpc_row_actions:
+    Restart: { icon: "Refresh", action: "restart_cloudpc", note: "重启 Cloud PC" }
+    Reconnect: { icon: "Plug", action: "reconnect_cloudpc", note: "重新连接" }
+    Resize: { icon: "Scale", action: "resize_cloudpc", note: "调整 Cloud PC 规格" }
+    Troubleshoot: { icon: "Wrench", action: "troubleshoot", note: "故障排除" }
+    More actions: { icon: "More", action: "more_actions", note: "更多操作菜单" }
+
+  # ── WCX 典型 Case 流程 ──
+  # Provisioning Policy 创建的典型步骤（5步向导）
+  typical_cases:
+    create_provisioning_policy:
+      description: "创建 Windows 365 Provisioning Policy"
+      steps:
+        - { step: 1, action: "navigate", target: "Provisioning,Provisioning policies", note: "导航到 Provisioning policies" }
+        - { step: 2, action: "click", target: "Create policy", note: "点击 Create policy 按钮" }
+        - { step: 3, action: "fill_form", target: "Policy name, Region, Language", note: "填写基础信息" }
+        - { step: 4, action: "select_card", target: "Gallery image", note: "选择镜像" }
+        - { step: 5, action: "configure_network", target: "Network connection", note: "配置网络连接" }
+        - { step: 6, action: "assign", target: "User groups", note: "分配用户组" }
+        - { step: 7, action: "review_create", target: "Create", note: "Review 并创建" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Semantic Snapshot — 结构语义定义（P1 阶段手动维护，P3 后由 probe 自动生成）
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个块是干什么的？】
+#  定义 WCX 页面的"结构语义"——form/table/icon 的容器和元素选择器。
+#  Executor 优先使用这里的 selector（fast-path），失败时 fallback 到模板内置的 6-8 层级联。
+#
+#  【与 categories 的区别】
+#  - categories：DOM 扫描规则（audit_dom 用），提取元素列表供 LLM 决策
+#  - semantic_snapshot：执行 selector（executor 用），直接定位 form/table 元素
+#
+#  【P3 后的演进】
+#  - 这个块将由 probe_wcx_semantic.py 自动生成到 wcx.gen.yaml
+#  - 本文件的手动覆盖会深度合并到 .gen.yaml 之上
+# ═══════════════════════════════════════════════════════════════════════
+semantic_snapshot:
+  form:
+    # 表单容器优先级（从高到低）：
+    # 1. dialog/modal 内的 form（最优先，弹窗中的表单）
+    # 2. iframe 内的 form（React blade）
+    # 3. blade-content 内的 form（主页面 blade）
+    # 4. blade-content（无 form 标签时的 fallback）
+    container: ".fxs-blade-content"
+    modal_form: ".ms-Dialog:visible form, .ms-Modal:visible form, .fxs-popup:visible form"
+    iframe_form: "iframe[src*='reactblade']"
+    blade_form: ".fxs-blade-content form"
+    blade_content: ".fxs-blade-content"
+    # 表单元素选择器
+    item_label: "label.ms-Label, [data-automation-id]"
+    item_control: "input.ms-TextField-field, input.ms-SearchBox-field, textarea"
+    dropdown: ".ms-Dropdown"
+    dropdown_trigger: ".ms-Dropdown > button.ms-Dropdown-select"
+    dropdown_title: ".ms-Dropdown > .ms-Dropdown-title"
+    toggle: ".ms-Toggle button[role='switch']"
+    radio: ".ms-ChoiceGroup input[type='radio']"
+    datepicker: ".ms-DatePicker input.ms-DatePicker-input"
+  table:
+    container: ".ms-DetailsList"
+    row: ".ms-DetailsRow, .ms-List-cell"
+    cell: ".ms-DetailsRow-cell"
+    header: ".ms-DetailsHeader-cellName"
+    checkbox: ".ms-DetailsRow-check"
+  icon:
+    impl: "i"  # WCX/Intune uses <i> tags for Fluent UI icons

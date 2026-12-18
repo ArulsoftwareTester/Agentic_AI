@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>TestCase 3轮推演 — 变量 + 步骤全链路跟踪</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#c9d1d9;padding:24px;line-height:1.6}
+h1{color:#58a6ff;text-align:center;padding:20px 0;font-size:22px;border-bottom:2px solid #30363d;margin-bottom:24px}
+h2{color:#f0883e;font-size:18px;margin:32px 0 16px;padding:8px 16px;background:#161b22;border-left:4px solid #f0883e;border-radius:0 8px 8px 0}
+h3{color:#d2a8ff;font-size:15px;margin:20px 0 10px}
+.phase-label{display:inline-block;padding:2px 10px;border-radius:4px;font-size:12px;font-weight:700;margin-right:8px}
+.phase-preprocess{background:#1f3a5f;color:#79c0ff}
+.phase-lock{background:#5a1e1e;color:#ff7b72}
+.phase-preexec{background:#1f3a5f;color:#79c0ff}
+.phase-exec{background:#1a3d2a;color:#7ee787}
+.phase-postexec{background:#3a2a1a;color:#f0883e}
+.phase-edit{background:#2a1a3a;color:#d2a8ff}
+table{width:100%;border-collapse:collapse;margin:12px 0 24px;font-size:13px}
+th{background:#21262d;color:#8b949e;font-weight:600;text-align:left;padding:8px 12px;border:1px solid #30363d;white-space:nowrap}
+td{padding:8px 12px;border:1px solid #30363d;vertical-align:top}
+tr:nth-child(even){background:#0d1117}
+tr:nth-child(odd){background:#161b22}
+tr:hover{background:#1c2533}
+code{background:#21262d;padding:1px 6px;border-radius:3px;font-size:12px;color:#79c0ff}
+.val-resolved{color:#7ee787;font-weight:600}
+.val-original{color:#d2a8ff;font-weight:600}
+.val-null{color:#8b949e;font-style:italic}
+.val-builtin{color:#f0883e}
+.highlight-new{background:#1a3d2a;border-left:3px solid #3fb950}
+.highlight-lock{background:#5a1e1e;border-left:3px solid #ff7b72}
+.arrow{color:#58a6ff;margin:0 8px}
+.step-box{border:1px solid #30363d;border-radius:8px;padding:12px 16px;margin:12px 0;background:#161b22}
+.step-box.out{border-left:4px solid #d2a8ff}
+.step-box.in{border-left:4px solid #79c0ff}
+.step-box h4{font-size:14px;margin-bottom:8px}
+.step-content{font-family:'Cascadia Code',Consolas,monospace;background:#0d1117;padding:8px 12px;border-radius:4px;margin:6px 0;font-size:12px}
+.step-content .placeholder{color:#d2a8ff}
+.step-content .actual{color:#7ee787}
+.section-divider{border:none;border-top:2px dashed #30363d;margin:32px 0}
+.summary-row{display:flex;gap:16px;flex-wrap:wrap}
+.summary-card{flex:1;min-width:280px;background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px}
+.summary-card h4{color:#f0883e;margin-bottom:8px}
+.flow-arrow{text-align:center;color:#58a6ff;font-size:18px;padding:8px 0}
+</style>
+</head>
+<body>
+
+<h1>TestCase 3 轮推演 — 变量表 + 步骤内容 全链路跟踪</h1>
+
+<!-- ==================== 初始状态 ==================== -->
+<h2>初始设定</h2>
+<div class="step-box out">
+  <h4>Step 1 <span class="phase-label phase-preprocess">Out</span> UserVarName = PN1</h4>
+  <div class="step-content">Enter <span class="placeholder">{ProjectName-{random}}</span> in the 'Project Name' field</div>
+</div>
+<div class="step-box in">
+  <h4>Step 2 <span class="phase-label phase-preexec">In</span> 关联 PN1</h4>
+  <div class="step-content">Click the '<span class="placeholder">{PN1}</span>' button</div>
+</div>
+<div class="step-box in">
+  <h4>Step 3 <span class="phase-label phase-preexec">In</span> 关联 PN1</h4>
+  <div class="step-content">Verify '<span class="placeholder">{PN1}</span>' is displayed in the header</div>
+</div>
+
+<h3>变量表初始状态</h3>
+<table>
+<tr><th>UserVarName</th><th>ContractType</th><th>OriginalValue</th><th>ResolvedValue</th><th>LastRunBatchGuid</th><th>说明</th></tr>
+<tr>
+  <td><code>PN1</code></td><td>Out</td>
+  <td class="val-original">{ProjectName-{random}}</td>
+  <td class="val-null">null</td>
+  <td class="val-null">null</td>
+  <td>新建，尚未运行</td>
+</tr>
+<tr>
+  <td><code>PN1_in_s2</code></td><td>In</td>
+  <td class="val-original">{PN1}</td>
+  <td class="val-null">null</td>
+  <td class="val-null">null</td>
+  <td>Step 2 关联变量</td>
+</tr>
+<tr>
+  <td><code>PN1_in_s3</code></td><td>In</td>
+  <td class="val-original">{PN1}</td>
+  <td class="val-null">null</td>
+  <td class="val-null">null</td>
+  <td>Step 3 关联变量</td>
+</tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- ==================== ROUND 1 ==================== -->
+<h2>第 1 轮 &nbsp;&mdash;&nbsp; 0 个 Lock，全部走 PreExec 管线</h2>
+<p>RunBatchGuid = <code style="color:#7ee787">BATCH-R1-A1B2</code> &nbsp;|&nbsp; RunGuid = <code>RUN-R1-0001</code></p>
+
+<h3>① Preprocess（预处理阶段）</h3>
+<table>
+<tr><th>动作</th><th>变量</th><th>处理</th><th>结果</th></tr>
+<tr>
+  <td>解析 Out 变量</td>
+  <td><code>PN1</code></td>
+  <td>
+    解析 OriginalValue <code>{ProjectName-{random}}</code><br>
+    → 识别内置变量 <code>{random}</code><br>
+    → <code>BuiltinVariableManager</code> 解析: <b>847</b><br>
+    → 外层剥离: <code>{ProjectName-847}</code> → <code>ProjectName-847</code>
+  </td>
+  <td class="highlight-new">
+    ResolvedValue = <span class="val-resolved">ProjectName-847</span>
+  </td>
+</tr>
+<tr>
+  <td>解析 In 变量</td>
+  <td><code>PN1_in_s2</code></td>
+  <td>
+    找到对应 Out 变量 <code>PN1</code><br>
+    → 取其 ResolvedValue
+  </td>
+  <td class="highlight-new">
+    ResolvedValue = <span class="val-resolved">ProjectName-847</span>
+  </td>
+</tr>
+<tr>
+  <td>解析 In 变量</td>
+  <td><code>PN1_in_s3</code></td>
+  <td>
+    找到对应 Out 变量 <code>PN1</code><br>
+    → 取其 ResolvedValue
+  </td>
+  <td class="highlight-new">
+    ResolvedValue = <span class="val-resolved">ProjectName-847</span>
+  </td>
+</tr>
+</table>
+
+<h3>② Preprocess 后变量表状态</h3>
+<table>
+<tr><th>UserVarName</th><th>ContractType</th><th>OriginalValue</th><th>ResolvedValue</th><th>LastRunBatchGuid</th></tr>
+<tr>
+  <td><code>PN1</code></td><td>Out</td>
+  <td class="val-original">{ProjectName-{random}}</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td>BATCH-R1-A1B2</td>
+</tr>
+<tr>
+  <td><code>PN1_in_s2</code></td><td>In</td>
+  <td class="val-original">{PN1}</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td>BATCH-R1-A1B2</td>
+</tr>
+<tr>
+  <td><code>PN1_in_s3</code></td><td>In</td>
+  <td class="val-original">{PN1}</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td>BATCH-R1-A1B2</td>
+</tr>
+</table>
+
+<h3>③ LockVariableReplacementService — 跳过（0 个 Lock）</h3>
+<p style="color:#8b949e;margin:8px 0">← <code>IsLockQuery = 0</code>，无锁定步骤，不执行 Lock 变量替换</p>
+
+<h3>④ PreExec_ReplaceVariables（统一替换，3 步全走）</h3>
+<table>
+<tr><th>步骤</th><th>BuildUnifiedVariableMap</th><th>替换前</th><th>替换后</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td>
+    key=<code>{ProjectName-{random}}</code><br>
+    value=<code>ProjectName-847</code><br>
+    <small>(Phase 1: ResolvedValue 有效)</small>
+  </td>
+  <td><code>Enter {ProjectName-{random}} in the 'Project Name' field</code></td>
+  <td class="highlight-new"><code>Enter <span class="val-resolved">ProjectName-847</span> in the 'Project Name' field</code></td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td>
+    key=<code>{PN1}</code><br>
+    value=<code>ProjectName-847</code>
+  </td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td class="highlight-new"><code>Click the '<span class="val-resolved">ProjectName-847</span>' button</code></td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td>
+    key=<code>{PN1}</code><br>
+    value=<code>ProjectName-847</code>
+  </td>
+  <td><code>Verify '{PN1}' is displayed in the header</code></td>
+  <td class="highlight-new"><code>Verify '<span class="val-resolved">ProjectName-847</span>' is displayed in the header</code></td>
+</tr>
+</table>
+
+<h3>⑤ 执行阶段 — 3 步全部执行成功</h3>
+<table>
+<tr><th>步骤</th><th>TestScript（执行时用的脚本，Base64 解码）</th><th>MCP 调用</th><th>结果</th></tr>
+<tr><td>Step 1</td><td><code>Enter <span class="val-resolved">ProjectName-847</span> in the 'Project Name' field</code></td><td>click/fill</td><td class="val-resolved">✓</td></tr>
+<tr><td>Step 2</td><td><code>Click the '<span class="val-resolved">ProjectName-847</span>' button</code></td><td>click</td><td class="val-resolved">✓</td></tr>
+<tr><td>Step 3</td><td><code>Verify '<span class="val-resolved">ProjectName-847</span>' is displayed in the header</code></td><td>assert</td><td class="val-resolved">✓</td></tr>
+</table>
+
+<h3>⑥ PostExec_GenerateGenPhaseTestScript（反向替换 → 模板）</h3>
+<table>
+<tr><th>步骤</th><th>TestScript 中搜索</th><th>命中的变量</th><th>反向替换</th><th>GenPhase_TestScript（Base64 解码）</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td><code>ProjectName-847</code></td>
+  <td>PN1 (Out)</td>
+  <td><code>ProjectName-847</code> → <code>{ProjectName-{random}}</code></td>
+  <td class="highlight-new"><code>Enter <span class="val-original">{ProjectName-{random}}</span> in the 'Project Name' field</code></td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td><code>ProjectName-847</code></td>
+  <td>PN1 (Out), PN1_in_s2 (In)</td>
+  <td><code>ProjectName-847</code> → <code>{PN1}</code></td>
+  <td class="highlight-new"><code>Click the '<span class="val-original">{PN1}</span>' button</code></td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td><code>ProjectName-847</code></td>
+  <td>PN1 (Out), PN1_in_s3 (In)</td>
+  <td><code>ProjectName-847</code> → <code>{PN1}</code></td>
+  <td class="highlight-new"><code>Verify '<span class="val-original">{PN1}</span>' is displayed in the header</code></td>
+</tr>
+</table>
+
+<h3>🖥 Edit View — 第 1 轮结束后用户看到的内容</h3>
+<table>
+<tr><th>步骤</th><th>TestStepComplete 模板（编辑态）</th><th>Lock</th><th>变量表（TestCaseVariableEntity）</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td><code>Enter {ProjectName-{random}} in the 'Project Name' field</code></td>
+  <td class="highlight-lock">🔒 锁定</td>
+  <td rowspan="3" style="font-size:12px">
+    <b>PN1</b> (Out): ResolvedValue=<span class="val-resolved">ProjectName-847</span><br><br>
+    <b>PN1_in_s2</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-847</span><br><br>
+    <b>PN1_in_s3</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-847</span>
+  </td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td class="highlight-lock">🔒 锁定</td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td><code>Verify '{PN1}' is displayed in the header</code></td>
+  <td>◻ 未锁定</td>
+</tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- ==================== ROUND 2 ==================== -->
+<h2>第 2 轮 &nbsp;&mdash;&nbsp; Step 1、2 Locked，Step 3 Unlocked</h2>
+<p>RunBatchGuid = <code style="color:#7ee787">BATCH-R2-C3D4</code> &nbsp;|&nbsp; RunGuid = <code>RUN-R2-0002</code></p>
+
+<table>
+<tr><th>步骤</th><th>Lock 状态</th><th>GenPhase_TestScript（来自第 1 轮 PostExec）</th></tr>
+<tr class="highlight-lock"><td>Step 1</td><td>🔒 Locked</td><td><code>Enter <span class="val-original">{ProjectName-{random}}</span> in the 'Project Name' field</code></td></tr>
+<tr class="highlight-lock"><td>Step 2</td><td>🔒 Locked</td><td><code>Click the '<span class="val-original">{PN1}</span>' button</code></td></tr>
+<tr><td>Step 3</td><td>◻ Unlocked</td><td><code>Verify '<span class="val-original">{PN1}</span>' is displayed in the header</code></td></tr>
+</table>
+
+<h3>① Preprocess</h3>
+<table>
+<tr><th>动作</th><th>变量</th><th>处理</th><th>结果</th></tr>
+<tr>
+  <td>解析 Out</td>
+  <td><code>PN1</code></td>
+  <td>
+    <code>{random}</code> → <b>391</b><br>
+    新 ResolvedValue = <code>ProjectName-391</code>
+  </td>
+  <td class="highlight-new">
+    ResolvedValue = <span class="val-resolved">ProjectName-391</span><br>
+    LastRunBatchGuid = BATCH-R2-C3D4
+  </td>
+</tr>
+<tr>
+  <td>解析 In</td>
+  <td><code>PN1_in_s2</code></td>
+  <td>从 PN1 取 ResolvedValue</td>
+  <td class="highlight-new">ResolvedValue = <span class="val-resolved">ProjectName-391</span></td>
+</tr>
+<tr>
+  <td>解析 In</td>
+  <td><code>PN1_in_s3</code></td>
+  <td>从 PN1 取 ResolvedValue</td>
+  <td class="highlight-new">ResolvedValue = <span class="val-resolved">ProjectName-391</span></td>
+</tr>
+</table>
+
+<h3>② Preprocess 后变量表</h3>
+<table>
+<tr><th>UserVarName</th><th>Type</th><th>OriginalValue</th><th>ResolvedValue</th><th>LastRunBatchGuid</th></tr>
+<tr><td>PN1</td><td>Out</td><td class="val-original">{ProjectName-{random}}</td><td class="val-resolved">ProjectName-391</td><td>BATCH-R2-C3D4</td></tr>
+<tr><td>PN1_in_s2</td><td>In</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-391</td><td>BATCH-R2-C3D4</td></tr>
+<tr><td>PN1_in_s3</td><td>In</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-391</td><td>BATCH-R2-C3D4</td></tr>
+</table>
+
+<h3>③ LockVariableReplacementService — 处理 Step 1、2（Locked）</h3>
+<table>
+<tr><th>步骤</th><th>GenPhase_TestScript（输入）</th><th>UnifiedReplacer 映射</th><th>输出 TestScript</th></tr>
+<tr class="highlight-lock">
+  <td>Step 1</td>
+  <td><code>Enter {ProjectName-{random}}...</code></td>
+  <td>
+    key=<code class="val-original">{ProjectName-{random}}</code><br>
+    value=<code class="val-resolved">ProjectName-391</code><br>
+    <small>(Phase 1: ResolvedValue 有效，当前 batch)</small>
+  </td>
+  <td class="highlight-new"><code>Enter <span class="val-resolved">ProjectName-391</span> in the 'Project Name' field</code></td>
+</tr>
+<tr class="highlight-lock">
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td>
+    key=<code class="val-original">{PN1}</code><br>
+    value=<code class="val-resolved">ProjectName-391</code>
+  </td>
+  <td class="highlight-new"><code>Click the '<span class="val-resolved">ProjectName-391</span>' button</code></td>
+</tr>
+</table>
+
+<h3>④ PreExec_ReplaceVariables — 仅 Step 3（Unlocked）</h3>
+<table>
+<tr><th>步骤</th><th>BuildUnifiedVariableMap</th><th>替换前（TestStepComplete）</th><th>替换后</th></tr>
+<tr>
+  <td>Step 3</td>
+  <td>
+    key=<code>{PN1}</code><br>
+    value=<code class="val-resolved">ProjectName-391</code>
+  </td>
+  <td><code>Verify '{PN1}' is displayed...</code></td>
+  <td class="highlight-new"><code>Verify '<span class="val-resolved">ProjectName-391</span>' is displayed...</code></td>
+</tr>
+</table>
+
+<p style="color:#8b949e;margin:8px 0">← Step 1、2 已在 Lock 阶段处理，PreExec 跳过</p>
+
+<h3>⑤ 执行阶段</h3>
+<table>
+<tr><th>步骤</th><th>TestScript（执行脚本）</th><th>来源</th><th>结果</th></tr>
+<tr class="highlight-lock"><td>Step 1</td><td><code>Enter <span class="val-resolved">ProjectName-391</span>...</code></td><td>LockVarReplace → TestScript</td><td class="val-resolved">✓</td></tr>
+<tr class="highlight-lock"><td>Step 2</td><td><code>Click the '<span class="val-resolved">ProjectName-391</span>' button</code></td><td>LockVarReplace → TestScript</td><td class="val-resolved">✓</td></tr>
+<tr><td>Step 3</td><td><code>Verify '<span class="val-resolved">ProjectName-391</span>' is displayed...</code></td><td>PreExec 替换 → TestScript</td><td class="val-resolved">✓</td></tr>
+</table>
+
+<h3>⑥ PostExec_GenerateGenPhaseTestScript</h3>
+<table>
+<tr><th>步骤</th><th>Lock 状态</th><th>行为</th></tr>
+<tr class="highlight-lock"><td>Step 1</td><td>🔒 Locked</td><td style="color:#8b949e">跳过（IsLockQuery，GenPhase 不修改）</td></tr>
+<tr class="highlight-lock"><td>Step 2</td><td>🔒 Locked</td><td style="color:#8b949e">跳过</td></tr>
+<tr><td>Step 3</td><td>◻ Unlocked</td>
+  <td class="highlight-new">
+    反向替换: <code>ProjectName-391</code> → <code>{PN1}</code><br>
+    GenPhase = <code>Verify '{PN1}' is displayed in the header</code>
+  </td>
+</tr>
+</table>
+
+<h3>🖥 Edit View — 第 2 轮结束后（全部锁定）</h3>
+<table>
+<tr><th>步骤</th><th>TestStepComplete 模板</th><th>Lock</th><th>变量表</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td><code>Enter {ProjectName-{random}} in the 'Project Name' field</code></td>
+  <td class="highlight-lock">🔒</td>
+  <td rowspan="3" style="font-size:12px">
+    <b>PN1</b> (Out): ResolvedValue=<span class="val-resolved">ProjectName-391</span><br><br>
+    <b>PN1_in_s2</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-391</span><br><br>
+    <b>PN1_in_s3</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-391</span>
+  </td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td class="highlight-lock">🔒</td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td><code>Verify '{PN1}' is displayed in the header</code></td>
+  <td class="highlight-lock">🔒（本轮后锁定）</td>
+</tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- ==================== ROUND 3 ==================== -->
+<h2>第 3 轮 &nbsp;&mdash;&nbsp; 全部 Locked</h2>
+<p>RunBatchGuid = <code style="color:#7ee787">BATCH-R3-E5F6</code> &nbsp;|&nbsp; RunGuid = <code>RUN-R3-0003</code></p>
+
+<table>
+<tr><th>步骤</th><th>Lock</th><th>GenPhase_TestScript（模板）</th></tr>
+<tr class="highlight-lock"><td>Step 1</td><td>🔒</td><td><code>Enter <span class="val-original">{ProjectName-{random}}</span> in the 'Project Name' field</code></td></tr>
+<tr class="highlight-lock"><td>Step 2</td><td>🔒</td><td><code>Click the '<span class="val-original">{PN1}</span>' button</code></td></tr>
+<tr class="highlight-lock"><td>Step 3</td><td>🔒</td><td><code>Verify '<span class="val-original">{PN1}</span>' is displayed in the header</code></td></tr>
+</table>
+
+<h3>① Preprocess</h3>
+<table>
+<tr><th>变量</th><th>处理</th><th>新 ResolvedValue</th></tr>
+<tr><td><code>PN1</code> (Out)</td><td><code>{random}</code> → <b>562</b></td><td class="val-resolved">ProjectName-562</td></tr>
+<tr><td><code>PN1_in_s2</code> (In)</td><td>从 PN1 取</td><td class="val-resolved">ProjectName-562</td></tr>
+<tr><td><code>PN1_in_s3</code> (In)</td><td>从 PN1 取</td><td class="val-resolved">ProjectName-562</td></tr>
+</table>
+
+<h3>② Preprocess 后变量表</h3>
+<table>
+<tr><th>UserVarName</th><th>Type</th><th>OriginalValue</th><th>ResolvedValue</th><th>LastRunBatchGuid</th></tr>
+<tr><td>PN1</td><td>Out</td><td class="val-original">{ProjectName-{random}}</td><td class="val-resolved">ProjectName-562</td><td>BATCH-R3-E5F6</td></tr>
+<tr><td>PN1_in_s2</td><td>In</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-562</td><td>BATCH-R3-E5F6</td></tr>
+<tr><td>PN1_in_s3</td><td>In</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-562</td><td>BATCH-R3-E5F6</td></tr>
+</table>
+
+<h3>③ LockVariableReplacementService — 全部 3 步走 Lock 替换</h3>
+<table>
+<tr><th>步骤</th><th>GenPhase_TestScript</th><th>UnifiedReplacer</th><th>输出 TestScript</th></tr>
+<tr class="highlight-lock">
+  <td>Step 1</td>
+  <td><code>Enter {ProjectName-{random}}...</code></td>
+  <td>
+    key=<code class="val-original">{ProjectName-{random}}</code><br>
+    value=<code class="val-resolved">ProjectName-562</code>
+  </td>
+  <td class="highlight-new"><code>Enter <span class="val-resolved">ProjectName-562</span> in the 'Project Name' field</code></td>
+</tr>
+<tr class="highlight-lock">
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td>
+    key=<code class="val-original">{PN1}</code><br>
+    value=<code class="val-resolved">ProjectName-562</code>
+  </td>
+  <td class="highlight-new"><code>Click the '<span class="val-resolved">ProjectName-562</span>' button</code></td>
+</tr>
+<tr class="highlight-lock">
+  <td>Step 3</td>
+  <td><code>Verify '{PN1}' is displayed...</code></td>
+  <td>
+    key=<code class="val-original">{PN1}</code><br>
+    value=<code class="val-resolved">ProjectName-562</code>
+  </td>
+  <td class="highlight-new"><code>Verify '<span class="val-resolved">ProjectName-562</span>' is displayed...</code></td>
+</tr>
+</table>
+
+<h3>④ PreExec_ReplaceVariables — 跳过（全部 Locked）</h3>
+<p style="color:#8b949e">← IsLockQuery，不进入 PreExec_ReplaceVariables</p>
+
+<h3>⑤ 执行阶段</h3>
+<table>
+<tr><th>步骤</th><th>TestScript</th><th>结果</th></tr>
+<tr class="highlight-lock"><td>Step 1</td><td><code>Enter <span class="val-resolved">ProjectName-562</span>...</code></td><td class="val-resolved">✓</td></tr>
+<tr class="highlight-lock"><td>Step 2</td><td><code>Click the '<span class="val-resolved">ProjectName-562</span>' button</code></td><td class="val-resolved">✓</td></tr>
+<tr class="highlight-lock"><td>Step 3</td><td><code>Verify '<span class="val-resolved">ProjectName-562</span>' is displayed...</code></td><td class="val-resolved">✓</td></tr>
+</table>
+
+<h3>⑥ PostExec — 全部 Locked，跳过 GenPhase 生成</h3>
+<p style="color:#8b949e">← IsLockQuery，不修改 GenPhase_TestScript</p>
+
+<h3>🖥 Edit View — 第 3 轮结束后</h3>
+<table>
+<tr><th>步骤</th><th>TestStepComplete</th><th>Lock</th><th>变量表</th></tr>
+<tr>
+  <td>Step 1</td><td><code>Enter {ProjectName-{random}} in the 'Project Name' field</code></td><td class="highlight-lock">🔒</td>
+  <td rowspan="3" style="font-size:12px">
+    <b>PN1</b> (Out): ResolvedValue=<span class="val-resolved">ProjectName-562</span><br><br>
+    <b>PN1_in_s2</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-562</span><br><br>
+    <b>PN1_in_s3</b> (In): ResolvedValue=<span class="val-resolved">ProjectName-562</span>
+  </td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td class="highlight-lock">🔒</td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td><code>Verify '{PN1}' is displayed in the header</code></td>
+  <td class="highlight-lock">🔒</td>
+</tr>
+</table>
+
+<hr class="section-divider">
+
+<!-- ==================== 汇总对比 ==================== -->
+<h2>📊 三轮汇总对比</h2>
+
+<h3>变量 PN1 (Out) 三轮变化</h3>
+<table>
+<tr><th>轮次</th><th>OriginalValue</th><th>ResolvedValue</th><th>LastRunBatchGuid</th><th>random 值</th></tr>
+<tr>
+  <td>初始</td><td class="val-original">{ProjectName-{random}}</td><td class="val-null">null</td><td class="val-null">null</td><td>—</td>
+</tr>
+<tr>
+  <td>第 1 轮后</td><td class="val-original">{ProjectName-{random}}</td><td class="val-resolved">ProjectName-847</td><td>BATCH-R1-A1B2</td><td>847</td>
+</tr>
+<tr>
+  <td>第 2 轮后</td><td class="val-original">{ProjectName-{random}}</td><td class="val-resolved">ProjectName-391</td><td>BATCH-R2-C3D4</td><td>391</td>
+</tr>
+<tr>
+  <td>第 3 轮后</td><td class="val-original">{ProjectName-{random}}</td><td class="val-resolved">ProjectName-562</td><td>BATCH-R3-E5F6</td><td>562</td>
+</tr>
+</table>
+
+<h3>变量 PN1_in_s2 / PN1_in_s3 (In) 三轮变化</h3>
+<table>
+<tr><th>轮次</th><th>OriginalValue</th><th>ResolvedValue</th><th>来源</th></tr>
+<tr><td>初始</td><td class="val-original">{PN1}</td><td class="val-null">null</td><td>—</td></tr>
+<tr><td>第 1 轮后</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-847</td><td>PN1.ResolvedValue</td></tr>
+<tr><td>第 2 轮后</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-391</td><td>PN1.ResolvedValue</td></tr>
+<tr><td>第 3 轮后</td><td class="val-original">{PN1}</td><td class="val-resolved">ProjectName-562</td><td>PN1.ResolvedValue</td></tr>
+</table>
+
+<h3>步骤内容 — 每次执行时 TestScript 中呈现的实际值</h3>
+<table>
+<tr><th>步骤</th><th>第 1 轮</th><th>第 2 轮</th><th>第 3 轮</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td class="val-resolved">ProjectName-391</td>
+  <td class="val-resolved">ProjectName-562</td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td class="val-resolved">ProjectName-391</td>
+  <td class="val-resolved">ProjectName-562</td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td class="val-resolved">ProjectName-847</td>
+  <td class="val-resolved">ProjectName-391</td>
+  <td class="val-resolved">ProjectName-562</td>
+</tr>
+</table>
+
+<h3>GenPhase_TestScript（模板，Lock 执行时的输入）</h3>
+<table>
+<tr><th>步骤</th><th>第 1 轮生成</th><th>第 2 轮</th><th>第 3 轮</th></tr>
+<tr>
+  <td>Step 1</td>
+  <td><code>Enter {ProjectName-{random}}...</code></td>
+  <td style="color:#8b949e">Locked → 保持</td>
+  <td style="color:#8b949e">Locked → 保持</td>
+</tr>
+<tr>
+  <td>Step 2</td>
+  <td><code>Click the '{PN1}' button</code></td>
+  <td style="color:#8b949e">Locked → 保持</td>
+  <td style="color:#8b949e">Locked → 保持</td>
+</tr>
+<tr>
+  <td>Step 3</td>
+  <td><code>Verify '{PN1}'...</code></td>
+  <td><code>Verify '{PN1}'...</code></td>
+  <td style="color:#8b949e">Locked → 保持</td>
+</tr>
+</table>
+
+<h3>🔑 关键结论</h3>
+<div class="summary-row">
+  <div class="summary-card">
+    <h4>OriginalValue 始终不变</h4>
+    PN1: <code>{ProjectName-{random}}</code> 三轮一致<br>
+    In 变量: <code>{PN1}</code> 三轮一致<br>
+    <small>← 无人覆盖 OriginalValue</small>
+  </div>
+  <div class="summary-card">
+    <h4>ResolvedValue 每轮重新计算</h4>
+    847 → 391 → 562<br>
+    <small>← {random} 每轮不同，Preprocess 重新解析</small>
+  </div>
+  <div class="summary-card">
+    <h4>Lock 替换用 OriginalValue 匹配</h4>
+    UnifiedReplacer: key=<code>{ProjectName-{random}}</code><br>
+    value=<code>ProjectName-{random值}</code><br>
+    <small>← 不是 {UserVarName}，是 OriginalValue</small>
+  </div>
+  <div class="summary-card">
+    <h4>最终 TestScript 无残留大括号</h4>
+    <code>Enter ProjectName-562...</code><br>
+    <code>Click the 'ProjectName-562' button</code><br>
+    <code>Verify 'ProjectName-562'...</code><br>
+    <small>← 全部干净，无 {} 残留</small>
+  </div>
+</div>
+
+<p style="text-align:center;color:#8b949e;margin-top:40px;font-size:12px">推演基于当前代码（UnifiedExecutionVariableReplacer + GenerateGenPhaseTestScript In+Out + 内置变量 Phase 2 fallback）</p>
+</body>
+</html>

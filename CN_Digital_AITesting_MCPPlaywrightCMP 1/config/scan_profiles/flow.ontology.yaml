@@ -1,0 +1,320 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Flow Project Ontology
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Business context for Flow (Centific translation/localization platform):
+#  - Core entity: Translation Task (translate documents between languages)
+#  - Supports AI Agentic Translation, manual grading, retranscription
+#  - Ant Design + Element UI hybrid frontend
+#  - Multi-step modal forms (Create Translation Task wizard)
+#
+#  This file replaces degraded-mode inference with explicit authoring.
+#  Loaded by ontology_loader.load_ontology("flow").
+# ═══════════════════════════════════════════════════════════════════════
+
+project: flow
+
+# ── Entity Hierarchy ────────────────────────────────────────────────────
+entity_hierarchy:
+  # Page dependencies: Flow's navigation model.
+  # Most pages require login + dashboard; wizard pages chain sequentially.
+  page_dependencies:
+    - page: Dashboard
+      depends_on: [Login]
+    - page: TranslationTaskList
+      depends_on: [Login, Dashboard]
+    - page: CreateTranslationTaskWizard
+      depends_on: [TranslationTaskList]
+    - page: TranslationTaskDetail
+      depends_on: [TranslationTaskList]
+    - page: TranslationConfiguration
+      depends_on: [CreateTranslationTaskWizard]
+    - page: DocumentList
+      depends_on: [Login, Dashboard]
+    - page: DocumentDetail
+      depends_on: [DocumentList]
+    - page: TranslationMemoryList
+      depends_on: [Login, Dashboard]
+    - page: TranslationMemoryDetail
+      depends_on: [TranslationMemoryList]
+    - page: TermBaseList
+      depends_on: [Login, Dashboard]
+    - page: TermBaseDetail
+      depends_on: [TermBaseList]
+    - page: ManualGradingQueue
+      depends_on: [TranslationTaskList]
+    - page: RetranscriptionPage
+      depends_on: [TranslationTaskDetail]
+    - page: UserManagement
+      depends_on: [Login, Dashboard]
+    - page: Settings
+      depends_on: [Login, Dashboard]
+
+  # Business entities.
+  # Flow's core is Translation Task, which references Languages, Documents,
+  # Translation Memories, Term Bases, and Translation Engines.
+  entities:
+    # Core translation entity
+    - name: TranslationTask
+      id_field: Id
+      label_field: TaskName
+    - name: Document
+      parent: TranslationTask
+      id_field: Id
+      label_field: DocumentName
+    # Language and engine entities
+    - name: Language
+      id_field: Code
+      label_field: LanguageName
+    - name: TranslationEngine
+      id_field: Id
+      label_field: EngineName
+    # Resource entities (TM / TB)
+    - name: TranslationMemory
+      id_field: Id
+      label_field: TMName
+    - name: TermBase
+      id_field: Id
+      label_field: TBName
+    # Grading / transcription entities
+    - name: ManualGrading
+      parent: TranslationTask
+      id_field: Id
+      label_field: GradingId
+    - name: Transcription
+      parent: TranslationTask
+      id_field: Id
+      label_field: TranscriptionId
+    # User management
+    - name: User
+      id_field: Id
+      label_field: UserName
+    - name: UserGroup
+      parent: User
+      id_field: Id
+      label_field: GroupName
+
+# ── Test Data Naming ───────────────────────────────────────────────────
+test_data_naming:
+  prefix: AutoFlow
+  unique_strategy: timestamp
+  format: "{prefix}-{timestamp}"
+
+# ── Core Flows (P1=highest priority, P5=lowest) ────────────────────────
+# Priorities reflect business criticality for a translation platform:
+#   P1 = authentication + task creation (core revenue-generating flow)
+#   P2 = task management (edit, detail, grading)
+#   P3 = resource management (TM/TB)
+#   P4 = edge operations (retranscription, deletion)
+#   P5 = view-only / settings
+core_flows:
+  # P1 — Authentication & core task creation
+  - name: Login
+    pages: [Login, Dashboard]
+    priority: P1
+  - name: CreateTranslationTask
+    pages: [TranslationTaskList, CreateTranslationTaskWizard, TranslationConfiguration]
+    priority: P1
+  - name: UploadDocument
+    pages: [DocumentList]
+    priority: P1
+  # P2 — Task management
+  - name: ViewTaskDetail
+    pages: [TranslationTaskList, TranslationTaskDetail]
+    priority: P2
+  - name: EditTranslationTask
+    pages: [TranslationTaskList, TranslationTaskDetail]
+    priority: P2
+  - name: ManualGrading
+    pages: [TranslationTaskList, ManualGradingQueue]
+    priority: P2
+  - name: SearchTasks
+    pages: [TranslationTaskList]
+    priority: P2
+  - name: FilterTasksByLanguage
+    pages: [TranslationTaskList]
+    priority: P2
+  # P3 — Resource management
+  - name: ManageTranslationMemory
+    pages: [TranslationMemoryList, TranslationMemoryDetail]
+    priority: P3
+  - name: ManageTermBase
+    pages: [TermBaseList, TermBaseDetail]
+    priority: P3
+  - name: ViewDocumentDetail
+    pages: [DocumentList, DocumentDetail]
+    priority: P3
+  - name: ManageUsers
+    pages: [UserManagement]
+    priority: P3
+  # P4 — Edge operations
+  - name: RetryTranscription
+    pages: [TranslationTaskDetail, RetranscriptionPage]
+    priority: P4
+  - name: DeleteTranslationTask
+    pages: [TranslationTaskList]
+    priority: P4
+  - name: DeleteDocument
+    pages: [DocumentList]
+    priority: P4
+  # P5 — View-only
+  - name: ViewDashboard
+    pages: [Dashboard]
+    priority: P5
+  - name: ViewSettings
+    pages: [Settings]
+    priority: P5
+
+# ── Explicit Relationship Triples ──────────────────────────────────────
+# These supplement entity_hierarchy-derived triples (HAS_PARENT, DEPENDS_ON)
+# with business relationships that source code cannot express.
+# Predicates must match RelationType taxonomy: has_parent / depends_on /
+# navigates_to / owns / belongs_to / contains / references / has_many.
+triples:
+  # ── Containment (entity ownership) ──
+  - subject: TranslationTask
+    predicate: contains
+    object: Document
+    attributes:
+      cardinality: one_to_many
+      cascade: true
+  - subject: TranslationTask
+    predicate: contains
+    object: ManualGrading
+    attributes:
+      cardinality: one_to_many
+  - subject: TranslationTask
+    predicate: contains
+    object: Transcription
+    attributes:
+      cardinality: one_to_many
+  - subject: User
+    predicate: owns
+    object: UserGroup
+    attributes:
+      cardinality: many_to_many
+  - subject: User
+    predicate: has_many
+    object: TranslationTask
+    attributes:
+      cardinality: one_to_many
+      note: "User-created tasks"
+  # ── References (non-ownership FK) ──
+  # TranslationTask references multiple Languages (source + target)
+  - subject: TranslationTask
+    predicate: references
+    object: Language
+    attributes:
+      cardinality: many_to_many
+      note: "Source + target languages"
+  # TranslationTask references TranslationEngine (AI/manual/hybrid)
+  - subject: TranslationTask
+    predicate: references
+    object: TranslationEngine
+    attributes:
+      cardinality: many_to_one
+      note: "Selected translation engine"
+  # TranslationTask may reference TM and TB for glossary consistency
+  - subject: TranslationTask
+    predicate: references
+    object: TranslationMemory
+    attributes:
+      cardinality: many_to_many
+      note: "Optional attached TMs"
+  - subject: TranslationTask
+    predicate: references
+    object: TermBase
+    attributes:
+      cardinality: many_to_many
+      note: "Optional attached TBs"
+  # ── Navigation (page → page) ──
+  - subject: Login
+    predicate: navigates_to
+    object: Dashboard
+    attributes:
+      navigation_kind: redirect
+  - subject: Dashboard
+    predicate: navigates_to
+    object: TranslationTaskList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Translation->Tasks"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: DocumentList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Documents"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: TranslationMemoryList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Resources->Translation Memories"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: TermBaseList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Resources->Term Bases"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: UserManagement
+    attributes:
+      navigation_kind: menu
+      menu_path: "Administration->Users"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Settings
+    attributes:
+      navigation_kind: menu
+      menu_path: "Settings"
+  # ── Detail/wizard navigation ──
+  - subject: TranslationTaskList
+    predicate: navigates_to
+    object: CreateTranslationTaskWizard
+    attributes:
+      navigation_kind: navigate
+      note: "Click 'Create Translation Task' button"
+  - subject: TranslationTaskList
+    predicate: navigates_to
+    object: TranslationTaskDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: CreateTranslationTaskWizard
+    predicate: navigates_to
+    object: TranslationConfiguration
+    attributes:
+      navigation_kind: wizard_step
+      note: "Advanced settings step in wizard"
+  - subject: TranslationTaskDetail
+    predicate: navigates_to
+    object: ManualGradingQueue
+    attributes:
+      navigation_kind: menu
+      menu_path: "Tasks->Manual Grading"
+  - subject: TranslationTaskDetail
+    predicate: navigates_to
+    object: RetranscriptionPage
+    attributes:
+      navigation_kind: navigate
+      note: "Retry Transcription action"
+  - subject: DocumentList
+    predicate: navigates_to
+    object: DocumentDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: TranslationMemoryList
+    predicate: navigates_to
+    object: TranslationMemoryDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: TermBaseList
+    predicate: navigates_to
+    object: TermBaseDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]

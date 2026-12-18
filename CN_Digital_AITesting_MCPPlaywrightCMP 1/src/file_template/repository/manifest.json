@@ -1,0 +1,69 @@
+{
+  "version": "1.0",
+  "files": [
+    {
+      "name": "test_sample.docx",
+      "category": "documents",
+      "extensions": [".docx"],
+      "expected_min_size": 500,
+      "description": "Standard Word document with one paragraph",
+      "aliases": ["word", "docx", "document"]
+    },
+    {
+      "name": "test_sample.pdf",
+      "category": "documents",
+      "extensions": [".pdf"],
+      "expected_min_size": 400,
+      "description": "PDF with one page",
+      "aliases": ["pdf"]
+    },
+    {
+      "name": "test_sample.txt",
+      "category": "documents",
+      "extensions": [".txt"],
+      "expected_min_size": 50,
+      "description": "Plain text file",
+      "aliases": ["txt", "text"]
+    },
+    {
+      "name": "tb_sample.tmx",
+      "category": "termbase",
+      "extensions": [".tmx"],
+      "expected_min_size": 300,
+      "description": "TMX termbase file with two term pairs",
+      "aliases": ["tmx", "termbase", "term"]
+    },
+    {
+      "name": "tb_sample.csv",
+      "category": "termbase",
+      "extensions": [".csv"],
+      "expected_min_size": 30,
+      "description": "CSV termbase file",
+      "aliases": ["csv"]
+    },
+    {
+      "name": "tb_sample.xlsx",
+      "category": "termbase",
+      "extensions": [".xlsx"],
+      "expected_min_size": 1000,
+      "description": "Excel termbase file",
+      "aliases": ["xlsx", "excel"]
+    },
+    {
+      "name": "trans_sample.xliff",
+      "category": "translation",
+      "extensions": [".xliff", ".xlf"],
+      "expected_min_size": 300,
+      "description": "XLIFF translation file with two trans-units",
+      "aliases": ["xliff", "xlf", "translation"]
+    },
+    {
+      "name": "audio_sample.mp3",
+      "category": "media",
+      "extensions": [".mp3"],
+      "expected_min_size": 2000,
+      "description": "MP3 audio file with silent frames",
+      "aliases": ["mp3", "audio"]
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+# Element DNA Registry — testing_coworker (per_project)
+# Project-specific DNA overrides and additions
+#
+# Design principles (v2.0 cleanup, 2026-08-20):
+#   1. DNA Registry ONLY contains elements that CANNOT be located by a single
+#      Playwright locator (get_by_role / get_by_label / get_by_text).
+#   2. If an element has stable role + stable text and lives in an implicit
+#      container (header, form, table), it does NOT need DNA — direct
+#      locator is simpler and more maintainable.
+#   3. DNA is reserved for:
+#      a. Multi-step chained localization (L3_dropdown_chained):
+#         click trigger → wait for popup → filter by dynamic text → click item.
+#         The popup renders outside any page-level container, so container
+#         anchoring is impossible without a strategy chain.
+#      b. Modal-scoped elements (L2_modal_chained):
+#         buttons inside a dynamically-rendered modal need the modal as
+#         container anchor, which requires a strategy ref.
+#      c. Positional elements (by_position):
+#         "first row", "last row" — no stable text, must locate by position.
+#   4. candidate_labels for label-variant fallback belong in IntentHint
+#      (per-step), NOT in DNA Registry. DNA is a localization strategy chain,
+#      not a label dictionary.
+#
+# Removed in v2.0 (39 entries):
+#   - Group 1: 5 header menu items (test_suite_menu, test_case_library_menu,
+#     capability_insights_menu, environment_account_menu, stage_menu)
+#     → get_by_role("menuitem", name="...") is sufficient
+#   - Group 2: 17 action buttons (save, cancel, confirm, export, download,
+#     refresh, remove, associate, edit, create, new_library, new_test_suite,
+#     add_account, batch_run, submit, reset)
+#     → get_by_role("button", name="...") is sufficient
+#   - Group 3: 5 form inputs (account_name, test_suite_name, description,
+#     library_name, extension_secret)
+#     → get_by_label("...") is sufficient
+#   - Group 4: 4 search inputs (full_text_search, search_action,
+#     search_helper_name, generic_search)
+#     → placeholder-based get_by_placeholder("...") is sufficient
+#   - Group 5: 4 table columns (test_case_id, test_case_name, priority,
+#     associate_test_suite)
+#     → get_by_role("columnheader", name="...") is sufficient
+#   - Group 6: 10 verification text elements (insights_dashboard,
+#     exported_insights, deleted_suite, added_test_case, learned_capabilities,
+#     account_name_text, test_case_name_text, updated_suite, site, library,
+#     dashboard)
+#     → get_by_text("...") or expect(locator).toBeVisible() is sufficient
+#   - Group 7: 1 CSV export option
+#     → get_by_role("menuitem", name="CSV") is sufficient
+#
+# Retained (3 entries):
+#   - project_selector: L3_dropdown_chained (multi-step, no container, dynamic text)
+#   - ok_button: L2_modal_chained (modal-scoped, needs container anchor)
+#   - table_first_row_cell: by_position (no stable text, positional lookup)
+
+version: "2.0"
+last_updated: "2026-08-20"
+project: testing_coworker
+
+elements:
+  # ====================================================================
+  # 1. project_selector — L3 dropdown chained (multi-step, no container, dynamic text)
+  # Why DNA is required:
+  #   - Step 1: click trigger button (icon-based, not text-based)
+  #   - Step 2: wait for popup menu to render (Ant Design renders to body layer,
+  #     no page-level container can anchor it)
+  #   - Step 3: filter menu items by project name (dynamic text from database)
+  #   - Step 4: click matching menu item
+  # Cannot be replaced by: get_by_role("menuitem", name="...")
+  #   because the menu item text is dynamic (project names come from DB) and
+  #   the menu only exists after clicking the trigger.
+  # ====================================================================
+  - id: project_selector
+    description: "Project selector dropdown — multi-step chained: click trigger → wait popup → select by dynamic project name"
+    component_type: "ant_design_dropdown_trigger"
+    confidence: 0.95
+    needs_human_review: false
+    dom_signature:
+      trigger_pattern: "header button with appstore-add + caret-down icons"
+      dynamic_text: true
+      stable_attributes: ["button:has(.anticon-appstore-add):has(.anticon-caret-down)"]
+    localization_strategies:
+      - id: per_project_icon_specific
+        strategy_ref: L3_dropdown_chained
+        params:
+          # v1.3 verified: actual class is anticon-appstore-add
+          trigger_selector: 'button:has(.anticon-appstore-add):has(.anticon-caret-down)'
+          # v1.4 fix: Ant Design 5.x CSS-in-JS drops stable .ant-dropdown-menu class.
+          # Use ARIA role attribute instead (audit-dom confirms role="menu" present).
+          menu_selector: '[role="menu"]'
+          item_selector: 'get_by_role("menuitem", name="{project_name}")'
+          wait_after_click: 500
+    params_schema:
+      project_name:
+        type: string
+        required: true
+        description: "Dynamic project name from database — injected at runtime"
+    fallback_ead_alias: "project_selector_dropdown"
+    maintenance:
+      source_files: []
+      source_hash: ""
+      last_verified: "2026-08-20"
+      auto_update_pending: false
+
+  # ====================================================================
+  # 2. ok_button — L1 container anchor (modal-scoped, needs container anchor)
+  # Why DNA is required:
+  #   - Ant Design modals render to a portal at body level (not inside the
+  #     page's component tree), so page.get_by_role("button", name="OK")
+  #     may match multiple OK buttons from different modals or stale modals.
+  #   - L1_container_anchor first locates the active modal container, then
+  #     scopes the button search within it.
+  #   - Includes defensive "Comfirm" typo candidate for legacy deployments.
+  # Cannot be replaced by: get_by_role("button", name="OK")
+  #   because multiple modals may be in DOM simultaneously (Ant Design keeps
+  #   destroyed modals in DOM during exit animation).
+  # ====================================================================
+  - id: ok_button
+    description: "Confirmation modal OK button — modal-scoped to avoid matching stale modal buttons"
+    component_type: "ant_design_modal_button"
+    confidence: 0.9
+    needs_human_review: false
+    dom_signature:
+      trigger_pattern: "modal primary button with text 'OK' or equivalent"
+      dynamic_text: false
+      stable_attributes: ["type=button", "ant-btn-primary", "ant-modal-footer"]
+    localization_strategies:
+      - id: by_candidate_labels_modal
+        strategy_ref: L1_container_anchor
+        params:
+          # L1_container_anchor: locate within the visible (not display:none)
+          # modal wrap, then find the button by role+text.
+          container_selector: '.ant-modal-wrap:not([style*="display: none"]) .ant-modal'
+          role: "button"
+          target_text_pattern: "OK"
+          # P-Fix-ComfirmTypo: "Comfirm" included as defensive candidate_label.
+          # 5 frontend files had confirmText="Comfirm" (typo, fixed in same patch).
+          # This entry ensures tests pass even on legacy deployments that still
+          # render the typo. Safe to remove once all deployments are confirmed
+          # fixed (verify via grep confirmText="Comfirm" in src/).
+          candidate_labels: ["OK", "确定", "Confirm", "Yes", "是", "确认", "Comfirm"]
+    params_schema: {}
+    fallback_ead_alias: "modal_ok_button"
+    maintenance:
+      source_files: []
+      source_hash: ""
+      last_verified: "2026-08-20"
+      auto_update_pending: false
+
+  # ====================================================================
+  # 3. table_first_row_cell — L1 container anchor (first data row in tbody)
+  # Why DNA is required:
+  #   - "First row" has no stable text — it could be any test case name.
+  #   - L1_container_anchor locates tbody as container, then targets the
+  #     first row element within it.
+  #   - Used for "select first row" / "click first row" actions.
+  # Cannot be replaced by: get_by_role("row") alone
+  #   because there are multiple rows and we need the FIRST data row
+  #   (not header row), which requires positional logic.
+  # Note: L1_container_anchor matches by role within container; for positional
+  #   "first row" the executor applies Playwright .first after container scope.
+  # ====================================================================
+  - id: table_first_row_cell
+    description: "First data row in table — positional lookup (no stable text)"
+    component_type: "ant_design_table_row"
+    confidence: 0.85
+    needs_human_review: false
+    dom_signature:
+      trigger_pattern: "first data row in tbody (excludes header)"
+      dynamic_text: true
+      stable_attributes: ["ant-table-row", "role=row"]
+    localization_strategies:
+      - id: by_position
+        strategy_ref: L1_container_anchor
+        params:
+          container_selector: "tbody.ant-table-tbody"
+          role: "row"
+          target_text_pattern: ""
+          # positional hint: executor applies .first to the matched locator
+          # within the container. This is a non-standard extension of
+          # L1_container_anchor — the standard strategy matches by text, but
+          # for positional lookup the text is empty and .first is used.
+          positional: "first"
+    params_schema: {}
+    fallback_ead_alias: "table_first_row"
+    maintenance:
+      source_files: []
+      source_hash: ""
+      last_verified: "2026-08-20"
+      auto_update_pending: false

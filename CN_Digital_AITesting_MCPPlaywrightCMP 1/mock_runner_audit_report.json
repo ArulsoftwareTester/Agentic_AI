@@ -1,0 +1,1138 @@
+{
+  "total_cases": 88,
+  "passed": 24,
+  "failed": 64,
+  "pass_rate_pct": 27.3,
+  "pages_available": [
+    "Account",
+    "BreakingChanges",
+    "CLI",
+    "Capability Insights",
+    "CapabilityInsights",
+    "CliShowcase",
+    "CoachOnce",
+    "ContextCapture",
+    "Detail",
+    "Docs > Coach Once",
+    "Docs > Context Capture",
+    "Docs > Documentation",
+    "Docs > Evolution",
+    "Docs > MCP Guide",
+    "Docs > New Project Online",
+    "Docs > Tips",
+    "Docs > Troubleshoot SOP",
+    "Docs > 工作原理",
+    "Docs > 技术分享",
+    "Documentation",
+    "Environment & Account",
+    "EvolveGuide",
+    "GroupPage",
+    "Home",
+    "HowItWorks",
+    "Intent",
+    "Library",
+    "Login",
+    "McpGuide",
+    "McpTestSuite",
+    "NewProjectOnline",
+    "Prd",
+    "Preprocessing",
+    "ProblemsSummary",
+    "RunPass",
+    "Site",
+    "TODO",
+    "TechShare",
+    "Terminology",
+    "Test Case Library",
+    "Test Suite",
+    "TestSuite",
+    "Tips",
+    "Todo",
+    "TroubleShootSOP"
+  ],
+  "page_hint_counts": {
+    "Account": 22,
+    "BreakingChanges": 9,
+    "CapabilityInsights": 12,
+    "CliShowcase": 8,
+    "CoachOnce": 9,
+    "ContextCapture": 9,
+    "Detail": 36,
+    "Documentation": 9,
+    "EvolveGuide": 9,
+    "GroupPage": 14,
+    "Home": 15,
+    "HowItWorks": 9,
+    "Intent": 21,
+    "Library": 20,
+    "Login": 8,
+    "McpGuide": 9,
+    "McpTestSuite": 34,
+    "NewProjectOnline": 9,
+    "Prd": 25,
+    "Preprocessing": 11,
+    "ProblemsSummary": 8,
+    "RunPass": 16,
+    "Site": 48,
+    "TechShare": 11,
+    "Terminology": 17,
+    "TestSuite": 36,
+    "Tips": 9,
+    "Todo": 8,
+    "TroubleShootSOP": 9
+  },
+  "cases": [
+    {
+      "case_id": "[NavigateToProject] Home - 'Confirm' button behavior",
+      "case_name": "[NavigateToProject] Home - 'Confirm' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Confirm Crawling' not in intent_hints[] (0 labels)",
+        "step 3: label 'Confirm' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[NavigateToProject] Home - 'Cancel' button behavior",
+      "case_name": "[NavigateToProject] Home - 'Cancel' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Confirm Crawling' not in intent_hints[] (0 labels)",
+        "step 3: label 'Cancel' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Cancel' button behavior",
+      "case_name": "[ManageLibrary] Library - 'Cancel' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Edit' not in intent_hints[] (0 labels)",
+        "step 3: label 'Cancel' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Save' button behavior",
+      "case_name": "[ManageLibrary] Library - 'Save' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Edit' not in intent_hints[] (0 labels)",
+        "step 3: label 'Save' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Test Case ID' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Test Case ID' column behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 5,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 3: label 'Test Case ID' not in intent_hints[] (0 labels)",
+        "step 5: label 'Test Case ID' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Associate test suite' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Associate test suite' column behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 5,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 3: label 'Associate test suite' not in intent_hints[] (0 labels)",
+        "step 5: label 'Associate test suite' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Test Case Name' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Test Case Name' column behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 5,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 3: label 'Test Case Name' not in intent_hints[] (0 labels)",
+        "step 5: label 'Test Case Name' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Module' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Module' column behavior",
+      "page": "",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Priority' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Priority' column behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 5,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 3: label 'Priority' not in intent_hints[] (0 labels)",
+        "step 5: label 'Priority' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[ManageLibrary] Library - 'Role' column behavior",
+      "case_name": "[ManageLibrary] Library - 'Role' column behavior",
+      "page": "",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "[CreateTestCase] Site - 'Full-text search...' search input behavior",
+      "case_name": "[CreateTestCase] Site - 'Full-text search...' search input behavior",
+      "page": "",
+      "steps_evaluated": 9,
+      "steps_passed": 8,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Create' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[CreateTestCase] Site - 'Search' search input behavior",
+      "case_name": "[CreateTestCase] Site - 'Search' search input behavior",
+      "page": "",
+      "steps_evaluated": 9,
+      "steps_passed": 8,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Create' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[CreateTestCase] Site - 'Cancel' button behavior",
+      "case_name": "[CreateTestCase] Site - 'Cancel' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Case Setting' not in intent_hints[] (0 labels)",
+        "step 3: label 'Cancel' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "[CreateTestCase] Site - 'Save' button behavior",
+      "case_name": "[CreateTestCase] Site - 'Save' button behavior",
+      "page": "",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Case Setting' not in intent_hints[] (0 labels)",
+        "step 3: label 'Save' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Test Case Library - Bidirectional Sort (P17)",
+      "case_name": "Test Case Library - Bidirectional Sort (P17)",
+      "page": "Library",
+      "steps_evaluated": 6,
+      "steps_passed": 6,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Test Suite - Delete Entity (P3)",
+      "case_name": "Test Suite - Delete Entity (P3)",
+      "page": "Site",
+      "steps_evaluated": 8,
+      "steps_passed": 7,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 4: label 'OK' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Test Suite - Delete Entity - Cancel (P3-Cancel)",
+      "case_name": "Test Suite - Delete Entity - Cancel (P3-Cancel)",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Test Suite - Export/Download (P13)",
+      "case_name": "Test Suite - Export/Download (P13)",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 4: label 'CSV' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Environment & Account - Bidirectional Sort (P17)",
+      "case_name": "Environment & Account - Bidirectional Sort (P17)",
+      "page": "Account",
+      "steps_evaluated": 6,
+      "steps_passed": 6,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Prd - Export/Download (P13)",
+      "case_name": "Prd - Export/Download (P13)",
+      "page": "Prd",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 1: page '<unparseable>' not in static_probe_results (have 45 pages)",
+        "step 2: label '}\n                        shape=\"round\"\n                        style={{\n                            background: ' not in intent_hints[Prd] (25 labels)",
+        "step 4: label 'CSV' not in intent_hints[Prd] (25 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Preprocessing - Export/Download (P13)",
+      "case_name": "Preprocessing - Export/Download (P13)",
+      "page": "Preprocessing",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 1: page '<unparseable>' not in static_probe_results (have 45 pages)",
+        "step 2: label 'Export as Excel' not in intent_hints[Preprocessing] (11 labels)",
+        "step 4: label 'CSV' not in intent_hints[Preprocessing] (11 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Preprocessing - Search/Filter (P4)",
+      "case_name": "Preprocessing - Search/Filter (P4)",
+      "page": "Preprocessing",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 1: page '<unparseable>' not in static_probe_results (have 45 pages)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Preprocessing - Search/Filter - NoResult (P4-NoResult)",
+      "case_name": "Preprocessing - Search/Filter - NoResult (P4-NoResult)",
+      "page": "Preprocessing",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 1: page '<unparseable>' not in static_probe_results (have 45 pages)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "RunPass - Bidirectional Sort (P17)",
+      "case_name": "RunPass - Bidirectional Sort (P17)",
+      "page": "RunPass",
+      "steps_evaluated": 6,
+      "steps_passed": 5,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 1: page '<unparseable>' not in static_probe_results (have 45 pages)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Troubleshoot SOP - Search/Filter (P4)",
+      "case_name": "Troubleshoot SOP - Search/Filter (P4)",
+      "page": "Troubleshoot SOP",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Troubleshoot SOP - Search/Filter - NoResult (P4-NoResult)",
+      "case_name": "Troubleshoot SOP - Search/Filter - NoResult (P4-NoResult)",
+      "page": "Troubleshoot SOP",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Account - 'Extension Secret' field behavior",
+      "case_name": "Account - 'Extension Secret' field behavior",
+      "page": "",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Account' not in intent_hints[] (0 labels)",
+        "step 3: label 'Add Account' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Account - 'Cancel' button behavior",
+      "case_name": "Account - 'Cancel' button behavior",
+      "page": "",
+      "steps_evaluated": 4,
+      "steps_passed": 2,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Account' not in intent_hints[] (0 labels)",
+        "step 3: label 'Cancel' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Account - 'Save' button behavior",
+      "case_name": "Account - 'Save' button behavior",
+      "page": "",
+      "steps_evaluated": 4,
+      "steps_passed": 2,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'Account' not in intent_hints[] (0 labels)",
+        "step 3: label 'Save' not in intent_hints[] (0 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "Account - 'Account Name' column behavior",
+      "case_name": "Account - 'Account Name' column behavior",
+      "page": "",
+      "steps_evaluated": 2,
+      "steps_passed": 2,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Account - 'Role' column behavior",
+      "case_name": "Account - 'Role' column behavior",
+      "page": "",
+      "steps_evaluated": 2,
+      "steps_passed": 2,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "Account - 'Description' column behavior",
+      "case_name": "Account - 'Description' column behavior",
+      "page": "",
+      "steps_evaluated": 2,
+      "steps_passed": 2,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "CapabilityInsights - 'Search action / selector / target' search input behavior",
+      "case_name": "CapabilityInsights - 'Search action / selector / target' search input behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 7,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "CapabilityInsights - 'Search helper name...' search input behavior",
+      "case_name": "CapabilityInsights - 'Search helper name...' search input behavior",
+      "page": "",
+      "steps_evaluated": 7,
+      "steps_passed": 7,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "A-A1",
+      "case_name": "[TestCase Lifecycle] Library - Create TestCase",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A1-neg",
+      "case_name": "[TestCase Lifecycle] Library - Create TestCase - Negative",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A1-bnd",
+      "case_name": "[TestCase Lifecycle] Library - Create TestCase - Boundary",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A2",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Row",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A2-neg",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Row - Negative",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A2-bnd",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Row - Boundary",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A3",
+      "case_name": "[TestCase Lifecycle] Library - Delete TestCase",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)",
+        "step 3: label 'Delete' not in intent_hints[Library] (20 labels)",
+        "step 4: label 'OK' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A3-neg",
+      "case_name": "[TestCase Lifecycle] Library - Delete TestCase - Negative",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)",
+        "step 3: label 'Delete' not in intent_hints[Library] (20 labels)",
+        "step 4: label 'OK' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A3-bnd",
+      "case_name": "[TestCase Lifecycle] Library - Delete TestCase - Boundary",
+      "page": "Library",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)",
+        "step 3: label 'Delete' not in intent_hints[Library] (20 labels)",
+        "step 4: label 'OK' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A4",
+      "case_name": "[TestCase Lifecycle] Library - Search TestCase",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "A-A4-neg",
+      "case_name": "[TestCase Lifecycle] Library - Search TestCase - Negative",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "A-A4-bnd",
+      "case_name": "[TestCase Lifecycle] Library - Search TestCase - Boundary",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "A-A5",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Detail",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A5-neg",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Detail - Negative",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "A-A5-bnd",
+      "case_name": "[TestCase Lifecycle] Library - View TestCase Detail - Boundary",
+      "page": "Library",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B1",
+      "case_name": "[TestSuite Composition] Site - Create TestSuite",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B1-neg",
+      "case_name": "[TestSuite Composition] Site - Create TestSuite - Negative",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B1-bnd",
+      "case_name": "[TestSuite Composition] Site - Create TestSuite - Boundary",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B2",
+      "case_name": "[TestSuite Composition] Site - Edit TestSuite",
+      "page": "Site",
+      "steps_evaluated": 6,
+      "steps_passed": 5,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B2-neg",
+      "case_name": "[TestSuite Composition] Site - Edit TestSuite - Negative",
+      "page": "Site",
+      "steps_evaluated": 6,
+      "steps_passed": 5,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B2-bnd",
+      "case_name": "[TestSuite Composition] Site - Edit TestSuite - Boundary",
+      "page": "Site",
+      "steps_evaluated": 6,
+      "steps_passed": 5,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B3",
+      "case_name": "[TestSuite Composition] Site - Delete TestSuite",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 4: label 'OK' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B3-neg",
+      "case_name": "[TestSuite Composition] Site - Delete TestSuite - Negative",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 4: label 'OK' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B3-bnd",
+      "case_name": "[TestSuite Composition] Site - Delete TestSuite - Boundary",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 3,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 4: label 'OK' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B4",
+      "case_name": "[TestSuite Composition] Site - Add TestCase to Suite",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B4-neg",
+      "case_name": "[TestSuite Composition] Site - Add TestCase to Suite - Negative",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "B-B4-bnd",
+      "case_name": "[TestSuite Composition] Site - Add TestCase to Suite - Boundary",
+      "page": "Site",
+      "steps_evaluated": 5,
+      "steps_passed": 4,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H1",
+      "case_name": "[Environment] Account - Create Account",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "H-H1-neg",
+      "case_name": "[Environment] Account - Create Account - Negative",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "H-H1-bnd",
+      "case_name": "[Environment] Account - Create Account - Boundary",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 5,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "H-H2",
+      "case_name": "[Environment] Account - Edit Account",
+      "page": "Account",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Edit' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H2-neg",
+      "case_name": "[Environment] Account - Edit Account - Negative",
+      "page": "Account",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Edit' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H2-bnd",
+      "case_name": "[Environment] Account - Edit Account - Boundary",
+      "page": "Account",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Edit' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H3",
+      "case_name": "[Environment] Account - Delete Account",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Delete' not in intent_hints[Account] (22 labels)",
+        "step 4: label 'OK' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H3-neg",
+      "case_name": "[Environment] Account - Delete Account - Negative",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Delete' not in intent_hints[Account] (22 labels)",
+        "step 4: label 'OK' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "H-H3-bnd",
+      "case_name": "[Environment] Account - Delete Account - Boundary",
+      "page": "Account",
+      "steps_evaluated": 5,
+      "steps_passed": 2,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'first row' not in intent_hints[Account] (22 labels)",
+        "step 3: label 'Delete' not in intent_hints[Account] (22 labels)",
+        "step 4: label 'OK' not in intent_hints[Account] (22 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K1",
+      "case_name": "[CapabilityInsights] CapabilityInsights - View Capability Insights",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "K-K1-neg",
+      "case_name": "[CapabilityInsights] CapabilityInsights - View Capability Insights - Negative",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "K-K1-bnd",
+      "case_name": "[CapabilityInsights] CapabilityInsights - View Capability Insights - Boundary",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "K-K6",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Export Insights",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Export' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K6-neg",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Export Insights - Negative",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Export' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K6-bnd",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Export Insights - Boundary",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Export' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K7",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Switch Tab",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Learned Capabilities' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K7-neg",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Switch Tab - Negative",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Learned Capabilities' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K7-bnd",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Switch Tab - Boundary",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 2,
+      "steps_failed": 1,
+      "failure_reasons": [
+        "step 2: label 'Learned Capabilities' not in intent_hints[CapabilityInsights] (12 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "K-K8",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Refresh Data",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "K-K8-neg",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Refresh Data - Negative",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "K-K8-bnd",
+      "case_name": "[CapabilityInsights] CapabilityInsights - Refresh Data - Boundary",
+      "page": "CapabilityInsights",
+      "steps_evaluated": 3,
+      "steps_passed": 3,
+      "steps_failed": 0,
+      "failure_reasons": [],
+      "overall_result": "passed"
+    },
+    {
+      "case_id": "L-L1",
+      "case_name": "[End-to-End] Site - E2E: Create Suite -> Batch Run -> View Capability Insights",
+      "page": "Site",
+      "steps_evaluated": 8,
+      "steps_passed": 5,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)",
+        "step 5: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 6: label 'Batch Run' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "L-L1-neg",
+      "case_name": "[End-to-End] Site - E2E: Create Suite -> Batch Run -> View Capability Insights - Negative",
+      "page": "Site",
+      "steps_evaluated": 8,
+      "steps_passed": 5,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)",
+        "step 5: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 6: label 'Batch Run' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "L-L1-bnd",
+      "case_name": "[End-to-End] Site - E2E: Create Suite -> Batch Run -> View Capability Insights - Boundary",
+      "page": "Site",
+      "steps_evaluated": 8,
+      "steps_passed": 5,
+      "steps_failed": 3,
+      "failure_reasons": [
+        "step 2: label 'New Test Suite' not in intent_hints[Site] (48 labels)",
+        "step 5: label 'first row' not in intent_hints[Site] (48 labels)",
+        "step 6: label 'Batch Run' not in intent_hints[Site] (48 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "L-L2",
+      "case_name": "[End-to-End] Library - E2E: Create TestCase -> Export as Excel",
+      "page": "Library",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)",
+        "step 5: label 'Export as Excel' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "L-L2-neg",
+      "case_name": "[End-to-End] Library - E2E: Create TestCase -> Export as Excel - Negative",
+      "page": "Library",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)",
+        "step 5: label 'Export as Excel' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    },
+    {
+      "case_id": "L-L2-bnd",
+      "case_name": "[End-to-End] Library - E2E: Create TestCase -> Export as Excel - Boundary",
+      "page": "Library",
+      "steps_evaluated": 6,
+      "steps_passed": 4,
+      "steps_failed": 2,
+      "failure_reasons": [
+        "step 2: label 'New Library' not in intent_hints[Library] (20 labels)",
+        "step 5: label 'Export as Excel' not in intent_hints[Library] (20 labels)"
+      ],
+      "overall_result": "failed"
+    }
+  ]
+}

@@ -1,0 +1,8114 @@
+{
+  "generated_at": "2026-09-23T09:44:48.672140Z",
+  "bundle_version": "f6355dd4b7aa73db2fbadfe61c968d0652702c71735caf36bcf4391bef3c3054",
+  "manifest_generated_at": "2026-09-23T07:04:34.838393Z",
+  "summary": {
+    "total_helpers": 285,
+    "direct_externalize_count": 44,
+    "parameterize_externalize_count": 46,
+    "project_specific_count": 195,
+    "dead_code_skipped": 1
+  },
+  "thresholds": {
+    "direct_externalize_min_used_by": 3,
+    "project_specific_max_used_by": 2
+  },
+  "direct_externalize": [
+    {
+      "name": "_active_dropdown_root",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_ellipsis_menu_item",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_icon_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_stepper_step_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_collect_icon_failure_diagnosis",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_collect_modal_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_css_prefix_from_snapshot",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_date_input_matches",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_format_date_for_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_get_select_aria_controls_id",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_choice_checked",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "flow.modal",
+        "flow.page",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 9,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_date_picker_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_hierarchical_menu_path",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_best_row_by_values",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_row",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.page",
+        "dealforce.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_by_recorded_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page",
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.form",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.page"
+      ],
+      "used_by_count": 8,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 6,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_icon_button",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.page",
+        "dealforce.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_modal_button",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_tab",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_table_with_anchor",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 7,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_match",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "dealforce.page",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_match_option_text",
+      "defined_in": [
+        "flow.form",
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_nav_leaf_click_and_wait",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_norm",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form",
+        "ups.page",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 8,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_text",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page",
+        "ups.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_month_token",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_probe_scan_buttons",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "ups.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_probe_scan_links",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "ups.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_label_from_candidates",
+      "defined_in": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.table"
+      ],
+      "used_by": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_selectors",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_search_all_frames",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_option_in_dropdown_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_value_matches",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_text_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_toggle_checkbox_in_container_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_toggle_radio_in_container_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_toggle_switch_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_click_text_in_cell",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_cell_in_column_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_click_effect",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_input_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_tab_with_content",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_text_with_splits",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    }
+  ],
+  "parameterize_externalize": [
+    {
+      "name": "_btn_search_fn",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_click_with_spa_wait",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.modal",
+        "dealforce.page",
+        "dealforce.table",
+        "flow.modal",
+        "flow.page",
+        "flow.table",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.modal",
+        "ups.page",
+        "ups.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.modal",
+        "dealforce.page",
+        "dealforce.table",
+        "flow.modal",
+        "flow.page",
+        "flow.table",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "oneforma.table",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.modal",
+        "ups.page",
+        "ups.table"
+      ],
+      "used_by_count": 19,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_collect_dropdown_options",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_confirm_ant_picker",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_field_exists_in_form",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_find_cell_click_target",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_find_clickable_link",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_find_radio_option_in_container",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_icon_search_fn",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_is_inside_modal_el",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_button",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 7,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_cell",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_collapse_header",
+      "defined_in": [
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_form",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_form_item",
+      "defined_in": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_input",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.table",
+        "dealforce.form",
+        "dealforce.table",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.table",
+        "dealforce.form",
+        "dealforce.table",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 9,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_modal",
+      "defined_in": [
+        "oneforma.modal",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_ofb_header_menu_item",
+      "defined_in": [
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_ofb_header_trigger",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_button",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_icon",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_link",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_radio_or_checkbox",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_row",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_row_by_key",
+      "defined_in": [
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_row_by_text",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_select",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_select_inner",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_table",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 5 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_topmost_modal_form",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 2 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_upload_input",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_modal_is_open",
+      "defined_in": [
+        "flow.form",
+        "intune.form",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_navigate_ant_picker_to_date",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_navigate_menu",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_date_string",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_icon_name",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_normalize_keyboard_key",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_nav_text",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_read_select_display_text",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 2 locations (verify signature diff)"
+    },
+    {
+      "name": "_resolve_input",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_safe_escape_for_dropdown",
+      "defined_in": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 5 locations (verify signature diff)"
+    },
+    {
+      "name": "_select_option",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_text_visible_in_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_try_all_text_click_strategies",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_try_dismiss_modal_and_locate",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_wait_for_content_ready",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "dealforce.form",
+        "dealforce.modal",
+        "dealforce.page",
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "dealforce.form",
+        "dealforce.modal",
+        "dealforce.page",
+        "flow.modal",
+        "flow.page",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "ups.modal",
+        "ups.page"
+      ],
+      "used_by_count": 16,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    }
+  ],
+  "project_specific": [
+    {
+      "name": "_accept_select_in_modal_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_anchor_scope",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ascii_ellipsis",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_attempt_goto_and_verify",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_badge_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_badge_element_key",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_blur_open_ant_select",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_button_name_variants",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_capture_diag_html",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_capture_element_state",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_card_scan",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_cells_for_table_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_checkbox_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_clear_all_select_options",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_clear_combobox_selection",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_button_fallback_p1_p5",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_collect_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_color_distinct",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_color_match",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compare",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compare_numeric",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compose_flow_datetime_value",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_count_data_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_count_validation_errors",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dialog_button_name_variants",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dialog_or_overlay_visible",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dismiss_open_date_picker",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dismiss_open_dropdown",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_expand_treeitem",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_extract_keywords",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_extract_time_from_value",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_ant_date_picker",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_ant_range_picker_continuous",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_date_field",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_date_value",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_el_date_picker",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_input_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_badges_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_badges_by_text",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_data_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_card_action_button",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_checkbox_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_column_index",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_dialog_buttons_by_labels",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_display_value_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_dropdown_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_element_by_value_and_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_first_badge_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_first_data_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_in_context",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_for_placeholder",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_in_row_by_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_radio_by_field_and_option",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_row_icon_button",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_select_in_container",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_first_validation_error_text",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_first_visible_row",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_form_item_fill_target",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_form_label_tokens",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_form_labels_fuzzy_match",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fuzzy_match_visible_button",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_get_placeholder_text",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_guard_modal_form_field",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_header_matches_column",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_element",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_elements",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_search_scope",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_icon_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_click_button",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_click_icon",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_detect_frame",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_expand_sidebar",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_dropdown",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_form",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_input",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_radio",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_template_item",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_toggle",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_navigate_sidebar",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_select_option",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_date_field_intent",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_empty_state_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_form_context_open",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_icon_action_label",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_negative_op",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_placeholder",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_placeholder_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_search_combobox_input",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_tinymce_el",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_url_stable",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_label_requires_create_project_modal",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_anchor",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_container",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_card_action",
+      "defined_in": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_card_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_cell_input",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_checkbox_by_field_and_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_checkbox_by_field_label",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_choice_near_field_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_clickable_card",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_column_elements",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_column_scope",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_combobox",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_conditional_select_after_question",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_control_in_container",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_date_input",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_date_picker",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_dialog",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_dialog_button",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_in_card",
+      "defined_in": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_input_dom_probe",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_input_in_anchor",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_link",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_link_in_el_card",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_list_container",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_radio_by_field_and_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_select_by_instruction_block",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_select_by_placeholder",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_shadcn_button",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_switch_by_container_anchor",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_filter_checkbox",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_operation_switch",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_scoped_root",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_submenu_section",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_visible_dialog",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_visible_modal_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_nav_check",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "ups.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_el_picker_to_date",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_tree_sidebar",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_ups_sidebar",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_field_label",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_heading",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_placeholder_label",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_ups_menu_text",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_page_has_visible_row",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_ant_month_abbr",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_field_index",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_ymd",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_checkbox",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_nth_label",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_search_suggestion",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_visible",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pin_form_to_modal_if_open",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_prepare_table_context",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_ant_picker_month_year",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_read_control_value",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_el_picker_month_year",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_picker_month_year",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_col_idx",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_container_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_file_repository",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_generic_select_value",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_heading_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_row_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_table_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_value_and_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.table"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_row_has_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_search_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_combobox_option",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_first_combobox_option",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_first_option",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_panel_visible",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_ant_picker_input_native",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_picker_input_native",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_time_in_panel",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_split_respecting_parens",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_submit_validation_gate",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_text_search_fn",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_trim_quotes",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_auto_open_form",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_reveal_conditional_select_row",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_try_semantic_numeric_compare",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_ups_hidden_sidebar_click",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_click_filter_checkbox",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_menu_text_matches",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_norm_text",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_scroll_in_filter_panel",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_section_matches",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_type_filterable",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_want_checked",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_and_return",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_single_text",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_text_on_page",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_upload_success",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_visible_suggestion_rows",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_visible_treeitem",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_dialog",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_select_commit",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_toggle_state_change",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_url_stable",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_precondition",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_until_enabled",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    }
+  ],
+  "priority_order": [
+    {
+      "name": "_click_with_spa_wait",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.modal",
+        "dealforce.page",
+        "dealforce.table",
+        "flow.modal",
+        "flow.page",
+        "flow.table",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.modal",
+        "ups.page",
+        "ups.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.modal",
+        "dealforce.page",
+        "dealforce.table",
+        "flow.modal",
+        "flow.page",
+        "flow.table",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "oneforma.table",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.modal",
+        "ups.page",
+        "ups.table"
+      ],
+      "used_by_count": 19,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_wait_for_content_ready",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "dealforce.form",
+        "dealforce.modal",
+        "dealforce.page",
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.modal",
+        "centrifuge_pricing.page",
+        "dealforce.form",
+        "dealforce.modal",
+        "dealforce.page",
+        "flow.modal",
+        "flow.page",
+        "intune.modal",
+        "oneforma.modal",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "ups.modal",
+        "ups.page"
+      ],
+      "used_by_count": 16,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_is_choice_checked",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "flow.modal",
+        "flow.page",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 9,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_input",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.table",
+        "dealforce.form",
+        "dealforce.table",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.table",
+        "dealforce.form",
+        "dealforce.table",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 9,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_by_recorded_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page",
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.form",
+        "testing_coworker.page",
+        "testing_coworker.table",
+        "ups.page"
+      ],
+      "used_by_count": 8,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_norm",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form",
+        "ups.page",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 8,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 7,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_table_with_anchor",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 7,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_cell",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 6,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_form",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form",
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_row",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_table",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 5 locations (verify signature diff)"
+    },
+    {
+      "name": "_modal_is_open",
+      "defined_in": [
+        "flow.form",
+        "intune.form",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 6,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_collect_modal_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_css_prefix_from_snapshot",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_cell_click_target",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_is_inside_modal_el",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_modal",
+      "defined_in": [
+        "oneforma.modal",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.modal"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_modal_button",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.modal",
+        "intune.modal",
+        "oneforma.modal",
+        "testing_coworker.modal",
+        "ups.modal"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_radio_or_checkbox",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_row_by_text",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "flow.table",
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 6 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_select",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_resolve_input",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_safe_escape_for_dropdown",
+      "defined_in": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "intune.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 5,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 5 locations (verify signature diff)"
+    },
+    {
+      "name": "_search_all_frames",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_text_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 5,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_active_dropdown_root",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_btn_search_fn",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_click_ellipsis_menu_item",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_icon_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_stepper_step_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_collect_dropdown_options",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_collect_icon_failure_diagnosis",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_date_input_matches",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_field_exists_in_form",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_find_clickable_link",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_icon_search_fn",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_is_hierarchical_menu_path",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_row",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.page",
+        "dealforce.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_collapse_header",
+      "defined_in": [
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_form_item",
+      "defined_in": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_icon_button",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "centrifuge_pricing.table",
+        "dealforce.page",
+        "dealforce.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ofb_header_menu_item",
+      "defined_in": [
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_ofb_header_trigger",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_button",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_icon",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_page_link",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_select_inner",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_locate_upload_input",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_match",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "dealforce.page",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_match_option_text",
+      "defined_in": [
+        "flow.form",
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_nav_leaf_click_and_wait",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_menu",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_date_string",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_keyboard_key",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_nav_text",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_resolve_selectors",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.page",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_option",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_select_option_in_dropdown_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_text_visible_in_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_toggle_checkbox_in_container_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_toggle_radio_in_container_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_toggle_switch_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_all_text_click_strategies",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 4 locations (verify signature diff)"
+    },
+    {
+      "name": "_try_click_text_in_cell",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_dismiss_modal_and_locate",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_verify_cell_in_column_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form",
+        "ups.form"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_tab_with_content",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_text_with_splits",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "used_by_count": 4,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_confirm_ant_picker",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_find_radio_option_in_container",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_format_date_for_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_get_select_aria_controls_id",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_date_picker_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_best_row_by_values",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_row_by_key",
+      "defined_in": [
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table"
+      ],
+      "used_by": [
+        "flow.table",
+        "shared_ui_helpers.py.tpl",
+        "ups.table"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_locate_tab",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_topmost_modal_form",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 2 locations (verify signature diff)"
+    },
+    {
+      "name": "_navigate_ant_picker_to_date",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 3 locations (verify signature diff)"
+    },
+    {
+      "name": "_normalize_icon_name",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "project_overrides_shared (verify prefix/behavior diff)"
+    },
+    {
+      "name": "_normalize_text",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.page",
+        "ups.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_month_token",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_probe_scan_buttons",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "ups.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_probe_scan_links",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "oneforma.page",
+        "ups.page"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_select_display_text",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": true,
+      "dead_code": false,
+      "diff_hint": "override across 2 locations (verify signature diff)"
+    },
+    {
+      "name": "_resolve_label_from_candidates",
+      "defined_in": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.table"
+      ],
+      "used_by": [
+        "testing_coworker.form",
+        "testing_coworker.modal",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_value_matches",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_click_effect",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_input_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 3,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_accept_select_in_modal_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_button_name_variants",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_capture_element_state",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_clear_combobox_selection",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_click_button_fallback_p1_p5",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_ant_date_picker",
+      "defined_in": [
+        "flow.form",
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "flow.form",
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_date_field",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_input_in_row_via_chained_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_card_action_button",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_row_icon_button",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_select_in_container",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_is_date_field_intent",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_icon_action_label",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_placeholder_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_tinymce_el",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_container",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_card_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_cell_input",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_checkbox_by_field_and_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_checkbox_by_field_label",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_choice_near_field_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_clickable_card",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_column_scope",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_combobox",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_conditional_select_after_question",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_date_input",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_dialog",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_dialog_button",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_in_card",
+      "defined_in": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_link",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_list_container",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_radio_by_field_and_option",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_select_by_instruction_block",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_select_by_placeholder",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_shadcn_button",
+      "defined_in": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_visible_modal_scope",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_nav_check",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "flow.page",
+        "ups.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_el_picker_to_date",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_field_label",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_placeholder_label",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_nth_label",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pin_form_to_modal_if_open",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_prepare_table_context",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.table",
+        "testing_coworker.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_ant_picker_month_year",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_row_locator",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_table_row",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by": [
+        "centrifuge_pricing.table",
+        "dealforce.table"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_combobox_option",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_first_combobox_option",
+      "defined_in": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by": [
+        "centrifuge_pricing.form",
+        "dealforce.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_panel_visible",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_picker_input_native",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_auto_open_form",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_reveal_conditional_select_row",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_dialog",
+      "defined_in": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by": [
+        "centrifuge_pricing.modal",
+        "dealforce.modal"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_select_commit",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_toggle_state_change",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page",
+        "dealforce.page"
+      ],
+      "used_by_count": 2,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_anchor_scope",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ascii_ellipsis",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_attempt_goto_and_verify",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_badge_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_badge_element_key",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_blur_open_ant_select",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_capture_diag_html",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_card_scan",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_cells_for_table_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_checkbox_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_clear_all_select_options",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_collect_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_color_distinct",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_color_match",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compare",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compare_numeric",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_compose_flow_datetime_value",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_count_data_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_count_validation_errors",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dialog_button_name_variants",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dialog_or_overlay_visible",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dismiss_open_date_picker",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_dismiss_open_dropdown",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_expand_treeitem",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_extract_keywords",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_extract_time_from_value",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_ant_range_picker_continuous",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_date_value",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fill_el_date_picker",
+      "defined_in": [
+        "oneforma.form",
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_badges_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_badges_by_text",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_all_data_rows",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_checkbox_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_column_index",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_dialog_buttons_by_labels",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_display_value_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_dropdown_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_element_by_value_and_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_first_badge_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_first_data_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_in_context",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_by_label",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_for_placeholder",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_input_in_row_by_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_find_radio_by_field_and_option",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_first_validation_error_text",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_first_visible_row",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_form_item_fill_target",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_form_label_tokens",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": true,
+      "dead_code": false
+    },
+    {
+      "name": "_form_labels_fuzzy_match",
+      "defined_in": [
+        "oneforma.form"
+      ],
+      "used_by": [
+        "oneforma.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_fuzzy_match_visible_button",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_get_placeholder_text",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_guard_modal_form_field",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_header_matches_column",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_element",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_elements",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_highlight_search_scope",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_icon_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_click_button",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_click_icon",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_detect_frame",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_expand_sidebar",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_dropdown",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_form",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_input",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_radio",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_template_item",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_locate_toggle",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_navigate_sidebar",
+      "defined_in": [
+        "intune.page"
+      ],
+      "used_by": [
+        "intune.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_intune_select_option",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_empty_state_row",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_form_context_open",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_negative_op",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_placeholder",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_search_combobox_input",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_is_url_stable",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_label_requires_create_project_modal",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_button_in_anchor",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_card_action",
+      "defined_in": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by": [
+        "centrifuge_pricing.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_column_elements",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_control_in_container",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_date_picker",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_input_dom_probe",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_input_in_anchor",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_link_in_el_card",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_switch_by_container_anchor",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_filter_checkbox",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_operation_switch",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_scoped_root",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_ups_submenu_section",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_locate_visible_dialog",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_tree_sidebar",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_navigate_ups_sidebar",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_heading",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_normalize_ups_menu_text",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_page_has_visible_row",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_ant_month_abbr",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_field_index",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_parse_ymd",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_checkbox",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_search_suggestion",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_pick_visible",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_control_value",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_el_picker_month_year",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_read_picker_month_year",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_col_idx",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_container_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_file_repository",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_generic_select_value",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_heading_tags",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_resolve_value_and_column",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "testing_coworker.table"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_row_has_input",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_search_all_contexts",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_select_first_option",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_ant_picker_input_native",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_set_time_in_panel",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_split_respecting_parens",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_submit_validation_gate",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_text_search_fn",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_trim_quotes",
+      "defined_in": [
+        "flow.form"
+      ],
+      "used_by": [
+        "flow.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_semantic_numeric_compare",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_try_ups_hidden_sidebar_click",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_click_filter_checkbox",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_menu_text_matches",
+      "defined_in": [
+        "ups.page"
+      ],
+      "used_by": [
+        "ups.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_norm_text",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_scroll_in_filter_panel",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_section_matches",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_type_filterable",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_ups_want_checked",
+      "defined_in": [
+        "ups.form"
+      ],
+      "used_by": [
+        "ups.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_and_return",
+      "defined_in": [
+        "intune.form"
+      ],
+      "used_by": [
+        "intune.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_candidates",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_single_text",
+      "defined_in": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by": [
+        "shared_ui_helpers.py.tpl"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_text_on_page",
+      "defined_in": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by": [
+        "verify_engine.verify_runtime"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_verify_upload_success",
+      "defined_in": [
+        "testing_coworker.form"
+      ],
+      "used_by": [
+        "testing_coworker.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_visible_suggestion_rows",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_visible_treeitem",
+      "defined_in": [
+        "oneforma.page"
+      ],
+      "used_by": [
+        "oneforma.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_for_url_stable",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_precondition",
+      "defined_in": [
+        "testing_coworker.page"
+      ],
+      "used_by": [
+        "testing_coworker.page"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    },
+    {
+      "name": "_wait_until_enabled",
+      "defined_in": [
+        "dealforce.form"
+      ],
+      "used_by": [
+        "dealforce.form"
+      ],
+      "used_by_count": 1,
+      "has_override": false,
+      "dead_code": false
+    }
+  ]
+}

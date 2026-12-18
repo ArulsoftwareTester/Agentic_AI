@@ -1,0 +1,245 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Centrifuge Pricing 项目扫描配置
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  当 URL 包含 centrifuge-dev.azurewebsites.net 时自动加载。
+#  技术栈：React + shadcn/ui (Tailwind CSS) + Lucide icons
+#
+#  Login URL:  https://centrifuge-dev.azurewebsites.net/auth
+#  Dashboard:  https://centrifuge-dev.azurewebsites.net/dashboard
+#  Admin:      https://centrifuge-dev.azurewebsites.net/admin
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: centrifuge_pricing
+extends: default
+
+categories:
+  # shadcn/ui 组件计数 — audit_dom verify 用于判断页面非空
+  centrifuge_shadcn_counts:
+    description: "shadcn/ui component counts (Tailwind + Radix)"
+    selectors: []
+    static_counts:
+      shadcn-card: ["div.bg-card", false]
+      shadcn-dialog: ["[role='dialog']", true]
+      shadcn-tab: ["[role='tab']", false]
+      shadcn-tablist: ["[role='tablist']", false]
+      shadcn-combobox: ["button[role='combobox']", false]
+      html-input: ["input", false]
+      html-table: ["table", false]
+
+  centrifuge_shadcn_inputs:
+    description: "shadcn text/search/number inputs (admin search, login, dialogs, quotation forms)"
+    selectors:
+      - "input.flex.h-10"
+      - "input[type='search']"
+      - "input[type='number']"
+      - "input[placeholder*='Search']"
+      - "input[placeholder*='search']"
+      - "input[placeholder*='Search by name']"
+      - "input[placeholder*='Search by field']"
+      - "[role='dialog'] input"
+      - "form input[type='email']"
+      - "form input[type='password']"
+      - "form input[type='text']"
+      - "[contenteditable='true']"
+    filters:
+      max_count: 15
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: placeholder, expr: "el.placeholder || ''", max_length: 80 }
+      - { name: value, expr: "(el.value || '').substring(0, 40)" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_dashboard_actions:
+    description: "Centrifuge dashboard header and primary action buttons"
+    selectors:
+      - "header button"
+      - "main button"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_quotation_cards:
+    description: "Quotation list cards on dashboard"
+    selectors:
+      - "div.bg-card"
+      - "div.bg-card h3.font-semibold"
+      - "div.bg-card button"
+      - "div.bg-card .rounded-full"
+    filters:
+      max_count: 50
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 120 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_admin_tabs:
+    description: "Admin horizontal navigation tabs (button-style, -mb-px underline)"
+    selectors:
+      - "button.relative.inline-flex.-mb-px"
+      - "[role='tablist'] [role='tab']"
+    filters:
+      max_count: 12
+    fields:
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 60 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_admin_comboboxes:
+    description: "Radix/shadcn combobox triggers on admin pages"
+    selectors:
+      - "button[role='combobox']"
+      - "main button[role='combobox']"
+    filters:
+      max_count: 10
+    fields:
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_admin_icon_buttons:
+    description: "Lucide icon-only action buttons (edit, delete, key, sort)"
+    selectors:
+      - "tbody tr button:has(svg.lucide-pencil)"
+      - "tbody tr button:has(svg.lucide-trash2)"
+      - "tbody tr button:has(svg.lucide-key-round)"
+      - "tbody tr button:has(svg.lucide-user-x)"
+      - "thead button:has(svg.lucide-arrow-up-down)"
+      - "button:has(svg.lucide-plus)"
+      - "button:has(svg.lucide-sticky-note)"
+    filters:
+      max_count: 40
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_admin_search:
+    description: "Admin user/audit search inputs"
+    selectors:
+      - "input[placeholder*='Search by name, email, or role']"
+      - "input[placeholder*='Search by name']"
+      - "input[placeholder*='Search by field, value, or user']"
+      - "main input.flex.h-10"
+      - "main input[type='search']"
+      - "main input[type='text']"
+    filters:
+      max_count: 5
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: placeholder, expr: "el.placeholder || ''", max_length: 80 }
+      - { name: value, expr: "(el.value || '').substring(0, 40)" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_admin_table:
+    description: "Admin data table rows and row action icon buttons"
+    selectors:
+      - "table tbody tr"
+      - "table thead th"
+      - "tbody tr button"
+      - "button:has(svg.lucide-pencil)"
+      - "button:has(svg.lucide-trash2)"
+      - "button:has(svg.lucide-key-round)"
+      - "button:has(svg.lucide-user-x)"
+      - "thead button:has(svg.lucide-arrow-up-down)"
+    filters:
+      max_count: 80
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 120 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  centrifuge_dialogs:
+    description: "Radix/shadcn modal and alert dialogs"
+    selectors:
+      - "[role='dialog']"
+      - "[role='alertdialog']"
+      - "[role='dialog'] button"
+      - "[role='alertdialog'] button"
+      - "[role='dialog'] input"
+    filters:
+      max_count: 30
+    fields:
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+
+semantic_snapshot:
+  form:
+    container: "form.space-y-4"
+    email_input: "#email"
+    email_label: "label[for='email']"
+    password_input: "#password"
+    password_label: "label[for='password']"
+    submit_button: "form button[type='submit']"
+    sso_button: "button:has-text('Sign In SSO')"
+    search_input: "input[placeholder*='Search by name']"
+  page:
+    header: "header"
+    main: "main"
+    welcome_text: "header p.text-muted-foreground"
+    sign_out: "button:has-text('Sign Out')"
+    admin_menu: "button:has-text('Admin')"
+    new_quotation: "button:has-text('New Quotation')"
+    stats_card: "main .rounded-lg.border.bg-card"
+    tablist: "[role='tablist']"
+    tab: "[role='tab']"
+    back_button: "button:has(svg.lucide-arrow-left)"
+  admin:
+    tabs:
+      - "Users"
+      - "Buy Rates"
+      - "Services"
+      - "Adjustors"
+      - "Max Txn Combos"
+      - "Centrifuge"
+      - "NN Zone"
+      - "SKU Lookup"
+      - "Audit Logs"
+    tab_scenarios:
+      Users:
+        search_placeholder: "Search by name, email, or role..."
+        primary_actions: ["Add User"]
+        row_icons: ["pencil", "key-round", "user-x", "trash2"]
+        sort_headers: ["Name", "Email", "Role"]
+      Buy Rates:
+        row_icons: ["pencil", "trash2"]
+        sort_headers: ["Name"]
+      Services:
+        row_icons: ["pencil", "trash2"]
+      Adjustors:
+        row_icons: ["pencil", "trash2"]
+      Max Txn Combos:
+        row_icons: ["pencil", "trash2"]
+      Centrifuge:
+        form_fields: true
+      NN Zone:
+        row_icons: ["pencil", "trash2"]
+      SKU Lookup:
+        search_placeholder: "Search"
+        lookup_table: true
+      Audit Logs:
+        search_placeholder: "Search by field, value, or user..."
+        combobox_labels: ["Filter by Section"]
+        row_icons: ["sticky-note"]
+    search_input: "input[placeholder*='Search by name, email, or role']"
+    audit_search_input: "input[placeholder*='Search by field, value, or user']"
+    filter_section_combobox: "button[role='combobox']"
+    add_user_button: "button:has(svg.lucide-plus)"
+    table: "table"
+    row: "tbody tr"
+    row_edit: "button:has(svg.lucide-pencil)"
+    row_delete: "button:has(svg.lucide-trash2)"
+    row_reset_password: "button:has(svg.lucide-key-round)"
+    row_deactivate: "button:has(svg.lucide-user-x)"
+    sort_header: "thead button:has(svg.lucide-arrow-up-down)"
+  table:
+    container: "main [role='tabpanel']"
+    row: "div.bg-card"
+    row_title: "div.bg-card h3.font-semibold"
+    row_status: "div.bg-card .rounded-full"
+    row_action: "div.bg-card button:has-text('Show Details')"
+    html_table_row: "tbody tr"
+    html_table_header: "thead th"

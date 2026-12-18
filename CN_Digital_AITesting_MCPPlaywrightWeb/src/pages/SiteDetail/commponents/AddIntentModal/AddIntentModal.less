@@ -1,0 +1,121 @@
+.add-intent-modal {
+  .modal-content {
+    padding: 0;
+
+    .tagKnowledgeSearch {
+      border-bottom: 1px solid #f0f0f0;
+      padding-bottom: 16px;
+      margin-bottom: 0px;
+    }
+
+    .tagKnowledgeBody {
+      display: flex;
+      min-height: 480px;
+
+      .tagKnowledgeLeft {
+        width: 320px;
+        border-right: 1px solid #f0f0f0;
+        padding-top: 10px;
+        overflow-y: auto;
+
+        .intent-radio-group {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+
+          .intent-radio-item {
+            width: 100%;
+            padding: 10px 16px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            transition: background 0.2s;
+            cursor: pointer;
+
+            &:hover {
+              background: #f5f5f5;
+            }
+
+            &.ant-radio-wrapper-checked {
+              background: #e6f7ff;
+              color: #1890ff;
+            }
+
+            .ant-radio {
+              margin-right: 12px;
+            }
+          }
+        }
+      }
+
+      .tagKnowledgeRight {
+        flex: 1;
+        padding: 10px 24px;
+        overflow-y: auto;
+
+        .testSteps {
+          font-weight: 500;
+          font-size: 15px;
+          margin-bottom: 12px;
+        }
+
+        .testStepsContent {
+          .stepItem {
+            display: flex;
+            margin-bottom: 8px;
+            font-size: 14px;
+            line-height: 1.5;
+
+            .stepNo {
+              width: 24px;
+              flex-shrink: 0;
+              color: #666;
+            }
+
+            .action {
+              flex: 1;
+            }
+          }
+
+          .no-steps {
+            color: #999;
+            margin-top: 20px;
+          }
+        }
+      }
+    }
+
+    .modal-footer {
+      border-top: 1px dashed #d9d9d9;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .confirm-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .after-step-label {
+          font-size: 14px;
+          color: #555;
+        }
+
+        .after-step-input {
+          width: 60px;
+          text-align: center;
+        }
+
+        .confirm-btn {
+          order: -1; // 保持 Confirm 在前的要求? 根据截图，Confirm 在左
+        }
+      }
+    }
+  }
+
+  .ant-modal-footer {
+    display: none;
+  }
+}

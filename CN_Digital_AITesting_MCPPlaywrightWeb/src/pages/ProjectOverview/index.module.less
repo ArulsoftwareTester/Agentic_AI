@@ -1,0 +1,190 @@
+/* ProjectOverview page — Fluent-style cards consistent with the app design
+ * language (subtle borders, rounded corners, oneforma gradient accents). */
+
+.page {
+  padding: 16px 24px 32px;
+  max-width: 1560px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pageTitle {
+  margin-bottom: 2px !important;
+}
+
+.sectionCard {
+  margin-bottom: 16px;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 53, 155, 0.06);
+}
+
+.sectionTitle {
+  margin-bottom: 4px !important;
+  color: #00359b;
+}
+
+.subTitle {
+  margin-top: 12px;
+  margin-bottom: 8px !important;
+  font-size: 14px;
+}
+
+.sectionHint {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.table {
+  margin-top: 4px;
+}
+
+.coverageRow {
+  margin-top: 4px;
+}
+
+.coveredItem {
+  margin-bottom: 8px;
+  line-height: 22px;
+}
+
+.needsEvidence {
+  margin-top: 16px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.evidenceItem {
+  margin-bottom: 10px;
+}
+
+.reasonText {
+  margin: 2px 0 0 !important;
+  font-size: 12px;
+  color: #595959;
+  white-space: pre-wrap;
+}
+
+.missingScenarios {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed #e5e7eb;
+}
+
+.headlineRow {
+  margin-bottom: 16px;
+}
+
+.bucketBar {
+  display: flex;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 12px;
+  background: #f0f0f0;
+}
+
+.bucketSegment {
+  height: 100%;
+  min-width: 2px;
+}
+
+.bucketRow {
+  margin-bottom: 8px;
+}
+
+.bucketCol {
+  min-width: 0;
+}
+
+.verdictCounts {
+  margin-top: 8px;
+}
+
+.pairItem {
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.pairAction {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.centerWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 0;
+}
+
+.alert {
+  margin-bottom: 16px;
+}
+
+/* ── Code Coverage tab (Code Coverage Spec P3) ── */
+
+.legendRow {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.matchWarn {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #ffe7ba;
+}
+
+.drilldown {
+  padding: 4px 8px;
+}
+
+.unhitTags {
+  margin: 6px 0 10px;
+}
+
+.trendRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.trendLabel {
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.trendBarWrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.trendDelta {
+  width: 110px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 12px;
+}
+
+.suggestedList {
+  margin: 0 0 0 18px;
+  padding: 0;
+}
+
+.suggestedItem {
+  margin-bottom: 8px;
+  line-height: 20px;
+}

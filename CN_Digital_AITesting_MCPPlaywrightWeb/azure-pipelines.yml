@@ -1,0 +1,115 @@
+trigger: none  # 手动触发
+
+stages:
+# ============================
+#     BUILD STAGE
+# ============================
+- stage: Build
+  displayName: "Build React App"
+  jobs:
+    - job: BuildJob
+      pool:
+        vmImage: "windows-latest"
+      steps:
+      # 安装依赖
+        - task: UseNode@1
+          inputs:
+            version: '18.x'
+          displayName: "Use Node 18"
+
+        # Pin pnpm to a Node-18-compatible release. pnpm 11+ requires
+        # Node >=22.13 and fails CI with "requires at least Node.js v22.13".
+        # pnpm 10 still supports Node 18 and honors package.json
+        # pnpm.onlyBuiltDependencies (avoids ERR_PNPM_IGNORED_BUILDS).
+        - script: |
+            npm install -g pnpm@10.15.1
+          displayName: "Install pnpm"
+
+        - script: |
+            pnpm install --frozen-lockfile
+          displayName: "Install dependencies"
+        # 按照孟伟的建议修改代码
+        - powershell: |
+            Write-Host "Patching vite.config.ts manualChunks..."
+            (Get-Content vite.config.ts -Raw) `
+              -replace '(?s)manualChunks\s*\([^)]*\)\s*\{.*?\},', 'manualChunks: undefined,' `
+              | Set-Content vite.config.ts
+          displayName: "Patch vite.config.ts"
+        # 区分环境使用不同的打包指令
+        - task: CmdLine@2
+          displayName: Build Project
+          inputs:
+            script: |
+              if "%Build_Environment%"=="" (
+                pnpm build
+              ) else (
+                pnpm build:%Build_Environment%
+              )
+
+        - task: ArchiveFiles@2
+          displayName: "Archive dist to dist.zip"
+          inputs:
+            rootFolderOrFile: 'dist'
+            includeRootFolder: false
+            archiveType: 'zip'
+            archiveFile: '$(Build.ArtifactStagingDirectory)\dist.zip'
+
+        - task: PublishBuildArtifacts@1
+          displayName: "Publish zip artifact"
+          inputs:
+            PathtoPublish: '$(Build.ArtifactStagingDirectory)\dist.zip'
+            ArtifactName: 'drop'
+            publishLocation: 'Container'
+
+# ============================
+#     DEPLOY STAGE
+# ============================
+- stage: Deploy
+  displayName: "Deploy to IIS (WebDeploy)"
+  dependsOn: Build
+  jobs:
+    - deployment: DeployWeb
+      pool:
+        vmImage: 'windows-latest'
+      environment: "Production"
+      strategy:
+        runOnce:
+          deploy:
+            steps:
+              - task: DownloadBuildArtifacts@1
+                displayName: "Download Build Artifact"
+                inputs:
+                  buildType: 'current'
+                  downloadType: 'single'
+                  artifactName: 'drop'
+                  downloadPath: '$(System.DefaultWorkingDirectory)'
+
+              - powershell: |
+                  $msdeployPath = "C:\Program Files\IIS\Microsoft Web Deploy V3"
+                  Write-Host "Listing files in $msdeployPath..."
+                  Get-ChildItem -Path $msdeployPath -File | ForEach-Object {
+                      Write-Host $_.Name
+                  }
+                displayName: "List Web Deploy V3 files"
+
+              - task: PowerShell@2
+                displayName: "Deploy via WebDeploy"
+                inputs:
+                  targetType: inline
+                  script: |
+                    $msdeployPath = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+                    $packagePath = "$(System.DefaultWorkingDirectory)\drop\dist.zip"
+                    $fileUrl = "$(File_Url)"
+                    $serverUrl = "https://$(SERVER_IP):8172/msdeploy.axd"
+                    $userName = "$(DEPLOY_USER)"
+                    $password = "$(DEPLOY_PASSWORD)"
+
+                    Write-Host "Deploying package: $packagePath → IIS site: $fileUrl"
+
+                    & "$msdeployPath" `
+                      -verb:sync `
+                      -source:package="$packagePath" `
+                      -dest:contentpath="$fileUrl",computerName="$serverUrl",userName="$userName",password="$password",authType=Basic `
+                      -allowUntrusted `
+                      -enableRule:DoNotDeleteRule
+

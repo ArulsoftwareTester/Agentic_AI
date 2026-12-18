@@ -1,0 +1,781 @@
+project: dealforce
+industry: ''
+entity_hierarchy:
+  page_dependencies: []
+  entities:
+  - name: AnalyzeAccepted
+    parent: UserView
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: JobStatus
+    parent: UserView
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: AnalysisView
+    parent: UserView
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: VersionSummary
+    parent: UserView
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: HistoryEntry
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: GroupSummary
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: GroupDetail
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: DraftView
+    parent: null
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: EditDraftInput
+    parent: null
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: EditDraftResult
+    parent: null
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: PublishInput
+    parent: null
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: SaveVersionInput
+    parent: null
+    id_field: id
+    label_field: version_name
+    properties: []
+    pages: []
+  - name: DeriveDraftInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: SetPrimaryInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: SaveGroupInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CompareView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ConfigView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ConfigUpsert
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ImportResult
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ExecSummary
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CreateDealInput
+    parent: DealView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: DealView
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: DealPage
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ScoreInput
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ScoreResultView
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ScoresView
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ApproveInput
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ApproveResult
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: CriterionView
+    parent: UserView
+    id_field: id
+    label_field: section_title
+    properties: []
+    pages: []
+  - name: ScorecardView
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: AuditView
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: LogOutcomeInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: OutcomeView
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    # T4 (2026-09-13, 47-real-gaps plan): the outcome recording surface is
+    # QuoteAnalyzerView ('+ New Quote' reveals the 'Quote Win/Loss Analyzer'
+    # panel — opener_click_reveals evidence). 'WinLossView' matched NO census
+    # page.
+    pages:
+    - page_name: QuoteAnalyzerView
+  - name: PatternView
+    parent: null
+    id_field: id
+    label_field: attachment_name
+    properties: []
+    pages: []
+  - name: WinLossSummary
+    parent: null
+    id_field: id
+    label_field: attachment_name
+    properties: []
+    pages: []
+  - name: SaveQuoteReviewVersionInput
+    parent: null
+    id_field: id
+    label_field: attachment_name
+    properties: []
+    pages: []
+  - name: QuoteReviewVersionView
+    parent: null
+    id_field: id
+    label_field: attachment_name
+    properties: []
+    pages: []
+  - name: CompleteAnalysisInput
+    parent: DealView
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: HistoricalFilters
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: HistoricalProjectView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ReferenceProjectView
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: SaveReferenceInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: ReferenceImportResult
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ExecDealView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ExecDiscDetail
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ExecSummaryReport
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ArchiveInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: TrackerImportResult
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CopilotInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CopilotResult
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: DashboardView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: PipelineDeal
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: PipelineFilterOptions
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: PipelineReport
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: WorkspaceView
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CreateWorkspaceInput
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: UserView
+    parent: TeamView
+    id_field: id
+    label_field: display_name
+    properties: []
+    pages: []
+  - name: SetUserRoleInput
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: TeamView
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: CreateTeamInput
+    parent: UserView
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: MemberView
+    parent: UserView
+    id_field: id
+    label_field: display_name
+    properties: []
+    pages: []
+  - name: InviteMemberInput
+    parent: TeamView
+    id_field: id
+    label_field: display_name
+    properties: []
+    pages: []
+  - name: UpdateMemberInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: PermissionView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: RoleDef
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: RoleCatalog
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ExtractInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: WbsInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: QaInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: SaveQuoteInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: ExportWizardInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: SaveQuoteResult
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: AssessInput
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: AssessResult
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: QuoteListItem
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: QuoteList
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: QuoteDetail
+    parent: null
+    id_field: id
+    label_field: project_name
+    properties: []
+    pages: []
+  - name: ShareRequestInput
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+  - name: ShareView
+    parent: null
+    id_field: id
+    label_field: name
+    properties: []
+    pages: []
+test_data_naming:
+  prefix: AutoTest
+  unique_strategy: timestamp
+  format: '{prefix}-{timestamp}'
+core_flows:
+# T4 (2026-09-13, 47-real-gaps plan): 4 flows REMOVED — no runtime surface
+# in the live census (_diag_real_gaps_analysis.py G1): 'Create App' and
+# 'Delete App' (page 'App' matches NO census page; the '+ New Quote'
+# selector belongs to QuoteAnalyzerView, a mis-mapped leftover),
+# 'Create Dashboard' (view=dashboard REDIRECTS to view=historical — dead
+# route per page_remove; PipelineDashboardPage has no create affordance,
+# census = 1 link test point), 'Create Scorecard' (view=scorecard REDIRECTS
+# to view=historical — dead route per page_remove).
+- name: Create Pipeline
+  pages:
+  - Pipeline
+  priority: P3
+  entity: Pipeline
+  action: create
+  # Gap fix (2026-09-14): 'Create your first deal' is the EMPTY-STATE
+  # button — visible=false count=0 in the census (runtime_dom_inventory.json
+  # PipelinePage) now that the library holds deals. The non-empty-state
+  # create affordance 'Create Deal' is visible+enabled (count=1), matching
+  # the P1 case '🗂️ Deals - Create Entity (P1) - Create Deal'.
+  ui_selector: Create Deal
+- name: Create Reference
+  pages:
+  - Reference
+  priority: P3
+  entity: Reference
+  action: create
+  # T4 (2026-09-13): '+ New Reference' no longer exists on the live app —
+  # the census + element_registry opener is '＋ New Case' (full-width plus,
+  # ReferencePage: button '＋ New Case').
+  ui_selector: ＋ New Case
+- name: Create RfpAnalyzer
+  pages:
+  - RfpAnalyzer
+  priority: P3
+  entity: RfpAnalyzer
+  action: create
+  ui_selector: + New Analysis
+triples: []
+scenario_templates: []
+intent_hints: []
+snapshots: []
+workflow_templates: []
+executors: []
+executor_contracts: []
+cross_object_flows:
+- id: deal_view_to_complete_analysisinput
+  parent_entity: DealView
+  child_entity: CompleteAnalysisInput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'deal_id' in CompleteAnalysisInput
+  parent_page: ''
+  child_page: ''
+- id: deal_view_to_create_dealinput
+  parent_entity: DealView
+  child_entity: CreateDealInput
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'deal_id' in CreateDealInput; originally=foreign_key; page_evidence=parent:DealView->NewDealPage via name_variant (stem deal==deal); child:CreateDealInput->NewDealPage via name_variant (stem deal==deal)
+  parent_page: NewDealPage
+  child_page: NewDealPage
+- id: deal_view_to_outcome_view  # manual (P71 narrative journey NJ-2, human-confirmed 2026-09-11)
+  parent_entity: DealView
+  child_entity: OutcomeView
+  relationship_type: one_to_many
+  detection_source: narrative_journey_confirmed
+  # T4 (2026-09-13, 47-real-gaps plan): child_page WinLossView →
+  # QuoteAnalyzerView — 'WinLossView' matched NO census page; the outcome
+  # recording surface is QuoteAnalyzerView ('+ New Quote' reveals the
+  # 'Quote Win/Loss Analyzer' panel, opener_click_reveals evidence).
+  detection_detail: P71 narrative journey NJ-2 (human-confirmed) — deal registered on PipelinePage, win/loss outcome recorded on QuoteAnalyzerView
+  parent_page: PipelinePage
+  child_page: QuoteAnalyzerView
+- id: deal_view_to_scorecard_view  # manual (P71 narrative journey NJ-2, human-confirmed 2026-09-11)
+  parent_entity: DealView
+  child_entity: ScorecardView
+  relationship_type: one_to_many
+  detection_source: narrative_journey_confirmed
+  detection_detail: P71 narrative journey NJ-2 (human-confirmed) — Go/No-Go scoring + approval on ScorecardPage; page pair left EMPTY because ScorecardPage is a dead route in the live app (page_remove + matrix exclusion, 2026-09-04 probe) though live in FE source — refill pages only after redeploy/re-probe confirms liveness
+  parent_page: ''
+  child_page: ''
+- id: team_view_to_invite_memberinput
+  parent_entity: TeamView
+  child_entity: InviteMemberInput
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'team_id' in InviteMemberInput; originally=foreign_key; page_evidence=parent:TeamView->TeamsView via name_variant (stem team==teams); child:InviteMemberInput->TeamsView via page_target_noun (member)
+  parent_page: TeamsView
+  child_page: TeamsView
+- id: team_view_to_user_view  # manual (P71 narrative journey NJ-4, human-confirmed 2026-09-11)
+  parent_entity: TeamView
+  child_entity: UserView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'team_id' in UserView; page pair human-confirmed via P71 narrative journey NJ-4 (2026-09-11)
+  parent_page: TeamsView
+  child_page: UsersView
+- id: user_view_to_analysis_view
+  parent_entity: UserView
+  child_entity: AnalysisView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in AnalysisView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_analyze_accepted
+  parent_entity: UserView
+  child_entity: AnalyzeAccepted
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in AnalyzeAccepted
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_approve_input
+  parent_entity: UserView
+  child_entity: ApproveInput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ApproveInput
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_approve_result
+  parent_entity: UserView
+  child_entity: ApproveResult
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ApproveResult
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_audit_view
+  parent_entity: UserView
+  child_entity: AuditView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in AuditView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_create_teaminput
+  parent_entity: UserView
+  child_entity: CreateTeamInput
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in CreateTeamInput; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:CreateTeamInput->TeamsView via name_variant (stem team==teams)
+  parent_page: UsersView
+  child_page: TeamsView
+- id: user_view_to_create_workspaceinput
+  parent_entity: UserView
+  child_entity: CreateWorkspaceInput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in CreateWorkspaceInput
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_criterion_view
+  parent_entity: UserView
+  child_entity: CriterionView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in CriterionView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_deal_page
+  parent_entity: UserView
+  child_entity: DealPage
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in DealPage; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:DealPage->NewDealPage via name_variant (stem deal==deal)
+  parent_page: UsersView
+  child_page: NewDealPage
+- id: user_view_to_deal_view
+  parent_entity: UserView
+  child_entity: DealView
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in DealView; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:DealView->NewDealPage via name_variant (stem deal==deal)
+  parent_page: UsersView
+  child_page: NewDealPage
+- id: user_view_to_history_entry
+  parent_entity: UserView
+  child_entity: HistoryEntry
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in HistoryEntry; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:HistoryEntry->HistoricalPage via name_variant (prefix history~historical[:6])
+  parent_page: UsersView
+  child_page: HistoricalPage
+- id: user_view_to_job_status
+  parent_entity: UserView
+  child_entity: JobStatus
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in JobStatus
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_member_view
+  parent_entity: UserView
+  child_entity: MemberView
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in MemberView; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:MemberView->TeamsView via page_target_noun (member)
+  parent_page: UsersView
+  child_page: TeamsView
+- id: user_view_to_score_input
+  parent_entity: UserView
+  child_entity: ScoreInput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ScoreInput
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_score_resultview
+  parent_entity: UserView
+  child_entity: ScoreResultView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ScoreResultView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_scorecard_view
+  parent_entity: UserView
+  child_entity: ScorecardView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ScorecardView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_scores_view
+  parent_entity: UserView
+  child_entity: ScoresView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in ScoresView
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_set_userrole_input
+  parent_entity: UserView
+  child_entity: SetUserRoleInput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in SetUserRoleInput
+  parent_page: ''
+  child_page: ''
+- id: user_view_to_team_view
+  parent_entity: UserView
+  child_entity: TeamView
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in TeamView; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:TeamView->TeamsView via name_variant (stem team==teams)
+  parent_page: UsersView
+  child_page: TeamsView
+- id: user_view_to_version_summary
+  parent_entity: UserView
+  child_entity: VersionSummary
+  relationship_type: one_to_many
+  detection_source: [foreign_key, page_map_inferred]
+  detection_detail: FK field 'user_id' in VersionSummary; originally=foreign_key; page_evidence=parent:UserView->UsersView via name_variant (stem user==users); child:VersionSummary->RfpAnalyzerPage via page_target_noun (version)
+  parent_page: UsersView
+  child_page: RfpAnalyzerPage
+- id: user_view_to_workspace_view
+  parent_entity: UserView
+  child_entity: WorkspaceView
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'user_id' in WorkspaceView
+  parent_page: ''
+  child_page: ''
+navigation: []
+rebuilder_projection:
+  fake_mappings: []
+  unmapped_routes: []
+  domain_route_coverage: {}
+  summary: {}
+  domains: []
+user_tasks: []
+runtime_states: []
+action_preconditions: []
+# Phase P0 (build-permission-matrix-p0): reference to the account
+# write-permission matrix. Resolved (and validated) by the Python ontology
+# loader at load time; the resolved matrix is inlined into the API payload as
+# `write_permissions`. The matrix content itself never persists in this YAML —
+# probes own permission_matrix/data/dealforce.json independently.
+write_permissions_ref: permission_matrix/data/dealforce.json
+# Spec unify-min-steps-and-restore-e2e-case-yield Task 6 (review 确认点 3
+# tier② config override): parent page -> page hosting its CREATE flow.
+# PipelinePage is a pure data/list surface — the "New Deal" create flow is
+# hosted by NewDealPage (page-as-form: navigating there IS opening the form;
+# 'Create Deal & Proceed to Scoring' is the single create/submit button).
+# Tier ① evidence-driven surface lookup cannot classify that button as a
+# submit ('_SUBMIT_KEYWORDS' = save/submit), so this explicit mapping is the
+# working fallback. Freshness: UI drift invalidates the mapping → the
+# ontology-freshness probe flags it (same lifecycle as other declared maps).
+create_flow_surfaces:
+  PipelinePage: NewDealPage

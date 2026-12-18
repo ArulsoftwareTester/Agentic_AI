@@ -1,0 +1,735 @@
+{
+  "updated_at": "2026-09-20",
+  "description": "Runtime-probed UI truth for dealforce. The workspace FE source is older than the deployed app (trustproxy.oneforma2.com/apps/dealforce-test), so pipeline --full reruns regenerate stale labels and resurrect dead elements. These overrides are applied (a) at load time by nav_menu_config (nav_menu / route_url) and (b) at write time by run_pipeline source_probe (route_to_menu.json entries, element_registry). Live truth always wins over source-derived artifacts.",
+  "evidence": [
+    "regen-20260920: non_fill_form_fields.ReferencePage 'TCV (restricted · L2)' REMOVED — verdict_e.tcv_restricted_l2_reference (census _census_verdicts_20260920.json) proves it is an EDITABLE input[type=number] in the New Archive Case form; the old non-fill entry contradicted live truth and blocked case 1020772528605499392 fills at runtime.",
+    "notes/dealforce/harness/_live_nav_probe.json (per-view probe, 2026-09-03: view=dashboard and view=summary REDIRECT to view=historical; live sidebar has 12 buttons incl. new TaskBoard)",
+    "notes/dealforce/harness/_live_nav_click_map.json (click-to-view map, 2026-09-04: view id -> live button text)",
+    "notes/dealforce/harness/_drift_pages_inventory.json (5 drifted pages, base + modal capture, 2026-09-03)",
+    "notes/dealforce/harness/_rfp_wizard_inventory.json (RFP wizard is now a file-upload flow, 2026-09-03)",
+    "notes/dealforce/harness/_probe_references_view.py (references view live buttons, 2026-09-03)",
+    "notes/dealforce/harness/_quote_form_inventory.json ('+ New Quote' is now a file-upload analyzer — old form fields internal cost/client quote/gross margin/win score are dead, 2026-09-04)",
+    "precheck_results.json 2026-09-04: 194/221 failed — 73x Button '+ New Reference' not found, 73x Tab/menu 'Dashboard'/'Historical Data'/'Quote Analyzer'/'Deal Pipeline' not found",
+    "notes/dealforce/harness/_coverage_gap_probe.json (S2 round 1, 2026-09-04: 6 under-covered pages base inventory — Teams inline form, Pipeline rich hub)",
+    "notes/dealforce/harness/_coverage_gap_probe2.json (S2 round 2: 'Go Detail' -> ?view=dealdetail hub; Teams 'Members (38)'; pipeline filter empty state 'No deals match the current filters.')",
+    "notes/dealforce/harness/_coverage_gap_probe3.json (S2 round 3: TaskBoard ?view=tasklist full CRUD; Configuration ?view=dictionary full CRUD; Historical Deal List has search/reset/column-picker/pagination)",
+    "notes/dealforce/harness/_coverage_gap_probe4.json (S2 round 4: dictionary edit row Save/Cancel/Delete; tasklist Edit Task modal 'Task title' + 'Save Task'; dealdetail direct goto is empty without deal context)",
+    "live probes 2026-09-04 (_tmp_probe_addoption_*): DictionaryPage create flow = inline form — fill 'New client option…' then click 'Add Option' (the submit itself; 'Save' only renders in row-EDIT mode). Add Option is disabled while the input is empty. Env note: dictionary writes (POST/PATCH) return 403 for the test session — read-only RBAC.",
+    "notes/dealforce/harness/_tmp_probe_newdeal_form.json (2026-09-04): ?view=intake NewDeal form live — 'Opportunity Name *' text, 'Estimated Headcount *' input[type=number], 'Estimated ACV ($)' input[type=number], submit 'Create Deal & Proceed to Scoring' DISABLED while required fields empty (no toast, no field errors on empty submit)",
+    "probe _probe_empty_state_20260905.py (2026-09-05): ReferencePage '＋ New Case' form — 'Create Case' submit DISABLED while required fields empty, ENABLED after filling Title (same disabled-submit pattern as NewDealPage). Evidence for disabled_submit_pages += ReferencePage.",
+    "probe _probe_dict_write_20260905.py (2026-09-05): DictionaryPage write still 403 (POST /api/v1/dictionaries/client → 403, network-captured). All write scenarios (P1/P2/P3/P15/P19/P22/P23/P28/P29) on DictionaryPage are doomed — read_only_pages evidence.",
+    "precheck 2026-09-04 S5e: 58 HistoricalPage failures — cases titled '📊 Intelligence Hub …' carried DashboardPage params ('+ New Deal', 'Total Projects') because nav_menu mapped BOTH DashboardPage and HistoricalPage to label '📊 Intelligence Hub' (page_name reverse-map last-wins → HistoricalPage). view=dashboard/view=summary redirect to view=historical (see _live_nav_probe.json) — DashboardPage and ScorecardPage are DEAD routes.",
+    "census diagnosis 2026-09-06 (UsersView/RolesView 0 test points): (a) full_dom_census.json 2026-09-06T16:50 login OK — UsersView page-specific interactive elements = only 'Docs & Tutorials GUIDE' link; RolesView = ZERO conventional interactive elements (main table rows expand via tr onClick, not a button/link/input). (b) The only real UsersView control is the per-row global-role <select> (App.tsx L1409) which renders ONLY for platform_admin (App.tsx L1398 'Requires platform_admin') — probe account is read-only RBAC (see DictionaryPage 403 evidence), so the users table renders no rows and no selects. (c) Registry columns 'Object'/'Action (functional)'/'Condition' belong to the detail permissions table that renders only after clicking a role row (App.tsx L1470-1497 '{selected && ...}', 'reserved for future ABAC' L1475) — they are NOT main-table columns; census runtime th will never contain them without row expansion, hence permanent dna_mismatch noise. Removal here + read_only_pages for both pages until a platform_admin probe account and/or a row-expand interaction archetype exists.",
+    "probes _quote_form_inventory.json (2026-09-04) + _rfp_wizard_inventory.json (2026-09-03): clicking the '+ New Quote' / '+ New Analysis' opener opens the analyzer view (headings 'Quote Win/Loss Analyzer' / 'RFP Analyzer & Workflow Generator') and React-unmounts the list view that hosted the opener — post-click verifies must target a live element of the revealed view, never the opener (batch 61e5e391 cluster 5: 4 P1 fallback cases failed verify_text_mismatch, expected '+ New Quote/Analysis', actual fell back to the menu text). Census: opener_click_reveals.",
+    "batch 61e5e391 cluster 9 (fill_input_not_found x2): 'TCV (restricted · L2)' is restricted display data on ReferencePage, not an editable input in the '＋ New Case' form — form-field fill scenarios must never target it (page-field binding). Census: non_fill_form_fields.",
+    "probe teams_add_and_rfp_date (2026-09-08, notes/dealforce/harness/_teams_add_and_rfp_date_probe_result.json): TeamsView member add write REJECTED — filled 'Add' click fired POST /api/v1/org/members → 403 (network-captured), token not added (token_in_main_after_add=false). Same read-only RBAC as DictionaryPage → read_only_pages += TeamsView; write scenarios (P1/P2/P3/P10/P19/...) on TeamsView are gated by filter_write_scenarios_for_read_only.",
+    "P59-Landing probe re-read (2026-09-11, same _teams_add_and_rfp_date_probe_result.json): TeamsView inline create form submit = 'Add' (filled click fires the POST; empty click is a noop — add_click_noop_without_prefill) → create_form_submit += TeamsView:'Add'. 'Member email' is HTML5 type=text (NOT type=email), fillable, not readOnly — email semantics are LABEL-based only ('Member email' label + placeholder). Census entry written as TeamsView:'Member email'='text' (A1, 2026-09-11): explicit probe evidence — functionally inert for fill/fault semantics (typed-fill and P58/P59 target selection only act on number/date; the P59 router gate `_page_has_typed_fault_target` requires number/date, so TeamsView can never become a P59 landing even if label heuristics regress). Member list renders as 40 Remove-button rows with NO semantic table (full_dom_census.json 2026-09-08) — fault-injection scenarios (P56-P59, table-anchored anti-vacuous guard) must NOT route on TeamsView (P59-Landing-Gate in scenario_router._auto_route).",
+    "P59-Landing-Rotate (2026-09-11, dry-run _tmp_probe_p59_newdeal_route.py VERDICT=PASS): P59 rotates OFF the table gate onto typed-form pages — router fault block now routes P56-P58 on table surfaces only and P59 on form+(submit|add) pages with a CENSUS-BACKED typed fault target (form_field_input_types; census-ONLY gate — email-label affordance like TeamsView 'Member email' is NOT routing evidence). NewDealPage = the P59 landing (census number/date, disabled-submit affordance; 'Create Deal & Proceed to Scoring' classifies as add so _extract_params falls back to opener==submit); form-anchored variant compiles a 12-step skeleton targeting 'Estimated ACV ($)' with number overflow '999…' (date targets skipped on table-less landings: malformed fill on input[type=date] is executor-fragile). DictionaryPage keeps P56/P57/P58 (no typed field → no P59); TeamsView routes no fault scenarios.",
+    "T2 cut_write_scenarios (2026-09-13, 47-real-gaps plan): DictionaryPage P2 wall retention removed. The 13 'Update Entity (P2) - Edit[#N]' cases are 13 duplicates of one row-inline flow (census records 13 Edit button test points -> 13 identical wall cases), fill the row-inline 'Value' input that element_registry cannot model (13 dry-run FieldTypeMismatch + 13 classification gaps = G2 x26), and EVERY role 403s the row-inline Save (matrix v2.2: Admin cell DOWNGRADED, dual-account live probes + 13/13 P2-InlineEditModel privileged rerun failures) — environment-blocked, already disposed via needs_role_evidence. P19 on DictionaryPage targets the top CREATE input (New client option...) and is NOT cut. 403 negative coverage on DictionaryPage remains via P3/P19/P56-P58 wall cases.",
+    "guarded_pages (2026-09-14, _guard_shape_probe_20260914.json): DictionaryPage/TeamsView/UsersView/RolesView render client-side guard screens ('No access to Configuration/Members/Users/Roles') INSTEAD of the page UI for the test account — inputs=0, tables=0 on every probed view. SUPERSEDES the probed_readonly_403 UI assumption for these four pages (writes still 403 server-side, but the fill target no longer exists — P58 batch fail 2026-09-14 'Input New client option… not found', batch 8067cb76). Matrix cells move to guarded_ui_noaccess; scenario_router emits ONE P71-Guard guard-assert case per page.",
+    "census _census_verdicts_20260920.py/_census_verdicts_20260920.json (2026-09-20): sidebar now renders only 8 buttons — '🧭 RFP Signals' (?view=signals) is NEW, '✅ TaskBoard' gains a space, and 📈 Pipeline & Risk / 🔒 Audit Log / 👥 Teams / 👤 Users / 🛡️ Roles & Permissions / ⚙️Configuration are GONE from the sidebar (views still exist via direct ?view= URL as guard screens) → guarded_pages += PipelineDashboardPage ('No access to Pipeline & Risk', capability pipeline:read) + GovernancePage ('No access to Audit Log', capability audit:read); nav_menu TaskBoardPage relabeled, RfpSignalsPage added. RolesView/UsersView still guard screens with ZERO tables — all 7 RolesView columns (Role/Kind/Data scope/Permissions/Object/Action (functional)/Condition) and all 3 UsersView columns (Email/Global role/User) ABSENT; real column list = none. RfpAnalyzer list (?view=wizard) headers: ID/RFP/Deal ID/Opportunity Name/Status/Versions/Amount/Created/Updated; 'Versions' IS a live table column (th index 5) with read-only td text cells ('1', 0 inputs/0 buttons inside) — fill case 1020772492811309056 'Input not found for column Versions' is truth-correct; cell formats recorded: dates 'Sep 18, 2026, 13:54', currency '$77,169', em-dash '—' placeholders, status token 'pending_review'. P72: 'Go back' EXISTS as guard-screen button (get_by_role button 'Go back') on ?view=pipelinedash and ?view=audit — batch fail 'Text not found: Go back' is not element absence; 'Learning Pattern' EXISTS as active tab button on ?view=winloss. Intake (?view=intake): 'Number of resources' and 'e.g., 1200000' are placeholder-only input[type=number] (no aria-label, get_by_text=0; real labels 'Estimated Headcount *' / 'Estimated ACV ($)') — target via get_by_placeholder, never get_by_text/label. ReferencePage 'Title *' input ENABLED (disabled=false, readonly=false) — a case asserting it disabled is wrong at runtime. 'TCV (restricted · L2)' is now an EDITABLE input[type=number] placeholder in the 'New Archive Case' form (supersedes 2026-09-13 non_fill evidence; non_fill_form_fields left unchanged pending harness decision). PipelinePage 'Create your first deal' ABSENT in default AND filtered-empty states (filtered empty = 'No deals match the current filters.'). ReferencePage 'AutoTest-<unix-ts>' titles are timestamp-valued spans inside row-card buttons — data-dependent, never a stable button label (NJ-2).",
+    "follow-up probe _followup_probe_20260920.py/_followup_probe_20260920.json (2026-09-20): P4#2 case 1021214954637889536 reproduced on ?view=references — search works (20 rows → 1 row for 'EMC' → 0 rows for 'test_query' → 20 rows restored on clear) and the page has NO <table> (rows are card buttons); 'test_query' matches no record so Step3 'No data rows found in table for filter match' is CORRECT SUT behavior → CASE defect (assertion expects rows for a no-match term AND targets a nonexistent table). Wizard search input EXISTS above the table: input[placeholder='Search RFP Name, ppportunity Name or deal ID…'] (table_count=1). Historical 'Account, project or client…' input EXISTS in DOM on load but visible=false on the default Summary tab; after clicking 'Deal List' it is visible=true with 🔍 Search/Reset — tab-gated, not absent. element_add += PipelineDashboardPage/GovernancePage 'Go back' + WinLossView 'Learning Pattern' buttons (P72 completeness)."
+  ],
+  "guarded_pages": {
+    "DictionaryPage": { "guard_title": "No access to Configuration" },
+    "TeamsView": { "guard_title": "No access to Members" },
+    "UsersView": { "guard_title": "No access to Users" },
+    "RolesView": { "guard_title": "No access to Roles" },
+    "PipelineDashboardPage": { "guard_title": "No access to Pipeline & Risk" },
+    "GovernancePage": { "guard_title": "No access to Audit Log" }
+  },
+  "page_remove": [
+    "DashboardPage",
+    "ScorecardPage"
+  ],
+  "nav_menu": {
+    "HistoricalPage": "📊 Intelligence Hub",
+    "RfpSignalsPage": "🧭 RFP Signals",
+    "PipelinePage": "🗂️ Deals",
+    "RfpAnalyzerPage": "📄 RFP Analysis",
+    "ReferencePage": "⭐ Reference Library",
+    "QuoteAnalyzerView": "💰 Estimate & Quote",
+    "WinLossView": "🏆 Win / Loss Learning",
+    "PipelineDashboardPage": "📈 Pipeline & Risk",
+    "GovernancePage": "🔒 Audit Log",
+    "TeamsView": "👥 Teams",
+    "UsersView": "👤 Users",
+    "RolesView": "🛡️ Roles & Permissions",
+    "TaskBoardPage": "✅ TaskBoard",
+    "DictionaryPage": "⚙️Configuration"
+  },
+  "route_url": {
+    "ExecSummaryView": "?view=historical",
+    "TaskBoardPage": "?view=tasklist",
+    "DictionaryPage": "?view=dictionary",
+    "TeamsView": "?view=teams",
+    "UsersView": "?view=users",
+    "RolesView": "?view=roles",
+    "RfpSignalsPage": "?view=signals",
+    "PipelineDashboardPage": "?view=pipelinedash",
+    "GovernancePage": "?view=audit"
+  },
+  "create_form_submit": {
+    "DictionaryPage": "Add Option",
+    "TeamsView": "Add"
+  },
+  "inline_create_form_pages": [
+    "DictionaryPage",
+    "TeamsView"
+  ],
+  "form_open_pages": {
+    "ReferencePage": "＋ New Case"
+  },
+  "element_type_override": {
+    "PipelinePage": {
+      "Filter by Opp ID, Opp Name, Deal ID, Deal Name": "search_input"
+    },
+    "HistoricalPage": {
+      "Account, project or client…": "search_input"
+    },
+    "RfpAnalyzerPage": {
+      "Search RFP Name, ppportunity Name or deal ID…": "search_input"
+    },
+    "QuoteAnalyzerView": {
+      "Search quote name…": "search_input"
+    },
+    "TaskBoardPage": {
+      "Search tasks or assignees...": "search_input"
+    },
+    "ReferencePage": {
+      "Search title, account, CRM ID…": "search_input"
+    }
+  },
+  "element_remap": {
+    "ReferencePage": {
+      "+ New Reference": "＋ New Case",
+      "+ New Case": "＋ New Case",
+      "Save Reference": "Create Case",
+      "Project Name *": "Title *",
+      "Client": "Account",
+      "Modality": "Service type",
+      "⬆ Import xlsx": "⬆ Import Excel"
+    },
+    "NewDealPage": {
+      "Opportunity Name": "Opportunity Name *",
+      "Client (Codename)": "Account / Client *",
+      "Practice / Modality": "Practice / Modality *",
+      "Geography": "Geography *",
+      "Client Tier": "Client Tier *",
+      "Estimated Duration": "Estimated Duration *",
+      "Estimated Headcount": "Estimated Headcount *",
+      "RFP Deadline": "RFP Deadline *",
+      "Create Deal & Proceed to Scoring →": "Create Deal & Proceed to Scoring",
+      "Competitor(s) Known": "Known Competitors"
+    },
+    "HistoricalPage": {
+      "Search": "Account, project or client…"
+    },
+    "RfpAnalyzerPage": {
+      "Deliverable Type": "Search RFP Name, ppportunity Name or deal ID…",
+      "Search RFP name…": "Search RFP Name, ppportunity Name or deal ID…"
+    },
+    "TaskBoardPage": {
+      "Search tasks or assignees…": "Search tasks or assignees..."
+    }
+  },
+  "element_remove": {
+    "RolesView": [
+      "Object",
+      "Action (functional)",
+      "Condition",
+      "Role",
+      "Kind",
+      "Data scope",
+      "Permissions"
+    ],
+    "UsersView": [
+      "User",
+      "Email",
+      "Global role"
+    ],
+    "DictionaryPage": [
+      "Value",
+      "Actions"
+    ],
+    "NewDealPage": [
+      "e.g., Appen, Scale AI",
+      "RFP Attachment"
+    ],
+    "ReferencePage": [
+      "Complexity",
+      "Status",
+      "Volume",
+      "Volume Unit",
+      "Timeline (weeks)",
+      "GM %",
+      "Total Cost ($)",
+      "Total Price ($)",
+      "Keywords (comma-separated)",
+      "QA Approach",
+      "Special Requirements",
+      "RFP Summary",
+      "image, collection, apple",
+      "✕"
+    ],
+    "RfpAnalyzerPage": [
+      "Total Volume",
+      "Timeline (weeks)",
+      "Locales/Regions",
+      "Languages",
+      "Primary Type",
+      "Complexity",
+      "Execution Modality (Critical for Cost!)",
+      "Hours per Participant",
+      "Participants per Session",
+      "Max Hours per Locale",
+      "Target GM %",
+      "Participant $/hr",
+      "Site $/month",
+      "Add custom question…",
+      "Add…",
+      "Analysis",
+      "← Start Over",
+      "← Previous",
+      "✅ Complete Analysis & Save to Historical Data",
+      "View in Historical Data →",
+      "📊 Export to Excel",
+      "📝 Export Summary",
+      "📥 Export Quote",
+      "Confirm & Continue →",
+      "+ Add Role",
+      "← Back to list",
+      "Change history",
+      "Versions"
+    ],
+    "HistoricalPage": [
+      "Clear"
+    ],
+    "QuoteAnalyzerView": [
+      "Internal cost",
+      "internal cost",
+      "Client quote",
+      "Gross margin",
+      "Win score",
+      "Choose File",
+      "Cancel"
+    ]
+  },
+  "element_add": [
+    {
+      "page": "ReferencePage",
+      "element_type": "search_input",
+      "label": "Search title, account, CRM ID…",
+      "container": "ReferencePage"
+    },
+    {
+      "page": "ReferencePage",
+      "element_type": "form_field",
+      "label": "TCV (restricted · L2)",
+      "container": "ReferencePage"
+    },
+    {
+      "page": "ReferencePage",
+      "element_type": "button",
+      "label": "Catalog",
+      "container": "ReferencePage"
+    },
+    {
+      "page": "ReferencePage",
+      "element_type": "button",
+      "label": "Access Requests",
+      "container": "ReferencePage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "Summary",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "Deal List",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Client",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Projects",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Won",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Lost",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Win Rate",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Total Revenue",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Avg GM",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "RfpAnalyzerPage",
+      "element_type": "button",
+      "label": "Review",
+      "container": "RfpAnalyzerPage"
+    },
+    {
+      "page": "RfpAnalyzerPage",
+      "element_type": "button",
+      "label": "Edit",
+      "container": "RfpAnalyzerPage"
+    },
+    {
+      "page": "RfpAnalyzerPage",
+      "element_type": "search_input",
+      "label": "Search RFP Name, ppportunity Name or deal ID…",
+      "container": "RfpAnalyzerPage"
+    },
+    {
+      "page": "RfpAnalyzerPage",
+      "element_type": "table_column",
+      "label": "Versions",
+      "container": "RfpAnalyzerPage"
+    },
+    {
+      "page": "PipelineDashboardPage",
+      "element_type": "button",
+      "label": "Go back",
+      "container": "PipelineDashboardPage"
+    },
+    {
+      "page": "GovernancePage",
+      "element_type": "button",
+      "label": "Go back",
+      "container": "GovernancePage"
+    },
+    {
+      "page": "WinLossView",
+      "element_type": "button",
+      "label": "Learning Pattern",
+      "container": "WinLossView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "button",
+      "label": "+ New Quote",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "search_input",
+      "label": "Search quote name…",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "button",
+      "label": "All statuses",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "button",
+      "label": "Open",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "button",
+      "label": "Drop your quote file here or click to browse",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "element_type": "button",
+      "label": "← Back to list",
+      "container": "QuoteAnalyzerView"
+    },
+    {
+      "page": "TeamsView",
+      "element_type": "form_field",
+      "label": "Member email",
+      "container": "TeamsView"
+    },
+    {
+      "page": "TeamsView",
+      "element_type": "button",
+      "label": "Add",
+      "container": "TeamsView"
+    },
+    {
+      "page": "TeamsView",
+      "element_type": "button",
+      "label": "Remove",
+      "container": "TeamsView"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "search_input",
+      "label": "Filter by Opp ID, Opp Name, Deal ID, Deal Name",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "Create Deal",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "Go Detail",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "New Deal",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "⟳ Sync CRM",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "Next →",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "PipelinePage",
+      "element_type": "button",
+      "label": "← Prev",
+      "container": "PipelinePage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "🔍 Search",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "Reset",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "⚙ Columns (9/13) ▾",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "⟳ Update Tracker",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "Next →",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "button",
+      "label": "← Prev",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Account",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Project Name",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Quarter",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Cost",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Gross Profit",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "Margin%",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "HistoricalPage",
+      "element_type": "table_column",
+      "label": "ID",
+      "container": "HistoricalPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "form_field",
+      "label": "Task title",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "search_input",
+      "label": "Search tasks or assignees...",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "button",
+      "label": "Edit",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "button",
+      "label": "Save Task",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "button",
+      "label": "Cancel",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "button",
+      "label": "Next →",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "button",
+      "label": "← Prev",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Task",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Assignee",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Due Date",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Priority",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Related Deal",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "TaskBoardPage",
+      "element_type": "table_column",
+      "label": "Actions",
+      "container": "TaskBoardPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "form_field",
+      "label": "New client option…",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Add Option",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Edit",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Save",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Cancel",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Delete",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Client",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Client Tier",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Execution Mode",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Geography",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Practice / Modality",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Primary Driver",
+      "container": "DictionaryPage"
+    },
+    {
+      "page": "DictionaryPage",
+      "element_type": "button",
+      "label": "Source",
+      "container": "DictionaryPage"
+    }
+  ],
+  "disabled_submit_pages": [
+    "NewDealPage",
+    "ReferencePage",
+    "TaskBoardPage"
+  ],
+  "read_only_pages": [
+    "DictionaryPage",
+    "UsersView",
+    "RolesView",
+    "TeamsView"
+  ],
+  "cut_write_scenarios": {
+    "DictionaryPage": [
+      "P2"
+    ]
+  },
+  "form_field_input_types": {
+    "NewDealPage": {
+      "Estimated Headcount": "number",
+      "Estimated ACV ($)": "number",
+      "RFP Deadline": "date"
+    },
+    "TeamsView": {
+      "Member email": "text"
+    }
+  },
+  "opener_click_reveals": {
+    "QuoteAnalyzerView": {
+      "+ New Quote": "Quote Win/Loss Analyzer"
+    },
+    "RfpAnalyzerPage": {
+      "+ New Analysis": "RFP Analyzer & Workflow Generator"
+    }
+  },
+  "non_fill_form_fields": {},
+  "garbage_fragments": [
+    "</span>",
+    "className",
+    ">{",
+    "s.icon",
+    "?.",
+    "}"
+  ],
+  "garbage_labels": [
+    ":",
+    "×",
+    "versions",
+    "comparing",
+    "compare",
+    "Add",
+    "text-lg",
+    "Versions"
+  ]
+}

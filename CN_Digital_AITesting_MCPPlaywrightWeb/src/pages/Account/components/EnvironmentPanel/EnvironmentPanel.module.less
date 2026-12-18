@@ -1,0 +1,201 @@
+/* 与 Library LeftPanel.module.less 对齐（间距仅改 Account，不修改 Library 源码） */
+.environmentPanel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+
+  .topSection {
+    flex-shrink: 0;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+
+    :global(.ai-testing-btn) {
+      margin-top: 0 !important;
+    }
+  }
+
+  .listSection {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 12px;
+    padding: 0 0 4px;
+    background: transparent;
+  }
+
+  .searchInput {
+    margin-bottom: 16px;
+    border-radius: 12px !important;
+    border: 1px solid #e5e7eb !important;
+    background: #ffffff !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    :global(.ai-testing-input),
+    :global(.ant-input) {
+      background: #ffffff !important;
+    }
+
+    &:hover {
+      border-color: #94a3b8 !important;
+      background: #ffffff !important;
+    }
+
+    &:focus-within {
+      border-color: #00359b !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 2px rgba(0, 53, 155, 0.12) !important;
+    }
+
+    :global(.ai-testing-input-suffix),
+    :global(.ant-input-suffix) {
+      margin-inline-start: 8px;
+      margin-inline-end: 4px;
+    }
+  }
+
+  .searchIcon {
+    color: var(--oneforma-purple);
+    font-size: 16px;
+  }
+
+  .newEnvironmentButton {
+    // height: 44px;
+    margin-top: 0;
+    margin-bottom: 5px;
+    border-radius: 53px !important;
+    border: 1px solid #00359b !important;
+    color: #00359b !important;
+    font-weight: 600;
+    background: transparent !important;
+    box-shadow: none !important;
+
+
+    &:hover {
+      border-color: #00359b !important;
+      color: #00359b !important;
+      background: rgba(0, 53, 155, 0.06) !important;
+    }
+  }
+
+  /* 与 Site .themeTest 列表滚动条行为对齐 */
+  // .envListScroll {
+  //   // scrollbar-width: thin;
+  //   // scrollbar-color: #eaeaea transparent;
+  //   // scrollbar-gutter: stable both-edges;
+  // }
+
+  .listItem {
+    border-radius: 6px;
+    transition: all 0.3s;
+    background: transparent !important;
+
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  .listItemMeta:global(.highlighted) {
+    background-color: #ffffff !important;
+    border-radius: 6px;
+  }
+
+  .listItemMeta {
+    background-color: #fff;
+    /* 对齐 Library 左侧卡片可视宽度：进一步增大左右内边距 */
+    // padding: 10px 12px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    position: relative;
+
+    &.ellipsis-text {
+
+      :global(.ant-list-item-meta-title),
+      :global(.ai-testing-list-item-meta-title) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      :global(.ant-list-item-meta-description),
+      :global(.ai-testing-list-item-meta-description) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+    }
+  }
+
+  .envTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    margin-top: 8px;
+  }
+
+  .envName {
+    color: var(--oneforma-purple);
+    font-size: 16px;
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .defaultBadge {
+    background: #0452bf;
+    color: white;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: normal;
+    border-radius: 4px 0 4px 0;
+    position: absolute;
+    left: 0;
+    top: 0;
+    flex-shrink: 0;
+  }
+
+  .suiteActions {
+    .actionIcon {
+      color: #666;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #40a9ff;
+      }
+    }
+
+    .deleteIcon {
+      color: #ff4d4f;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #ff7875;
+      }
+    }
+  }
+
+  .ai-testing-card-bordered {
+    border: 0 none!important;
+  }
+}
+
+/* 与 Library LeftPanel `.sidebarPanel :global(.ai-testing-list-item)` 一致 */
+.environmentPanel :global(.ai-testing-list-item) {
+  border-bottom: none !important;
+  background: transparent !important;
+}
+
+
+
+.ai-testing-card {
+  border-radius: 0 !important;
+}

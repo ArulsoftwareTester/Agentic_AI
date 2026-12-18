@@ -1,0 +1,649 @@
+{
+  "account": "junquanAutoTest1@cpcsh0001.onmicrosoft.com",
+  "collected_at": "2026-06-29 23:23:45.496339",
+  "groups_url": "https://intune.microsoft.com/#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade",
+  "page_executor_groups_blade": {
+    "iframe_url_pattern": "reactblade.portal.azure.net",
+    "iframe_root_container": "#root-container",
+    "regions": [
+      {
+        "region": "new_group_button",
+        "selectors": [
+          {
+            "selector": "button[role='menuitem'][aria-label*='New group']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button[aria-label*='New group']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button.fui-Button[aria-label*='New group']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button.ms-Button[aria-label*='New group']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button.ms-Button--commandBar[aria-label*='New group']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button:has-text('New group')",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "command_bar",
+        "selectors": [
+          {
+            "selector": ".ms-CommandBar",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".azc-toolbar",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".fxs-commandBar",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='menubar']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".fui-MenuList",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "blade_title",
+        "selectors": [
+          {
+            "selector": ".fxs-blade-title",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".fxs-blade-header",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".fxs-bladecontent-title",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "blade_actions",
+        "selectors": [
+          {
+            "selector": ".fxs-blade-actions",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".fxs-blade-button",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "button.fxs-blade-close",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "sidebar_item_link",
+        "selectors": [
+          {
+            "selector": "a.fxs-sidebar-item-link[aria-label='Groups']",
+            "verified": true,
+            "count": 1,
+            "sample": {
+              "aria-label": "Groups",
+              "role": "",
+              "class": "fxs-sidebar-item-link",
+              "id": "_weave_e_95",
+              "text": "Groups",
+              "data-automationid": "",
+              "tag": "a"
+            }
+          },
+          {
+            "selector": "a.fxs-sidebar-item-link[aria-label='Users']",
+            "verified": true,
+            "count": 1,
+            "sample": {
+              "aria-label": "Users",
+              "role": "",
+              "class": "fxs-sidebar-item-link",
+              "id": "_weave_e_91",
+              "text": "Users",
+              "data-automationid": "",
+              "tag": "a"
+            }
+          },
+          {
+            "selector": "a.fxs-sidebar-item-link[aria-label='Devices']",
+            "verified": true,
+            "count": 1,
+            "sample": {
+              "aria-label": "Devices",
+              "role": "",
+              "class": "fxs-sidebar-item-link",
+              "id": "_weave_e_71",
+              "text": "Devices",
+              "data-automationid": "",
+              "tag": "a"
+            }
+          }
+        ],
+        "recommended": "a.fxs-sidebar-item-link[aria-label='Groups']"
+      }
+    ]
+  },
+  "form_executor_addgroup": null,
+  "table_executor_groups": {
+    "regions": [
+      {
+        "region": "details_list_container",
+        "selectors": [
+          {
+            "selector": ".ms-DetailsList",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".azc-listView",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='grid']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='table']",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "details_header_cell",
+        "selectors": [
+          {
+            "selector": ".ms-DetailsHeader-cell",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".ms-DetailsHeader",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='columnheader']",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "details_row",
+        "selectors": [
+          {
+            "selector": ".ms-List-cell",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": ".ms-DetailsRow",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='listitem']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='row']",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "details_row_cell",
+        "selectors": [
+          {
+            "selector": ".ms-DetailsRow-cell",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='gridcell']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='cell']",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      },
+      {
+        "region": "details_row_check",
+        "selectors": [
+          {
+            "selector": ".ms-DetailsRow-check",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "[role='checkbox']",
+            "verified": false,
+            "count": 0
+          },
+          {
+            "selector": "input[type='checkbox']",
+            "verified": false,
+            "count": 0
+          }
+        ],
+        "recommended": null
+      }
+    ]
+  },
+  "errors": [
+    "Step3: New group button not clickable"
+  ],
+  "main_page_buttons_summary": [
+    {
+      "tag": "button",
+      "role": "",
+      "aria_label": "Show Microsoft Cloud menu",
+      "text": "",
+      "class": "fxs-topbar-wafflemenu fxs-topbar-button",
+      "href": ""
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "aria_label": "Copilot",
+      "text": "Copilot",
+      "class": "fxs-topbar-button fxs-topbar-copilot fxs-topbar-search-activated-hidden fxs-refl",
+      "href": "#"
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "aria_label": "Notifications",
+      "text": "",
+      "class": "fxs-topbar-button fxs-reflow-topbar-button",
+      "href": "#"
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "aria_label": "Settings",
+      "text": "",
+      "class": "fxs-topbar-button fxs-reflow-topbar-button fxs-topbar-settings fxs-menu-settings",
+      "href": "#"
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "aria_label": "Support + Troubleshooting",
+      "text": "",
+      "class": "fxs-topbar-button fxs-reflow-topbar-button",
+      "href": "#"
+    },
+    {
+      "tag": "a",
+      "role": "button",
+      "aria_label": "Feedback",
+      "text": "",
+      "class": "fxs-topbar-button fxs-reflow-topbar-button fxs-topbar-feedback fxs-menu-feedback",
+      "href": "#"
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "aria_label": "Account menu Currently signed in as junquanAutoTest1@cpcsh0001.onmicrosoft.com, ",
+      "text": "junquanAutoTest1@cpcsh0001.onmicrosoft.com\nDESCHUTES SH SELF",
+      "class": "fxs-dropmenu-button fxs-popup-button fxs-menu-account",
+      "href": ""
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Azure home",
+      "text": "Home",
+      "class": "fxs-sidebar-item-link fxs-sidebar-home",
+      "href": "#home"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Dashboard",
+      "text": "Dashboard",
+      "class": "fxs-sidebar-item-link fxs-sidebar-dashboard",
+      "href": "#dashboard"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "All services",
+      "text": "All services",
+      "class": "fxs-sidebar-item-link fxs-sidebar-browse",
+      "href": "#allservices/category/All"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Explorer",
+      "text": "Explorer",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_Workflows/CustomQueryResult.ReactView"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Devices",
+      "text": "Devices",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_DeviceSettings/DevicesMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Apps",
+      "text": "Apps",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_DeviceSettings/AppsMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Endpoint security",
+      "text": "Endpoint security",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_Workflows/SecurityManagementMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Agents",
+      "text": "Agents",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_DeviceSettings/agents.ReactView"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Reports",
+      "text": "Reports",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_Enrollment/ReportingMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Users",
+      "text": "Users",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Groups",
+      "text": "Groups",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Tenant administration",
+      "text": "Tenant administration",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_DeviceSettings/TenantAdminMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "Troubleshooting + support",
+      "text": "Troubleshooting + support",
+      "class": "fxs-sidebar-item-link",
+      "href": "#blade/Microsoft_Intune_DeviceSettings/SupportMenu"
+    },
+    {
+      "tag": "a",
+      "role": "",
+      "aria_label": "",
+      "text": "Home",
+      "class": "fui-Button r1f29ykk fui-BreadcrumbButton ___phwcrk0_152qfg7 f3rmtva f1umj3p7 fpn",
+      "href": "#home"
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "aria_label": "More content actions",
+      "text": "",
+      "class": "fxs-dropmenu-button fxs-popup-button",
+      "href": ""
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "aria_label": "Close content 'Devices'",
+      "text": "",
+      "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ",
+      "href": ""
+    },
+    {
+      "tag": "button",
+      "role": "",
+      "aria_label": "Hide the menu for Devices",
+      "text": "",
+      "class": "fxs-bladecontent-collapser fxs-portal-hover fxs-portal-svg",
+      "href": ""
+    }
+  ],
+  "main_page_regions": [
+    {
+      "region": "fxs_blade_container",
+      "selectors": [
+        {
+          "selector": ".fxs-blade",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "",
+            "role": "",
+            "class": "fxs-blade msportalfx-shadow-level3 fxs-portal-bg-txt-br fxs-vivaresize fxs-blade-hide-translucent fx",
+            "id": "",
+            "text": "Devices",
+            "data-automationid": "",
+            "tag": "section"
+          }
+        },
+        {
+          "selector": ".fxs-blade-open",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": ".fxs-bladescontainer",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": ".fxs-viewport",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": "div.fxs-blade",
+          "verified": false,
+          "count": 0
+        }
+      ],
+      "recommended": ".fxs-blade"
+    },
+    {
+      "region": "fxs_command_bar",
+      "selectors": [
+        {
+          "selector": ".fxs-commandBar",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": ".ms-CommandBar",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": ".azc-toolbar",
+          "verified": false,
+          "count": 0
+        },
+        {
+          "selector": "[role='menubar']",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "Untitled part actions",
+            "role": "menubar",
+            "class": "fxs-tile-actionbar-actionlist fxs-portal-background",
+            "id": "_weave_e_107",
+            "text": "",
+            "data-automationid": "",
+            "tag": "div"
+          }
+        }
+      ],
+      "recommended": "[role='menubar']"
+    },
+    {
+      "region": "fxs_blade_title",
+      "selectors": [
+        {
+          "selector": ".fxs-blade-title",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "",
+            "role": "",
+            "class": "fxs-blade-title",
+            "id": "",
+            "text": "Devices",
+            "data-automationid": "",
+            "tag": "div"
+          }
+        },
+        {
+          "selector": ".fxs-blade-header",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "",
+            "role": "",
+            "class": "fxs-blade-header fxs-header fxs-portal-svg fxs-portal-background fxs-blade-loaded",
+            "id": "",
+            "text": "Devices",
+            "data-automationid": "",
+            "tag": "header"
+          }
+        },
+        {
+          "selector": ".fxs-bladecontent-title",
+          "verified": false,
+          "count": 0
+        }
+      ],
+      "recommended": ".fxs-blade-title"
+    },
+    {
+      "region": "fxs_blade_actions",
+      "selectors": [
+        {
+          "selector": ".fxs-blade-actions",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "",
+            "role": "",
+            "class": "fxs-blade-actions msportalfx-unselectable az-noprint",
+            "id": "",
+            "text": "",
+            "data-automationid": "",
+            "tag": "div"
+          }
+        },
+        {
+          "selector": ".fxs-blade-button",
+          "verified": true,
+          "count": 9,
+          "sample": {
+            "aria-label": "Hide Devices | Cloud PC Overview",
+            "role": "",
+            "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-collapser fxs-portal-hover fxs-display-none ___clxrxh",
+            "id": "",
+            "text": "",
+            "data-automationid": "",
+            "tag": "button"
+          }
+        },
+        {
+          "selector": "button.fxs-blade-close",
+          "verified": true,
+          "count": 1,
+          "sample": {
+            "aria-label": "Close content 'Devices | Cloud PC Overview'",
+            "role": "",
+            "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ___ppucdm0_19l2w6j f",
+            "id": "",
+            "text": "",
+            "data-automationid": "",
+            "tag": "button"
+          }
+        }
+      ],
+      "recommended": ".fxs-blade-actions"
+    }
+  ]
+}

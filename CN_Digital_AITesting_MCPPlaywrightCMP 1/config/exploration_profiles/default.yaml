@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Default Exploration Trail Profile (P3 - Data-Driven Probe Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  所有项目共享的默认探路策略。项目特定配置（如 intune.yaml）会覆盖同名策略。
+#
+#  【当前状态】
+#  P3 阶段：此文件作为未来重构的基础，当前 intune_formexecutor.py 仍使用硬编码策略。
+#  未来重构方向：ExplorationEngine 类读取此 YAML，动态生成探路代码。
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: default_exploration
+
+# ── 通用 Dropdown 探路策略（低优先级兜底）──
+dropdown_strategies:
+  - name: get-by-label
+    description: "Semantic label lookup (Playwright native)"
+    selector: "get_by_label('{label}')"
+    timeout: 2000
+    enabled: true
+
+  - name: get-by-role-button
+    description: "Role-based button lookup"
+    selector: "get_by_role('button', name='{label}')"
+    timeout: 1500
+    enabled: true
+
+# ── 通用 Input 探路策略 ──
+input_strategies:
+  - name: get-by-label-input
+    description: "Semantic label lookup for input"
+    selector: "get_by_label('{label}')"
+    timeout: 2000
+    enabled: true
+
+  - name: placeholder-input
+    description: "Input by placeholder"
+    selector: "input[placeholder='{label}']"
+    timeout: 1500
+    enabled: true
+
+# ── 假通过检测默认配置 ──
+false_pass_detection:
+  nav_button_keywords:
+    - "next"
+    - "create"
+    - "submit"
+    - "save"
+    - "ok"
+    - "confirm"
+    - "continue"
+  state_indicators:
+    - type: "url"
+      description: "URL change"
+  condition: "nav_button AND NOT url_changed"

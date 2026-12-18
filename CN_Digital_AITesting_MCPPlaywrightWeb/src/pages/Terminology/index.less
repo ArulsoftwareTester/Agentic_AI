@@ -1,0 +1,325 @@
+/* 左右留白与 Site / Library（.site / .library）一致：padding: 15px 20px 0 10px */
+.terminology-container {
+  padding: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  // width: 100%;
+  max-width: none;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* 避免因滚动条导致“左右留白不一致” */
+  scrollbar-gutter: stable both-edges;
+  /*
+    Layout 内容区有 padding（40px 48px 48px），Terminology 需要按 Library 同样更紧凑：
+    这里用负 margin 抵消全局 padding，避免影响其它页面（比如首页）。
+  */
+  margin: -40px -48px -48px;
+  box-sizing: border-box;
+
+  .terminology-search-panel {
+    background: #fff;
+    border: 1px solid var(--oneforma-border, #e5e7eb);
+    border-radius: 16px;
+    padding: 20px 24px 22px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, .05));
+
+    .search-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 20px 24px;
+      align-items: flex-end;
+      overflow-x: auto;
+      min-width: 0;
+
+      .search-item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex-shrink: 0;
+
+        label {
+          font-size: 13px;
+          color: var(--oneforma-purple, #00359b);
+          font-weight: 600;
+        }
+      }
+
+      .search-buttons {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-left: auto;
+        flex-shrink: 0;
+        padding-bottom: 2px;
+
+        button {
+          min-width: 88px;
+        }
+      }
+    }
+  }
+
+  .terminology-toolbar {
+    background: #fff;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--oneforma-border, #e5e7eb);
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, .05));
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .terminology-table {
+    background: #fff;
+    padding: 20px 24px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--oneforma-border, #e5e7eb);
+    box-shadow: var(--shadow-sm, 0 1px 2px rgba(0, 0, 0, 0.05));
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+
+    /* 强制 Table 铺满容器，避免右侧留白 */
+    :global(.ai-testing-table-wrapper),
+    :global(.ant-table-wrapper) {
+      width: 100%;
+      min-width: 0;
+    }
+
+    :global(.ai-testing-table),
+    :global(.ant-table) {
+      width: 100%;
+    }
+
+    /* 选中行与 Site / Library 表格一致（prefixCls: ai-testing） */
+    .ai-testing-table-tbody>tr>td {
+      transition: background-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td {
+      background: rgba(0, 96, 218, 0.10) !important;
+    }
+
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td {
+      background: rgba(0, 96, 218, 0.14) !important;
+    }
+
+    /* fixed 列兜底（与 Library 一致）：避免选中/hover 时“透字”到右侧固定列 */
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-right,
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-right-first,
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-right-last,
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-left,
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-left-first,
+    .ai-testing-table-tbody>tr>td.ai-testing-table-cell-fix-left-last {
+      z-index: 200;
+      background: #fff !important;
+      background-color: #fff !important;
+    }
+
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-right,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-right-first,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-right-last,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-left,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-left-first,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected>td.ai-testing-table-cell-fix-left-last,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-right,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-right-first,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-right-last,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-left,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-left-first,
+    .ai-testing-table-tbody>tr.ai-testing-table-row-selected:hover>td.ai-testing-table-cell-fix-left-last {
+      background: #fff !important;
+      background-color: #fff !important;
+    }
+  }
+
+  /* 随文档流，避免遮挡表格与产生大片空白 */
+  .terminology-pagination {
+    position: static;
+    width: 100%;
+    padding: 10px 0 0;
+    margin-top: 0px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    z-index: auto;
+    background: transparent;
+  }
+
+  .tool-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+
+    &.tool-badge-yes {
+      background: #4FC2B0;
+      color: #FFFFFF;
+    }
+
+    &.tool-badge-no {
+      background: #F17A22;
+      color: #fff;
+    }
+  }
+
+  .operation-link {
+    color: var(--oneforma-blue);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    .anticon {
+      font-size: 14px;
+    }
+  }
+
+  // More按钮样式
+  .moreBtn {
+    position: absolute !important;
+    right: -5px;
+    bottom: -5px;
+    padding: 0 !important;
+    min-width: auto !important;
+    height: auto !important;
+    color: var(--oneforma-blue) !important;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+
+  // 详情抽屉样式
+  .detail-drawer {
+    position: fixed;
+    bottom: -50px;
+    left: 50%;
+    right: 50%;
+    z-index: 19999;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 12px 12px 0 0;
+    transition: all 0.3s ease-out;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    width: 65%;
+    min-height: 350px;
+    max-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+
+    &.detail-drawer-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .detail-drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #f0f2f5;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 22px;
+      font-weight: 600;
+
+      h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .detail-drawer-close-btn {
+      cursor: pointer;
+      color: #999;
+      font-size: 20px;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #333;
+      }
+    }
+
+    .detail-drawer-content {
+      flex: 1;
+      overflow: auto;
+      padding: 24px;
+      background: white;
+      font-size: 16px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.8;
+
+      p {
+        margin: 12px 0;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+        margin: 12px 0;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      pre {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 4px;
+        overflow: auto;
+        margin: 12px 0;
+      }
+
+      code {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        background: #f5f5f5;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  // Drawer样式覆盖
+  :global {
+    .ant-drawer-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .ant-drawer-body {
+      padding: 24px;
+    }
+
+    .ant-drawer-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #f0f0f0;
+    }
+  }
+}

@@ -1,0 +1,605 @@
+.container {
+    width: 100%;
+
+    h2 {
+        width: 99%;
+        margin: 0 auto;
+        text-align: left;
+        font-family: 思源黑体;
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 32px;
+        letter-spacing: 0em;
+        color: #2F3133;
+        border-bottom: 1px solid #D8D8D8;
+        padding-bottom: 15px;
+    }
+
+    .configuration-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 400px;
+
+        .configuration-card {
+            border: 0 none;
+            width: 100%;
+            max-width: 800px;
+            padding: 32px;
+
+            .config-form {
+                display: flex;
+                flex-direction: column;
+                gap: 24px;
+            }
+
+            .config-item {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+
+                .config-label {
+                    font-family: Source Han Sans;
+                    font-size: 14px;
+                    font-weight: normal;
+                    color: #4C4C68;
+                    margin-bottom: 8px;
+                    line-height: 22px;
+                    text-align: left;
+                }
+
+                .ai-testing-select-selector,
+                .ai-testing-input {
+                    padding: 14px 12px;
+                    border-radius: 4px;
+                    border: 1px solid #ADAFAF;
+                    height: 44px;
+                    display: flex;
+                    align-items: center;
+                }
+
+                .config-select {
+                    width: 100%;
+                    text-align: left;
+
+                    .ant-select-selection-placeholder,
+                    .ant-select-selection-item {
+                        text-align: left;
+                    }
+                }
+
+                .config-input {
+                    width: 100%;
+
+                    .ant-input {
+                        border-radius: 4px;
+                        border: 1px solid #ADAFAF;
+                        height: 44px;
+                        text-align: left;
+
+                        &:hover {
+                            border-color: #40a9ff;
+                        }
+
+                        &:focus {
+                            border-color: #40a9ff;
+                            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 响应式布局
+    @media (max-width: 768px) {
+        .configuration-container {
+            padding: 20px 16px;
+
+            .configuration-card {
+                padding: 24px 16px;
+
+                .config-form {
+                    gap: 20px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        .configuration-container {
+            padding: 16px 12px;
+
+            .configuration-card {
+                padding: 20px 12px;
+
+                .config-form {
+                    gap: 16px;
+                }
+            }
+        }
+    }
+}
+
+// Testing Phase 下拉框样式
+.testing-phase-select {
+    .ant-select-dropdown {
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        padding: 8px;
+        background-color: transparent !important;
+        z-index: 10000 !important;
+
+        .ant-select-item {
+            margin: 4px 0;
+            padding: 0;
+            border-radius: 4px;
+            transition: all 0.2s;
+            background-color: #F7F7F7 !important;
+
+            &:hover {
+                background-color: #F0F8FF !important;
+                border: 2px solid #006BD3 !important;
+
+                .testing-phase-option {
+                    .radio-circle {
+                        border-color: #006BD3;
+                    }
+
+                    .option-label {
+                        color: #006BD3;
+                    }
+                }
+            }
+
+            &-option {
+                padding: 0;
+                background-color: transparent !important;
+
+                &-active {
+                    background-color: transparent !important;
+                }
+
+                &-selected {
+                    background-color: #F0F8FF !important;
+                    border: 2px solid #006BD3 !important;
+                    position: relative;
+                    z-index: 1;
+
+                    .testing-phase-option {
+                        .radio-circle {
+                            border-color: #006BD3;
+                            background-color: #006BD3;
+                        }
+
+                        .option-label {
+                            color: #006BD3;
+                            font-weight: 500;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Select输入框里的显示（纯文字）
+    .ant-select-selection-item {
+        padding-left: 0 !important;
+
+        .testing-phase-option {
+            display: none;
+        }
+    }
+
+    // 修改Select输入框样式
+    .ant-select-selector {
+        padding: 0 !important;
+        background-color: transparent !important;
+        border: none !important;
+
+        &:hover {
+            border-color: #40a9ff;
+        }
+    }
+
+    .ant-select-selection-overflow {
+        width: 100%;
+        padding: 0;
+    }
+
+    .ant-select-selection-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+
+        .ant-select-selection-item-content {
+            display: none;
+        }
+    }
+}
+
+// 添加新测试阶段按钮
+.add-new-phase {
+    color: #006BD3;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: left;
+    margin-top: 4px;
+    height: 30px;
+    line-height: 30px;
+    font-family: Source Han Sans;
+    font-weight: normal;
+    letter-spacing: 0px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.2s;
+
+    &:hover {
+        background-color: #F7F7F7;
+    }
+
+    .anticon {
+        font-size: 16px;
+    }
+}
+
+// 测试阶段选项样式
+.testing-phase-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    min-height: 44px;
+    position: relative;
+
+    .radio-container {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 0;
+        margin-right: 40px;
+    }
+
+    .radio-circle {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid #ADAFAF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s;
+
+        &.selected {
+            border-color: #006BD3;
+            background-color: #006BD3;
+        }
+    }
+
+    .radio-inner {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #FFFFFF;
+    }
+
+    .option-label {
+        font-size: 14px;
+        color: #000000;
+        transition: color 0.2s;
+        flex: 1;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+
+        &.selected {
+            color: #006BD3;
+            font-weight: 500;
+        }
+    }
+
+    .setting-icon-container {
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s;
+        cursor: pointer;
+        padding: 4px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        right: 12px;
+        z-index: 10;
+
+        &:hover {
+            background-color: rgba(0, 107, 211, 0.1);
+
+            .setting-icon {
+                color: #006BD3;
+            }
+        }
+    }
+
+    .setting-icon {
+        color: #666666;
+        font-size: 16px;
+        transition: color 0.2s;
+        pointer-events: none;
+    }
+
+    // hover或选中时显示设置图标
+    &:hover,
+    &.selected {
+        .setting-icon-container {
+            opacity: 1;
+            visibility: visible;
+        }
+    }
+}
+
+// 新添加/编辑的测试阶段选项
+.new-phase-option,
+.editing-option {
+    background-color: #F0F8FF !important;
+    border: 2px solid #006BD3 !important;
+    border-radius: 4px;
+
+    .radio-container {
+        margin-right: 80px;
+    }
+
+    .new-phase-input-container {
+        flex: 1;
+        margin-left: 8px;
+    }
+
+    .new-phase-input {
+        width: 100%;
+
+        .ant-input {
+            border: none;
+            border-bottom: 1px solid #006BD3;
+            border-radius: 0;
+            padding: 0;
+            height: auto;
+            font-size: 14px;
+            color: #006BD3;
+            background: transparent;
+
+            &:focus {
+                box-shadow: none;
+                border-bottom-color: #006BD3;
+            }
+
+            &::placeholder {
+                color: #999999;
+                font-size: 14px;
+            }
+        }
+    }
+
+    .radio-circle.selected {
+        border-color: #006BD3;
+        background-color: #006BD3;
+    }
+
+    &:hover {
+        background-color: #F0F8FF !important;
+        border: 2px solid #006BD3 !important;
+
+        .radio-circle {
+            border-color: #006BD3;
+        }
+    }
+}
+
+// 绿色勾选图标
+.save-new-phase-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 11;
+    cursor: pointer;
+
+    .check-circle {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+
+        &.valid {
+            background-color: #39B54A;
+
+            &:hover {
+                background-color: #2a9c3a;
+                transform: scale(1.1);
+            }
+        }
+
+        &.invalid {
+            background-color: #D9D9D9;
+            cursor: not-allowed;
+        }
+
+        .anticon {
+            color: white;
+            font-size: 16px;
+        }
+    }
+}
+
+// 加载动画
+.loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #006BD3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// 下拉菜单样式
+.ant-dropdown {
+    z-index: 999999 !important;
+
+    .ant-dropdown-menu {
+        border-radius: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        padding: 4px 0;
+        min-width: 120px;
+        position: relative;
+        z-index: 9999;
+
+        .ant-dropdown-menu-item {
+            padding: 12px 16px !important;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            white-space: nowrap;
+            min-width: 80px;
+            min-height: 40px;
+            transition: all 0.2s;
+
+            &:hover {
+                background-color: #F0F8FF;
+            }
+
+            .anticon {
+                margin-right: 12px;
+                font-size: 14px;
+            }
+        }
+
+        .ant-dropdown-menu-item-danger {
+            &:hover {
+                background-color: #fff1f0;
+                color: #ff4d4f;
+            }
+        }
+    }
+}
+
+// 环境选项样式
+.environment-option {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0;
+    min-height: 44px;
+    justify-content: center;
+}
+
+.environment-name {
+    font-weight: 500;
+    font-size: 14px;
+    color: #2F3133;
+    line-height: 22px;
+}
+
+.environment-url {
+    font-size: 14px;
+    color: #ADAFAF;
+    word-break: break-all;
+    line-height: 22px;
+}
+
+// 确保选项有足够高度
+.ant-select-item-option {
+    min-height: 60px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+// 选中的环境选项样式
+.ant-select-item-option-selected .environment-option {
+    background-color: #f6ffed;
+}
+
+.ant-select-item-option-selected .environment-name {
+    color: #52c41a;
+    font-weight: 600;
+}
+
+.ant-select-item-option-selected .environment-url {
+    color: #73d13d;
+}
+
+// 输入框的全局样式调整
+.ant-input {
+    &:focus {
+        border-color: #006BD3;
+        box-shadow: 0 0 0 2px rgba(0, 107, 211, 0.2);
+    }
+}
+
+// 修复下拉选项的hover状态
+.ant-select-item-option {
+    &:hover:not(.ant-select-item-option-disabled) {
+        .testing-phase-option {
+            .radio-circle {
+                border-color: #006BD3;
+            }
+
+            .option-label {
+                color: #006BD3;
+            }
+        }
+    }
+}
+
+// 确保选中状态的样式优先级
+.ant-select-item-option-selected {
+    &.ant-select-item-option {
+        background-color: #F0F8FF !important;
+        border: 2px solid #006BD3 !important;
+
+        .testing-phase-option {
+            .radio-circle {
+                border-color: #006BD3;
+                background-color: #006BD3;
+            }
+
+            .option-label {
+                color: #006BD3;
+                font-weight: 500;
+            }
+        }
+    }
+}
+
+// 编辑状态的选项（复用新添加的样式）
+.testing-phase-option.editing-option {
+    .radio-container {
+        margin-right: 80px;
+    }
+    
+    .save-new-phase-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+// 修复下拉菜单的层级问题
+.ant-select-dropdown {
+    z-index: 10000 !important;
+}

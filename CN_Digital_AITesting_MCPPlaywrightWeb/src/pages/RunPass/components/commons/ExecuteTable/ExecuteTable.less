@@ -1,0 +1,116 @@
+.execute-table-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* 占满整个视口高度 */
+  width: 100%;
+  // padding: 16px; /* 可选：留点外边距 */
+  box-sizing: border-box;
+}
+
+.table-wrapper {
+  flex: 1;
+  overflow: hidden; /* 防止表格溢出 */
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+
+  .custom-table {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    // 确保表格主体可滚动（如果需要）
+    .ant-table-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ant-table {
+      flex: 1;
+    }
+
+    // 分页区域由 AntD 自动渲染，位于表格底部
+    .ant-pagination {
+      margin: 16px 24px 16px; // 和你的设计对齐
+    }
+  }
+}
+
+.statusName {
+    display: flex;
+    flex-wrap: wrap;
+
+    .line {
+        width: 20px;
+        height: 4px;
+        background-color: red;
+        margin-top: 8px;
+        border-radius: 2px;
+        margin-right: 6px;
+    }
+
+    & .running {
+        color: #FC8829;
+        // background-color: #FC8829;
+    }
+
+    & .finish {
+        color: #4FC2B0;
+        // background-color: #4FC2B0;
+    }
+
+    & .start {
+        color: #ADAFAF;
+        // background-color: #ADAFAF;
+
+    }
+
+    & .runningbg {
+        background-color: #FC8829;
+    }
+
+    & .finishbg {
+        background-color: #4FC2B0;
+    }
+
+    & .startbg {
+        background-color: #ADAFAF;
+    }
+
+    & .font {
+        background-color: none !important;
+    }
+}
+
+.pass {
+    font-family: 思源黑体;
+    color: #fff;
+    width: 60px;
+    padding: 5px 10px;
+    background: #4FC2B0;
+    border-radius: 30px;
+}
+
+.fail {
+    font-family: 思源黑体;
+    color: #fff;
+    width: 60px;
+    padding: 5px 10px;
+    background: #F17A22;
+    border-radius: 30px;
+}
+
+.pending {
+    font-family: 思源黑体;
+    color: #fff;
+    width: 60px;
+    padding: 5px 10px;
+    background: #E7C899;
+    border-radius: 30px;
+}
+
+.ai-testing-form-item-required{
+  font-weight: bold;
+  font-size: 14px;
+}

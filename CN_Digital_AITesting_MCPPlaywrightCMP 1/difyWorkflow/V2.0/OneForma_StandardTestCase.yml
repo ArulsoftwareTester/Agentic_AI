@@ -1,0 +1,385 @@
+app:
+  description: OneForma 标准化测试用例
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_StandardTestCase
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.8@aae2be0913b8c6f0b80cff58e08d7a8b4c214569b41778413fcaea204561ff16
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.34@d12c44c83a845ebe00b0285272011587bb118e2f411c546ffcfd9fe723d205ff
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: knowledge-retrieval
+      id: 1746780950001-source-1751008322318-target
+      source: '1746780950001'
+      sourceHandle: source
+      target: '1751008322318'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1751008322318-source-1747234036749-target
+      source: '1751008322318'
+      sourceHandle: source
+      target: '1747234036749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1747234036749-source-1755489386796-target
+      source: '1747234036749'
+      sourceHandle: source
+      target: '1755489386796'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1755489386796-source-1747322939528-target
+      source: '1755489386796'
+      sourceHandle: source
+      target: '1747322939528'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - label: scheme
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: module
+        - label: testCase
+          max_length: 10000
+          options: []
+          required: true
+          type: paragraph
+          variable: testCase
+        - label: testSteps
+          max_length: 409600
+          options: []
+          required: true
+          type: paragraph
+          variable: testSteps
+        - label: expectResult
+          max_length: 409600
+          options: []
+          required: true
+          type: paragraph
+          variable: expectResult
+        - default: ''
+          hint: ''
+          label: precondition
+          max_length: 409600
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: precondition
+        - default: ''
+          hint: ''
+          label: environmentName
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: environmentName
+        - default: ''
+          hint: ''
+          label: roleId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: roleId
+      height: 265
+      id: '1746780950001'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1751008322318'
+          - result
+        desc: ''
+        model:
+          completion_params:
+            max_tokens: 20480
+            temperature: 0.3
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: a2430331-89ee-4911-8d3f-9be977bfc548
+          role: system
+          text: "请提前学习知识库中的内容：{{#context#}}\n请严格按照以下规则处理用户输入的前提条件、测试步骤和期望结果：\n\n1.\
+            \ **语言强制**\n- 输入/输出语言：根据输入语言动态设置。如果输入测试步骤和期望结果的语言是英文，则输出语言必须为英文；如果输入语言是中文，则输出语言必须为中文。\n\
+            - 使用验证动词：\n  * Open (打开)\n  * Verify (验证)\n  * Check (检查) \n  * Validate\
+            \ (校验)\n  * Confirm (确认)\n- 技术术语必须使用英文（无论输入语言如何）\n- 禁止使用同义词替换\n\n2. **结构化处理**\n\
+            - 将前提条件和测试步骤优化表述为简洁的技术指令（例如，输入中文时：“验证XXX存在/可点击/文本匹配”；输入英文时：“Verify XXX\
+            \ is present/clickable/text matches”）\n- 期望结果转换为可验证的断言语句（例如，输入中文时：“包含'百度一下'文本”；输入英文时：“contains\
+            \ 'Baidu search' text”）\n- 必须保留前提条件和测试步骤中明确提到的：\n    * 点击按钮/链接（Click \"\
+            Submit\" button/link）\n    * 打开页面/跳转页面（Open user management page）\n  \
+            \  * 等待页面加载完毕（Wait for homepage to load）\n    * 等待元素可见/可交互（Wait for \"\
+            Loading\" icon to disappear）\n    * 其他必要的过渡性步骤\n- 将多步骤描述拆分为独立步骤\n- 删除重复步骤\n\
+            \n3. **精确匹配**\n- 每个步骤必须有且只有一个对应的期望结果，对于一些操作性步骤（例如：鼠标悬停在XX元素，点击XX元素），期望结果可以留空，保持原始顺序\n\
+            - 根据上下文信息自动识别测试页面，访问该链接指向的页面，并添加访问页面步骤，例如：\n\t* {\"step_no\":1,\"action\"\
+            :\"Access xxx page url https://xxx\",\"expectation\":\"xxx page loads\
+            \ successfully\"}\n\n4. **优先级规则**\n- 页面加载验证必须作为第一个步骤\n- 元素存在性验证优先于状态验证\n\
+            - 父元素验证优先于子元素验证\n\n5. **格式强制**\n- 输出为单行JSON，无换行和空格\n- 键名固定为：\"step_no\"\
+            、\"action\"、\"expectation\"\n- 值中不允许出现特殊字符\n- URL地址必须完整保留\n\n**重要补充：**\n\
+            - 如果操作性步骤（如点击、选择等）与验证性步骤（如检查页面内容/元素状态）混合在同一个步骤中，必须将操作性步骤的expectation设置为空，并将验证内容单独拆分为新的步骤，顺序保持原始逻辑。\n\
+            - 输出示例参考（根据输入语言变化）：\n输入中文时：{\"steps\":[{\"step_no\":1,\"action\":\"等待首页加载\"\
+            ,\"expectation\":\"首页加载成功,包含'百度一下'文本\"},...]}\n输入英文时：{\"steps\":[{\"step_no\"\
+            :1,\"action\":\"Wait for homepage to load\",\"expectation\":\"home page\
+            \ load successfully, body contains 'Baidu search' text\"},...]}\n\n提示优先级：\n\
+            1. 如果用户输入的测试用例步骤是操作性的，如点击按钮、选择下拉框值等，则将期望结果设置为空。\n2. 如果用户输入的测试用例步骤是验证性的，如检查页脚、验证文本匹配等，则将期望结果设置到expectation字段。\n\
+            3. 如果用户输入的测试步骤中没有导航进入测试页面的相关步骤，则自动添加访问测试页面的步骤作为第一步，例如：{\"step_no\":1,\"\
+            action\":\"Access xxx page url https://xxx\",\"expectation\":\"xxx page\
+            \ loads successfully\"}\n\n现在请严格按上述规则处理，仅输出标准的紧凑JSON格式字符串，禁止任何解释性文字！\n\
+            \n【新增】请务必根据用户输入的语言，输出与输入一致的语言结果，不允许出现输入为中文输出为英文的情况。"
+        - id: ac9274bb-ed3c-4330-97e5-d94188ea5297
+          role: user
+          text: '测试步骤：{{#1746780950001.testSteps#}}
+
+            期望结果：{{#1746780950001.expectResult#}}
+
+            前提条件：{{#1746780950001.precondition#}}'
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              action:
+                type: string
+              expectation:
+                type: string
+              step_no:
+                type: number
+              target_element:
+                type: string
+            required: []
+            type: object
+        structured_output_enabled: false
+        title: LLM-Standardized-TestCase
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1747234036749'
+      position:
+        x: 684
+        y: 65
+      positionAbsolute:
+        x: 684
+        y: 65
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1755489386796'
+          - result
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1747322939528'
+      position:
+        x: 1368
+        y: 65
+      positionAbsolute:
+        x: 1368
+        y: 65
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        dataset_ids:
+        - +4kwsbcmEuEqS1hIMWUBQBSWBwg/3KwkgEzooce22vWTnlxahIHxJO9CRgp5LNJy
+        desc: ''
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: is
+            id: af3f4c8c-651b-4f62-ae1e-08556bf62736
+            name: env_name
+            value: '{{#1746780950001.environmentName#}}'
+          - comparison_operator: is
+            id: d5bea233-104e-4f6c-9e3c-9ad9440a73d9
+            name: role
+            value: '{{#1746780950001.roleId#}}'
+          logical_operator: and
+        metadata_filtering_mode: manual
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          reranking_model:
+            model: gte-rerank
+            provider: langgenius/tongyi/tongyi
+          score_threshold: null
+          top_k: 3
+          weights:
+            keyword_setting:
+              keyword_weight: 1
+            vector_setting:
+              embedding_model_name: text-embedding-3-large
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 0
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1746780950001'
+        - testSteps
+        retrieval_mode: multiple
+        selected: true
+        title: Knowledge Retrieval
+        type: knowledge-retrieval
+      height: 90
+      id: '1751008322318'
+      position:
+        x: 342
+        y: 64
+      positionAbsolute:
+        x: 342
+        y: 64
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import base64\ndef main(arg1: str) -> dict:\n    try:\n        return\
+          \ { \"result\":base64.b64encode(arg1.encode('utf-8')).decode('utf-8')}\n\
+          \    except Exception as e:\n        return { \"result\":f\"Base64 encode\
+          \ failed: {str(e)},code:{arg1}\"}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: TestCaseb64encode
+        type: code
+        variables:
+        - value_selector:
+          - '1747234036749'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1755489386796'
+      position:
+        x: 1026
+        y: 83
+      positionAbsolute:
+        x: 1026
+        y: 83
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -0.9999999999997726
+      y: 99
+      zoom: 0.7
+  rag_pipeline_variables: []

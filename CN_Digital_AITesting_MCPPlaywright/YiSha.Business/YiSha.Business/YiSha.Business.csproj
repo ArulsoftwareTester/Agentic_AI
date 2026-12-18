@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- 禁用XML文档警告CS1591 -->
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="ToolManage\**" />
+    <EmbeddedResource Remove="ToolManage\**" />
+    <None Remove="ToolManage\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="AIMCPPlaywright\Orchestrator\Prompts\*.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol" Version="1.2.0" />
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="YiSha.BusinessTest" />
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+    <InternalsVisibleTo Include="YiSha.Business.AutoJob" />
+    <InternalsVisibleTo Include="YiSha.Business.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\YiSha.Entity\YiSha.Entity\YiSha.Entity.csproj" />
+    <ProjectReference Include="..\..\YiSha.Entity\YiSha.Enum\YiSha.Enum.csproj" />
+    <ProjectReference Include="..\..\YiSha.Util\YiSha.CodeGenerator\YiSha.CodeGenerator.csproj" />
+    <ProjectReference Include="..\YiSha.Business.Cache\YiSha.Business.Cache.csproj" />
+    <ProjectReference Include="..\YiSha.Service\YiSha.Service.csproj" />
+  </ItemGroup>
+</Project>

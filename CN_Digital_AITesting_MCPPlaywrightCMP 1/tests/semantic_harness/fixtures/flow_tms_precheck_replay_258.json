@@ -1,0 +1,1552 @@
+{
+ "results": [
+  {
+   "case_name": "replay-case-001",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-002",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-003",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-004",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-005",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-006",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-007",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-008",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-009",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-010",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-011",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-012",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-013",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-014",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-015",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-016",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-017",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-018",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-019",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-020",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-021",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-022",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-023",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-024",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-025",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-026",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-027",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-028",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-029",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-030",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-031",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-032",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-033",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-034",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-035",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-036",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-037",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-038",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-039",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-040",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-041",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-042",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-043",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-044",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-045",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-046",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-047",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-048",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-049",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-050",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-051",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-052",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-053",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-054",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-055",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-056",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-057",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-058",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-059",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-060",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-061",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-062",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-063",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-064",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-065",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-066",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-067",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-068",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-069",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-070",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-071",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-072",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-073",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-074",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-075",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-076",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-077",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-078",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-079",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-080",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-081",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-082",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-083",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-084",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-085",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-086",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-087",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-088",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-089",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-090",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-091",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-092",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-093",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-094",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-095",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-096",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-097",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-098",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-099",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-100",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-101",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-102",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-103",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-104",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-105",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-106",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-107",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-108",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-109",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-110",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-111",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-112",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-113",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-114",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-115",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-116",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-117",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-118",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-119",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-120",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-121",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-122",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-123",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-124",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-125",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-126",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-127",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-128",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-129",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-130",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-131",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-132",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-133",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-134",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-135",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-136",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-137",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-138",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-139",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-140",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-141",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-142",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-143",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-144",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-145",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-146",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-147",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-148",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-149",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-150",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-151",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-152",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-153",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-154",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-155",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-156",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-157",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-158",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-159",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-160",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-161",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-162",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-163",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-164",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-165",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-166",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-167",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-168",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-169",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-170",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-171",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-172",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-173",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-174",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-175",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-176",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-177",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-178",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-179",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-180",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-181",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-182",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-183",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-184",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-185",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-186",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-187",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-188",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-189",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-190",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-191",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-192",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-193",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-194",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-195",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-196",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-197",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-198",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-199",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-200",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Menu item '用户管理' not found in path: 系统管理 > 用户管理",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-201",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-202",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-203",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-204",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-205",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-206",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-207",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-208",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-209",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-210",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-211",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-212",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-213",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-214",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Navigation target '/system/user/list' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-215",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-216",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-217",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-218",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-219",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-220",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-221",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-222",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-223",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-224",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-225",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-226",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-227",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-228",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-229",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-230",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-231",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-232",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-233",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-234",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-235",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-236",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-237",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-238",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 2
+  },
+  {
+   "case_name": "replay-case-239",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 2
+  },
+  {
+   "case_name": "replay-case-240",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 2
+  },
+  {
+   "case_name": "replay-case-241",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Button '保存' not found",
+   "precheck_failed_step": 2
+  },
+  {
+   "case_name": "replay-case-242",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Input '备注' not found",
+   "precheck_failed_step": 3
+  },
+  {
+   "case_name": "replay-case-243",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Input '备注' not found",
+   "precheck_failed_step": 3
+  },
+  {
+   "case_name": "replay-case-244",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Input '备注' not found",
+   "precheck_failed_step": 3
+  },
+  {
+   "case_name": "replay-case-245",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-246",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-247",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-248",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-249",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-250",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-251",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-252",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-253",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-254",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-255",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-256",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-257",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "Wait failed: page did not reach load state within 30000ms",
+   "precheck_failed_step": 1
+  },
+  {
+   "case_name": "replay-case-258",
+   "precheck_result": "failed",
+   "precheck_failed_reason": "verify requires non-empty expectation",
+   "precheck_failed_step": 2
+  }
+ ]
+}

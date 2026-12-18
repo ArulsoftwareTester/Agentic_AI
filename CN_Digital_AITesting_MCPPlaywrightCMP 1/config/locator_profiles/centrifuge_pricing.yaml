@@ -1,0 +1,161 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Centrifuge Pricing 项目定位配置
+# ═══════════════════════════════════════════════════════════════════════
+#  技术栈：React + shadcn/ui (Tailwind CSS) + Lucide icons
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: centrifuge_pricing
+extends: default
+
+button_strategies:
+- name: centrifuge_text_button
+  description: Centrifuge shadcn/ui button matched by visible text
+  condition: target_text
+  selectors:
+  - "button:has-text('{target_text}')"
+  - "header button:has-text('{target_text}')"
+  - "main button:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 70
+
+- name: centrifuge_tab_button
+  description: Admin tab or dashboard tab button
+  condition: target_text
+  selectors:
+  - "[role='tab']:has-text('{target_text}')"
+  - "main button:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 72
+
+- name: centrifuge_card_action
+  description: Action button inside a quotation card
+  condition: target_text and row_text
+  selectors:
+  - "div.bg-card:has(h3:has-text('{row_text}')) button:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 75
+
+- name: centrifuge_icon_button
+  description: Lucide icon-only row action button
+  condition: icon_name
+  selectors:
+  - "button:has(svg.lucide-{icon_name})"
+  - "button:has(svg[class*='lucide-{icon_name}'])"
+  - "tbody tr:has-text('{row_text}') button:has(svg.lucide-{icon_name})"
+  - "tbody tr td:last-child button:has(svg.lucide-{icon_name})"
+  - "thead button:has(svg.lucide-{icon_name})"
+  require_visible: true
+  timeout_ms: 1200
+  priority: 68
+
+- name: centrifuge_actions_column_icon
+  description: Icon button scoped to Actions column in first row
+  condition: icon_name
+  selectors:
+  - "tbody tr:first-child td:last-child button:has(svg.lucide-{icon_name})"
+  - "tbody tr td:last-child button:has(svg.lucide-{icon_name})"
+  require_visible: true
+  timeout_ms: 1200
+  priority: 69
+
+- name: centrifuge_sort_header
+  description: Table column sort button (arrow-up-down icon)
+  condition: target_text
+  selectors:
+  - "thead button:has-text('{target_text}')"
+  - "thead th:has-text('{target_text}') button"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 67
+
+form_strategies:
+- name: centrifuge_label_input
+  description: Input located via label[for] binding (shadcn/ui form)
+  condition: target_text
+  selectors:
+  - "label:has-text('{target_text}')"
+  - "#email"
+  - "#password"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 65
+
+- name: centrifuge_placeholder_input
+  description: Input located by placeholder (admin search etc.)
+  condition: placeholder
+  selectors:
+  - "input[placeholder*='{placeholder}']"
+  - "input.flex.h-10"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 66
+
+- name: centrifuge_combobox
+  description: Radix/shadcn combobox trigger
+  condition: target_text
+  selectors:
+  - "button[role='combobox']"
+  - "label:has-text('{target_text}') ~ button[role='combobox']"
+  - "div:has-text('{target_text}') button[role='combobox']"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 64
+
+table_strategies:
+- name: centrifuge_card_row
+  description: Card-based quotation row
+  condition: row_text
+  selectors:
+  - "div.bg-card:has-text('{row_text}')"
+  - "div.bg-card h3.font-semibold:has-text('{row_text}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 70
+
+- name: centrifuge_html_table_row
+  description: Admin HTML table row
+  condition: row_text
+  selectors:
+  - "tbody tr:has-text('{row_text}')"
+  - "tbody tr:first-child"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 68
+
+- name: centrifuge_actions_cell
+  description: Actions column cell in a table row
+  condition: row_text
+  selectors:
+  - "tbody tr:has-text('{row_text}') td:last-child"
+  - "tbody tr:first-child td:last-child"
+  require_visible: true
+  timeout_ms: 1200
+  priority: 67
+
+modal_strategies:
+- name: centrifuge_dialog
+  description: Radix/shadcn dialog or alertdialog container
+  condition: dialog_title
+  selectors:
+  - "[role='alertdialog']:visible"
+  - "[role='dialog']:visible"
+  - "[role='alertdialog']:has-text('{dialog_title}')"
+  - "[role='dialog']:has-text('{dialog_title}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 75
+
+- name: centrifuge_dialog_button
+  description: Button inside dialog or alertdialog
+  condition: target_text
+  selectors:
+  - "[role='alertdialog'] button:has-text('{target_text}')"
+  - "[role='dialog'] button:has-text('{target_text}')"
+  - "[role='alertdialog'] button"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 70

@@ -1,0 +1,390 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  OneForma Project Ontology
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Business context for OneForma (Centific talent management platform):
+#  - 5 top-level modules: PROJECT / RECRUITMENT / PAYMENTS / ADMINISTRATION / TASKS
+#  - Vue + Element UI frontend (el-menu / el-form / el-table / el-dialog)
+#  - Cross-module entity dependencies (User → Group/Role, Job → Applicant)
+#
+#  This file replaces degraded-mode inference with explicit authoring.
+#  Loaded by ontology_loader.load_ontology("oneforma").
+# ═══════════════════════════════════════════════════════════════════════
+
+project: oneforma
+
+# ── Entity Hierarchy ────────────────────────────────────────────────────
+entity_hierarchy:
+  # Page dependencies: child page requires parent page navigation first.
+  # Mirrors OneForma's top-nav → submenu navigation model.
+  page_dependencies:
+    # PROJECT module
+    - page: Dashboard
+      depends_on: [Login]
+    - page: Projects
+      depends_on: [Login, Dashboard]
+    - page: ProjectDetail
+      depends_on: [Projects]
+    # RECRUITMENT module
+    - page: Jobs
+      depends_on: [Login, Dashboard]
+    - page: JobDetail
+      depends_on: [Jobs]
+    - page: Applicants
+      depends_on: [Login, Dashboard]
+    - page: ApplicantDetail
+      depends_on: [Applicants]
+    - page: CertificationManagement
+      depends_on: [Login, Dashboard]
+    - page: ManualGrading
+      depends_on: [CertificationManagement]
+    - page: ManualGradingAssignment
+      depends_on: [CertificationManagement]
+    - page: QuestionBank
+      depends_on: [CertificationManagement]
+    - page: QuestionDetail
+      depends_on: [QuestionBank]
+    - page: Surveys
+      depends_on: [Login, Dashboard]
+    - page: ResourcesManagement
+      depends_on: [Login, Dashboard]
+    - page: ServiceManagement
+      depends_on: [ResourcesManagement]
+    # PAYMENTS module
+    - page: Payments
+      depends_on: [Login, Dashboard]
+    # ADMINISTRATION module
+    - page: Users
+      depends_on: [Login, Dashboard]
+    - page: UserDetail
+      depends_on: [Users]
+    - page: GroupsAndRoles
+      depends_on: [Login, Dashboard]
+    - page: TemplateManagement
+      depends_on: [Login, Dashboard]
+    - page: WhitelistManagement
+      depends_on: [Login, Dashboard]
+    # TASKS module
+    - page: Tasks
+      depends_on: [Login, Dashboard]
+
+  # Business entities with parent relationships.
+  # OneForma entities span all 5 modules; relationships reflect FK structure.
+  entities:
+    # Top-level: User (authentication subject)
+    - name: User
+      id_field: Id
+      label_field: UserName
+    # ADMINISTRATION entities
+    - name: Group
+      parent: User
+      id_field: Id
+      label_field: GroupName
+    - name: Role
+      parent: User
+      id_field: Id
+      label_field: RoleName
+    - name: Template
+      id_field: Id
+      label_field: TemplateName
+    - name: Whitelist
+      id_field: Id
+      label_field: WhitelistName
+    # PROJECT entities
+    - name: Project
+      id_field: Id
+      label_field: ProjectName
+    # RECRUITMENT entities
+    - name: Job
+      parent: Project
+      id_field: Id
+      label_field: JobTitle
+    - name: Applicant
+      parent: Job
+      id_field: Id
+      label_field: ApplicantName
+    - name: Certification
+      id_field: Id
+      label_field: CertificationName
+    - name: Question
+      parent: Certification
+      id_field: Id
+      label_field: QuestionText
+    - name: Survey
+      id_field: Id
+      label_field: SurveyName
+    - name: Resource
+      id_field: Id
+      label_field: ResourceName
+    - name: Service
+      parent: Resource
+      id_field: Id
+      label_field: ServiceName
+    # PAYMENTS entities
+    - name: Payment
+      parent: Project
+      id_field: Id
+      label_field: PaymentId
+    # TASKS entities
+    - name: Task
+      parent: User
+      id_field: Id
+      label_field: TaskName
+
+# ── Test Data Naming ───────────────────────────────────────────────────
+test_data_naming:
+  prefix: AutoOF
+  unique_strategy: timestamp
+  format: "{prefix}-{timestamp}"
+
+# ── Core Flows (P1=highest priority, P5=lowest) ────────────────────────
+# Priorities reflect business criticality:
+#   P1 = authentication + core CRUD that blocks all downstream work
+#   P2 = secondary CRUD (edit, search)
+#   P3 = administrative workflows
+#   P4 = rarely-used edge operations
+#   P5 = view-only / informational
+core_flows:
+  # P1 — Authentication & primary CRUD
+  - name: Login
+    pages: [Login, Dashboard]
+    priority: P1
+  - name: CreateUser
+    pages: [Users]
+    priority: P1
+  - name: CreateJob
+    pages: [Jobs]
+    priority: P1
+  - name: CreateApplicant
+    pages: [Applicants]
+    priority: P1
+  - name: CreateCertification
+    pages: [CertificationManagement]
+    priority: P1
+  - name: CreateQuestion
+    pages: [QuestionBank]
+    priority: P1
+  # P2 — Secondary CRUD (edit, search, detail view)
+  - name: EditUser
+    pages: [Users, UserDetail]
+    priority: P2
+  - name: SearchApplicant
+    pages: [Applicants, ApplicantDetail]
+    priority: P2
+  - name: EditJob
+    pages: [Jobs, JobDetail]
+    priority: P2
+  - name: EditQuestion
+    pages: [QuestionBank, QuestionDetail]
+    priority: P2
+  - name: SearchJobs
+    pages: [Jobs]
+    priority: P2
+  # P3 — Administrative workflows
+  - name: ManageGroupsAndRoles
+    pages: [GroupsAndRoles]
+    priority: P3
+  - name: ManageTemplates
+    pages: [TemplateManagement]
+    priority: P3
+  - name: ManageWhitelist
+    pages: [WhitelistManagement]
+    priority: P3
+  - name: ManageResources
+    pages: [ResourcesManagement, ServiceManagement]
+    priority: P3
+  - name: ManageSurveys
+    pages: [Surveys]
+    priority: P3
+  - name: ManualGradingFlow
+    pages: [CertificationManagement, ManualGrading, ManualGradingAssignment]
+    priority: P3
+  - name: ManagePayments
+    pages: [Payments]
+    priority: P3
+  # P4 — Edge operations
+  - name: DeleteUser
+    pages: [Users]
+    priority: P4
+  - name: DeleteJob
+    pages: [Jobs]
+    priority: P4
+  - name: DeleteQuestion
+    pages: [QuestionBank]
+    priority: P4
+  # P5 — View-only
+  - name: ViewDashboard
+    pages: [Dashboard]
+    priority: P5
+  - name: ViewProjectDetail
+    pages: [Projects, ProjectDetail]
+    priority: P5
+  - name: ViewTasks
+    pages: [Tasks]
+    priority: P5
+
+# ── Explicit Relationship Triples ──────────────────────────────────────
+# These supplement entity_hierarchy-derived triples (HAS_PARENT, DEPENDS_ON)
+# with business relationships that source code cannot express.
+# Predicates must match RelationType taxonomy: has_parent / depends_on /
+# navigates_to / owns / belongs_to / contains / references / has_many.
+triples:
+  # ── Containment (entity ownership) ──
+  - subject: Project
+    predicate: contains
+    object: Job
+    attributes:
+      cardinality: one_to_many
+  - subject: Job
+    predicate: contains
+    object: Applicant
+    attributes:
+      cardinality: one_to_many
+  - subject: Certification
+    predicate: contains
+    object: Question
+    attributes:
+      cardinality: one_to_many
+  - subject: Resource
+    predicate: contains
+    object: Service
+    attributes:
+      cardinality: one_to_many
+  - subject: Project
+    predicate: contains
+    object: Payment
+    attributes:
+      cardinality: one_to_many
+  # ── User ownership (User → Group/Role/Task) ──
+  - subject: User
+    predicate: owns
+    object: Group
+    attributes:
+      cardinality: many_to_many
+  - subject: User
+    predicate: owns
+    object: Role
+    attributes:
+      cardinality: many_to_many
+  - subject: User
+    predicate: has_many
+    object: Task
+    attributes:
+      cardinality: one_to_many
+      cascade: true
+  # ── References (non-ownership FK, e.g., Applicant → Certification) ──
+  - subject: Applicant
+    predicate: references
+    object: Certification
+    attributes:
+      cardinality: many_to_many
+      note: "Applicant may hold multiple Certifications"
+  - subject: Job
+    predicate: references
+    object: Certification
+    attributes:
+      cardinality: many_to_many
+      note: "Job may require Certifications"
+  # ── Navigation (page → page, derived from OneForma top-nav) ──
+  - subject: Login
+    predicate: navigates_to
+    object: Dashboard
+    attributes:
+      navigation_kind: redirect
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Projects
+    attributes:
+      navigation_kind: menu
+      menu_path: "PROJECT->Projects"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Jobs
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Jobs"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Applicants
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Applicants"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: CertificationManagement
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Certifications->Certification Management"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Users
+    attributes:
+      navigation_kind: menu
+      menu_path: "ADMINISTRATION->Users"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: GroupsAndRoles
+    attributes:
+      navigation_kind: menu
+      menu_path: "ADMINISTRATION->Groups and Roles"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Payments
+    attributes:
+      navigation_kind: menu
+      menu_path: "PAYMENTS"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Tasks
+    attributes:
+      navigation_kind: menu
+      menu_path: "TASKS"
+  # ── Detail page navigation ──
+  - subject: Projects
+    predicate: navigates_to
+    object: ProjectDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: Jobs
+    predicate: navigates_to
+    object: JobDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: Applicants
+    predicate: navigates_to
+    object: ApplicantDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: Users
+    predicate: navigates_to
+    object: UserDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: QuestionBank
+    predicate: navigates_to
+    object: QuestionDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: CertificationManagement
+    predicate: navigates_to
+    object: ManualGrading
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Certifications->Manual Grading"
+  - subject: CertificationManagement
+    predicate: navigates_to
+    object: QuestionBank
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Certifications->Question Bank"
+  - subject: ResourcesManagement
+    predicate: navigates_to
+    object: ServiceManagement
+    attributes:
+      navigation_kind: menu
+      menu_path: "RECRUITMENT->Resources->Service Management"

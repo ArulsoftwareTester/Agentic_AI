@@ -1,0 +1,399 @@
+app:
+  description: 分析总结测试用例运行失败原因分类
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_AnalyzeCaseProblemCategory
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: de307b2b-4cb0-40d5-87b6-3d30568444f2
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://143.64.213.113:8080
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1772442425847-source-1772445018200-target
+      source: '1772442425847'
+      sourceHandle: source
+      target: '1772445018200'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1772445018200-source-1772519755573-target
+      source: '1772445018200'
+      sourceHandle: source
+      target: '1772519755573'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1772519755573-source-1772519823971-target
+      source: '1772519755573'
+      sourceHandle: source
+      target: '1772519823971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1772519823971-source-1772604190266-target
+      source: '1772519823971'
+      sourceHandle: source
+      target: '1772604190266'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1772604190266-source-1772519833530-target
+      source: '1772604190266'
+      sourceHandle: source
+      target: '1772519833530'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: batchId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: batchId
+        - default: ''
+          hint: ''
+          label: environmentId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: environmentId
+      height: 135
+      id: '1772442425847'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'batchId:{{#1772442425847.batchId#}}
+
+          environmentId:{{#1772442425847.environmentId#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 获取批次运行结果
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/BatchRun/GetLockedTestCasesByBatchId'
+        variables: []
+      height: 141
+      id: '1772445018200'
+      position:
+        x: 342
+        y: 14
+      positionAbsolute:
+        x: 342
+        y: 14
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = json.loads(arg1)\n\n\
+          \    result_list = []\n\n    for item in data.get(\"Data\", []):\n     \
+          \   item_id = item.get(\"Id\")\n        module = item.get(\"Module\")\n\
+          \        test_name = item.get(\"TestName\")\n        run_status = item.get(\"\
+          RunStatus\")\n        run_result = item.get(\"RunResult\")\n        issue_summary\
+          \ = item.get(\"IssueSummary\")\n        \n        # 筛选出已完成并且失败的case进行AI\
+          \ Category分析\n        if run_status == 3 and run_result == 2:\n        \
+          \    result_list.append({\n                \"id\": item_id,\n          \
+          \      \"module\": module,\n                \"testName\": test_name,\n \
+          \               \"runStatus\": run_status,\n                \"runResult\"\
+          : run_result,\n                \"issueSummary\": issue_summary,\n      \
+          \      })\n    resStr = json.dumps(result_list, ensure_ascii=False, indent=2)\n\
+          \    resStr = resStr.replace('\\n', '')\n    return {\n        \"result\"\
+          : resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 提取测试用例结果
+        type: code
+        variables:
+        - value_selector:
+          - '1772445018200'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1772519755573'
+      position:
+        x: 644
+        y: 14
+      positionAbsolute:
+        x: 644
+        y: 14
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 01683953-069d-4ce1-8381-6a7c75473bd9
+          role: system
+          text: '{{#1772519755573.result#}} 的内容是一个批次所有失败测试用例的结果数组。id 描述的是记录id。module
+            描述的是测试用例所属的模块。testName 描述的是测试用例的名称。runStatus 描述的是测试用例运行状态。runResult 描述的是测试用例运行结果。issueSummary
+            描述的是测试用例的失败原因。
+
+            如果 {{#1772519755573.result#}} 内容为空，直接输出空数组；如果不为空，请分析本批次失败测试用例的信息，特别是每个测试用例失败的原因，总结失败原因并进行分类，已英文输出。将失败原因分类赋值给
+            structured_output 中相应对象的 problemCategory 字段。
+
+            '
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              data:
+                items:
+                  additionalProperties: false
+                  properties:
+                    id:
+                      description: 记录Id
+                      type: string
+                    issueSummary:
+                      description: 测试用例失败原因
+                      type: string
+                    module:
+                      description: 测试用例所属模块
+                      type: string
+                    problemCategory:
+                      description: 测试用例失败原因分类
+                      type: string
+                    runResult:
+                      description: 测试用例运行结果
+                      type: string
+                    runStatus:
+                      description: 测试用例运行状态
+                      type: string
+                    testName:
+                      description: 测试用例名称
+                      type: string
+                  required:
+                  - id
+                  - module
+                  - testName
+                  - runStatus
+                  - runResult
+                  - issueSummary
+                  - problemCategory
+                  type: object
+                type: array
+            required:
+            - data
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 94
+      id: '1772519823971'
+      position:
+        x: 946
+        y: 14
+      positionAbsolute:
+        x: 946
+        y: 14
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1772604190266'
+          - result
+          value_type: string
+          variable: output
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1772519833530'
+      position:
+        x: 1548
+        y: 14
+      positionAbsolute:
+        x: 1548
+        y: 14
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\ndef main(arg1):\n    original_case_temps\
+          \ = arg1.get(\"data\", [])\n    new_case_temps = []\n    for item in original_case_temps:\n\
+          \        # 遍历每个元素，映射新字段名\n        new_item = {\n            \"Id\":item.get(\"\
+          id\"),\n            \"Module\": item.get(\"module\"),\n            \"TestName\"\
+          : item.get(\"testName\"),\n            \"IssueSummary\": item.get(\"issueSummary\"\
+          ),\n            \"ProblemCategory\": item.get(\"problemCategory\"),\n  \
+          \      }\n        new_case_temps.append(new_item)\n    resStr = json.dumps(new_case_temps,\
+          \ ensure_ascii=False, indent=2)\n    resStr = resStr.replace('\\n', '')\n\
+          \    return {\n        \"result\": base64.b64encode(resStr.encode('utf-8')).decode('utf-8')\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: 格式化最终结果
+        type: code
+        variables:
+        - value_selector:
+          - '1772519823971'
+          - structured_output
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1772604190266'
+      position:
+        x: 1248
+        y: 14
+      positionAbsolute:
+        x: 1248
+        y: 14
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -280.29999999999995
+      y: 251.9
+      zoom: 0.7
+  rag_pipeline_variables: []

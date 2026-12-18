@@ -1,0 +1,24 @@
+# Checklist — reflect-ontology-ai-first-dimensions
+
+- [x] Ontology Health 本体评估报告 tab 已加入 OntologyBrowser 且可访问：战略定位段（飞轮）+ 六维逐章呈现（现状机制/实证证据/差距结论 × 6）+ backlog 卡片；复用 PermissionHealthCard/PermissionBadge 健康卡模式；报告以 as-of 戳区分轮次、随迭代再生
+- [x] Elements tab 已加入 OntologyBrowser 且可访问，按 element_type 分组展示 registry（element_id/label/constraints/drift 历史/census 可见率），随项目选择器切换
+- [x] 证据数据分两类正确落地：registry 统计运行时计算（改数据后数字自动更新）；快照证据带 as-of 日期戳（batch 9/17–9/18）
+- [x] 所有关键数据与实测一致：120 条目、element_type 4 值分布、preconditions 0/120、validators 10/120、label_drift_history 12/120、99 条失败分类（D=9/B=15/C=22）
+- [x] "ppportunity" 活体拼写与铁证条目 ad78545d062a 被引用为身份退化证据；'Save Task' vs 'Save' 误判路径被给出
+- [x] P0/P1 backlog 每项含规模估计（中/大/中/中/小-中）与依赖标注（P1-3 hard blocked by P0-1；P0-2 含 freshness audit 并行双键迁移路径）
+- [x] backlog 每项可追溯到失败数据（P0-1→B15；P0-2→漂移12；P1-4→C22；P1-5→D9）并标注 case/coverage 影响（P1-4=+22）与"后续独立 spec 推进"
+- [x] constraints 空态文案为 "Constraints not yet collected — see Ontology Health → backlog P0-1"（中英对照），非裸"暂无数据"
+- [x] 重跑影响说明可见：本次改造无需重跑 harness、case/coverage 不变；P1-4 落地后 +22 条
+- [x] 战略定位段明示飞轮意义（项目 case 生成执行 → 沉淀积累验证 ontology → 服务业务与 AI）
+- [x] 报告明示框架级通用性定位（适应大多数被测网站；per-project 实例化；dealforce 为验证实例）
+- [x] 报告含真实关联清单（ontology-freshness-audit / live-ui-drift-probe / census-reliability-audit / harness-runtime-executability-precheck），未引用不存在的"v2 消费闭环 spec"
+- [x] ontology 资产完整清单章节已呈现：Layer 1 九类 / Layer 2 四件 / 消费回路，且含两层断裂发现（元素无实体归属字段、限制层两层断裂）及其对 P0-1/P0-2 的修订指引
+- [x] 落库结构完整性结论已呈现：内容镜像模型现状（已落库件/未落库件/结构化卫星表/无证据关联表）+ P0-3 三步方案（A 补镜像缺口 / C 证据表 / B 按需结构化）
+- [x] 元验证原则已呈现：case 执行证据回流为本体正确性信号（NOTFOUND→过期、heal→修正、PASS→正确性、verdict→权限验证），Health tab 显示本体验证指标
+- [x] 迭代进化机制可呈现：生成→执行→证据回流→本体修正→更优生成闭环；报告随轮次再生；趋势区 v1 = 当前值 + as-of 戳 + 空态 "Trend history awaiting P0-3 evidence table"（历史对比实现属 P0-3，落地后差距结论收敛可见前后对比）
+- [x] 收敛判据卡已呈现：六项阈值表（目标/当前/达标状态徽章，C1/C2 为 Task 1.7 计算出的实数而非"待算"）+ 冲突裁决规则展示（四条定义；baseline 分级守护——baseline 内既有元素漂移可自动写回、超出 baseline 由人工裁决）；Arbitration 区为空态占位 "Awaiting P0-3 evidence table"（不实现队列，实现属 P0-3）
+- [x] 双向赋能指标区已呈现（正向：推断采纳率/元素自动发现占比；反向：label 命中率/幻觉元素率/产出拦截率/冻结 token 逃逸数），每项带可算性徽章（Computable now / Awaiting P0-3 / Awaiting P1-5），未算出基线前无写死数值
+- [x] C1/C2 基线实数已计算（Task 1.7：generated_cases_v2.json × element_registry.json），数字落 Health tab 快照常量并带 as-of 戳
+- [x] 差量 run 能力已落地（薄编排最小版）：`scripts/ops/delta_run.py` 仅两条路径（A rerun-affected：affected_case_ids → rerun_with_canary --canary 3；B regen-delta：--from-stage generate + incremental import → A）；dry-run 输出受影响 case 数（dealforce 实测有数字）；无 scope 下拉、无 (page,label) 反查
+- [x] OntologyBrowser Health tab Delta Run 卡片可用：两按钮（Rerun affected / Regenerate delta）→ dry-run 预估 → 确认执行 → 结果回链 Health tab 指标区（as-of 戳刷新）；默认 dry-run 不自动触发
+- [x] 前端构建通过（tsc/build 无错）；内容为英文 + 中英对照标签；未新增 markdown 报告文件

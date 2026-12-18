@@ -1,0 +1,258 @@
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===================== Hero ===================== */
+.hero {
+  background: linear-gradient(135deg, #eff6fc 0%, #f4f8fc 60%, #ffffff 100%);
+  border: 1px solid #c7e0f4;
+  border-top: 4px solid #0078d4;
+  border-radius: 8px;
+  padding: 32px 28px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -8%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(0, 120, 212, 0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid #0078d4;
+  border-radius: 4px;
+  color: #0078d4;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+  letter-spacing: 0.2px;
+
+  i {
+    font-size: 11px;
+  }
+}
+
+.heroTitle {
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  color: #0078d4 !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.2px;
+}
+
+.heroSubtitle {
+  font-size: 17px !important;
+  color: #4b5563 !important;
+  font-weight: 500 !important;
+  margin: 0 0 16px 0 !important;
+}
+
+.heroDesc {
+  font-size: 14px;
+  color: #4b5563;
+  line-height: 1.75;
+  margin: 0 0 16px 0;
+
+  strong {
+    color: #0078d4;
+    font-weight: 600;
+  }
+
+  code {
+    background: rgba(0, 120, 212, 0.10);
+    color: #0b5394;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  }
+}
+
+.heroMetaRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+
+  i {
+    font-size: 11px;
+  }
+}
+
+.tagBlue {
+  background: #eff6fc;
+  border-color: #c7e0f4;
+  color: #0078d4;
+}
+
+.tagGreen {
+  background: #f0fdf4;
+  border-color: #bbf7d0;
+  color: #15803d;
+}
+
+.tagPurple {
+  background: #faf5ff;
+  border-color: #ddd6fe;
+  color: #6d28d9;
+}
+
+/* ===================== Section cards ===================== */
+.sectionCard {
+  border-radius: 8px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06) !important;
+  }
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sectionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: #eff6fc;
+  color: #0078d4;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  margin: 0 !important;
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+  font-size: 18px !important;
+}
+
+.sectionDivider {
+  margin: 12px 0 16px 0 !important;
+  border-color: #e5e7eb !important;
+}
+
+/* ===================== Dark code block (Fluent terminal) ===================== */
+.codeBlockDark {
+  background: #1e1e1e;
+  border: 1px solid #333333;
+  border-radius: 6px;
+  padding: 14px 18px;
+  overflow-x: auto;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 0 0;
+  white-space: pre;
+  color: #d4d4d4;
+
+  code {
+    color: #d4d4d4;
+    background: transparent;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  /* token-ish colors via inline spans when needed */
+  :global(.tok-keyword) {
+    color: #569cd6;
+  }
+  :global(.tok-string) {
+    color: #ce9178;
+  }
+  :global(.tok-comment) {
+    color: #6a9955;
+  }
+  :global(.tok-fn) {
+    color: #dcdcaa;
+  }
+}
+
+/* ===================== Striped table ===================== */
+.stripedTable {
+  :global(.ant-table-thead > tr > th) {
+    background: #f4f8fc !important;
+    color: #1f2937 !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid #c7e0f4 !important;
+  }
+
+  /* striped rows */
+  :global(.ant-table-tbody > tr:nth-child(odd)) {
+    background: #ffffff;
+  }
+  :global(.ant-table-tbody > tr:nth-child(even)) {
+    background: #f8fbfe;
+  }
+  :global(.ant-table-tbody > tr:hover > td) {
+    background: #eff6fc !important;
+  }
+  :global(.ant-table-tbody > tr > td) {
+    border-bottom: 1px solid #eef2f7 !important;
+  }
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .hero {
+    padding: 20px 16px;
+  }
+
+  .heroTitle {
+    font-size: 24px !important;
+  }
+
+  .heroSubtitle {
+    font-size: 15px !important;
+  }
+
+  .codeBlockDark {
+    font-size: 12px;
+    padding: 12px;
+  }
+}

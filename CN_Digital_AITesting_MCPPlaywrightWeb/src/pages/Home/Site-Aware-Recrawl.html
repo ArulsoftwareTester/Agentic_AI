@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site-Aware Recrawl · Testing Coworker</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f4ff 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        /* Modal Container */
+        .modal {
+            width: 100%;
+            max-width: 560px;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: modalSlideUp 0.3s ease;
+        }
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Modal Header */
+        .modal-header {
+            padding: 24px 24px 16px 24px;
+            border-bottom: 1px solid #f0f2f5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .title-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #e6f0ff, #d9e6ff);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0066ff;
+            font-size: 20px;
+        }
+
+        .title-text h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a1f36;
+            margin-bottom: 4px;
+        }
+
+        .title-text p {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #f5f7fa;
+            border: none;
+            color: #6b7280;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .close-btn:hover {
+            background: #eef2f6;
+            color: #1a1f36;
+        }
+
+        /* Modal Content */
+        .modal-content {
+            padding: 24px;
+        }
+
+        /* Project Selector */
+        .project-selector {
+            background: #f8fafd;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .project-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0066ff;
+            font-size: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .project-details .project-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .project-details .project-meta {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .last-crawled {
+            font-size: 13px;
+            color: #6b7280;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Crawl Options */
+        .crawl-options {
+            margin-bottom: 24px;
+        }
+
+        .options-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1f36;
+            margin-bottom: 12px;
+        }
+
+        .option-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .option-card {
+            background: #f8fafd;
+            border: 1px solid #eef2f6;
+            border-radius: 16px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-card:hover {
+            border-color: #c0d0ff;
+            background: #f0f4ff;
+        }
+
+        .option-card.selected {
+            border-color: #0066ff;
+            background: #f0f4ff;
+            box-shadow: 0 4px 12px rgba(0,102,255,0.08);
+        }
+
+        .option-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            color: #0066ff;
+            font-size: 18px;
+        }
+
+        .option-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .option-desc {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: #f8fafd;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-title {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .progress-percent {
+            font-weight: 600;
+            color: #0066ff;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #eef2f6;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0066ff, #4d94ff);
+            border-radius: 30px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #1a1f36;
+        }
+
+        .stat-badge i {
+            color: #0066ff;
+        }
+
+        /* Sites List */
+        .sites-list {
+            margin-bottom: 24px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #f0f2f5;
+            border-radius: 16px;
+        }
+
+        .site-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .site-item:last-child {
+            border-bottom: none;
+        }
+
+        .site-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .site-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 8px;
+        }
+
+        .status-success { background: #00c853; }
+        .status-pending { background: #ffb300; }
+        .status-processing { background: #0066ff; animation: pulse 1.5s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .site-name {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .site-url {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .site-time {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Modal Footer */
+        .modal-footer {
+            padding: 20px 24px 24px;
+            border-top: 1px solid #f0f2f5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.1s ease;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 1px solid #d0d5dd;
+            color: #1a1f36;
+        }
+
+        .btn-secondary:hover {
+            background: #f5f7fa;
+        }
+
+        .btn-primary {
+            background: #0066ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052cc;
+        }
+
+        .btn-primary:disabled {
+            background: #99bbff;
+            cursor: not-allowed;
+        }
+
+        /* Demo trigger button (for demonstration) */
+        .demo-trigger {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: none;
+            border-radius: 40px;
+            padding: 12px 24px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal (visible by default for demonstration) -->
+    <div class="modal-overlay" id="recrawlModal">
+        <div class="modal">
+            <!-- Header -->
+            <div class="modal-header">
+                <div class="modal-title">
+                    <div class="title-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <div class="title-text">
+                        <h2>Site-Aware Recrawl</h2>
+                        <p>Configure and start intelligent site crawling</p>
+                    </div>
+                </div>
+                <button class="close-btn" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Content -->
+            <div class="modal-content">
+                <!-- Project Selector -->
+                <div class="project-selector">
+                    <div class="project-info">
+                        <div class="project-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div class="project-details">
+                            <div class="project-name">TMS Project</div>
+                            <div class="project-meta">ID: tms-production · 243 pages</div>
+                        </div>
+                    </div>
+                    <div class="last-crawled">
+                        <i class="far fa-clock"></i>
+                        Last: 2026-03-04
+                    </div>
+                </div>
+
+                <!-- Crawl Options -->
+                <div class="crawl-options">
+                    <div class="options-label">Crawl depth</div>
+                    <div class="option-grid">
+                        <div class="option-card selected" onclick="selectOption(this, 'standard')">
+                            <div class="option-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <div class="option-title">Quick Scan</div>
+                            <div class="option-desc">Core pages only, ~2 min</div>
+                        </div>
+                        <div class="option-card" onclick="selectOption(this, 'deep')">
+                            <div class="option-icon">
+                                <i class="fas fa-microscope"></i>
+                            </div>
+                            <div class="option-title">Deep Crawl</div>
+                            <div class="option-desc">All pages, full DOM, ~8 min</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Section (shown when crawling) -->
+                <div class="progress-section" id="progressSection" style="display: none;">
+                    <div class="progress-header">
+                        <span class="progress-title">Crawling in progress</span>
+                        <span class="progress-percent" id="progressPercent">45%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 45%;"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span class="stat-badge"><i class="fas fa-file"></i> 128/243 pages</span>
+                        <span class="stat-badge"><i class="fas fa-microchip"></i> DOM captured</span>
+                        <span class="stat-badge"><i class="fas fa-camera"></i> 45 screenshots</span>
+                    </div>
+                </div>
+
+                <!-- Sites List (Completed State) -->
+                <div class="sites-list" id="sitesList">
+                    <div class="site-item">
+                        <div class="site-info">
+                            <span class="site-status status-success"></span>
+                            <div>
+                                <div class="site-name">Dashboard</div>
+                                <div class="site-url">/dashboard</div>
+                            </div>
+                        </div>
+                        <div class="site-time">2 min ago</div>
+                    </div>
+                    <div class="site-item">
+                        <div class="site-info">
+                            <span class="site-status status-success"></span>
+                            <div>
+                                <div class="site-name">Project List</div>
+                                <div class="site-url">/projects</div>
+                            </div>
+                        </div>
+                        <div class="site-time">2 min ago</div>
+                    </div>
+                    <div class="site-item">
+                        <div class="site-info">
+                            <span class="site-status status-success"></span>
+                            <div>
+                                <div class="site-name">Task Details</div>
+                                <div class="site-url">/tasks/{id}</div>
+                            </div>
+                        </div>
+                        <div class="site-time">1 min ago</div>
+                    </div>
+                    <div class="site-item">
+                        <div class="site-info">
+                            <span class="site-status status-processing"></span>
+                            <div>
+                                <div class="site-name">User Settings</div>
+                                <div class="site-url">/settings/profile</div>
+                            </div>
+                        </div>
+                        <div class="site-time">processing...</div>
+                    </div>
+                    <div class="site-item">
+                        <div class="site-info">
+                            <span class="site-status status-pending"></span>
+                            <div>
+                                <div class="site-name">Admin Console</div>
+                                <div class="site-url">/admin</div>
+                            </div>
+                        </div>
+                        <div class="site-time">pending</div>
+                    </div>
+                </div>
+
+                <!-- Grab Site Contents Button (matches your screenshot) -->
+                <div style="background: #f0f4ff; border-radius: 16px; padding: 16px; margin-top: 16px; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 40px; height: 40px; background: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #0066ff;">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 600;">Grab Site Contents</div>
+                            <div style="font-size: 12px; color: #6b7280;">Site Crawler can crawl site content and optimize test cases</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" style="padding: 10px 24px;" onclick="startCrawl()">
+                        <i class="fas fa-play" style="margin-right: 6px;"></i>Start
+                    </button>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="crawlBtn" onclick="startCrawl()">
+                    <i class="fas fa-redo-alt" style="margin-right: 6px;"></i>Recrawl Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo trigger button (for demonstration) -->
+    <button class="demo-trigger" onclick="showModal()">
+        <i class="fas fa-cube" style="color: #0066ff;"></i>
+        Show Recrawl Modal
+    </button>
+
+    <script>
+        function closeModal() {
+            document.getElementById('recrawlModal').style.display = 'none';
+        }
+
+        function showModal() {
+            document.getElementById('recrawlModal').style.display = 'flex';
+        }
+
+        function selectOption(element, type) {
+            // Remove selected class from all options
+            document.querySelectorAll('.option-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            // Add selected class to clicked option
+            element.classList.add('selected');
+        }
+
+        function startCrawl() {
+            const progressSection = document.getElementById('progressSection');
+            const sitesList = document.getElementById('sitesList');
+            const crawlBtn = document.getElementById('crawlBtn');
+            
+            // Show progress section
+            progressSection.style.display = 'block';
+            
+            // Update button state
+            crawlBtn.disabled = true;
+            crawlBtn.innerHTML = '<i class="fas fa-spinner fa-spin" style="margin-right: 6px;"></i>Crawling...';
+            
+            // Simulate progress updates
+            let percent = 45;
+            const interval = setInterval(() => {
+                percent += Math.floor(Math.random() * 10) + 5;
+                if (percent >= 100) {
+                    percent = 100;
+                    clearInterval(interval);
+                    
+                    // Update UI to completed state
+                    setTimeout(() => {
+                        progressSection.style.display = 'none';
+                        crawlBtn.disabled = false;
+                        crawlBtn.innerHTML = '<i class="fas fa-redo-alt" style="margin-right: 6px;"></i>Recrawl Now';
+                        
+                        // Update sites list to all completed
+                        document.querySelectorAll('.site-status').forEach((status, index) => {
+                            status.className = 'site-status status-success';
+                        });
+                        document.querySelectorAll('.site-time').forEach((time, index) => {
+                            if (time.innerText === 'processing...' || time.innerText === 'pending') {
+                                time.innerText = 'just now';
+                            }
+                        });
+                        
+                        alert('Crawl completed successfully!');
+                    }, 500);
+                }
+                
+                document.getElementById('progressPercent').innerText = percent + '%';
+                document.getElementById('progressFill').style.width = percent + '%';
+                
+                // Update some pending items to processing
+                if (percent > 60) {
+                    const pendingItems = document.querySelectorAll('.site-status.status-pending');
+                    if (pendingItems.length > 0) {
+                        pendingItems[0].className = 'site-status status-processing';
+                        const timeElement = pendingItems[0].parentElement.nextElementSibling;
+                        if (timeElement) timeElement.innerText = 'processing...';
+                    }
+                }
+                
+                if (percent > 80) {
+                    const processingItems = document.querySelectorAll('.site-status.status-processing');
+                    if (processingItems.length > 0) {
+                        processingItems[0].className = 'site-status status-success';
+                        const timeElement = processingItems[0].parentElement.nextElementSibling;
+                        if (timeElement) timeElement.innerText = 'just now';
+                    }
+                }
+            }, 800);
+        }
+
+        // Initialize with Quick Scan selected
+        document.addEventListener('DOMContentLoaded', function() {
+            // The first option card is already selected in HTML
+        });
+    </script>
+</body>
+</html>

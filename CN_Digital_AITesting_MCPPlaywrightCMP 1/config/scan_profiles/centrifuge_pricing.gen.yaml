@@ -1,0 +1,343 @@
+selectors:
+- selector: div.flex flex-col space-y-1.5 p-6
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-14T14:51:33Z'
+  confidence: 0.7
+- selector: div.inline-flex items-center rounded-full border px-2.5 py-0.5 font-semibold
+    transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2
+    border-transparent text-primary-foreground hover:bg-primary/80 bg-green-500 text-xs
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-14T14:51:39Z'
+  confidence: 0.7
+- selector: button.inline-flex items-center justify-center gap-2 whitespace-nowrap
+    text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none
+    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none
+    disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0
+    border border-input bg-background hover:bg-accent hover:text-accent-foreground
+    h-9 rounded-md px-3
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 16
+  last_seen: '2026-07-15T13:10:58Z'
+  confidence: 0.7
+- selector: '[role="switch"]'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 16
+  last_seen: '2026-07-15T13:11:10Z'
+  confidence: 0.7
+- selector: input
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 17
+  last_seen: '2026-07-15T13:11:11Z'
+  confidence: 0.7
+- selector: h3.font-semibold tracking-tight text-base capitalize
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 4
+  last_seen: '2026-07-15T08:36:20Z'
+  confidence: 0.7
+- selector: '[role="tab"]:has-text("Adjustors")'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-15T01:51:53Z'
+  confidence: 0.7
+- selector: div.fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out
+    data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-15T01:51:57Z'
+  confidence: 0.7
+- selector: input.flex h-10 w-full rounded-md border border-input bg-background px-3
+    py-2 text-base ring-offset-background file:border-0 file:bg-transparent file:text-sm
+    file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none
+    focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed
+    disabled:opacity-50 md:text-sm pl-10
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-15T12:42:38Z'
+  confidence: 0.7
+- selector: div.rounded-lg border bg-card text-card-foreground shadow-sm
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-15T07:31:10Z'
+  confidence: 0.7
+- selector: div.space-y-6
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-15T08:36:32Z'
+  confidence: 0.7
+- selector: div.flex items-center justify-between
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-15T10:45:35Z'
+  confidence: 0.7
+- selector: '#value'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 7
+  last_seen: '2026-07-15T13:11:09Z'
+  confidence: 0.7
+- selector: 'body:has-text("Back to Dashboard
+
+    Admin Panel
+
+    ")'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-15T13:11:06Z'
+  confidence: 0.7
+- selector: 'select:has-text("Multiplier
+
+    Additive")'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 6
+  last_seen: '2026-07-15T13:11:12Z'
+  confidence: 0.7
+- selector: '#description'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 5
+  last_seen: '2026-07-15T13:11:04Z'
+  confidence: 0.7
+- selector: '#name'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 6
+  last_seen: '2026-07-15T13:11:00Z'
+  confidence: 0.7
+- selector: role=combobox[name="Multiplier Additive"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 17
+  last_seen: '2026-07-23T14:53:29Z'
+  confidence: 0.7
+- selector: role=button
+  intent_hint:
+    action: click
+    target_type: icon_button
+  occurrence_count: 18
+  last_seen: '2026-07-22T16:00:54Z'
+  confidence: 0.7
+- selector: role=textbox[name="Adjustor Name *"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 20
+  last_seen: '2026-07-16T02:05:12Z'
+  confidence: 0.7
+- selector: role=textbox[name="Description"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 18
+  last_seen: '2026-07-16T02:05:15Z'
+  confidence: 0.7
+- selector: role=spinbutton[name="Adjustor Value *"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 22
+  last_seen: '2026-07-16T02:05:20Z'
+  confidence: 0.7
+- selector: role=switch[name="Active Status"]
+  intent_hint:
+    action: click
+    target_type: switch
+  occurrence_count: 13
+  last_seen: '2026-07-23T03:02:20Z'
+  confidence: 0.7
+- selector: role=checkbox
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 7
+  last_seen: '2026-07-15T15:41:04Z'
+  confidence: 0.7
+- selector: role=textbox[name="Search by name, type, or description..."]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-15T15:40:51Z'
+  confidence: 0.7
+- selector: role=button[name="Update"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 13
+  last_seen: '2026-07-23T14:53:37Z'
+  confidence: 0.7
+- selector: role=button[name="Delete"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-16T09:30:22Z'
+  confidence: 0.7
+- selector: role=switch
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 23
+  last_seen: '2026-07-17T01:55:43Z'
+  confidence: 0.7
+- selector: role=button[name="0 — Common"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 1
+  last_seen: '2026-07-21T07:59:14Z'
+  confidence: 0.7
+- selector: role=button[name="0 — 1"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 1
+  last_seen: '2026-07-21T07:59:18Z'
+  confidence: 0.7
+- selector: role=button[name="+1 — 2–5"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 2
+  last_seen: '2026-07-21T07:59:20Z'
+  confidence: 0.7
+- selector: 'role=spinbutton[name="Delivery (Months): *"]'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-21T07:59:32Z'
+  confidence: 0.7
+- selector: role=button[name="Create"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 4
+  last_seen: '2026-07-23T01:19:12Z'
+  confidence: 0.7
+- selector: role=spinbutton[name="Base Max Transactions/Hour *"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-23T00:16:10Z'
+  confidence: 0.7
+- selector: role=textbox[name="Service Name *"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 4
+  last_seen: '2026-07-23T00:16:22Z'
+  confidence: 0.7
+- selector: role=spinbutton[name="Adjustor Value (%)"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-23T14:53:33Z'
+  confidence: 0.7
+- selector: role=button[name="Add Service"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 1
+  last_seen: '2026-07-24T03:39:23Z'
+  confidence: 0.7
+- selector: role=button[name="Close"]
+  intent_hint:
+    action: click
+    target_type: button
+  occurrence_count: 1
+  last_seen: '2026-07-24T03:39:25Z'
+  confidence: 0.7
+- selector: role=tabpanel
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 4
+  last_seen: '2026-07-24T05:05:35Z'
+  confidence: 0.7
+- selector: role=option[name="Data Annotation"]
+  intent_hint:
+    action: select
+    target:
+      type: option
+      text: Data Annotation
+      selector: role=option[name="Data Annotation"]
+      semantic_locator:
+        context: page
+        role: option
+        recorded_locator:
+          css_selector: role=option[name="Data Annotation"]
+          ordinal_index: 4
+          depth_path: div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(5)
+          composite_key: div|relative.flex|4|
+          container_anchor: null
+    context: page
+    source: rule
+    needs_llm_refinement: false
+  occurrence_count: 2
+  last_seen: '2026-07-24T06:03:15Z'
+  confidence: 0.7
+- selector: role=option[name="Content Moderation"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-24T05:24:50Z'
+  confidence: 0.7
+- selector: role=option[name="RLHF"]
+  intent_hint:
+    action: select
+    target:
+      type: option
+      text: RLHF
+      selector: role=option[name="RLHF"]
+      semantic_locator:
+        context: page
+        role: option
+        recorded_locator:
+          css_selector: role=option[name="RLHF"]
+          ordinal_index: 9
+          depth_path: div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>div:nth-child(10)
+          composite_key: div|relative.flex|9|
+          container_anchor: null
+    context: page
+    source: rule
+    needs_llm_refinement: false
+  occurrence_count: 1
+  last_seen: '2026-07-24T05:30:48Z'
+  confidence: 0.7

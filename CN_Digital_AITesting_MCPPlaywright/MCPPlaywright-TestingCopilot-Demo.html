@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Testing Copilot V4.2 · Multi-Target IOC Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',-apple-system,sans-serif;background:#f0f2f5;color:#1a1f36;line-height:1.5}
+.app{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:220px;min-width:220px;background:#fff;border-right:1px solid #e8ecf0;display:flex;flex-direction:column;padding:16px 0}
+.sidebar .logo{font-size:18px;font-weight:700;padding:0 20px 20px;color:#1a56db;cursor:default}
+.sidebar .logo i{color:#00c853;margin-right:6px}
+.sidebar .nav-item{padding:10px 20px;font-size:14px;color:#5f6b7a;cursor:pointer;display:flex;align-items:center;gap:10px;transition:all .15s;border-left:3px solid transparent}
+.sidebar .nav-item:hover{background:#f5f7fa;color:#1a1f36}
+.sidebar .nav-item.active{color:#1a56db;font-weight:600;background:#eef2ff;border-left-color:#1a56db}
+.main{flex:1;overflow-y:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.topbar .breadcrumb{font-size:13px;color:#8a94a6}
+.topbar .breadcrumb span{color:#1a1f36;font-weight:500}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+.stat-card{background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.04);cursor:pointer;border:1px solid transparent;transition:all .2s}
+.stat-card:hover{border-color:#d0d5dd;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.stat-card.active{border-color:#1a56db;background:#f8faff}
+.stat-card .stat-label{font-size:12px;color:#8a94a6;margin-bottom:4px}
+.stat-card .stat-value{font-size:28px;font-weight:700}
+.stat-card .stat-sub{font-size:11px;color:#8a94a6;margin-top:2px}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.section-header h3{font-size:15px;font-weight:600}
+.table-wrap{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f9fafb;padding:10px 14px;text-align:left;font-weight:600;color:#5f6b7a;border-bottom:1px solid #e8ecf0;font-size:12px;text-transform:uppercase;letter-spacing:.02em}
+td{padding:10px 14px;border-bottom:1px solid #f0f2f5;vertical-align:middle}
+tr:hover td{background:#fafbfc}
+.tag{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.01em}
+.tag-web{background:#eef2ff;color:#1a56db}
+.tag-intune{background:#e6f7e6;color:#00a63e}
+.tag-flow{background:#f3e8ff;color:#7c3aed}
+.status{display:inline-block;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:600}
+.status-pass{background:#e6f7e6;color:#00a63e}
+.status-fail{background:#fee9e7;color:#d92d20}
+.status-pending{background:#f0f2f5;color:#8a94a6}
+.status-running{background:#eef2ff;color:#1a56db}
+.case-name{font-weight:500;cursor:pointer;color:#1a56db}
+.case-name:hover{text-decoration:underline}
+.panel-container{display:grid;grid-template-columns:1fr 400px;gap:16px;margin-top:4px}
+.panel{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.04);padding:20px}
+.panel h4{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.pipeline{display:flex;gap:6px;margin-bottom:16px;align-items:center;flex-wrap:wrap}
+.pipe-step{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;white-space:nowrap;background:#f0f2f5;color:#8a94a6;transition:all .3s}
+.pipe-step.done{background:#e6f7e6;color:#00a63e}
+.pipe-step.active{background:#1a56db;color:#fff;animation:pulse 1.5s infinite}
+.pipe-arrow{color:#c0c8d0;font-size:16px}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,86,219,.4)}50%{box-shadow:0 0 0 6px rgba(26,86,219,0)}}
+.step-list{max-height:320px;overflow-y:auto}
+.step-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f5;font-size:13px;align-items:flex-start}
+.step-index{width:26px;height:26px;border-radius:50%;background:#f0f2f5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.step-index.done{background:#e6f7e6;color:#00a63e}
+.step-index.fail{background:#fee9e7;color:#d92d20}
+.step-index.running{background:#1a56db;color:#fff;animation:pulse 1.5s infinite}
+.step-body{flex:1}
+.step-action{font-weight:500;color:#1a1f36}
+.step-expect{color:#8a94a6;font-size:12px;margin-top:2px}
+.step-note{font-size:11px;color:#b0b8c4;margin-top:2px}
+.form-row{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.form-row label{font-size:12px;font-weight:600;color:#5f6b7a}
+.form-row select,.form-row input{padding:8px 12px;border-radius:8px;border:1px solid #d0d5dd;font-size:13px;background:#fff;width:100%}
+.form-row select:focus,.form-row input:focus{outline:none;border-color:#1a56db;box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.monitor-log{background:#1a1b2e;border-radius:10px;padding:14px;max-height:360px;overflow-y:auto;font-family:'SF Mono','Fira Code',monospace;font-size:12px;color:#e0e4f0;line-height:1.7}
+.monitor-log .log-time{color:#6b7db3}
+.monitor-log .log-info{color:#7ecb9a}
+.monitor-log .log-warn{color:#f0c060}
+.monitor-log .log-error{color:#f0606b}
+.monitor-log .log-phase{color:#6db3f2;font-weight:600}
+.monitor-log .log-mcp{color:#c084fc}
+.monitor-progress{margin:10px 0}
+.monitor-progress .bar{height:6px;background:#e8ecf0;border-radius:3px;overflow:hidden}
+.monitor-progress .bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#1a56db,#63a4ff);transition:width .5s}
+.phase-steps{display:flex;gap:4px;margin:10px 0}
+.phase-step{flex:1;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:600;background:#f0f2f5;color:#8a94a6;transition:all .3s}
+.phase-step.active{background:#1a56db;color:#fff}
+.phase-step.done{background:#e6f7e6;color:#00a63e}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:8px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:#1a56db;color:#fff}
+.btn-primary:hover{background:#1546b8}
+.btn-primary:disabled{background:#a0b4e8;cursor:not-allowed}
+.btn-outline{background:#fff;color:#1a56db;border:1px solid #d0d5dd}
+.btn-outline:hover{border-color:#1a56db;background:#f8faff}
+.btn-outline:disabled{color:#bcc2cc;border-color:#e0e4e8;cursor:not-allowed}
+.btn-danger{background:#fff;color:#d92d20;border:1px solid #fecaca}
+.btn-danger:hover{background:#ffefed}
+.btn-sm{padding:4px 12px;font-size:12px}
+.btn-group{display:flex;gap:8px;margin-bottom:12px}
+.toast{position:fixed;top:20px;right:20px;z-index:999;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.12);transition:all .3s;opacity:0;transform:translateY(-10px)}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast-info{background:#1a1b2e;color:#fff}
+.toast-success{background:#e6f7e6;color:#00a63e}
+.toast-error{background:#fee9e7;color:#d92d20}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.modal-overlay.show{opacity:1;pointer-events:all}
+.modal{background:#fff;border-radius:16px;padding:24px;width:500px;box-shadow:0 20px 60px rgba(0,0,0,.15)}
+.elapsed{font-size:12px;color:#5f6b7a;font-variant-numeric:tabular-nums}
+.flex-between{display:flex;align-items:center;justify-content:space-between}
+@media(max-width:1024px){.panel-container{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="sidebar">
+<div class="logo"><i class="fas fa-shield-haltered"></i> Testing Copilot</div>
+<div class="nav-item" onclick="navigate('home')"><i class="fas fa-home"></i> Dashboard</div>
+<div class="nav-item active" onclick="navigate('suite')"><i class="fas fa-layer-group"></i> Test Suites</div>
+<div class="nav-item" onclick="navigate('library')"><i class="fas fa-book"></i> Case Library</div>
+<div class="nav-item" onclick="navigate('runpass')"><i class="fas fa-play-circle"></i> Run Pass</div>
+<div class="nav-item" onclick="navigate('report')"><i class="fas fa-chart-bar"></i> Reports</div>
+<div style="margin-top:auto;padding:16px 20px;font-size:11px;color:#b0b8c4">V4.2 · IOC Multi-Target</div>
+</div>
+<div class="main" id="mainContent"></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+<div class="modal" id="modalContent"></div>
+</div>
+<script>
+var M=null,R=null,PN=false,PT=null;
+function T(m,t){var e=document.getElementById("toast");e.textContent=m;e.className="toast toast-"+(t||"info")+" show";clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("show")},2500)}
+function TT(n){return n==="General"?'<span class="tag tag-web">&#127758; Web</span>':n==="Intune"?'<span class="tag tag-intune">&#128274; Intune</span>':'<span class="tag tag-flow">&#127916; Flow</span>'}
+function SB(r){return r===1?'<span class="status status-pass">&#10003; Pass</span>':r===2?'<span class="status status-fail">&#10007; Fail</span>':r===3?'<span class="status status-pending">&#8212; Cancelled</span>':'<span class="status status-pending">&#9675; Pending</span>'}
+
+M={suites:[
+{Id:"S001",Name:"TMS Regression Suite",Count:12,Pass:10,Fail:1,Pending:1,Running:0,Phase:"Regression"},
+{Id:"S002",Name:"Intune Policy Compliance",Count:5,Pass:4,Fail:1,Pending:0,Running:0,Phase:"Compliance"},
+{Id:"S003",Name:"Flow Audio Translation",Count:3,Pass:3,Fail:0,Pending:0,Running:0,Phase:"Quality"},
+{Id:"S004",Name:"Mixed Target Smoke Test",Count:8,Pass:6,Fail:2,Pending:0,Running:0,Phase:"Smoke"}
+],cases:[
+{Id:"TC001",TestName:"Login and Verify Dashboard",Module:"TMS Web",Priority:1,TargetName:"General",Tag:"Smoke",
+Steps:[{TestSteps:"Navigate to https://tms.example.com/login",ExpectResult:"Login page loads within 3s",IsSuccess:true},{TestSteps:"Enter valid credentials (username + password + OTP)",ExpectResult:"Dashboard shows user name and role",IsSuccess:true},{TestSteps:'Verify "Recent Orders" table is visible and has rows',ExpectResult:"Table has > 0 rows, Status column shows valid states",IsSuccess:false}],
+RunStatus:3,RunResult:2,LastRunTime:"2026-05-26 09:32:15"},
+{Id:"TC002",TestName:"Create New Order Flow",Module:"TMS Web",Priority:1,TargetName:"General",Tag:"Regression",
+Steps:[{TestSteps:'Click "New Order" button on dashboard',ExpectResult:"Order creation modal opens",IsSuccess:true},{TestSteps:"Fill all required fields and submit",ExpectResult:"Order created, appears in Recent Orders table",IsSuccess:true},{TestSteps:"Verify confirmation email is sent",ExpectResult:"Confirmation toast displayed, email in outbox",IsSuccess:true}],
+RunStatus:3,RunResult:1,LastRunTime:"2026-05-26 08:15:42"},
+{Id:"TC003",TestName:"Create BitLocker Policy for Windows",Module:"Intune",Priority:1,TargetName:"Intune",Tag:"Compliance",
+FormData:{os:"Windows",policyType:"BitLocker",severity:"High",timeout:1800},
+Steps:[{TestSteps:"为 Windows 创建 BitLocker 策略，严重级别为 High，30分钟后检查合规状态。测试结束后删除该策略。",ExpectResult:"策略创建成功，合规状态 Compliant",IsSuccess:true}],
+RunStatus:3,RunResult:1,LastRunTime:"2026-05-26 07:50:00"},
+{Id:"TC004",TestName:"Device Compliance for macOS",Module:"Intune",Priority:2,TargetName:"Intune",Tag:"Compliance",
+FormData:{os:"macOS",policyType:"DeviceCompliance",severity:"Medium",timeout:1200},
+Steps:[{TestSteps:"为 macOS 创建设备合规策略，严重级别为 Medium，20分钟后检查状态",ExpectResult:"合规状态 NonCompliant（预期失败——测试告警路径）",IsSuccess:false}],
+RunStatus:3,RunResult:2,LastRunTime:"2026-05-25 22:10:33"},
+{Id:"TC005",TestName:"Translate MP4 EN→ZH",Module:"Flow",Priority:1,TargetName:"Flow",Tag:"Quality",
+FormData:{fileType:"mp4",chunkSize:"10MB",sourceLanguage:"en-US",targetLanguage:"zh-CN",timeout:3600},
+Steps:[{TestSteps:"上传 mp4 到 Flow 平台，翻译为 zh-CN，质量阈值80%以上为通过。",ExpectResult:"翻译完成，质量评分 ≥ 80%",IsSuccess:true}],
+RunStatus:3,RunResult:1,LastRunTime:"2026-05-26 06:30:00"},
+{Id:"TC006",TestName:"Translate WAV FR→JA",Module:"Flow",Priority:2,TargetName:"Flow",Tag:"Quality",
+FormData:{fileType:"wav",chunkSize:"5MB",sourceLanguage:"fr-FR",targetLanguage:"ja-JP",timeout:2400},
+Steps:[{TestSteps:"上传 wav 到 Flow 平台，翻译为 ja-JP，质量阈值75%以上为通过",ExpectResult:"翻译完成，质量 ≥ 75%",IsSuccess:true}],
+RunStatus:3,RunResult:1,LastRunTime:"2026-05-25 18:00:00"},
+{Id:"TC007",TestName:"Order Search by Date Range",Module:"TMS Web",Priority:1,TargetName:"General",Tag:"Regression",
+Steps:[{TestSteps:"Navigate to Orders page and use date picker",ExpectResult:"Date range selector responds",IsSuccess:true},{TestSteps:'Select range "Last 30 days" and click Search',ExpectResult:"Results filtered, count matches expected",IsSuccess:true}],
+RunStatus:3,RunResult:1,LastRunTime:"2026-05-26 10:05:00"},
+{Id:"TC008",TestName:"Logout and Session Cleanup",Module:"TMS Web",Priority:1,TargetName:"General",Tag:"Smoke",
+Steps:[{TestSteps:"Click user avatar → Logout",ExpectResult:"Redirected to login page, session cookie cleared",IsSuccess:true},{TestSteps:"Try to access dashboard URL directly",ExpectResult:"Redirected to login, unauthorized message",IsSuccess:true}],
+RunStatus:1,RunResult:0,LastRunTime:null}
+]};
+
+function renderSuiteList(){
+var s=M.suites,tc=s.reduce(function(a,x){return a+x.Count},0),tp=s.reduce(function(a,x){return a+x.Pass},0),tf=s.reduce(function(a,x){return a+x.Fail},0);
+var h='<div class="topbar"><div class="breadcrumb">Testing Copilot / <span>Test Suites</span></div><button class="btn btn-primary" onclick="renderSuiteDetail(\'S004\')"><i class="fas fa-flask"></i> View Mixed Target Demo</button></div>';
+h+='<div class="stats-row">';
+h+='<div class="stat-card"><div class="stat-label">Total Suites</div><div class="stat-value" style="color:#1a56db;">'+s.length+'</div><div class="stat-sub">'+tc+' total test cases</div></div>';
+h+='<div class="stat-card"><div class="stat-label">Pass Rate</div><div class="stat-value" style="color:#00a63e;">'+Math.round(tp/(tp+tf||1)*100)+'%</div><div class="stat-sub">'+tp+' pass / '+tf+' fail</div></div>';
+h+='<div class="stat-card"><div class="stat-label">Target Systems</div><div class="stat-value" style="color:#7c3aed;">3</div><div class="stat-sub">&#127758; Web &nbsp; &#128274; Intune &nbsp; &#127916; Flow</div></div>';
+h+='<div class="stat-card"><div class="stat-label">Last Run</div><div class="stat-value" style="color:#5f6b7a;font-size:20px;">Today 10:05</div><div class="stat-sub">TMS Regression Suite</div></div></div>';
+h+='<div class="section-header"><h3>All Test Suites</h3></div><div class="table-wrap"><table><thead><tr><th>Suite Name</th><th>Phase</th><th>Cases</th><th>Pass</th><th>Fail</th><th>Pending</th><th>Action</th></tr></thead><tbody>';
+s.forEach(function(x){
+h+='<tr><td><span class="case-name" onclick="renderSuiteDetail(\''+x.Id+'\')">'+x.Name+'</span></td><td><span class="tag tag-web">'+x.Phase+'</span></td><td><b>'+x.Count+'</b></td><td style="color:#00a63e;font-weight:600;">'+x.Pass+'</td><td style="color:#d92d20;font-weight:600;">'+x.Fail+'</td><td>'+x.Pending+'</td><td><button class="btn btn-outline btn-sm" onclick="renderSuiteDetail(\''+x.Id+'\')">Open →</button></td></tr>';
+});
+h+='</tbody></table></div>';
+h+='<div style="margin-top:16px;padding:14px 20px;background:#f8faff;border-radius:10px;font-size:13px;color:#5f6b7a;">&#128161; <b>Multi-Target Demo Tip:</b> Open <b>"Mixed Target Smoke Test"</b> to see General, Intune, and Flow test cases in one Suite with colored target tags.</div>';
+document.getElementById("mainContent").innerHTML=h;
+}
+
+function renderSuiteDetail(sid){
+var s=M.suites.find(function(x){return x.Id===sid});if(!s)return renderSuiteList();
+var cs=M.cases.filter(function(c){
+if(sid==="S004")return true;
+if(sid==="S002")return c.TargetName==="Intune";
+if(sid==="S003")return c.TargetName==="Flow";
+return c.TargetName==="General";
+}).slice(0,s.Count);
+var pc=cs.filter(function(c){return c.RunResult===1}).length;
+var fc=cs.filter(function(c){return c.RunResult===2}).length;
+var uc=cs.filter(function(c){return c.RunResult===0||c.RunStatus!==3}).length;
+if(sid==="S004"){s.Pass=pc;s.Fail=fc;s.Pending=8-pc-fc;}
+var h='<div class="topbar"><div class="breadcrumb">Testing Copilot / <span>'+s.Name+'</span></div><div style="display:flex;gap:8px;"><button class="btn btn-outline btn-sm" onclick="renderSuiteList()">← Back to Suites</button><button class="btn btn-primary btn-sm" onclick="T(\'Batch run started for suite '+sid+'...\',\'info\');setTimeout(function(){T(\'All cases submitted to queue.\',\'success\')},2000)"><i class="fas fa-play"></i> Batch Run All</button></div></div>';
+h+='<div class="stats-row">';
+h+='<div class="stat-card" onclick="setFilter(null)" id="statAll"><div class="stat-label">Total Cases</div><div class="stat-value" style="color:#1a56db;">'+cs.length+'</div><div class="stat-sub">All targets</div></div>';
+h+='<div class="stat-card" onclick="setFilter(1)" id="statPass"><div class="stat-label">Passed</div><div class="stat-value" style="color:#00a63e;">'+pc+'</div><div class="stat-sub">'+Math.round(pc/cs.length*100)+'% pass rate</div></div>';
+h+='<div class="stat-card" onclick="setFilter(2)" id="statFail"><div class="stat-label">Failed</div><div class="stat-value" style="color:#d92d20;">'+fc+'</div><div class="stat-sub">Needs attention</div></div>';
+h+='<div class="stat-card" onclick="setFilter(0)" id="statPending"><div class="stat-label">Pending</div><div class="stat-value" style="color:#8a94a6;">'+uc+'</div><div class="stat-sub">Not yet executed</div></div></div>';
+h+='<div class="section-header"><h3>Test Cases</h3></div><div class="table-wrap"><table><thead><tr><th>Test Case</th><th>Module</th><th>Target</th><th>Priority</th><th>Status</th><th>Result</th><th>Last Run</th><th>Actions</th></tr></thead><tbody>';
+cs.forEach(function(c){
+h+='<tr data-result="'+c.RunResult+'"><td><span class="case-name" onclick="openCaseDetail(\''+c.Id+'\')">'+c.TestName+'</span></td><td>'+c.Module+'</td><td>'+TT(c.TargetName)+'</td><td>'+(c.Priority===1?'<span style="color:#d92d20;font-weight:600;">P1</span>':'P2')+'</td><td>'+(c.RunStatus===3?'✅ Finished':c.RunStatus===2?'🔄 Running':'⚪ No Start')+'</td><td>'+SB(c.RunResult)+'</td><td style="font-size:12px;color:#8a94a6;">'+(c.LastRunTime||'—')+'</td><td><button class="btn btn-outline btn-sm" onclick="openCaseDetail(\''+c.Id+'\')">Details</button></td></tr>';
+});
+h+='</tbody></table></div>';
+if(sid==="S004"){
+h+='<div style="margin-top:12px;padding:12px 16px;background:#fffbe6;border-radius:8px;font-size:12px;display:flex;gap:12px;align-items:center;">';
+h+='<span style="font-weight:600;">&#127991; Target Tags: </span><span class="tag tag-web">&#127758; Web = General</span><span class="tag tag-intune">&#128274; Intune</span><span class="tag tag-flow">&#127916; Flow</span><span style="color:#8a94a6;margin-left:auto;">V4.2 Multi-Target Suite</span></div>';
+}
+document.getElementById("mainContent").innerHTML=h;R=null;
+}
+
+function setFilter(rs){
+document.querySelectorAll(".stat-card").forEach(function(e){e.classList.remove("active")});
+if(rs===null)document.getElementById("statAll").classList.add("active");
+else if(rs===1)document.getElementById("statPass").classList.add("active");
+else if(rs===2)document.getElementById("statFail").classList.add("active");
+else if(rs===0)document.getElementById("statPending").classList.add("active");
+document.querySelectorAll("tbody tr").forEach(function(tr){
+if(rs===null){tr.style.display="";return}
+tr.style.display=parseInt(tr.getAttribute("data-result"))===rs?"":"none"
+})
+}
+
+function openCaseDetail(cid){
+var c=M.cases.find(function(x){return x.Id===cid});if(!c)return;R=c;
+var iw=c.TargetName==="General",st=c.Steps||[];
+var hr=c.RunStatus===3,rrp=c.RunResult===1,rrf=c.RunResult===2,fin=c.RunStatus===3;
+var h='<div class="topbar"><div class="breadcrumb" style="cursor:pointer;" onclick="renderSuiteDetail(\'S004\')">← Mixed Target Smoke Test / <span>'+c.TestName+'</span></div><div style="display:flex;gap:8px;">'+TT(c.TargetName)+(fin?(rrp?'<span class="status status-pass">&#10003; Pass</span>':'<span class="status status-fail">&#10007; Fail</span>'):'<span class="status status-pending">&#9675; No Run</span>')+'</div></div>';
+h+='<div class="panel-container"><div class="panel"><h4>'+(iw?'✏️ Test Steps (StepEditor)':'📋 Test Parameters (FormEditor)')+' '+TT(c.TargetName)+'</h4>';
+h+=iw?renderStepEditor(c):renderFormEditor(c);
+h+='</div><div class="panel"><h4>⚙️ Execution Pipeline (V4.2)</h4>';
+h+='<div class="pipeline" id="pipelineRow"><div class="pipe-step" data-phase="classify">Classify</div><div class="pipe-arrow">→</div><div class="pipe-step" data-phase="prepare">Prepare</div>';
+if(iw)h+='<div class="pipe-arrow">→</div><div class="pipe-step" data-phase="standardize">StandardizeWeb</div>';
+h+='<div class="pipe-arrow">→</div><div class="pipe-step" data-phase="execute">Execute</div><div class="pipe-arrow">→</div><div class="pipe-step" data-phase="writeback">WriteBack</div></div>';
+h+='<div style="font-size:11px;color:#8a94a6;margin-bottom:10px;">Classification: <b>'+(iw?"WebBrowser → streaming":"ApiParameter → blocking")+'</b> | Target: <b>'+c.TargetName+'</b></div>';
+h+='<div class="btn-group">';
+h+='<button class="btn btn-primary" id="btnRunFromStart" onclick="runFromStart(\''+c.Id+'\')" '+(PN?"disabled":"")+'><i class="fas fa-play-circle"></i> Run From Start</button>';
+if(iw)h+='<button class="btn btn-outline" id="btnRunStandard" onclick="runStandard(\''+c.Id+'\')" '+(PN||!hr?"disabled":"")+'><i class="fas fa-caret-right"></i> StandardizeWebSteps</button>';
+if(!iw)h+='<button class="btn btn-outline" id="btnSaveForm" onclick="saveFormData(\''+c.Id+'\')" '+(PN?"disabled":"")+'><i class="fas fa-save"></i> Save Parameters</button>';
+h+='<button class="btn btn-outline btn-sm" id="btnWriteBack" onclick="writeBack(\''+c.Id+'\')" '+(!fin||!rrp?"disabled":"")+'><i class="fas fa-exchange-alt"></i> WriteBack</button>';
+if(PN)h+='<button class="btn btn-danger btn-sm" onclick="forceStop()"><i class="fas fa-stop"></i> Force Stop</button></div>';
+h+='<h4 style="margin-top:16px;">'+(iw?"📡 Run Monitor (Streaming)":"📡 Run Monitor (Blocking · Phased)")+'</h4>';
+if(!iw){
+h+='<div class="phase-steps" id="phaseSteps"><div class="phase-step">Uploading</div><div class="phase-step">Processing</div><div class="phase-step">Verifying</div></div>';
+h+='<div class="monitor-progress"><div style="display:flex;justify-content:space-between;font-size:11px;color:#8a94a6;margin-bottom:4px;"><span id="phaseLabel">Ready</span><span class="elapsed" id="elapsedTime">00:00</span></div><div class="bar"><div class="bar-fill" id="progressBar" style="width:0%"></div></div></div>';
+}else{
+h+='<div class="monitor-progress"><div style="display:flex;justify-content:space-between;font-size:11px;color:#8a94a6;margin-bottom:4px;"><span id="phaseLabel">Streaming connected</span><span class="elapsed" id="elapsedTime">00:00</span></div><div class="bar"><div class="bar-fill" id="progressBar" style="width:0%"></div></div></div>';
+}
+h+='<div class="monitor-log" id="monitorLog"><div style="color:#8a94a6;">Ready. Click <b>Run From Start</b> to begin.</div></div></div></div>';
+document.getElementById("mainContent").innerHTML=h;
+}
+
+function renderStepEditor(c){
+if(!c.Steps||c.Steps.length===0)return '<div style="color:#8a94a6;font-size:13px;">No test steps.</div>';
+var h='<div style="margin-bottom:10px;display:flex;gap:8px;"><span class="status status-pass" style="font-size:11px">'+c.Steps.filter(function(s){return s.IsSuccess}).length+' Pass</span><span class="status status-fail" style="font-size:11px">'+c.Steps.filter(function(s){return !s.IsSuccess}).length+' Fail</span></div><div class="step-list">';
+c.Steps.forEach(function(s,i){
+h+='<div class="step-item"><div class="step-index '+(c.RunStatus===3?(s.IsSuccess?"done":"fail"):"")+'">'+(i+1)+'</div><div class="step-body"><div class="step-action">'+s.TestSteps+'</div><div class="step-expect">Expected: '+s.ExpectResult+'</div>';
+if(s.IsSuccess===false&&c.RunStatus===3)h+='<div class="step-note" style="color:#d92d20;">⚠ Step failed — screenshot missing or element not found</div>';
+h+='</div></div>';
+});
+h+='</div>';
+return h;
+}
+
+function renderFormEditor(c){
+var d=c.FormData||{};
+if(c.TargetName==="Intune"){
+var h='<div style="font-size:12px;color:#8a94a6;margin-bottom:12px;">&#128274; Intune policy parameters — ProForm schema driven</div>';
+h+='<div class="form-row"><label>Operating System *</label><select id="frm_os"><option value="Windows"'+(d.os==="Windows"?" selected":"")+'>Windows</option><option value="macOS"'+(d.os==="macOS"?" selected":"")+'>macOS</option></select></div>';
+h+='<div class="form-row"><label>Policy Type *</label><select id="frm_policyType"><option value="BitLocker"'+(d.policyType==="BitLocker"?" selected":"")+'>BitLocker</option><option value="DeviceCompliance"'+(d.policyType==="DeviceCompliance"?" selected":"")+'>DeviceCompliance</option></select></div>';
+h+='<div class="form-row"><label>Severity *</label><select id="frm_severity"><option value="High"'+(d.severity==="High"?" selected":"")+'>High</option><option value="Medium"'+(d.severity==="Medium"?" selected":"")+'>Medium</option></select></div>';
+h+='<div class="form-row"><label>Timeout (seconds)</label><input type="number" id="frm_timeout" value="'+(d.timeout||"")+'" min="60" max="7200"></div>';
+h+='<div style="font-size:11px;color:#8a94a6;margin-top:10px;padding:10px;background:#f9fafb;border-radius:8px;">&#128161; <b>Natural Language Step:</b> "'+(c.Steps&&c.Steps[0]?c.Steps[0].TestSteps:"")+'"<br><span style="color:#00a63e;">→ Dify LLM will parse cleanup instruction & threshold from the step text.</span></div>';
+return h;
+}
+if(c.TargetName==="Flow"){
+var h='<div style="font-size:12px;color:#8a94a6;margin-bottom:12px;">&#127916; Flow translation parameters — ProForm schema driven</div>';
+h+='<div class="form-row"><label>File Type *</label><select id="frm_fileType"><option value="mp4"'+(d.fileType==="mp4"?" selected":"")+'>MP4 Video</option><option value="wav"'+(d.fileType==="wav"?" selected":"")+'>WAV Audio</option></select></div>';
+h+='<div class="form-row"><label>Chunk Size</label><input type="text" id="frm_chunkSize" value="'+(d.chunkSize||"")+'"></div>';
+h+='<div class="form-row"><label>Source Language *</label><select id="frm_sourceLanguage"><option value="en-US"'+(d.sourceLanguage==="en-US"?" selected":"")+'>English (US)</option><option value="fr-FR"'+(d.sourceLanguage==="fr-FR"?" selected":"")+'>French</option></select></div>';
+h+='<div class="form-row"><label>Target Language *</label><select id="frm_targetLanguage"><option value="zh-CN"'+(d.targetLanguage==="zh-CN"?" selected":"")+'>Chinese (Simplified)</option><option value="ja-JP"'+(d.targetLanguage==="ja-JP"?" selected":"")+'>Japanese</option></select></div>';
+h+='<div class="form-row"><label>Timeout (seconds)</label><input type="number" id="frm_timeout" value="'+(d.timeout||"")+'" min="60" max="7200"></div>';
+h+='<div style="font-size:11px;color:#8a94a6;margin-top:10px;padding:10px;background:#f9fafb;border-radius:8px;">&#128161; <b>Natural Language Step:</b> "'+(c.Steps&&c.Steps[0]?c.Steps[0].TestSteps:"")+'"<br><span style="color:#00a63e;">→ Dify LLM will parse quality threshold from the step text.</span></div>';
+return h;
+}
+return "";
+}
+
+function saveFormData(cid){
+var c=M.cases.find(function(x){return x.Id===cid});if(!c)return;
+if(c.TargetName==="Intune")c.FormData={os:document.getElementById("frm_os")?document.getElementById("frm_os").value:"",policyType:document.getElementById("frm_policyType")?document.getElementById("frm_policyType").value:"",severity:document.getElementById("frm_severity")?document.getElementById("frm_severity").value:"",timeout:parseInt(document.getElementById("frm_timeout")?document.getElementById("frm_timeout").value:"0")};
+else if(c.TargetName==="Flow")c.FormData={fileType:document.getElementById("frm_fileType")?document.getElementById("frm_fileType").value:"",chunkSize:document.getElementById("frm_chunkSize")?document.getElementById("frm_chunkSize").value:"",sourceLanguage:document.getElementById("frm_sourceLanguage")?document.getElementById("frm_sourceLanguage").value:"",targetLanguage:document.getElementById("frm_targetLanguage")?document.getElementById("frm_targetLanguage").value:"",timeout:parseInt(document.getElementById("frm_timeout")?document.getElementById("frm_timeout").value:"0")};
+T("Parameters saved ✓","success");openCaseDetail(cid);
+}
+
+function forceStop(){PN=false;if(PT)clearTimeout(PT);T("Run force stopped ⚠","error");if(R)openCaseDetail(R.Id)}
+
+function navigate(p){
+document.querySelectorAll(".nav-item").forEach(function(e){e.classList.remove("active")});
+var it=document.querySelectorAll(".nav-item");
+if(p==="suite")it[1].classList.add("active");
+else if(p==="home")it[0].classList.add("active");
+renderSuiteList();
+}
+
+function runFromStart(cid){
+if(PN)return;PN=true;
+var c=M.cases.find(function(x){return x.Id===cid});if(!c)return;R=c;
+var iw=c.TargetName==="General";
+var phs=iw?["classify","prepare","standardize","execute","writeback"]:["classify","prepare","execute","writeback"];
+var pi=0;
+var le=document.getElementById("monitorLog");
+var pb=document.getElementById("progressBar");
+var pl=document.getElementById("phaseLabel");
+var ee=document.getElementById("elapsedTime");
+var pss=document.getElementById("phaseSteps");
+document.querySelectorAll(".btn-group button").forEach(function(b){b.disabled=true});
+var sec=0;
+var tiv=setInterval(function(){sec++;var m=String(Math.floor(sec/60)).padStart(2,"0"),s=String(sec%60).padStart(2,"0");if(ee)ee.textContent=m+":"+s},1000);
+document.querySelectorAll(".pipe-step").forEach(function(e){e.className="pipe-step"});
+function L(m,c){if(!le)return;var n=new Date().toTimeString().slice(0,8);le.innerHTML+='<div><span class="log-time">['+n+']</span> <span class="'+(c||"log-info")+'">'+m+'</span></div>';le.scrollTop=le.scrollHeight}
+function AP(){
+if(pi>=phs.length||!PN){clearInterval(tiv);PN=false;
+if(pi>=phs.length){L("═══════════════════════════════","log-info");L("Run From Start COMPLETED ✓","log-info");L("Classification: "+(iw?"WebBrowser → streaming":"ApiParameter → blocking"),"log-info");if(!iw)L("Check Dify output JSON for result details.","log-info");L("═══════════════════════════════","log-info");
+c.RunStatus=3;var pr=Math.random()>0.2;c.RunResult=pr?1:2;c.LastRunTime=new Date().toISOString().replace("T"," ").slice(0,19);c.Steps.forEach(function(s){s.IsSuccess=pr||Math.random()>0.1});
+if(!iw)c.FormData=c.FormData||{};
+if(pb)pb.style.width="100%";if(pl)pl.textContent=pr?"✓ Completed — Pass":"✕ Completed — Fail";
+var wb=document.getElementById("btnWriteBack");if(wb)wb.disabled=!pr;
+T(pr?"Test Passed ✓":"Test Failed ✕",pr?"success":"error");
+setTimeout(function(){if(R&&R.Id===cid)openCaseDetail(cid)},1500);}
+return}
+var ph=phs[pi],tp=phs.length,pg=Math.round((pi/tp)*100);if(pb)pb.style.width=pg+"%";
+document.querySelectorAll(".pipe-step").forEach(function(e){var p=e.getAttribute("data-phase"),i=phs.indexOf(p);if(i<pi)e.className="pipe-step done";else if(i===pi)e.className="pipe-step active"});
+if(ph==="classify"){if(pl)pl.textContent="Classifying target...";L("── Classify Phase ──","log-phase");L("Resolving TargetName: "+c.TargetName,"log-info");L("Resolved ITargetHandler → "+c.TargetName+"TargetHandler","log-info");L("Strategy: "+(iw?"BrowserExecution":"SelfContainedExecution"),"log-info");L("Classification: "+(iw?"WebBrowser":"ApiParameter"),"log-info");if(!iw){L("WorkFlowEnum resolved: "+(c.TargetName==="Intune"?"Intune(2048)":"Flow(2049)"),"log-info");L('Checking Dify workflow "'+(c.TargetName==="Intune"?"Intune":"Flow")+'" exists... ✓ Found',"log-info")}L("Classify decision: ONE-TIME. No more checks needed downstream.","log-info")}
+else if(ph==="prepare"){if(pl)pl.textContent="Preparing context...";L("── Prepare Phase ──","log-phase");
+if(iw){L("Fetching AgentSecret for browser credentials...","log-info");L("AgentSecret resolved: AccountName=TMS_AutoUser ✓","log-info");L("Fetching Environment info (TargetServerURL)...","log-info");L("Environment: https://tms.example.com ✓","log-info");L("Building browser test payload (userCredentials)...","log-info");L("InputDIC built: { runGuid, module, testCase, userCredentials, isMonitor, testStepComplete } ✓","log-info")}
+else{L("Classification = ApiParameter — building target-specific payload","log-info");
+if(c.TargetName==="Intune"){L("Parsing FormData: os="+(c.FormData?c.FormData.os||"N/A":"N/A")+", policyType="+(c.FormData?c.FormData.policyType||"N/A":"N/A"),"log-info");L("IntuneTargetHandler.BuildInputPayload() called","log-info");L("InputDIC built: { os, policyType, severity, timeout, runGuid } ✓","log-info")}
+else{L("Parsing FormData: fileType="+(c.FormData?c.FormData.fileType||"N/A":"N/A")+", source="+(c.FormData?c.FormData.sourceLanguage||"N/A":"N/A"),"log-info");L("FlowTargetHandler.BuildInputPayload() called","log-info");L("InputDIC built: { fileType, chunkSize, sourceLanguage, targetLanguage, timeout } ✓","log-info")}}}
+else if(ph==="standardize"){if(pl)pl.textContent="Standardizing web steps...";L("── StandardizeWebSteps Phase (Web Only) ──","log-phase");L("Classification check: WebBrowser ✓ → proceeding","log-info");L("Calling Dify StandardTestCase workflow...","log-info");L("Parsing natural language steps into structured MCP tool calls...","log-info");L("Step 1 → Navigate: tool=navigate, url=https://tms.example.com/login","log-mcp");L("Step 2 → Fill credentials: tool=fill_input, selector=#username","log-mcp");L("Step 3 → Verify table: tool=verify_element, selector=.recent-orders","log-mcp");L("Standardization complete: 3 steps mapped to MCP tools ✓","log-info")}
+else if(ph==="execute"){if(pl)pl.textContent="Executing workflow...";L("── Execute Phase ──","log-phase");
+if(iw){L("Submitting to Dify General workflow (streaming mode)...","log-info");L("response_mode = streaming, timeout = 1200s","log-info");L("Stream connected → Dify → MCP Playwright Server","log-mcp");L("MCP: playwright_navigate → https://tms.example.com/login","log-mcp");L("MCP: playwright_fill → #username = TMS_AutoUser","log-mcp");L("MCP: playwright_click → button[type=submit]","log-mcp");L("MCP: playwright_wait_for → .dashboard-header","log-mcp");L("Streaming SSE event: step_1_complete ✓","log-info");L("MCP: playwright_verify_element → .recent-orders","log-mcp");L("Streaming SSE event: step_3_complete ✓","log-info");L("Streaming SSE event: workflow_finished","log-info")}
+else{L("Submitting to Dify "+c.TargetName+" workflow (blocking mode)...","log-info");L("response_mode = blocking, timeout = "+(c.TargetName==="Intune"?"1800s":"3600s"),"log-info");L("Blocking call initiated — waiting for Dify workflow to complete...","log-info");
+if(pss&&!iw)pss.querySelectorAll(".phase-step").forEach(function(e){e.className="phase-step"});
+var sp=0,sps=["Uploading","Processing","Verifying"];
+function ASP(){if(!PN||sp>=sps.length){pi++;AP();return}
+var sn=sps[sp];if(pl)pl.textContent=sn+"...";
+if(pss)pss.querySelectorAll(".phase-step").forEach(function(e,i){if(i<sp)e.className="phase-step done";else if(i===sp)e.className="phase-step active"});
+var ep=Math.round(((pi+sp/sps.length)/tp)*100);if(pb)pb.style.width=ep+"%";
+if(sn==="Uploading"){L("[Phase: Uploading] Starting "+c.TargetName+" MCP tools...","log-info");
+if(c.TargetName==="Intune"){L("MCP: intune_login → Fetching Graph API token...","log-mcp");L("MCP: intune_create_policy → POST /deviceManagement/deviceCompliancePolicies","log-mcp");L('  params: { os:"'+(c.FormData?c.FormData.os||"Windows":"Windows")+'", type:"'+(c.FormData?c.FormData.policyType||"BitLocker":"BitLocker")+'", severity:"'+(c.FormData?c.FormData.severity||"High":"High")+'" }',"log-info");L("Policy created: policyId=INTP-20260526-0042 ✓","log-info")}
+else{L("MCP: flow_login → Authenticating to Flow platform...","log-mcp");L("MCP: flow_upload_file → Uploading "+(c.FormData?c.FormData.fileType||"mp4":"mp4")+" file...","log-mcp");L("File uploaded: taskId=FLW-20260526-0015 ✓","log-info")}}
+else if(sn==="Processing"){if(c.TargetName==="Intune"){L("[Phase: Processing] Waiting for policy sync...","log-info");L("MCP: intune_wait_for_sync → Polling every 15s, max "+(c.FormData?c.FormData.timeout||1800:1800)+"s","log-mcp");L("Sync: 25% → 50% → 75% → 100% ✓","log-info");L("MCP: intune_get_compliance_state → GET /deviceManagement/deviceCompliancePolicyDeviceStateSummary","log-mcp")}
+else{L("[Phase: Processing] Translation in progress...","log-info");L("MCP: flow_trigger_translation → "+(c.FormData?c.FormData.sourceLanguage||"en":"en")+"→"+(c.FormData?c.FormData.targetLanguage||"zh":"zh"),"log-mcp");L("Processing: 20% → 50% → 80% → 100% ✓","log-info");L("MCP: flow_poll_status → Task completed","log-mcp")}}
+else if(sn==="Verifying"){L("[Phase: Verifying] Validating results...","log-info");
+if(c.TargetName==="Intune"){L("Compliance state: Compliant ✓","log-info");var stx=c.Steps&&c.Steps[0]?c.Steps[0].TestSteps:"";if(stx.indexOf("删除")>=0||stx.indexOf("清理")>=0){L('NL detected: cleanup instruction "'+(stx.indexOf("删除")>=0?"删除":"清理")+'" → calling intune_delete_policy',"log-info");L("MCP: intune_delete_policy → DELETE policyId=INTP-20260526-0042","log-mcp");L("Policy deleted ✓ (natural-language-driven cleanup)","log-info")}else L("No cleanup instruction in testStep. Policy retained.","log-info");L("MCP: intune_logout → Session cleared","log-mcp")}
+else{L("MCP: flow_get_output → Fetching translated file","log-mcp");L("MCP: flow_verify_quality → Scoring translation","log-mcp");var thr=(c.Steps&&c.Steps[0]&&c.Steps[0].TestSteps.indexOf("80%")>=0)?"0.80":"0.75";L("NL detected: threshold="+thr+" from testStep text","log-info");L("Quality score: 87.5% ≥ "+(parseFloat(thr)*100)+"% → PASS ✓","log-info");L("MCP: flow_logout → Session cleared","log-mcp")}}
+sp++;setTimeout(ASP,2200)}
+setTimeout(ASP,800);return}}
+else if(ph==="writeback"){if(pl)pl.textContent="Writing back results...";L("── WriteBack Phase ──","log-phase");
+if(iw){L('TargetHandler: General → WriteBackFields=["TestStepComplete"]',"log-info");L("Writing standardized steps back to TestCase.TestStepComplete ✓","log-info")}
+else{L("TargetHandler: "+c.TargetName+' → WriteBackFields=["'+(c.TargetName==="Intune"?"policyId":"translationQuality")+'"]',"log-info");L("Writing "+(c.TargetName==="Intune"?"policyId":"translationQuality")+" back to TestCase ✓","log-info")}}
+if(iw||ph!=="execute")pi++;
+if(iw||ph!=="execute"){if(pi<phs.length)PT=setTimeout(AP,iw?1800:1000);else AP()}}
+L("═══════════════════════════════","log-info");L("Run From Start — Pipeline V4.2","log-info");L("Target: "+c.TargetName+" | TestCase: "+c.TestName,"log-info");L("Classification: "+(iw?"WebBrowser → streaming":"ApiParameter → blocking")+" | Timeout: "+(iw?"1200s":(c.TargetName==="Intune"?"1800s":"3600s")),"log-info");L("═══════════════════════════════","log-info");L("Phase 0: PreExec_Classify starting...","log-info");AP();
+}
+
+function runStandard(cid){
+var c=M.cases.find(function(x){return x.Id===cid});if(!c||c.TargetName!=="General")return;
+if(c.RunStatus!==3){T("Must complete Run From Start before standardizing","info");return}
+var le=document.getElementById("monitorLog");if(!le)return;le.innerHTML="";
+function L(m,c){var n=new Date().toTimeString().slice(0,8);le.innerHTML+='<div><span class="log-time">['+n+']</span> <span class="'+(c||"log-info")+'">'+m+'</span></div>';le.scrollTop=le.scrollHeight}
+L("StandardizeWebSteps — Starting...","log-phase");L("Classification check: WebBrowser ✓","log-info");L("Skipping API targets (Intune/Flow) — no StandardizeWebSteps for ApiParameter","log-info");L("Calling Dify StandardTestCase workflow...","log-info");L("LLM parsing natural language steps...","log-info");L("Step 1: Navigate → MCP tool: playwright_navigate","log-mcp");L("Step 2: Fill form → MCP tool: playwright_fill","log-mcp");L("Step 3: Verify → MCP tool: playwright_verify_element","log-mcp");L("Standardization complete: 3 steps mapped ✓","log-info");L("Standardized steps ready for WriteBack","log-info");
+document.getElementById("btnWriteBack").disabled=false;T("StandardizeWebSteps completed ✓","success");
+}
+
+function writeBack(cid){
+var c=M.cases.find(function(x){return x.Id===cid});if(!c)return;
+var le=document.getElementById("monitorLog");if(!le)return;
+function L(m,c){var n=new Date().toTimeString().slice(0,8);le.innerHTML+='<div><span class="log-time">['+n+']</span> <span class="'+(c||"log-info")+'">'+m+'</span></div>';le.scrollTop=le.scrollHeight}
+L("WriteBack — Starting...","log-phase");
+if(c.TargetName==="General"){L('TargetHandler: General → WriteBackFields=["TestStepComplete"]',"log-info");L("Writing standardized Web steps to TestCase.TestStepComplete ✓","log-info")}
+else{L("TargetHandler: "+c.TargetName+' → WriteBackFields=["'+(c.TargetName==="Intune"?"policyId":"translationQuality")+'"]',"log-info");L("Writing "+(c.TargetName==="Intune"?"policyId":"translationQuality")+" from Dify output back to TestCase ✓","log-info")}
+L("WriteBack completed ✓","log-info");T("WriteBack completed ✓","success");
+setTimeout(function(){if(R&&R.Id===cid)openCaseDetail(cid)},1000);
+}
+
+renderSuiteList();
+</script>
+</body>
+</html>

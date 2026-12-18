@@ -1,0 +1,177 @@
+app:
+  description: ParameterComments识别加工
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_ParameterCommentsProcessing
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1773991598594-source-1773991602008-target
+      source: '1773991598594'
+      sourceHandle: source
+      target: '1773991602008'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1773991602008-source-1773991605191-target
+      source: '1773991602008'
+      sourceHandle: source
+      target: '1773991605191'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: true
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: parameterComments
+          max_length: 99999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: parameterComments
+      height: 109
+      id: '1773991598594'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 8f90c4d3-b8a8-45d7-8023-487ac319b1cf
+          role: system
+          text: 请分析输入数组：{{#1773991598594.parameterComments#}}中的parameter属性，如果属性值是固定的，则不做任何处理。如果属性值需要随机生成，比如属性值带时间戳或timestamp，则按要求生成，确保数组中生成的一致。完成修改将数组输出，确保语言一致，输入是英文输出也是英文，输入时中文输出也是中文，不要输出任何解释性文字
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1773991602008'
+      position:
+        x: 342
+        y: 11
+      positionAbsolute:
+        x: 342
+        y: 11
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1773991602008'
+          - text
+          value_type: string
+          variable: output
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1773991605191'
+      position:
+        x: 684
+        y: 11
+      positionAbsolute:
+        x: 684
+        y: 11
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 137
+      y: 101
+      zoom: 0.7
+  rag_pipeline_variables: []

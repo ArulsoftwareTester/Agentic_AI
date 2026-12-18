@@ -1,0 +1,45 @@
+[project]
+name = "MCPPlaywrightCMP"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "asyncio>=3.4.3",
+    "httpx>=0.28.1",
+    "loguru>=0.7.3",
+    "mcp[cli]>=1.13.1",
+    "python-dotenv>=1.1.0",
+    "openai (>=1.77.0,<2.0.0)",
+    "playwright",
+    "aiohttp",
+    "aiofiles",
+    "pyotp",
+    "fastapi",
+    "uvicorn",
+    "requests>=2.31.0",
+    "apscheduler",
+    "pyyaml>=6.0",
+    "pymssql"
+]
+
+[tool.pytest.ini_options]
+# Only collect tests/ directory; archive/ holds legacy manual scripts
+# (root-level test_flowmm_tools.py / test_oneforma_tools.py moved there
+# because they import the deleted flowmm_tools module and contain
+# hardcoded credentials — not unit tests).
+#
+# tests/adhoc/ holds manually-run debug/regression scripts (former root-level
+# test_*.py files moved here 2026-07-20 to keep main code readable). They are
+# NOT pytest tests — they have side effects (HTTP calls, file writes) and run
+# only via `python tests/adhoc/test_xxx.py`. Excluded from collection.
+testpaths = ["tests"]
+norecursedirs = ["archive", "tests/adhoc"]
+asyncio_mode = "auto"
+markers = [
+    # End-to-end tests that require backend (5001) + MCP (8002) + frontend (5173) running.
+    # Used by v6 P0 baseline (tests/integration/test_centrifuge_baseline.py).
+    # Run via: pytest -m integration
+    # Skip in CI unless services are up (auto-skipped via require_services fixture).
+    "integration: end-to-end test requiring live backend + MCP + frontend services",
+]

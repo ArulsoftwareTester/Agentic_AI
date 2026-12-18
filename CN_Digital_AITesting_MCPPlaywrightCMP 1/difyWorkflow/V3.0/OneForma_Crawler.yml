@@ -1,0 +1,1844 @@
+app:
+  description: OneForma 爬虫工作流，Site Aware，请勿删除
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_Crawler
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: cd740d13-5275-4aaf-9a5b-8a2d324377a3
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://143.64.213.113:8080
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1765876396056-false-1765877059320-target
+      source: '1765876396056'
+      sourceHandle: 'false'
+      target: '1765877059320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1765877332204-source-1765879140698-target
+      source: '1765877332204'
+      sourceHandle: source
+      target: '1765879140698'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1765879140698-source-1765879205457-target
+      source: '1765879140698'
+      sourceHandle: source
+      target: '1765879205457'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1765877059320-source-1765879205457-target
+      source: '1765877059320'
+      sourceHandle: source
+      target: '1765879205457'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: iteration-start
+        targetType: code
+      id: 1765948619858start-source-1765950225986-target
+      source: 1765948619858start
+      sourceHandle: source
+      target: '1765950225986'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: code
+        targetType: if-else
+      id: 1765950225986-source-1765948833618-target
+      source: '1765950225986'
+      sourceHandle: source
+      target: '1765948833618'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1765876380487-source-1765952753257-target
+      source: '1765876380487'
+      sourceHandle: source
+      target: '1765952753257'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: if-else
+      id: 1765952753257-source-1765876396056-target
+      source: '1765952753257'
+      sourceHandle: source
+      target: '1765876396056'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: if-else
+        targetType: http-request
+      id: 1765948833618-true-1765953347370-target
+      source: '1765948833618'
+      sourceHandle: 'true'
+      target: '1765953347370'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: http-request
+        targetType: code
+      id: 1765953347370-source-1765953535571-target
+      source: '1765953347370'
+      sourceHandle: source
+      target: '1765953535571'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: code
+        targetType: if-else
+      id: 1765953535571-source-1765953708122-target
+      source: '1765953535571'
+      sourceHandle: source
+      target: '1765953708122'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: http-request
+        targetType: llm
+      id: 1766039560753-source-1766039381962-target
+      source: '1766039560753'
+      sourceHandle: source
+      target: '1766039381962'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: tool
+      id: 1765948619858--1766041227874-target
+      source: '1765948619858'
+      sourceHandle: source
+      target: '1766041227874'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: end
+      id: 1766041227874-source-1766046763194-target
+      source: '1766041227874'
+      sourceHandle: source
+      target: '1766046763194'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: code
+        targetType: http-request
+      id: 1766048592979-source-1766040737187-target
+      source: '1766048592979'
+      sourceHandle: source
+      target: '1766040737187'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: code
+      id: 1765876396056-true-1766120790195-target
+      source: '1765876396056'
+      sourceHandle: 'true'
+      target: '1766120790195'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1766120790195-source-1765877332204-target
+      source: '1766120790195'
+      sourceHandle: source
+      target: '1765877332204'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: code
+        targetType: if-else
+      id: 1765954446745-source-1766479690283-target
+      source: '1765954446745'
+      sourceHandle: source
+      target: '1766479690283'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: if-else
+        targetType: http-request
+      id: 1766479690283-true-1766039545506-target
+      source: '1766479690283'
+      sourceHandle: 'true'
+      target: '1766039545506'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: tool
+      id: 1765879205457-source-1766480212445-target
+      source: '1765879205457'
+      sourceHandle: source
+      target: '1766480212445'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: if-else
+        targetType: tool
+      id: 1765953708122-true-1766480560339-target
+      source: '1765953708122'
+      sourceHandle: 'true'
+      target: '1766480560339'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: tool
+        targetType: code
+      id: 1766480560339-source-1765954446745-target
+      source: '1766480560339'
+      sourceHandle: source
+      target: '1765954446745'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1766480212445-source-1767504754944-target
+      source: '1766480212445'
+      sourceHandle: source
+      target: '1767504754944'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1767504754944-source-1765948619858-target
+      source: '1767504754944'
+      sourceHandle: source
+      target: '1765948619858'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: http-request
+        targetType: http-request
+      id: 1766039545506-source-1767504812520-target
+      source: '1766039545506'
+      sourceHandle: source
+      target: '1767504812520'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: http-request
+        targetType: http-request
+      id: 1767504812520-source-1766039560753-target
+      source: '1767504812520'
+      sourceHandle: source
+      target: '1766039560753'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: llm
+        targetType: tool
+      id: 1766039381962-source-1767942594584-target
+      source: '1766039381962'
+      sourceHandle: source
+      target: '1767942594584'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        sourceType: tool
+        targetType: code
+      id: 1767942594584-source-1766048592979-target
+      source: '1767942594584'
+      sourceHandle: source
+      target: '1766048592979'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: '0'
+          hint: ''
+          label: level
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: level
+        - default: ''
+          hint: ''
+          label: userCredentials
+          max_length: 10000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: userCredentials
+        - default: ''
+          hint: ''
+          label: homePageUrl
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: homePageUrl
+        - default: ''
+          hint: ''
+          label: runGuid
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: runGuid
+        - default: ''
+          hint: ''
+          label: projectId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: projectId
+        - default: ''
+          hint: ''
+          label: environmentId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: environmentId
+        - default: ''
+          hint: ''
+          label: roleId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: roleId
+        - default: ''
+          hint: ''
+          label: screenName
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: screenName
+      height: 291
+      id: '1765876380487'
+      position:
+        x: 0
+        y: 106
+      positionAbsolute:
+        x: 0
+        y: 106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: '>'
+            id: c8d2aa31-e342-43d2-92d6-8be0299a1fe8
+            numberVarType: constant
+            value: '0'
+            varType: number
+            variable_selector:
+            - '1765876380487'
+            - level
+          id: 'true'
+          logical_operator: and
+        selected: false
+        title: Level>0 判断分支
+        type: if-else
+      height: 124
+      id: '1765876396056'
+      position:
+        x: 684
+        y: 177
+      positionAbsolute:
+        x: 684
+        y: 177
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(url: str):\n    return {\n        \"pages\": [url]\n    }\n"
+        code_language: python3
+        outputs:
+          pages:
+            children: null
+            type: array[string]
+        selected: false
+        title: HomePages
+        type: code
+        variables:
+        - value_selector:
+          - '1765876380487'
+          - homePageUrl
+          value_type: string
+          variable: url
+      height: 52
+      id: '1765877059320'
+      position:
+        x: 1046
+        y: 73
+      positionAbsolute:
+        x: 1046
+        y: 73
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-135
+            key: ''
+            type: text
+            value: "{\n  \"pageSize\": 100000,\n  \"pageIndex\": 1,\n  \"pageLevel\"\
+              : {{#1766120790195.result#}},\n  \"host\": \"{{#1765952753257.result_host#}}\"\
+              ,\n   \"roleId\": \"{{#1765876380487.roleId#}}\"\n}"
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: HTTP 请求
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/PageCrawlingInformation/GetPageList'
+        variables: []
+      height: 141
+      id: '1765877332204'
+      position:
+        x: 1388
+        y: 205
+      positionAbsolute:
+        x: 1388
+        y: 205
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(json_str: str):\n    page_url_set = set() \
+          \ # 用集合自动去重\n\n    try:\n        # 1. 解析外层JSON\n        original_data =\
+          \ json.loads(json_str)\n        \n        # 2. 遍历Data数组\n        for item\
+          \ in original_data.get(\"Data\", []):\n            page_desc_en = item.get(\"\
+          PageContentDescriptionEN\")\n            if not page_desc_en or \"404\"\
+          \ in page_desc_en:\n                continue\n            # 3. 提取JsonResult字段（JSON字符串）\n\
+          \            json_result_str = item.get(\"JsonResult\")\n            if\
+          \ not json_result_str:\n                continue\n            \n       \
+          \     # 4. 解析JsonResult字符串\n            try:\n                json_result\
+          \ = json.loads(json_result_str)\n            except json.JSONDecodeError\
+          \ as e:\n                print(f\"JsonResult解析失败: {e}\")\n             \
+          \   continue\n            \n            # 5. 提取canGoTo数组并遍历\n          \
+          \  for go_to_item in json_result.get(\"canGoTo\", []):\n               \
+          \ page_url = go_to_item.get(\"pageUrl\")\n                if page_url: \
+          \ # 过滤空值\n                    page_url_set.add(page_url)\n\n        # 转为列表\n\
+          \        return { \"pages\": list(page_url_set) }\n\n    except json.JSONDecodeError\
+          \ as e:\n        print(f\"原始JSON解析失败: {e}\")\n        return {\n       \
+          \    \"pages\": [] \n        }"
+        code_language: python3
+        outputs:
+          pages:
+            children: null
+            type: array[string]
+        selected: false
+        title: CanGoToPages
+        type: code
+        variables:
+        - value_selector:
+          - '1765877332204'
+          - body
+          value_type: string
+          variable: json_str
+      height: 52
+      id: '1765879140698'
+      position:
+        x: 1730
+        y: 250
+      positionAbsolute:
+        x: 1730
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        advanced_settings:
+          group_enabled: false
+          groups:
+          - groupId: 845351c4-060f-44ff-b64e-a93fd5e4f2cb
+            group_name: Group1
+            output_type: string
+            variables:
+            - - '1765879140698'
+              - pages
+        output_type: array[string]
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1765877059320'
+          - pages
+        - - '1765879140698'
+          - pages
+      height: 134
+      id: '1765879205457'
+      position:
+        x: 2072
+        y: 187
+      positionAbsolute:
+        x: 2072
+        y: 187
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: config
+            ja_JP: config
+            pt_BR: config
+            zh_Hans: config
+          llm_description: ''
+          max: null
+          min: null
+          name: config
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          config: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: oneforma_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: login_Oneforma
+        tool_configurations: {}
+        tool_description: "登录Oneforma。\n\nArgs:\n    browser_id: 浏览器唯一id\n    config:\
+          \ base64 编码后的账号密码等配置\n    isMonitor: 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: login_Oneforma
+        tool_name: login_Oneforma
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1765876380487.runGuid#}}'
+          config:
+            type: mixed
+            value: '{{#1765876380487.userCredentials#}}'
+          isMonitor:
+            type: constant
+            value: 0
+          projectId:
+            type: mixed
+            value: '{{#1765876380487.projectId#}}'
+          screen_name:
+            type: mixed
+            value: '{{#1765876380487.screenName#}}'
+        type: tool
+      height: 84
+      id: '1766480212445'
+      position:
+        x: 2414
+        y: 212
+      positionAbsolute:
+        x: 2414
+        y: 212
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: terminated
+        flatten_output: true
+        height: 508
+        is_parallel: false
+        iterator_input_type: array[string]
+        iterator_selector:
+        - '1765879205457'
+        - output
+        output_selector:
+        - '1765950225986'
+        - result_host
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1765948619858start
+        title: 迭代
+        type: iteration
+        width: 4994
+      height: 508
+      id: '1765948619858'
+      position:
+        x: 3098
+        y: 0
+      positionAbsolute:
+        x: 3098
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 4994
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1765948619858start
+      parentId: '1765948619858'
+      position:
+        x: 60
+        y: 125
+      positionAbsolute:
+        x: 3158
+        y: 125
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 97a57fa6-28bd-448a-9ab5-af93894b2416
+            value: '{{#1765952753257.result_host#}}'
+            varType: string
+            variable_selector:
+            - '1765950225986'
+            - result_host
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        selected: false
+        title: 页面 Host 一致性判断
+        type: if-else
+      height: 124
+      id: '1765948833618'
+      parentId: '1765948619858'
+      position:
+        x: 506
+        y: 87
+      positionAbsolute:
+        x: 3604
+        y: 87
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from urllib.parse import urlparse\n\ndef main(url: str):\n    parsed\
+          \ = urlparse(url)\n    host = parsed.hostname\n    return {\n        \"\
+          result_host\": host,\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        outputs:
+          result_host:
+            children: null
+            type: string
+        selected: false
+        title: 迭代 - 页面 Host 解析
+        type: code
+        variables:
+        - value_selector:
+          - '1765948619858'
+          - item
+          value_type: string
+          variable: url
+      height: 52
+      id: '1765950225986'
+      parentId: '1765948619858'
+      position:
+        x: 184
+        y: 123
+      positionAbsolute:
+        x: 3282
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from urllib.parse import urlparse\n\ndef main(url: str):\n    parsed\
+          \ = urlparse(url)\n    host = parsed.hostname\n    return {\n        \"\
+          result_host\": host\n    }\n"
+        code_language: python3
+        outputs:
+          result_host:
+            children: null
+            type: string
+        selected: false
+        title: 目标页面 Host 解析
+        type: code
+        variables:
+        - value_selector:
+          - '1765876380487'
+          - homePageUrl
+          value_type: string
+          variable: url
+      height: 52
+      id: '1765952753257'
+      position:
+        x: 342
+        y: 213
+      positionAbsolute:
+        x: 342
+        y: 213
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PageUrlExist
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/PageCrawlingInformation/ExistsByPageUrl?pageUrl={{#1765948619858.item#}}&RoleId={{#1765876380487.roleId#}}'
+        variables: []
+      height: 177
+      id: '1765953347370'
+      parentId: '1765948619858'
+      position:
+        x: 828
+        y: 60
+      positionAbsolute:
+        x: 3926
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\ndef main(arg1: str) -> dict:\n    data = json.loads(arg1)\n\
+          \    pageUrlExist = data.get('Data', False)\n    return {\n        \"result_pageUrlExist\"\
+          : pageUrlExist,\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        outputs:
+          result_pageUrlExist:
+            children: null
+            type: boolean
+        selected: false
+        title: PageUrlExistInDB
+        type: code
+        variables:
+        - value_selector:
+          - '1765953347370'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1765953535571'
+      parentId: '1765948619858'
+      position:
+        x: 1150
+        y: 123
+      positionAbsolute:
+        x: 4248
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: d1b77b57-d42d-4846-96fb-c311fc0cd12e
+            value: false
+            varType: boolean
+            variable_selector:
+            - '1765953535571'
+            - result_pageUrlExist
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        selected: false
+        title: 页面 URL 未入库判断
+        type: if-else
+      height: 124
+      id: '1765953708122'
+      parentId: '1765948619858'
+      position:
+        x: 1472
+        y: 87
+      positionAbsolute:
+        x: 4570
+        y: 87
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1765948619858'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: url
+            ja_JP: url
+            pt_BR: url
+            zh_Hans: url
+          llm_description: ''
+          max: null
+          min: null
+          name: url
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          browser_id: ''
+          url: ''
+        provider_id: my-apimcp-server
+        provider_name: oneforma_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: capture_page
+        tool_configurations: {}
+        tool_description: "捕获页面\n\nArgs:\n    browser_id: 浏览器唯一id\n    url: 页面url\n\
+          Returns:\n    包含执行结果的字典\n"
+        tool_label: capture_page
+        tool_name: capture_page
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1765876380487.runGuid#}}'
+          screen_name:
+            type: mixed
+            value: '{{#1765876380487.screenName#}}'
+          url:
+            type: mixed
+            value: '{{#1765948619858.item#}}'
+        type: tool
+      height: 84
+      id: '1766480560339'
+      parentId: '1765948619858'
+      position:
+        x: 1794
+        y: 107
+      positionAbsolute:
+        x: 4892
+        y: 107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from typing import List, Dict\n\ndef main(arg1: List[Dict]):\n    first_result\
+          \ = arg1[0]\n    page_dom = \"\"\n    page_screenshot = \"\"\n    capture_result\
+          \ = first_result.get(\"status\", \"\")\n    if capture_result == \"success\"\
+          :\n        page_dom = first_result.get(\"html\", \"\")\n        page_screenshot\
+          \ = first_result.get(\"imgUrl\", \"\")\n    return {\n        'result_domeFileUrl':\
+          \ page_dom,\n        'result_screenshotUrl': page_screenshot\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        outputs:
+          result_domeFileUrl:
+            children: null
+            type: string
+          result_screenshotUrl:
+            children: null
+            type: string
+        selected: false
+        title: 截图 / DOM 文件路径解析
+        type: code
+        variables:
+        - value_selector:
+          - '1766480560339'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1765954446745'
+      parentId: '1765948619858'
+      position:
+        x: 2116
+        y: 123
+      positionAbsolute:
+        x: 5214
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        model:
+          completion_params:
+            max_tokens: 28000
+            temperature: 0.3
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 5c5c621a-8dbf-4050-9415-238cc39f9bf1
+          role: system
+          text: "当前页面的URL:{{#1765948619858.item#}}\n你将收到三类输入：（1）网页截图；（2）用户提供的HTML\
+            \ DOM；（3）JS脚本\n你的目标：结合截图和DOM以及JS脚本，理解页面内容，并尽可能完整、准确地找出“会导致页面跳转/进入子页面”的元素（导航菜单、链接、按钮等）。需要注意导航中是有下拉列表的请不要遗漏其中的内容，导航子下拉列表中的内容提取后的内容请在canGoTo字段中作为平级的元素不要为其内部元素追加子元素。\n\
+            \n严格按以下规则输出：\n1) 只输出单个、可被JSON.parse解析的标准JSON对象（不是JSON字符串），禁止任何解释性文字。\n\
+            2) 输出必须为紧凑格式：不得包含换行、缩进、注释；不得在JSON外输出任何字符。\n3) JSON对象字段如下：\n- pageName:\
+            \ 从DOM的<title>提取；若缺失则从截图可见页面主标题/Logo文本推断；仍无法确定则为空字符串\"\"。\n- pageUrl:\
+            \ 必须等于给定的当前页面URL（即{{#1765948619858.item#}}）。\n- pageContentDescriptionCN:\
+            \ 用中文概述页面内容与主要功能（便于向量检索），1-3句。\n- pageContentDescriptionEN: 英文概述页面内容与主要功能（便于向量检索），1-3句。\n\
+            - canGoTo: 数组。每一项代表一个“可跳转元素”，字段：\n  - targetName: 该元素在页面上对用户可见的名称（优先使用可见文本；否则用aria-label/alt/title；再否则用合理的简短描述）。\n\
+            \  - elementType: DOM标签名（如a/button/div等）。\n  - elementId: DOM id属性；无则\"\
+            \"。\n  - elementClass: DOM class属性（原样字符串）；无则\"\"。\n  - pageUrl: 该元素指向的最终绝对URL。\n\
+            \n识别与提取规则（用于提高“导航菜单/链接/子页面”命中率）：\nA) 遍历DOM中所有可能触发跳转的元素并加入canGoTo：\n  \
+            \ - <a href=...>\n   - <button>或任意元素带onclick/role=\"button\"，且其行为明显为跳转（如location.href/window.open/路由push等，或其周边文本/图标为导航含义）\n\
+            \   - <form action=...>的提交入口（将action作为pageUrl）\n   - 站点Header/Nav/Sidebar/Breadcrumb/Footer中的菜单项与站内入口\n\
+            B) 过滤：\n   - 过滤空href、仅#、仅javascript:void(0)且无法推断实际跳转的项\n   - 过滤纯下载/纯锚点(同页)且不引起页面/路由变化的项（除非从导航JSON明确为页面入口）\n\
+            C) URL规范化：\n   - 若为相对路径，必须基于当前页面URL {{#1765948619858.item#}} 补全为绝对地址\n\
+            \   - 保留原有query与hash\nD) 去重：按最终pageUrl + targetName 去重，保留信息更完整的一条。\nE)\
+            \ 排序：优先输出主导航（顶部/侧边栏/面包屑）-> 页面主要入口按钮/卡片 -> 页脚链接。\n\n若未发现任何可跳转元素，canGoTo输出空数组[]，其余字段仍需输出。\n\
+            \n输出示例（仅格式参考）：\n{\"pageName\":\"页面名称\",\"pageUrl\":\"https://example.com/\"\
+            ,\"pageContentDescriptionCN\":\"...\",\"pageContentDescriptionEN\":\"\
+            ...\",\"canGoTo\":[{\"targetName\":\"首页\",\"elementType\":\"a\",\"elementId\"\
+            :\"abc123\",\"elementClass\":\"nav-item\",\"pageUrl\":\"https://example.com/home\"\
+            }]}"
+        - id: 30b7cd54-7728-4d11-aa3f-a398f04882b9
+          role: user
+          text: 'HMTL DOM: {{#1766039545506.body#}}
+
+            JS脚本：{{#1767504812520.body#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          configs:
+            detail: high
+            variable_selector:
+            - '1766039560753'
+            - files
+          enabled: true
+      height: 94
+      id: '1766039381962'
+      parentId: '1765948619858'
+      position:
+        x: 3726
+        y: 105
+      positionAbsolute:
+        x: 6824
+        y: 105
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GETHTMLDOM
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}{{#1765954446745.result_domeFileUrl#}}'
+        variables: []
+      height: 143
+      id: '1766039545506'
+      parentId: '1765948619858'
+      position:
+        x: 2760
+        y: 77
+      positionAbsolute:
+        x: 5858
+        y: 77
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GETScreenShot
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/File/DownloadFile?filePath={{#1765954446745.result_screenshotUrl#}}'
+        variables: []
+      height: 159
+      id: '1766039560753'
+      parentId: '1765948619858'
+      position:
+        x: 3404
+        y: 69
+      positionAbsolute:
+        x: 6502
+        y: 69
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-601
+            key: ''
+            type: text
+            value: "{\n  \"projectId\": {{#1765876380487.projectId#}},\n  \"environmentId\"\
+              : {{#1765876380487.environmentId#}},\n  \"roleId\": \"{{#1765876380487.roleId#}}\"\
+              ,\n  \"pageName\": \"{{#1766048592979.result_pageName#}}\",\n  \"pageUrl\"\
+              : \"{{#1765948619858.item#}}\",\n  \"pageDom\": \"{{#1765954446745.result_domeFileUrl#}}\"\
+              ,\n  \"pageLevel\": \"{{#1765876380487.level#}}\",\n  \"screenshot\"\
+              : \"{{#1765954446745.result_screenshotUrl#}}\",\n  \"pageContentDescriptionCN\"\
+              : \"{{#1766048592979.result_pageDescriptionCN#}}\",\n  \"pageContentDescriptionEN\"\
+              : \"{{#1766048592979.result_pageDescriptionEN#}}\",\n  \"jsonResult\"\
+              : \"{{#1766048592979.result_escaped_str#}}\"\n}"
+          type: json
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: SavePageCrawling
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/PageCrawlingInformation/SaveForm/'
+        variables: []
+      height: 141
+      id: '1766040737187'
+      parentId: '1765948619858'
+      position:
+        x: 4692
+        y: 78
+      positionAbsolute:
+        x: 7790
+        y: 78
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          isMonitor: ''
+        plugin_id: ''
+        plugin_unique_identifier: ''
+        provider_icon:
+          background: '#EFF1F5'
+          content: 🧿
+        provider_id: my-apimcp-server
+        provider_name: myapimcpserver
+        provider_type: mcp
+        selected: true
+        title: close_browser
+        tool_configurations: {}
+        tool_description: "关闭指定浏览器。\n\nArgs:\n    browser_id: 浏览器ID\n    isMonitor:\
+          \ 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: close_browser
+        tool_name: close_browser
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1765876380487.runGuid#}}'
+          isMonitor:
+            type: constant
+            value: 0
+          screen_name:
+            type: mixed
+            value: '{{#1765876380487.screenName#}}'
+        type: tool
+      height: 84
+      id: '1766041227874'
+      position:
+        x: 8192
+        y: 212
+      positionAbsolute:
+        x: 8192
+        y: 212
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1765876380487'
+          - level
+          value_type: number
+          variable: output
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1766046763194'
+      position:
+        x: 8534
+        y: 210
+      positionAbsolute:
+        x: 8534
+        y: 210
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom typing import List, Dict\n\ndef main(orginal_json:\
+          \ str, clear_json: List[Dict]):\n    first_result = clear_json[0]\n    status\
+          \ = first_result.get(\"status\", \"\")\n    if status == \"success\":\n\
+          \        orginal_json = first_result.get(\"data_json\", \"\")\n    data\
+          \ = json.loads(orginal_json)\n    escaped_str = json.dumps(orginal_json)\n\
+          \    pageName = data.get(\"pageName\", \"\")\n    pageContentDescriptionCN\
+          \ = data.get(\"pageContentDescriptionCN\", \"\")\n    pageContentDescriptionEN\
+          \ = data.get(\"pageContentDescriptionEN\", \"\")\n    return {\n       \
+          \ \"result_pageName\": pageName,\n        \"result_pageDescriptionCN\":\
+          \ pageContentDescriptionCN,\n        \"result_pageDescriptionEN\": pageContentDescriptionEN,\n\
+          \        \"result_escaped_str\": escaped_str\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        outputs:
+          result_escaped_str:
+            children: null
+            type: string
+          result_pageDescriptionCN:
+            children: null
+            type: string
+          result_pageDescriptionEN:
+            children: null
+            type: string
+          result_pageName:
+            children: null
+            type: string
+        selected: false
+        title: LLM 输出解析与转义
+        type: code
+        variables:
+        - value_selector:
+          - '1766039381962'
+          - text
+          value_type: string
+          variable: orginal_json
+        - value_selector:
+          - '1767942594584'
+          - json
+          value_type: array[object]
+          variable: clear_json
+      height: 52
+      id: '1766048592979'
+      parentId: '1765948619858'
+      position:
+        x: 4370
+        y: 123
+      positionAbsolute:
+        x: 7468
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(level: int):\n    return {\n        \"result\": level -\
+          \ 1,\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: number
+        selected: false
+        title: CODELevel
+        type: code
+        variables:
+        - value_selector:
+          - '1765876380487'
+          - level
+          value_type: number
+          variable: level
+      height: 52
+      id: '1766120790195'
+      position:
+        x: 1046
+        y: 250
+      positionAbsolute:
+        x: 1046
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: c77c837e-bbe1-4ae3-a9ad-090099ef9f90
+            value: ''
+            varType: string
+            variable_selector:
+            - '1765954446745'
+            - result_domeFileUrl
+          - comparison_operator: not empty
+            id: 551842d4-12ca-4d49-b8d2-44918520db8c
+            value: ''
+            varType: string
+            variable_selector:
+            - '1765954446745'
+            - result_screenshotUrl
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        selected: false
+        title: DOM / 截图 URL 非空判断
+        type: if-else
+      height: 150
+      id: '1766479690283'
+      parentId: '1765948619858'
+      position:
+        x: 2438
+        y: 74
+      positionAbsolute:
+        x: 5536
+        y: 74
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from typing import List, Dict\n\ndef main(arg1: List[Dict]):\n    first_result\
+          \ = arg1[0]\n    JSFileUrl = first_result.get(\"menuJs\", \"\")\n    return\
+          \ {\n        \"result_JsFileUrl\": JSFileUrl\n    }\n"
+        code_language: python3
+        outputs:
+          result_JsFileUrl:
+            children: null
+            type: string
+        selected: false
+        title: 登录结果 - JS 文件路径提取
+        type: code
+        variables:
+        - value_selector:
+          - '1766480212445'
+          - json
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1767504754944'
+      position:
+        x: 2756
+        y: 228
+      positionAbsolute:
+        x: 2756
+        y: 228
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1765948619858'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GetJSScript
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}{{#1767504754944.result_JsFileUrl#}}'
+        variables: []
+      height: 143
+      id: '1767504812520'
+      parentId: '1765948619858'
+      position:
+        x: 3082
+        y: 77
+      positionAbsolute:
+        x: 6180
+        y: 77
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1765948619858'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: data_json
+            ja_JP: data_json
+            pt_BR: data_json
+            zh_Hans: data_json
+          llm_description: ''
+          max: null
+          min: null
+          name: data_json
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        params:
+          browser_id: ''
+          data_json: ''
+        provider_id: my-apimcp-server
+        provider_name: oneforma_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: data_cleaning
+        tool_configurations: {}
+        tool_description: "清洗数据\nArgs:\n    browser_id: 浏览器唯一id\n    data_json: 需要清洗的数据\
+          \ json字符串\nReturns:\n    包含执行结果的字典\n"
+        tool_label: data_cleaning
+        tool_name: data_cleaning
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1765876380487.runGuid#}}'
+          data_json:
+            type: mixed
+            value: '{{#1766039381962.text#}}'
+          screen_name:
+            type: mixed
+            value: '{{#1765876380487.screenName#}}'
+        type: tool
+      height: 84
+      id: '1767942594584'
+      parentId: '1765948619858'
+      position:
+        x: 4048
+        y: 107
+      positionAbsolute:
+        x: 7146
+        y: 107
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -4855.192391877175
+      y: 55.60552032689225
+      zoom: 0.6093853943072869
+  rag_pipeline_variables: []

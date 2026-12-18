@@ -1,0 +1,62 @@
+{
+  "_comment": "Harness Pre-Run Checklist — auto-generated from template. Fill in values and re-run pipeline.",
+  "_instructions": "1. Fill in all TODO values below. 2. Set env vars listed in env_vars section. 3. Ensure all services in services section are running. 4. Re-run pipeline.",
+  "project": "TODO: project name (e.g. testing_coworker)",
+  "scenario": "TODO: full-source | cases-only",
+  "env_vars": {
+    "HARNESS_LOGIN_USER": {
+      "required": true,
+      "description": "Login username for the app under test",
+      "value": "TODO: set $env:HARNESS_LOGIN_USER = \"admin@your-domain.com\"",
+      "env_var_name": "HARNESS_LOGIN_USER"
+    },
+    "HARNESS_LOGIN_PASSWORD": {
+      "required": true,
+      "description": "Login password for the app under test",
+      "value": "TODO: set $env:HARNESS_LOGIN_PASSWORD = \"your-password\"",
+      "env_var_name": "HARNESS_LOGIN_PASSWORD"
+    },
+    "HARNESS_SCRIPTS_DIR": {
+      "required": true,
+      "description": "Path to the CN_Digital_AITesting_MCPPlaywrightCMP directory",
+      "value": "TODO: set $env:HARNESS_SCRIPTS_DIR = \"d:\\\\EDGE\\\\AI\\\\codenew\\\\CN_Digital_AITesting_MCPPlaywrightCMP\"",
+      "env_var_name": "HARNESS_SCRIPTS_DIR"
+    },
+    "HARNESS_DB_CONN_STR": {
+      "required": true,
+      "description": "Azure SQL connection string for DB upsert",
+      "value": "TODO: set $env:HARNESS_DB_CONN_STR = \"Server=...;Database=...;User ID=...;Password=...\"",
+      "env_var_name": "HARNESS_DB_CONN_STR"
+    }
+  },
+  "services": {
+    "backend": {
+      "url": "http://localhost:5001",
+      "health_check": "/api/health",
+      "required": true,
+      "description": "Backend API server (YiSha.Admin.WebApi)"
+    },
+    "frontend": {
+      "url": "http://localhost:5173",
+      "health_check": "/",
+      "required": true,
+      "description": "Frontend dev server (Vite)"
+    },
+    "mcp": {
+      "url": "http://localhost:8002",
+      "health_check": "/",
+      "required": true,
+      "description": "MCP server (Playwright + diagnosis endpoints)"
+    }
+  },
+  "playwright": {
+    "required": true,
+    "description": "Playwright must be installed with chromium browser",
+    "install_command": "pip install playwright && playwright install chromium"
+  },
+  "cases_only_mode": {
+    "skip_source_probe": false,
+    "skip_static_probe": false,
+    "description": "Set skip_source_probe=true and skip_static_probe=true when project has no source code (cases-only mode)"
+  }
+}

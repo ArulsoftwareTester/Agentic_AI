@@ -1,0 +1,760 @@
+/* McpGuide Page - Engineering Knowledge Hub */
+
+.guidePage {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* ===================== Top Navigation ===================== */
+
+.topNav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eef2f6;
+  padding: 0 32px;
+}
+
+.topNavInner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.topNavBrand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1f36;
+}
+
+.topNavBrand i {
+  color: #0066ff;
+  font-size: 20px;
+}
+
+.topNavTabs {
+  display: flex;
+  gap: 4px;
+}
+
+.topNavTab {
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  transition: all 0.15s ease;
+}
+
+.topNavTab:hover {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.topNavTabActive {
+  background: #0066ff;
+  color: #ffffff;
+}
+
+.topNavTabActive:hover {
+  background: #0052cc;
+  color: #ffffff;
+}
+
+/* ===================== Hero Section ===================== */
+
+.hero {
+  padding: 64px 32px 48px;
+  text-align: center;
+  background: linear-gradient(135deg, #0a1628 0%, #1a2744 50%, #0d1f3c 100%);
+  color: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(0, 102, 255, 0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(107, 33, 176, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.heroInner {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 102, 255, 0.15);
+  border: 1px solid rgba(0, 102, 255, 0.3);
+  color: #69c0ff;
+  padding: 6px 16px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #a0c4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.heroDesc {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* ===================== Content Container ===================== */
+
+.contentWrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+/* ===================== Section ===================== */
+
+.section {
+  margin-bottom: 56px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.sectionIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.sectionIconBlue {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.sectionIconGreen {
+  background: #e6f7e6;
+  color: #00a63e;
+}
+
+.sectionIconPurple {
+  background: #f0e6ff;
+  color: #6b21b0;
+}
+
+.sectionIconOrange {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.sectionIconRed {
+  background: #fff1f0;
+  color: #f5222d;
+}
+
+.sectionIconCyan {
+  background: #e6fffb;
+  color: #13c2c2;
+}
+
+.sectionTitle {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1f36;
+  letter-spacing: -0.01em;
+}
+
+.sectionSubtitle {
+  font-size: 14px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* ===================== Card ===================== */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  padding: 28px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: #c0d0ff;
+  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.06);
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1a1f36;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardBody {
+  font-size: 14px;
+  color: #4a5568;
+  line-height: 1.7;
+}
+
+/* ===================== Comparison Layout ===================== */
+
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+.comparisonBad {
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.comparisonGood {
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.comparisonLabel {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.comparisonLabelBad {
+  color: #f5222d;
+}
+
+.comparisonLabelGood {
+  color: #00a63e;
+}
+
+/* ===================== Code Block ===================== */
+
+.codeBlock {
+  background: #0d1117;
+  border-radius: 10px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 12px 0;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #c9d1d9;
+}
+
+.codeBlock .keyword {
+  color: #ff7b72;
+}
+
+.codeBlock .string {
+  color: #a5d6ff;
+}
+
+.codeBlock .comment {
+  color: #8b949e;
+}
+
+.codeBlock .func {
+  color: #d2a8ff;
+}
+
+.codeBlock .param {
+  color: #ffa657;
+}
+
+.codeInline {
+  background: #f0f2f5;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-size: 12.5px;
+  color: #1a1f36;
+}
+
+/* ===================== Flow Diagram ===================== */
+
+.flowDiagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  padding: 24px;
+  background: #f8fafd;
+  border-radius: 16px;
+  border: 1px solid #eef2f6;
+}
+
+.flowRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  justify-content: center;
+}
+
+.flowNode {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.flowNodeBlue {
+  background: #e6f0ff;
+  color: #0066ff;
+  border: 1px solid #b0d0ff;
+}
+
+.flowNodeGreen {
+  background: #e6f7e6;
+  color: #00a63e;
+  border: 1px solid #b7eb8f;
+}
+
+.flowNodeOrange {
+  background: #fff7e6;
+  color: #d48806;
+  border: 1px solid #ffe58f;
+}
+
+.flowNodeRed {
+  background: #fff1f0;
+  color: #f5222d;
+  border: 1px solid #ffa39e;
+}
+
+.flowNodePurple {
+  background: #f0e6ff;
+  color: #6b21b0;
+  border: 1px solid #d3adf7;
+}
+
+.flowArrow {
+  color: #4a5568;
+  font-size: 18px;
+}
+
+.flowArrowDown {
+  color: #4a5568;
+  font-size: 18px;
+  padding: 4px 0;
+}
+
+/* ===================== Principle Card ===================== */
+
+.principleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.principleCard {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 14px;
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+
+.principleCard:hover {
+  border-color: #c0d0ff;
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.principleNumber {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.principleTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1f36;
+  margin-bottom: 6px;
+}
+
+.principleDesc {
+  font-size: 13px;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+/* ===================== Checklist ===================== */
+
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.checkIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.checkPass {
+  color: #00a63e;
+}
+
+.checkFail {
+  color: #f5222d;
+}
+
+/* ===================== Insight Box ===================== */
+
+.insightBox {
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 16px 0;
+  display: flex;
+  gap: 14px;
+}
+
+.insightBoxInfo {
+  background: #e6f0ff;
+  border: 1px solid #b0d0ff;
+}
+
+.insightBoxWarn {
+  background: #fffbe6;
+  border: 1px solid #ffe58f;
+}
+
+.insightBoxSuccess {
+  background: #f6ffed;
+  border: 1px solid #b7eb8f;
+}
+
+.insightBoxDanger {
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+}
+
+.insightIcon {
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.insightContent {
+  flex: 1;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.insightTitle {
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: #1a1f36;
+}
+
+/* ===================== Timeline ===================== */
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: #d0d5dd;
+  border-radius: 1px;
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid #d0d5dd;
+  background: #ffffff;
+}
+
+.timelineDotActive {
+  border-color: #0066ff;
+  background: #0066ff;
+}
+
+.timelineDotError {
+  border-color: #f5222d;
+  background: #f5222d;
+}
+
+.timelineDotSuccess {
+  border-color: #00a63e;
+  background: #00a63e;
+}
+
+.timelineLabel {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-bottom: 4px;
+}
+
+.timelineContent {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+/* ===================== Tag ===================== */
+
+.tagGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tagBlue {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.tagGreen {
+  background: #e6f7e6;
+  color: #00a63e;
+}
+
+.tagRed {
+  background: #fff1f0;
+  color: #f5222d;
+}
+
+.tagOrange {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.tagPurple {
+  background: #f0e6ff;
+  color: #6b21b0;
+}
+
+.tagGrey {
+  background: #f5f5f5;
+  color: #595959;
+}
+
+/* ===================== Collapsible ===================== */
+
+.collapsible {
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.collapsibleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: #f8fafd;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1f36;
+  transition: background 0.15s ease;
+}
+
+.collapsibleHeader:hover {
+  background: #eef2f6;
+}
+
+.collapsibleArrow {
+  transition: transform 0.2s ease;
+  color: #6b7280;
+}
+
+.collapsibleArrowOpen {
+  transform: rotate(180deg);
+}
+
+.collapsibleBody {
+  padding: 16px 20px;
+  border-top: 1px solid #eef2f6;
+}
+
+/* ===================== Table ===================== */
+
+.guideTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid #eef2f6;
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 13px;
+}
+
+.guideTable th {
+  background: #f8fafd;
+  padding: 10px 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #1a1f36;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.guideTable td {
+  padding: 10px 16px;
+  border-bottom: 1px solid #f0f2f5;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.guideTable tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===================== Footer ===================== */
+
+.guideFooter {
+  text-align: center;
+  padding: 32px;
+  color: #8c8c8c;
+  font-size: 13px;
+  border-top: 1px solid #eef2f6;
+  margin-top: 48px;
+}
+
+/* ===================== Responsive ===================== */
+
+@media (max-width: 900px) {
+  .hero h1 {
+    font-size: 28px;
+  }
+
+  .heroDesc {
+    font-size: 16px;
+  }
+
+  .contentWrap {
+    padding: 32px 16px 64px;
+  }
+
+  .principleGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .flowRow {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .flowArrow {
+    transform: rotate(90deg);
+  }
+}

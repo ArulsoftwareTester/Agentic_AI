@@ -1,0 +1,555 @@
+.confirmModal {
+  .modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+
+    &.hidden {
+      display: none;
+    }
+  }
+
+  .modal {
+    background-color: #fff;
+    border-radius: 8px;
+    width: 1700px;
+    max-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .header {
+    padding: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .infoSection {
+    display: flex;
+    gap: 40px;
+    flex: 1;
+  }
+
+  .label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #000;
+    margin-bottom: 8px;
+    display: block;
+    width: 200px;
+  }
+
+  .displayText {
+    font-family: Source Han Sans, sans-serif;
+    font-size: 14px;
+    color: #2F3133;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    flex: 1;
+    min-width: 0;
+    overflow: visible;
+    white-space: normal;
+    word-break: break-word;
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    text-overflow: unset;
+    
+    /* 新增：确保内容完全展开 */
+    max-height: none !important;
+    height: auto !important;
+    min-height: auto !important;
+    overflow-y: visible !important;
+    padding: 4px 0;
+  }
+
+  .copyIcon {
+    cursor: pointer;
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .button {
+    height: 32px;
+    border-radius: 13px;
+    padding: 0px 15px;
+    border: 1px solid #d9d9d9;
+    background-color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: -8px;
+
+    &.draft {
+      width: 100px;
+    }
+
+    &:hover {
+      border-color: #40a9ff;
+      color: #40a9ff;
+    }
+
+    &.primary {
+      background-color: #1890ff;
+      border-color: #1890ff;
+      color: #fff;
+
+      &:hover {
+        background-color: #40a9ff;
+        border-color: #40a9ff;
+      }
+    }
+  }
+
+  .buttonIcon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .content {
+    flex: 1;
+    overflow: auto;
+    padding: 24px;
+  }
+
+  .emptyContent {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+  }
+
+  /* 三列布局容器 */
+  .comparisonContainer {
+    display: flex;
+    gap: 24px;
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* 左侧列 */
+  .leftColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* 中间列 */
+  .middleColumn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    flex-shrink: 0;
+  }
+
+  /* 右侧列 */
+  .rightColumn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .testCaseItem {
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #F7F7F7;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .leftTestCase {
+    background: #fff;
+  }
+
+  .rightTestCase {
+    background: #F8FDF5;
+  }
+
+  .testCaseTitle {
+    margin: 0 0 16px 0;
+    color: #262626;
+    font-size: 16px;
+    height: 40px;
+    line-height: 40px;
+    border-bottom: 1px solid #D8D8D8;
+    width: 100%;
+    display: flex;
+    align-items: center;
+
+    .testCaseTitleTag {
+      width: 55px;
+      height: 20px;
+      padding: 5px;
+      opacity: 1;
+      margin-left: -10px;
+      font-family: Source Han Sans;
+      font-size: 10px;
+      font-weight: normal;
+      line-height: 12px;
+      letter-spacing: 0em;
+      font-variation-settings: "opsz" auto;
+      font-feature-settings: "kern" on;
+      color: #5E9FDF;
+      background: #EAF1FC;
+      z-index: 0;
+    }
+
+    .deleteTag {
+      background: #fbe7e4 !important;
+      color: #ff4d4f;
+      width: 55px;
+      height: 20px;
+      padding: 5px;
+      opacity: 1;
+      margin-left: -10px;
+      font-family: Source Han Sans;
+      font-size: 10px;
+      font-weight: normal;
+      line-height: 12px;
+      letter-spacing: 0em;
+      font-variation-settings: "opsz" auto;
+      font-feature-settings: "kern" on;
+      z-index: 0;
+    }
+
+    .testCaseTitleFont {
+      font-weight: bold;
+    }
+
+    .original {
+      flex: 1;
+    }
+
+    &.noBorder {
+      border-bottom: none !important;
+      justify-content: space-between;
+    }
+
+    .unlockedScript {
+      font-size: 12px;
+      color: #ADAFAF;
+      margin-right: 20px;
+    }
+
+    .pass {
+      border: 1px solid #D8D8D8;
+      background-color: #4FC2B0;
+      width: 40px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: #fff;
+    }
+  }
+
+  .fieldRow {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .field {
+    flex: 1;
+  }
+
+  .input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+    pointer-events: auto;
+    user-select: text;
+    cursor: text;
+
+    &:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+    }
+
+    &:hover {
+      border-color: #40a9ff;
+    }
+  }
+
+  .textarea {
+    width: 100%;
+    padding: 4px 12px;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    font-size: 14px;
+    line-height: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+    min-height: 50px;
+    resize: vertical;
+    font-family: inherit;
+    pointer-events: auto;
+    user-select: text;
+    cursor: text;
+
+    &:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+    }
+
+    &:hover {
+      border-color: #40a9ff;
+    }
+  }
+
+  .phaseTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+    flex: 1;
+  }
+
+  .phaseTag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    border: 1px solid;
+
+    &.unit {
+      background-color: #f6ffed;
+      color: #52c41a;
+      border-color: #f6ffed;
+    }
+
+    &.integration {
+      background-color: #f0f5ff;
+      color: #1890ff;
+      border-color: #f0f5ff;
+    }
+
+    &.e2e {
+      background-color: #f9f0ff;
+      color: #722ed1;
+      border-color: #f9f0ff;
+    }
+
+    &.default {
+      background-color: #f0f0f0;
+      color: #333;
+      border-color: #f0f0f0;
+    }
+  }
+
+  .fieldContainer {
+    display: flex;
+    align-items: flex-start; /* 改为flex-start以支持多行内容 */
+    border-bottom: 1px solid #E8E8E8;
+    padding: 12px 0; /* 增加垂直内边距 */
+    min-height: 55px; /* 最小高度，但允许扩展 */
+
+    /* 移除固定高度，允许内容自然展开 */
+    &:not(:last-child) {
+      border-bottom: 1px solid #E8E8E8;
+    }
+
+    label {
+      font-family: 思源黑体;
+      font-size: 14px;
+      font-weight: normal;
+      line-height: 24px;
+      letter-spacing: 0em;
+      color: #8D9299;
+      min-width: 200px; /* 给标签固定宽度 */
+      flex-shrink: 0;
+      padding-top: 4px; /* 让标签与内容顶部对齐 */
+    }
+    
+    /* 针对特定字段的容器调整 */
+    &:nth-last-child(4), /* Preconditions */
+    &:nth-last-child(3), /* Test Steps */
+    &:nth-last-child(2), /* Expected Results */
+    &:nth-last-child(1) { /* Reasons for Optimization 或其他最后几个字段 */
+      align-items: flex-start;
+      min-height: auto; /* 移除最小高度限制 */
+      height: auto; /* 允许高度自适应 */
+    }
+  }
+
+  .aiSuggestions {
+    border-radius: 8px;
+    margin-bottom: 16px;
+    padding: 12px;
+  }
+
+  .leftAi {
+    background-color: #FBE7E5 !important;
+  }
+
+  .rightAi {
+    background-color: #EAF1FC !important;
+  }
+
+  .aiSuggestionItem {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .transparent {
+    background: transparent !important;
+  }
+
+  .aiIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .aiContent {
+    flex: 1;
+  }
+
+  .aiTitle {
+    font-size: 14px;
+    font-weight: 500;
+    color: #006BD3;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+
+  .aiDescription {
+    font-size: 14px;
+    line-height: 20px;
+    color: #000000;
+    white-space: pre-wrap; /* 保留换行符 */
+    word-break: break-word; /* 长单词换行 */
+  }
+
+  /* 箭头容器 */
+  .arrowContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
+  /* 箭头图标 */
+  .arrowIcon {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  /* 测试用例列表容器 */
+  .testCaseList {
+    max-height: 600px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 测试用例卡片 */
+  .testCaseCard {
+    border: 1px solid #f0f0f0;
+    border-radius: 4px;
+    padding: 12px;
+    background: white;
+    
+    /* 确保卡片内的字段容器完全展开 */
+    .fieldContainer {
+      display: flex;
+      align-items: flex-start;
+      padding: 12px 0;
+      min-height: auto;
+      height: auto;
+      
+      .displayText {
+        /* 确保显示文本区域完全展开 */
+        white-space: pre-wrap;
+        word-break: break-word;
+        line-height: 1.6;
+        padding: 4px 0;
+      }
+    }
+  }
+
+  /* 可编辑测试用例卡片 */
+  .editableCard {
+    background: transparent;
+    border: 1px solid rgb(240, 240, 240);
+  }
+
+  /* 响应式设计 */
+  @media (max-width: 1200px) {
+    .comparisonContainer {
+      gap: 16px;
+    }
+
+    .middleColumn {
+      width: 60px;
+    }
+  }
+
+  @media (max-width: 992px) {
+    .comparisonContainer {
+      flex-direction: column;
+    }
+
+    .middleColumn {
+      width: 100%;
+      height: 60px;
+      order: 3;
+    }
+
+    .arrowContainer {
+      transform: rotate(90deg);
+    }
+    
+    .fieldContainer {
+      flex-direction: column;
+      align-items: flex-start;
+      
+      label {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+    }
+  }
+}

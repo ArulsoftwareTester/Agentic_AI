@@ -1,0 +1,12 @@
+{
+  "name": "copilot-synthetic-mobile-pilot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node pilot.js"
+  },
+  "dependencies": {
+    "@microsoft/copilot-sdk": "2.0.7-preview.2"
+  }
+}

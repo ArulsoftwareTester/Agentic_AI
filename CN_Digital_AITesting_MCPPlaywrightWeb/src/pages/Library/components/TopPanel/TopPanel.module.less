@@ -1,0 +1,154 @@
+.searchForm {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #f0f2f5;
+
+  .searchSpace {
+    width: 100%;
+    flex-wrap: wrap;
+
+    // 高于1500px时,保持原来的宽度和换行行为
+    @media (min-width: 1500px) {
+      & > :global(.ai-testing-space-item) {
+        min-width: 150px;
+      }
+    }
+
+    // 低于1500px：仍允许换行，不要横向滚动条
+    @media (max-width: 1499px) {
+      flex-wrap: wrap;
+      overflow-x: hidden;
+    }
+  }
+
+  .formItem {
+    min-width: 150px;
+
+    :global(.ant-form-item-label) {
+      padding-bottom: 4px;
+      
+      label {
+        font-weight: 500;
+        color: #333;
+        font-size: 14px;
+      }
+    }
+  }
+
+  // Test Case ID 和 Test Case Name 的特殊宽度
+  .formItem:has([name="testCaseId"]),
+  .formItem:has([name="testCaseName"]),
+  .formItem:has([name="testDate"]) {
+    min-width: 260px;
+  }
+
+  .inputField {
+    border-radius: 6px;
+    border: 1px solid #d9d9d9;
+    background: #ffffff !important;
+    transition: all 0.3s;
+
+    :global(.ant-input),
+    :global(.ai-testing-input) {
+      background: #ffffff !important;
+    }
+
+    &:hover {
+      border-color: #40a9ff;
+      background: #ffffff !important;
+    }
+
+    &:focus,
+    &:focus-within {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      background: #ffffff !important;
+    }
+  }
+
+  /* ConfigProvider prefixCls 为 ai-testing，需覆盖 ai-testing-* 而非 ant-* */
+  .selectField {
+    border-radius: 6px;
+
+    :global(.ai-testing-select-selector),
+    :global(.ant-select-selector) {
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+      transition: all 0.3s;
+    }
+
+    :global(.ai-testing-select-selector):hover,
+    :global(.ant-select-selector):hover {
+      border-color: #40a9ff;
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+
+    /* focused 类在 Select 根节点，与 .selectField 同一元素 */
+    &:global(.ai-testing-select-focused) :global(.ai-testing-select-selector),
+    &:global(.ant-select-focused) :global(.ant-select-selector) {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+  }
+
+  .datePickerField {
+    border-radius: 6px;
+
+    :global(.ant-picker) {
+      border-radius: 6px;
+      border: 1px solid #d9d9d9;
+      background: #ffffff !important;
+      transition: all 0.3s;
+
+      &:hover {
+        border-color: #40a9ff;
+        background: #ffffff !important;
+      }
+
+      &.ant-picker-focused {
+        border-color: #40a9ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        background: #ffffff !important;
+      }
+    }
+  }
+
+  /* 紧跟 Test Steps 右侧，并与输入框垂直对齐（预留与表单项 label 相当的上边距） */
+  .buttonContainer {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    padding-top: 30px;
+    margin-left: 0;
+
+    .resetButton {
+      border: 1px solid #d9d9d9;
+      color: #666;
+      transition: all 0.3s;
+
+      &:hover {
+        border-color: #40a9ff;
+        color: #40a9ff;
+      }
+    }
+
+    .searchButton {
+      border: none;
+      transition: all 0.3s;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0px 6px 12px 0px rgba(0, 0, 0, 0.25);
+      }
+    }
+  }
+}
+
+:global(.ant-space) {
+  gap: 16px !important;
+}

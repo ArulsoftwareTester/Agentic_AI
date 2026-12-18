@@ -1,0 +1,1242 @@
+/* 色彩变量 */
+@primary-color: #2563eb;
+@primary-light: #3b82f6;
+@primary-dark: #1d4ed8;
+@secondary-color: #16a34a;
+@secondary-light: #22c55e;
+@secondary-dark: #15803d;
+@accent-color: #8b5cf6;
+@accent-light: #a78bfa;
+@accent-dark: #7c3aed;
+@text-primary: #111827;
+@text-secondary: #4b5563;
+@text-muted: #6b7280;
+@bg-primary: #ffffff;
+@bg-secondary: #f9fafb;
+@bg-tertiary: #f3f4f6;
+@border-color: #e5e7eb;
+@border-light: #f3f4f6;
+@success-color: #16a34a;
+@warning-color: #f59e0b;
+@error-color: #dc2626;
+@info-color: #3b82f6;
+
+/* 渐变色 */
+@gradient-primary: linear-gradient(135deg, @primary-light 0%, @primary-dark 100%);
+@gradient-secondary: linear-gradient(135deg, @secondary-light 0%, @secondary-dark 100%);
+@gradient-accent: linear-gradient(135deg, @accent-light 0%, @accent-dark 100%);
+@gradient-group: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+.intent-card {
+  transition: all 0.2s ease;
+  border-left: 3px solid @primary-color;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.intent-card:hover {
+  background-color: @bg-secondary;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.intent-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: transparent rgba(59, 130, 246, 0.1) transparent transparent;
+  transition: all 0.2s ease;
+}
+
+.intent-card:hover::after {
+  border-width: 0 30px 30px 0;
+  border-color: transparent rgba(59, 130, 246, 0.2) transparent transparent;
+}
+
+/* 意图卡片头部样式 */
+.intent-card-header {
+  background: linear-gradient(135deg, @bg-secondary 0%, @bg-primary 100%);
+  border-bottom: 1px solid @border-color;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 意图卡片内容样式 */
+.intent-card-content {
+  padding: 1rem;
+  background: @bg-primary;
+}
+
+/* 意图步骤样式 */
+.intent-step {
+  background-color: @bg-secondary;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-left: 2px solid @primary-light;
+  transition: all 0.2s ease;
+}
+
+.intent-step:hover {
+  background-color: #f0f9ff;
+  transform: translateX(4px);
+  box-shadow: 0 1px 3px 0 rgba(59, 130, 246, 0.2);
+}
+
+.step-item {
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  margin: 0 0.5rem 0.25rem;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-item:hover {
+  background-color: @bg-secondary;
+  border-color: @border-color;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.step-item.selected {
+  background-color: #dbeafe;
+  border-color: @primary-color;
+  box-shadow: 0 1px 3px 0 rgba(59, 130, 246, 0.3);
+  transform: translateY(-1px);
+}
+
+.step-item.drag-over {
+  background-color: #e0f2fe;
+  border: 2px dashed @primary-color;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.step-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background-color: transparent;
+  transition: all 0.2s ease;
+}
+
+.step-item.selected::before {
+  background-color: @primary-color;
+}
+
+.step-item:hover::before {
+  background-color: @primary-light;
+  opacity: 0.5;
+}
+
+.drag-handle {
+  cursor: grab;
+  transition: all 0.2s ease;
+  margin-right: 10px;
+}
+
+.drag-handle:hover {
+  color: @primary-color;
+}
+
+.drag-handle:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+
+}
+
+.group-badge {
+  background: @gradient-group;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.view-btn {
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.view-btn.active {
+  background: @gradient-primary;
+  color: white;
+  border-color: @primary-color;
+  box-shadow: 0 1px 3px 0 rgba(59, 130, 246, 0.4);
+}
+
+.view-btn:not(.active):hover {
+  background-color: @bg-secondary;
+  transform: translateY(-1px);
+}
+
+.intent-drop-zone {
+  transition: all 0.2s ease;
+  border-radius: 0.5rem;
+}
+
+.intent-drop-zone:hover {
+  border-color: @primary-light;
+  background-color: rgba(59, 130, 246, 0.05);
+}
+
+.intent-drop-zone.drag-over {
+  background-color: #dbeafe;
+  border: 2px dashed @primary-color;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.toast {
+  transition: all 0.3s ease;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 按钮样式优化 */
+.btn-primary {
+  background: @gradient-primary !important;
+  border-color: @primary-color !important;
+  transition: all 0.2s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.4) !important;
+}
+
+.btn-primary:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 3px 0 rgba(59, 130, 246, 0.4) !important;
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 5px !important;
+  height: 5px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  opacity: 0 !important;
+  border-radius: 100% !important;
+  transform: scale(1, 1) translate(-50%, -50%) !important;
+  transform-origin: 50% 50% !important;
+}
+
+.btn-primary:focus:not(:active)::after {
+  animation: ripple 1s ease-out !important;
+}
+
+.btn-secondary {
+  background: @gradient-secondary !important;
+  border-color: @secondary-color !important;
+  transition: all 0.2s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 6px -1px rgba(22, 163, 74, 0.4) !important;
+}
+
+.btn-secondary:active {
+  transform: translateY(0) !important;
+  box-shadow: 0 1px 3px 0 rgba(22, 163, 74, 0.4) !important;
+}
+
+.btn-secondary::after {
+  content: '';
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 5px !important;
+  height: 5px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  opacity: 0 !important;
+  border-radius: 100% !important;
+  transform: scale(1, 1) translate(-50%, -50%) !important;
+  transform-origin: 50% 50% !important;
+}
+
+.btn-secondary:focus:not(:active)::after {
+  animation: ripple 1s ease-out !important;
+}
+
+/* 动画效果 */
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Toast 动画 */
+.toast-enter {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 步骤项动画 */
+.step-item {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* 卡片动画 */
+.intent-card {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* 加载动画 */
+.loading-spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  animation: spin 1s ease-in-out infinite;
+}
+
+.loading-spinner-primary {
+  border-color: rgba(59, 130, 246, 0.3);
+  border-top-color: @primary-color;
+}
+
+.loading-spinner-secondary {
+  border-color: rgba(22, 163, 74, 0.3);
+  border-top-color: @secondary-color;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: @bg-secondary;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.loading-text {
+  margin-left: 1rem;
+  color: @text-secondary;
+  font-size: 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 错误提示 */
+.error-message {
+  background-color: rgba(220, 38, 38, 0.05);
+  border: 1px solid rgba(220, 38, 38, 0.2);
+  border-left: 4px solid @error-color;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(220, 38, 38, 0.1);
+}
+
+.error-message-icon {
+  color: @error-color;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.error-message-content {
+  flex: 1;
+}
+
+.error-message-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: @error-color;
+  margin-bottom: 0.25rem;
+}
+
+.error-message-text {
+  font-size: 14px;
+  color: @text-secondary;
+  line-height: 1.5;
+}
+
+/* 成功提示 */
+.success-message {
+  background-color: rgba(22, 163, 74, 0.05);
+  border: 1px solid rgba(22, 163, 74, 0.2);
+  border-left: 4px solid @success-color;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(22, 163, 74, 0.1);
+}
+
+.success-message-icon {
+  color: @success-color;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.success-message-content {
+  flex: 1;
+}
+
+.success-message-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: @success-color;
+  margin-bottom: 0.25rem;
+}
+
+.success-message-text {
+  font-size: 14px;
+  color: @text-secondary;
+  line-height: 1.5;
+}
+
+/* 警告提示 */
+.warning-message {
+  background-color: rgba(245, 158, 11, 0.05);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-left: 4px solid @warning-color;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(245, 158, 11, 0.1);
+}
+
+.warning-message-icon {
+  color: @warning-color;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.warning-message-content {
+  flex: 1;
+}
+
+.warning-message-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: @warning-color;
+  margin-bottom: 0.25rem;
+}
+
+.warning-message-text {
+  font-size: 14px;
+  color: @text-secondary;
+  line-height: 1.5;
+}
+
+/* 信息提示 */
+.info-message {
+  background-color: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-left: 4px solid @info-color;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(59, 130, 246, 0.1);
+}
+
+.info-message-icon {
+  color: @info-color;
+  font-size: 18px;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.info-message-content {
+  flex: 1;
+}
+
+.info-message-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: @info-color;
+  margin-bottom: 0.25rem;
+}
+
+.info-message-text {
+  font-size: 14px;
+  color: @text-secondary;
+  line-height: 1.5;
+}
+
+/* 卡片样式优化 */
+.card {
+  background: @bg-primary;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-1px);
+}
+
+/* 布局优化 */
+.container {
+  margin-top: 10PX;
+}
+
+/* 响应式布局 */
+@media (max-width: 1024px) {
+  .flex-row {
+    flex-direction: column;
+  }
+  
+  .w-1\/3 {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 1.5rem;
+  }
+  
+  .flex-1 {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .px-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .py-3 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  
+  .flex {
+    flex-wrap: wrap;
+  }
+  
+  .gap-4 {
+    gap: 0.5rem;
+  }
+  
+  .intent-name-input {
+    width: 100% !important;
+  }
+}
+
+/* 间距优化 */
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+.mr-2 {
+  margin-right: 0.5rem;
+}
+
+/* 填充优化 */
+.p-1 {
+  padding: 0.25rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+/* 圆角优化 */
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+/* 阴影优化 */
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.shadow {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* 新增样式 */
+.flex {
+  display: flex;
+}
+
+.h-screen {
+  height: 100vh;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.w-80 {
+  width: 20rem;
+}
+
+.bg-white {
+  background-color: white;
+}
+
+.border-r {
+  border-right: 1px solid #e5e7eb;
+}
+
+.border-gray-200 {
+  border-color: #e5e7eb;
+}
+
+.overflow-y-auto {
+  overflow-y: auto;
+}
+
+.p-5 {
+  padding: 1.25rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.text-gray-900 {
+  color: #111827;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.space-y-3 {
+  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.text-gray-500 {
+  color: #6b7280;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.mt-1 {
+  margin-top: 0.25rem;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gap-4 {
+  gap: 10px;
+}
+
+.mt-6 {
+  margin-top: 1.5rem;
+}
+
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.h-28 {
+  height: 7rem;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.border {
+  border: 1px solid #e5e7eb;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+}
+
+.text-gray-400 {
+  color: #9ca3af;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.bg-blue-50 {
+  background-color: #eff6ff;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-blue-600 {
+  color: #2563eb;
+}
+
+.text-blue-800 {
+  color: #1e40af;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.bg-blue-200 {
+  background-color: #bfdbfe;
+}
+
+.rounded-full {
+  border-radius: 9999px;
+}
+
+.h-1\.5 {
+  height: 0.375rem;
+}
+
+.bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.flex-1 {
+  flex: 1;
+  gap: 5px
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.border-b {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+
+.rounded-l-md {
+  border-top-left-radius: 0.375rem;
+  border-bottom-left-radius: 0.375rem;
+}
+
+.hover\:bg-gray-50:hover {
+  background-color: #f9fafb;
+}
+
+.rounded-r-md {
+  border-top-right-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.w-px {
+  width: 1px;
+}
+
+.bg-gray-300 {
+  background-color: #d1d5db;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.text-white {
+  color: white;
+}
+
+.hover\:bg-blue-700:hover {
+  background-color: #1d4ed8;
+}
+
+.transition {
+  transition: all 0.2s ease;
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}
+
+.bg-green-600 {
+  background-color: #16a34a;
+}
+
+.hover\:bg-green-700:hover {
+  background-color: #15803d;
+}
+
+.text-gray-500 {
+  color: #6b7280;
+}
+
+
+
+.border-gray-200 {
+  border-color: #e5e7eb;
+}
+
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+
+.divide-y {
+  border-top: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.divide-gray-100 {
+  border-color: #f3f4f6;
+}
+
+.border-b {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hover\:bg-gray-50:hover {
+  background-color: #f9fafb;
+}
+
+.bg-green-50 {
+  background-color: #f0fdf4;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.bg-green-100 {
+  background-color: #dcfce7;
+}
+
+.text-green-700 {
+  color: #15803d;
+}
+
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+
+.text-gray-600 {
+  color: #4b5563;
+}
+
+.text-gray-800 {
+  color: #1f2937;
+}
+
+.text-green-600 {
+  color: #16a34a;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.text-blue-500 {
+  color: #3b82f6;
+}
+
+.text-blue-600 {
+  color: #2563eb;
+}
+
+.hover\:text-blue-800:hover {
+  color: #1e40af;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.border-dashed {
+  border-style: dashed;
+}
+
+.hover\:border-blue-400:hover {
+  border-color: #60a5fa;
+}
+
+.mt-4 {
+  margin-top: 1rem;
+}
+
+.border-blue-200 {
+  border-color: #bfdbfe;
+}
+
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.fixed {
+  position: fixed;
+}
+
+.bottom-5 {
+  bottom: 1.25rem;
+}
+
+.right-5 {
+  right: 1.25rem;
+}
+
+.bg-red-600 {
+  background-color: #dc2626;
+}
+
+.bg-gray-800 {
+  background-color: #1f2937;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+/* 自定义样式 */
+.intent-name-input {
+  background: transparent !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 0.25rem !important;
+  padding: 0.25rem 0.5rem !important;
+  width: 18rem !important;
+}
+
+.intent-name-input:focus {
+  border-color: #60a5fa !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+  outline: none !important;
+}
+
+.step-in-intent {
+  background-color: #f9fafb !important;
+  border-radius: 0.25rem !important;
+  padding: 0.5rem !important;
+}
+
+.intent-steps {
+  padding: 1rem !important;
+  gap: 0.5rem !important;
+}
+
+/* 图标样式 */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-sm {
+  font-size: 12px;
+}
+
+.icon-md {
+  font-size: 14px;
+}
+
+.icon-lg {
+  font-size: 16px;
+}
+
+.icon-xl {
+  font-size: 24px;
+}
+
+/* 状态指示 */
+.status-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+.status-indicator-success {
+  background-color: @success-color;
+  box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+.status-indicator-warning {
+  background-color: @warning-color;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+}
+
+.status-indicator-error {
+  background-color: @error-color;
+  box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+}
+
+.status-indicator-info {
+  background-color: @info-color;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* 按钮图标 */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+}
+
+/* 步骤状态 */
+.step-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: @bg-secondary;
+  color: @text-secondary;
+  margin-left: 8px;
+}
+
+.step-status-grouped {
+  background-color: rgba(22, 163, 74, 0.1);
+  color: @success-color;
+}
+
+.step-status-selected {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: @primary-color;
+}

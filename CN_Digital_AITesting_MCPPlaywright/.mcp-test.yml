@@ -1,0 +1,17 @@
+# .mcp-test.yml - CI/CD配置文件
+server: http://159.27.51.86:8081
+api_key: 5b1ac33272d84e7fb5aea18c26a858a0
+project: "1"
+environment: "1"
+
+run:
+  timeout: 600
+  poll_interval: 5
+
+reporting:
+  format: junit
+  output: reports/junit.xml
+  formats:
+    - junit
+    - html
+  

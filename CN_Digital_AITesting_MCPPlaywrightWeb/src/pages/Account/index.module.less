@@ -1,0 +1,211 @@
+.account-page {
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  /*
+    Layout 内容区有 padding（40px 48px 48px），Account 需要按 Library 同样更紧凑：
+    这里用负 margin 抵消全局 padding，避免影响其它页面（比如首页）。
+  */
+  margin: -40px -48px -48px;
+
+  .account-container {
+    flex: 1;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+    min-height: 0;
+    min-width: 0;
+
+    /* 与 Library .library-page .library .leftPanel 一致 */
+    .leftPanel {
+      /* 与 Site(suite) .leftPanel 一致，白色列表项区域更宽 */
+      width: 320px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+      background-color: #f0f2f5;
+      // border-radius: 12px;
+      padding: 0;
+
+      .ant-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+
+        .ant-card-body {
+          flex: 1;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+
+          .ant-list {
+            flex: 1;
+            overflow-y: auto;
+          }
+        }
+      }
+    }
+
+    .rightPanel {
+      width: calc(100% - 332px);
+      flex: 1;
+      margin-left: 12px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      margin-top: 0;
+
+      /* 与 Library 一致：搜索条固定高度，其余给表格卡片占满 */
+      > :first-child {
+        flex-shrink: 0;
+      }
+    }
+  }
+
+  .main {
+    flex: 1;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* 侧栏根节点是全局 class「sidebar」（EnvironmentPanel），必须用 :global，否则 module 会哈希成永不匹配的 .sidebar_xxx */
+  :global(.sidebar) {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #eaeaea transparent;
+    /* 与 Site .leftPanel .themeTest 一致，避免滚动条挤占一侧留白 */
+    scrollbar-gutter: stable both-edges;
+
+    .ant-card-body {
+      padding: 16px 0;
+    }
+
+    :global(.ai-testing-card-body) {
+      padding: 0px;
+    }
+
+    :global(.ai-testing-list-item) {
+      border-block-end: none !important;
+    }
+
+    /* 与 Library .library-page .sidebar .ai-testing-list-item-meta 一致 */
+    :global(.ai-testing-list-item-meta) {
+      background-color: #fff !important;
+      padding: 8px 8px;
+      border-radius: 8px;
+    }
+
+    :global(.ai-testing-list-item-meta-title) {
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      max-width: 200px;
+      display: block;
+      min-width: 0;
+
+      :global(a) {
+        color: var(--oneforma-purple) !important;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+
+    :global(.ai-testing-typography) {
+      font-size: 14px;
+      font-weight: 500;
+      height: 26px;
+      line-height: 26px;
+    }
+
+    :global(.ai-testing-typography-secondary) {
+      color: #c0c4cc !important;
+      font-size: 14px;
+    }
+
+    :global(.ant-list-item-meta-description) {
+      margin-top: 8px;
+    }
+
+    :global(.ai-testing-btn) {
+      margin-top: 20px;
+    }
+
+    :global(.ai-testing-btn-default):hover,
+    :global(.ai-testing-btn-default):focus {
+      background-color: rgba(0, 53, 155, 0.06);
+      border-color: #00359b;
+      color: #00359b;
+    }
+
+    :global(.ai-testing-btn-default):active {
+      background-color: rgba(0, 53, 155, 0.1);
+      border-color: #002a7a;
+      color: #002a7a;
+    }
+
+    /* 与 Library index.less .suite-actions 一致 */
+    :global(.suite-actions) {
+      width: 100%;
+      text-align: right;
+
+      :global(span) {
+        color: var(--oneforma-purple) !important;
+        padding-right: 5px;
+      }
+    }
+  }
+
+  /* 与 Library .library-page .highlighted 一致（底部渐变条） */
+  :global(.highlighted) {
+    border-radius: 12px;
+    background-color: #ffffff !important;
+    padding: 8px;
+    position: relative;
+    overflow: hidden;
+    border: none !important;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #0452bf 0%, #00359b 53%, #cd128a 100%);
+    }
+  }
+}
+
+/* 与 Library index.less 中列表行全局规则一致，但限定在 Account 页，避免未加载 Library 时样式缺失、也不污染其它路由 */
+.account-page :global(.sidebar) :global(.ai-testing-list-item) {
+  margin-bottom: 8px !important;
+  border-radius: 8px;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  align-items: stretch !important;
+  background: transparent !important;
+}
+
+/* 勿给整行铺灰底，否则未选中项底部会露出一条灰边；白底仅由 meta 承担 */
+.account-page :global(.sidebar) :global(.ai-testing-list-item):hover {
+  background-color: transparent !important;
+}
+
+/* 与 Library index.less .highlighted 补充规则一致 */
+.account-page :global(.highlighted) {
+  background-color: #ffffff !important;
+  padding: 8px 8px !important;
+}

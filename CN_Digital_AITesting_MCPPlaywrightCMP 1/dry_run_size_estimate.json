@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-08-12T12:58:21.804549+00:00",
+  "bundle_version": "e8bd3660a7e80e64d8001b3a36711d65ac5b6fff0d678bf591d97e90390014b3",
+  "bundle_size_bytes": 3521164,
+  "bundle_size_kb": 3438.6,
+  "actions": [],
+  "summary": {
+    "total_actions": 0,
+    "avg_current_size_bytes": 0,
+    "avg_externalized_size_bytes": 0,
+    "avg_savings_pct": 0,
+    "max_current_size_bytes": 0,
+    "max_externalized_size_bytes": 0,
+    "bundle_loaded_once_per_context": true,
+    "bundle_loads_per_session": 1,
+    "bundle_size_kb": 3438.6
+  }
+}

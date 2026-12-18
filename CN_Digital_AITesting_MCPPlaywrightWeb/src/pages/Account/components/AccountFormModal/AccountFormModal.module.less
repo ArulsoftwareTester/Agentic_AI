@@ -1,0 +1,81 @@
+.accountFormDrawer {
+  .ant-drawer-header {
+    border-bottom: none;
+    padding: 24px 24px 0;
+  }
+
+  .ant-drawer-body {
+    padding: 16px 24px 24px;
+  }
+
+  .ant-drawer-close {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+.form {
+  .requiredNote {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .ant-form-item-label > label {
+    font-weight: 500;
+    color: #333;
+  }
+
+  .ant-input,
+  .ant-input-password,
+  .ant-input-password-input {
+    border-radius: 6px;
+    border: 1px solid #d9d9d9;
+    
+    &:focus,
+    &:hover {
+      border-color: #40a9ff;
+    }
+  }
+
+  .ant-input::placeholder,
+  .ant-input-password-input::placeholder {
+    color: #bfbfbf;
+  }
+
+  .switchContainer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .switchLabel {
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+
+  .cancelBtn {
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    color: #666;
+
+    &:hover {
+      border-color: #40a9ff;
+      color: #40a9ff;
+    }
+  }
+
+  .saveBtn {
+    border: none;
+    border-radius: 6px;
+  }
+}

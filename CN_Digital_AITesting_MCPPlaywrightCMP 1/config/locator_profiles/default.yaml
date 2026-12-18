@@ -1,0 +1,246 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  默认定位配置 (Default Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  定义"怎么找元素"。当需要点击/操作某个图标、按钮、链接时，
+#  系统会按这里定义的策略顺序去尝试，第一个找到的就是结果。
+#
+#  【策略执行顺序】
+#  从上到下依次执行，第一个找到的就返回，后面的不再执行。
+#  所以：精确的策略放前面，兜底的策略放后面。
+#
+#  【字段说明】
+#  name:            策略名字（唯一，用于日志）
+#  description:     描述（给人看的）
+#  condition:       什么时候用这个策略（Python 表达式）
+#                   支持: "target_text is not None"
+#                         "icon_name"
+#                         "icon_name in ('ellipsis', 'more')"
+#  selectors:       CSS/XPath 选择器列表，按顺序试
+#  require_visible: 是否要求元素可见
+#  timeout_ms:      等待超时（毫秒）
+#
+#  【占位符】（在 selectors 中使用，运行时替换）
+#  {icon}        → 原始图标名（如 "Labels display switch"）
+#  {icon_lower}  → 小写图标名（如 "labels display switch"）
+#  {target_text} → 目标文本
+#  {text}        → target_text 或 icon_name（兜底）
+#  {keyword}     → 从 target_text 提取的关键词
+#  {pass_lower}  → 小写文本（用于 translate XPath）
+#
+#  【特殊策略类型】
+#  keywords_from:       基于关键词的 class 匹配
+#  anchor_selector:     锚点扫描（找某个按钮，扫描它附近）
+#  scan_frames:         iframe 内搜索
+#  return_ancestor:     找到元素后返回它的祖先（如 button/a）
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: default
+
+# ═══════════════════════════════════════════════════════════════════════
+#  图标定位策略 (Icon Location Strategies)
+#  执行顺序：从上到下，第一个找到的返回
+# ═══════════════════════════════════════════════════════════════════════
+icon_strategies:
+  # 策略1：图标class + aria-label/title 包含目标文本（最精确）
+  - name: "icon_class_plus_aria"
+    description: "Icon class + aria-label/title contains target_text (most precise)"
+    condition: "target_text is not None"
+    selectors:
+      - "//button[.//span[contains(@class,'anticon-{icon_lower}') or contains(@class,'el-icon-{icon_lower}')]]"
+      - "//a[.//span[contains(@class,'anticon-{icon_lower}') or contains(@class,'el-icon-{icon_lower}')]]"
+    match:
+      - field: "aria-label"
+        contains: "{target_text}"
+        case_insensitive: true
+      - field: "title"
+        contains: "{target_text}"
+        case_insensitive: true
+      - field: "inner_text"
+        contains: "{target_text}"
+        case_insensitive: true
+    require_visible: true
+    timeout_ms: 500
+
+  # 策略2：仅图标class匹配（无 target_text 时，或上一步失败）
+  - name: "icon_class_only"
+    description: "Icon class only (no target_text, or previous pass failed)"
+    condition: "icon_name"
+    selectors:
+      - "//span[contains(@class,'anticon-{icon_lower}') or contains(@class,'el-icon-{icon_lower}')]"
+    require_visible: true
+    timeout_ms: 1500
+    return_ancestor: "button[1] | a[1] | *[@role='button'][1]"
+
+  # 策略3：aria-label/title 包含目标文本（任意图标）
+  - name: "aria_title_contains_target"
+    description: "aria-label/title contains target_text (any icon) — case insensitive"
+    condition: "target_text"
+    selectors:
+      - "//*[@aria-label and contains(translate(@aria-label,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{pass_lower}')] | //*[@title and contains(translate(@title,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{pass_lower}')]"
+    require_visible: true
+    timeout_ms: 1000
+
+  # 策略4：class 属性包含目标关键词
+  # 用途：从 target_text 提取关键词，在 class 属性里匹配
+  # 如 "Labels display switch" → 提取 "labels", "switch" → 匹配 class 含这些词的元素
+  - name: "class_based_match"
+    description: "Match by class attribute containing target keyword"
+    condition: "icon_name or target_text"
+    keywords_from: "target_text"
+    keyword_filter: "len(word) >= 4 and word != 'display'"
+    selectors:
+      - "//*[contains(translate(@class,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{keyword}')]"
+    tag_priority: ["button", "svg", "i", "span", "div", "a"]
+    require_cursor_pointer: true
+    require_visible: true
+    timeout_ms: 500
+    max_candidates: 10
+
+  # 策略5：通过 data-tooltip / data-tip / data-testid 定位
+  # 用途：有些图标没有文本，但有 tooltip 属性
+  - name: "tooltip_based"
+    description: "Match by data-tooltip / data-tip / data-testid attributes"
+    condition: "icon_name or target_text"
+    selectors:
+      - "//*[@data-tooltip and contains(translate(@data-tooltip,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{pass_lower}')]"
+      - "//*[@data-tip and contains(translate(@data-tip,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{pass_lower}')]"
+      - "//*[@data-testid and contains(translate(@data-testid,'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'{pass_lower}')]"
+    require_visible: true
+    timeout_ms: 1000
+
+  # 策略6：工具栏兄弟元素扫描
+  # 用途：找到 Search 按钮，扫描它附近的兄弟元素
+  # 这是定位 "Labels display switch" 的关键策略
+  - name: "toolbar_sibling_scan"
+    description: "Find search button, scan siblings for matching icon"
+    condition: "icon_name or target_text"
+    anchor_selector: "button:has-text('Search'), .document-header-search, [class*='search']"
+    scan_relative: "parent"
+    scan_direction: "siblings"
+    max_depth: 3
+    match_fields: ["tooltip", "aria-label", "title", "text", "class"]
+    match_text: "{target_text}"
+    case_insensitive: true
+    require_cursor_pointer: true
+
+  # 策略7：省略号/三点图标兜底
+  - name: "ellipsis_fallback"
+    description: "Fallback for ellipsis/three-dots icon (common in tables)"
+    condition: "icon_name in ('ellipsis', 'more', 'three-dots', '...')"
+    selectors:
+      - ".anticon-ellipsis"
+      - "button.ant-dropdown-trigger"
+      - "[aria-label='ellipsis']"
+    require_visible: true
+    timeout_ms: 1000
+
+  # 策略8：模糊文本匹配（带单复数容错）
+  - name: "text_based_fuzzy"
+    description: "Fuzzy text match with singular/plural tolerance"
+    condition: "len(icon_name) > 8 or ' ' in icon_name"
+    selectors:
+      - "button:has-text('{text}')"
+      - "a:has-text('{text}')"
+      - "[role='button']:has-text('{text}')"
+      - ".ant-btn:has-text('{text}')"
+      - "span:has-text('{text}')"
+      - "div:has-text('{text}')"
+    fuzzy_match:
+      enable_regex: true
+      singular_plural: true
+    require_visible: true
+    timeout_ms: 2000
+
+  # 策略9：iframe 内搜索
+  # 用途：元素可能在 iframe 里
+  - name: "iframe_search"
+    description: "Search inside iframes (blob/cross-origin aware)"
+    condition: "icon_name or target_text"
+    scan_frames: true
+    frame_selectors: ["iframe"]
+    match_fields: ["aria-label", "title", "text"]
+    match_text: "{target_text}"
+    case_insensitive: true
+
+  # 策略10：hover-scan 定位（通用兜底）
+  # 用途：hover 所有 icon-only 按钮，检查 tooltip 文本是否匹配
+  # 适用于无文本、无 aria-label、无 title 的纯图标按钮
+  - name: "hover_tooltip_scan"
+    description: "Hover all icon-only buttons, check tooltip text for match"
+    condition: "target_text"
+    strategy_type: "hover_scan"
+    scan_selectors:
+      - "button.ant-btn-icon-only"
+      - ".ant-btn-icon-only"
+      - "button[role='button']"
+    tooltip_selectors:
+      - ".ant-tooltip-inner"
+      - "[role='tooltip']"
+      - ".el-tooltip"
+    hover_delay_ms: 800
+    match_text: "{target_text}"
+    case_insensitive: true
+    require_visible: true
+    timeout_ms: 3000
+
+# ═══════════════════════════════════════════════════════════════════════
+#  按钮定位策略 (Button Location Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+button_strategies:
+  - name: "semantic_role"
+    description: "Semantic role-based button location"
+    selectors:
+      - "button:has-text('{text}')"
+      - "[role='button']:has-text('{text}')"
+    require_visible: true
+    timeout_ms: 5000
+
+  - name: "ant_design"
+    description: "Ant Design button"
+    selectors:
+      - ".ant-btn:has-text('{text}')"
+      - ".ant-btn-primary:has-text('{text}')"
+    require_visible: true
+    timeout_ms: 5000
+
+  - name: "element_plus"
+    description: "Element Plus button"
+    selectors:
+      - ".el-button:has-text('{text}')"
+      - ".el-button--primary:has-text('{text}')"
+    require_visible: true
+    timeout_ms: 5000
+
+  - name: "fuzzy_text"
+    description: "Fuzzy text match fallback"
+    selectors:
+      - "a:has-text('{text}')"
+      - "span:has-text('{text}')"
+      - "div:has-text('{text}')"
+    fuzzy_match:
+      singular_plural: true
+    require_visible: true
+    timeout_ms: 3000
+
+# ═══════════════════════════════════════════════════════════════════════
+#  链接定位策略 (Link Location Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+link_strategies:
+  - name: "anchor_text"
+    description: "Anchor tag with text"
+    selectors:
+      - "a:has-text('{text}')"
+    require_visible: true
+    timeout_ms: 5000
+
+  - name: "fuzzy_link"
+    description: "Fuzzy link text match"
+    selectors:
+      - "a:has-text('{text}')"
+    fuzzy_match:
+      singular_plural: true
+    require_visible: true
+    timeout_ms: 3000

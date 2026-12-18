@@ -1,0 +1,13 @@
+semantic_snapshot:
+  form: {}
+  table: {}
+  icon: i
+  button: {}
+  dropdown: {}
+  menu: {}
+  framework: unknown
+_probe_meta:
+  auto_generated: true
+  source: scripts/probes/probe_lib.py
+  do_not_edit: true
+  merge_strategy: .gen.yaml (auto) deep-merged with .yaml (manual); manual wins

@@ -1,0 +1,10 @@
+project_name: web
+project_id: 0
+fe_src_path: ..\CN_Digital_AITesting_MCPPlaywrightWeb\src
+routes_config_path: ..\CN_Digital_AITesting_MCPPlaywrightWeb\src/routes/routes.config.tsx
+layout_path: ..\CN_Digital_AITesting_MCPPlaywrightWeb\src/components/Layout/Layout.tsx
+be_src_path: ''
+entity_src_path: ''
+output_dir: notes/web/harness
+login_url: http://localhost:5173/login
+dashboard_url: http://localhost:5173/home

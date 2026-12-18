@@ -1,0 +1,16 @@
+{
+  "project": "dealforce",
+  "generated_at": "2026-09-08",
+  "description": "Static dialog census (batch 61e5e391 action item 4): live-observed delete-confirmation flows per page. The P3 Delete template must never fabricate a confirm button — the scenario-first 'OK' default produced click_button_not_found label='OK' in two consecutive batches (c740: 12 cases, 61e5e391: 12 cases). confirm_button='' records that NO separate confirmation dialog exists for that page's delete flow: P3 clicks the row-level delete action and proceeds directly to the row-removal verify. A non-empty value must be a live-probed dialog button label.",
+  "source": "notes/dealforce/harness/_coverage_gap_probe4.json (2026-09-08: dictionary_edit capture — row actions Save/Cancel/Delete, table columns Value/Actions, no OK/Confirm dialog button; tasklist_edit capture — Edit Task modal buttons Edit/Save Task/Cancel/✕); batch c740 + 61e5e391 DB evidence: 24 P3 cases failed click_button_not_found label='OK' — the deployed app renders no such dialog (triage _batch_61e5e391_triage_report.md cluster 4).",
+  "delete_confirm": {
+    "DictionaryPage": {
+      "confirm_button": "",
+      "note": "Configuration dictionary rows expose a direct row-level 'Delete' action (probe4 dictionary_edit); no OK/Confirm confirmation dialog was ever observed on the live app."
+    },
+    "_default": {
+      "confirm_button": "",
+      "note": "No live evidence of a custom confirmation dialog on any dealforce page — P3 must not fabricate OK/Confirm/Yes buttons; the delete click is followed directly by the row-removal verify."
+    }
+  }
+}

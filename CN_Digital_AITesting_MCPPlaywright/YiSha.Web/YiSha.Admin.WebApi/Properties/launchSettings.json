@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "YiSha.Admin.WebApi": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "api-doc",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "http://localhost:5001"
+    }
+  },
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "iisSettings": {
+    "windowsAuthentication": false,
+    "anonymousAuthentication": true,
+    "iisExpress": {
+      "applicationUrl": "http://localhost:5001",
+      "sslPort": 0
+    }
+  }
+}

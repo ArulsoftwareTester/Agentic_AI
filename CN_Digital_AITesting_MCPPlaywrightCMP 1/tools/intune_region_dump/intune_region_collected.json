@@ -1,0 +1,1004 @@
+{
+  "account": "junquanAutoTest1@cpcsh0001.onmicrosoft.com",
+  "collected_at": "2026-06-29 23:05:32.843765",
+  "sidebar_items": [
+    {
+      "href": "#home",
+      "aria_label": "Azure home",
+      "text": "Home"
+    },
+    {
+      "href": "#dashboard",
+      "aria_label": "Dashboard",
+      "text": "Dashboard"
+    },
+    {
+      "href": "#allservices/category/All",
+      "aria_label": "All services",
+      "text": "All services"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_Workflows/CustomQueryResult.ReactView",
+      "aria_label": "Explorer",
+      "text": "Explorer"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_DeviceSettings/DevicesMenu",
+      "aria_label": "Devices",
+      "text": "Devices"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_DeviceSettings/AppsMenu",
+      "aria_label": "Apps",
+      "text": "Apps"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_Workflows/SecurityManagementMenu",
+      "aria_label": "Endpoint security",
+      "text": "Endpoint security"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_DeviceSettings/agents.ReactView",
+      "aria_label": "Agents",
+      "text": "Agents"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_Enrollment/ReportingMenu",
+      "aria_label": "Reports",
+      "text": "Reports"
+    },
+    {
+      "href": "#blade/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade",
+      "aria_label": "Users",
+      "text": "Users"
+    },
+    {
+      "href": "#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade",
+      "aria_label": "Groups",
+      "text": "Groups"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_DeviceSettings/TenantAdminMenu",
+      "aria_label": "Tenant administration",
+      "text": "Tenant administration"
+    },
+    {
+      "href": "#blade/Microsoft_Intune_DeviceSettings/SupportMenu",
+      "aria_label": "Troubleshooting + support",
+      "text": "Troubleshooting + support"
+    }
+  ],
+  "page_executor_main": {
+    "step": "step1_devices_menu",
+    "url": "https://intune.microsoft.com/#view/Microsoft_Intune_DeviceSettings/DevicesMenu",
+    "main_page": {
+      "url": "https://intune.microsoft.com/#view/Microsoft_Intune_DeviceSettings/DevicesMenu",
+      "buttons": [
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fxs-topbar-wafflemenu fxs-topbar-button",
+          "id": "cloud-menu-button",
+          "name": "",
+          "type": "button",
+          "aria_label": "Show Microsoft Cloud menu",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "",
+          "parent_class": "fxs-cloud-menu-button fxs-topbar-search-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 48,
+            "h": 40
+          }
+        },
+        {
+          "tag": "a",
+          "role": "button",
+          "class": "fxs-topbar-button fxs-topbar-copilot fxs-topbar-search-activated-hidden fxs-reflow-topbar-copilot fxs-topbar-home",
+          "id": "_weave_e_49",
+          "name": "",
+          "type": "",
+          "aria_label": "Copilot",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Copilot",
+          "href": "#",
+          "parent_class": "fxs-topbar-content",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1427,
+            "y": 7,
+            "w": 89,
+            "h": 26
+          }
+        },
+        {
+          "tag": "a",
+          "role": "button",
+          "class": "fxs-topbar-button fxs-reflow-topbar-button",
+          "id": "_weave_e_8",
+          "name": "",
+          "type": "",
+          "aria_label": "Notifications",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "#",
+          "parent_class": "fxs-topbar-notifications",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1528,
+            "y": 4,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "button",
+          "class": "fxs-topbar-button fxs-reflow-topbar-button fxs-topbar-settings fxs-menu-settings",
+          "id": "_weave_e_9",
+          "name": "",
+          "type": "",
+          "aria_label": "Settings",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "#",
+          "parent_class": "fxs-topbar-buttons-container fxs-topbar-search-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1572,
+            "y": 4,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "button",
+          "class": "fxs-topbar-button fxs-reflow-topbar-button",
+          "id": "_weave_e_11",
+          "name": "",
+          "type": "",
+          "aria_label": "Support + Troubleshooting",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "#",
+          "parent_class": "fxs-topbar-helpmenu",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1616,
+            "y": 4,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "button",
+          "class": "fxs-topbar-button fxs-reflow-topbar-button fxs-topbar-feedback fxs-menu-feedback",
+          "id": "_weave_e_12",
+          "name": "",
+          "type": "",
+          "aria_label": "Feedback",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "#",
+          "parent_class": "fxs-topbar-buttons-container fxs-topbar-search-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1660,
+            "y": 4,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fxs-dropmenu-button fxs-popup-button fxs-menu-account",
+          "id": "fxs-avatarmenu-button",
+          "name": "",
+          "type": "",
+          "aria_label": "Account menu Currently signed in as junquanAutoTest1@cpcsh0001.onmicrosoft.com, under Deschutes SH SELF01 Runner (cpcsh0001.onmicrosoft.com) tenant",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "junquanAutoTest1@cpcsh0001.onmicrosoft.com\nDESCHUTES SH SELF01 RUNNER (CPCSH0001",
+          "href": "",
+          "parent_class": "fxs-dropmenu",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1698,
+            "y": 0,
+            "w": 222,
+            "h": 40
+          }
+        },
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fxs-sidebar-collapse-button fxs-sidebar-button",
+          "id": "_weave_e_30",
+          "name": "",
+          "type": "",
+          "aria_label": "",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "",
+          "parent_class": "fxs-sidebar-top fxs-sidebar-menu-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 0,
+            "y": 40,
+            "w": 225,
+            "h": 28
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link fxs-sidebar-home",
+          "id": "_weave_e_31",
+          "name": "",
+          "type": "",
+          "aria_label": "Azure home",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Home",
+          "href": "#home",
+          "parent_class": "fxs-sidebar-top fxs-sidebar-menu-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 0,
+            "y": 68,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link fxs-sidebar-dashboard",
+          "id": "_weave_e_33",
+          "name": "",
+          "type": "",
+          "aria_label": "Dashboard",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Dashboard",
+          "href": "#dashboard",
+          "parent_class": "fxs-sidebar-top fxs-sidebar-menu-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 0,
+            "y": 100,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link fxs-sidebar-browse",
+          "id": "_weave_e_35",
+          "name": "",
+          "type": "",
+          "aria_label": "All services",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "All services",
+          "href": "#allservices/category/All",
+          "parent_class": "fxs-sidebar-top fxs-sidebar-menu-activated-hidden",
+          "parent_tag": "div",
+          "rect": {
+            "x": 0,
+            "y": 132,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_52",
+          "name": "",
+          "type": "",
+          "aria_label": "Explorer",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Explorer",
+          "href": "#blade/Microsoft_Intune_Workflows/CustomQueryResult.ReactView",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 164,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_56",
+          "name": "",
+          "type": "",
+          "aria_label": "Devices",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Devices",
+          "href": "#blade/Microsoft_Intune_DeviceSettings/DevicesMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 196,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_60",
+          "name": "",
+          "type": "",
+          "aria_label": "Apps",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Apps",
+          "href": "#blade/Microsoft_Intune_DeviceSettings/AppsMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 228,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_64",
+          "name": "",
+          "type": "",
+          "aria_label": "Endpoint security",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Endpoint security",
+          "href": "#blade/Microsoft_Intune_Workflows/SecurityManagementMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 260,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_68",
+          "name": "",
+          "type": "",
+          "aria_label": "Agents",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Agents",
+          "href": "#blade/Microsoft_Intune_DeviceSettings/agents.ReactView",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 292,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_72",
+          "name": "",
+          "type": "",
+          "aria_label": "Reports",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Reports",
+          "href": "#blade/Microsoft_Intune_Enrollment/ReportingMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 324,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_76",
+          "name": "",
+          "type": "",
+          "aria_label": "Users",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Users",
+          "href": "#blade/Microsoft_AAD_UsersAndTenants/UserManagementMenuBlade",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 356,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_80",
+          "name": "",
+          "type": "",
+          "aria_label": "Groups",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Groups",
+          "href": "#blade/Microsoft_AAD_IAM/GroupsManagementMenuBlade",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 388,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_84",
+          "name": "",
+          "type": "",
+          "aria_label": "Tenant administration",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Tenant administration",
+          "href": "#blade/Microsoft_Intune_DeviceSettings/TenantAdminMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 420,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fxs-sidebar-item-link",
+          "id": "_weave_e_88",
+          "name": "",
+          "type": "",
+          "aria_label": "Troubleshooting + support",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "Troubleshooting + support",
+          "href": "#blade/Microsoft_Intune_DeviceSettings/SupportMenu",
+          "parent_class": "fxs-sidebar-item fxs-sidebar-favorite-item fxs-sidebar-draggable fxs-sidebar-droppable",
+          "parent_tag": "li",
+          "rect": {
+            "x": 0,
+            "y": 452,
+            "w": 225,
+            "h": 32
+          }
+        },
+        {
+          "tag": "a",
+          "role": "",
+          "class": "fui-Button r1f29ykk fui-BreadcrumbButton ___phwcrk0_152qfg7 f3rmtva f1umj3p7 fpnuzea f1s2uweq fr80ssc f1ukrpxl fecsdlb f3molft ft1hn21 fuxngvv fy5bs14 f1q1yqic fhvnf4x fb6swo4 f1klyf7k f232fm2 fwga7ee",
+          "id": "",
+          "name": "",
+          "type": "",
+          "aria_label": "",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "breadcrumb-item",
+          "text": "Home",
+          "href": "#home",
+          "parent_class": "fui-BreadcrumbItem r1tl60rs ___19qbdk0_69vfys0 f22iagw f122n59 fi64zpg",
+          "parent_tag": "li",
+          "rect": {
+            "x": 242,
+            "y": 48,
+            "w": 44,
+            "h": 20
+          }
+        },
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fxs-dropmenu-button fxs-popup-button",
+          "id": "menur4",
+          "name": "",
+          "type": "",
+          "aria_label": "More content actions",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "",
+          "parent_class": "fxs-dropmenu",
+          "parent_tag": "div",
+          "rect": {
+            "x": 344,
+            "y": 76,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ___ppucdm0_19l2w6j fhovq9v fkfq4zb f1wm3re9 f1s2uweq fr80ssc f1ukrpxl fecsdlb forivrn ft1hn21 fuxngvv fy5bs14 f1q1yqic f",
+          "id": "",
+          "name": "",
+          "type": "button",
+          "aria_label": "Close content 'Devices'",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "",
+          "parent_class": "fxs-blade-actions msportalfx-unselectable az-noprint",
+          "parent_tag": "div",
+          "rect": {
+            "x": 1868,
+            "y": 76,
+            "w": 32,
+            "h": 32
+          }
+        },
+        {
+          "tag": "button",
+          "role": "",
+          "class": "fxs-bladecontent-collapser fxs-portal-hover fxs-portal-svg",
+          "id": "_weave_e_97",
+          "name": "",
+          "type": "",
+          "aria_label": "Hide the menu for Devices",
+          "aria_labelledby": "",
+          "data_automationid": "",
+          "data_testid": "",
+          "text": "",
+          "href": "",
+          "parent_class": "fxs-blade-content fxs-vivaresize fxs-bladesize-menu",
+          "parent_tag": "div",
+          "rect": {
+            "x": 466,
+            "y": 138,
+            "w": 24,
+            "h": 24
+          }
+        }
+      ],
+      "command_bars": [],
+      "blade_title": [
+        {
+          "tag": "header",
+          "class": "fxs-blade-header fxs-header fxs-portal-svg fxs-portal-background fxs-blade-loaded",
+          "text": "Devices",
+          "buttons": [
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-collapser fxs-portal-hover fxs-display-none ___clxrxh",
+              "aria_label": "Hide Devices",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-shareit fxs-portal-hover msportalfx-hideonactivated f",
+              "aria_label": "Share resource",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-pin fxs-portal-hover msportalfx-hideonactivated fxs-d",
+              "aria_label": "Pin content 'Devices' to dashboard",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-edit fxs-portal-hover msportalfx-hideonactivated fxs-",
+              "aria_label": "Edit blade 'Devices'",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fxs-dropmenu-button fxs-popup-button",
+              "aria_label": "More content actions",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-minimize msportalfx-hideonactivated fxs-display-none ",
+              "aria_label": "Minimize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-maximized msportalfx-hideonactivated fxs-display-none",
+              "aria_label": "Maximize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-restore msportalfx-hideonactivated fxs-display-none _",
+              "aria_label": "Restore content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ___ppucdm0_19l2w6j f",
+              "aria_label": "Close content 'Devices'",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-expander fxs-portal-hover fxs-display-none ___clxrxh0_chzwma0 fhovq9v ",
+              "aria_label": "Show Devices",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "fxs-blade-title",
+          "text": "Devices",
+          "buttons": [
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-collapser fxs-portal-hover fxs-display-none ___clxrxh",
+              "aria_label": "Hide Devices",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-shareit fxs-portal-hover msportalfx-hideonactivated f",
+              "aria_label": "Share resource",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-pin fxs-portal-hover msportalfx-hideonactivated fxs-d",
+              "aria_label": "Pin content 'Devices' to dashboard",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-edit fxs-portal-hover msportalfx-hideonactivated fxs-",
+              "aria_label": "Edit blade 'Devices'",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fxs-dropmenu-button fxs-popup-button",
+              "aria_label": "More content actions",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-minimize msportalfx-hideonactivated fxs-display-none ",
+              "aria_label": "Minimize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-maximized msportalfx-hideonactivated fxs-display-none",
+              "aria_label": "Maximize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-restore msportalfx-hideonactivated fxs-display-none _",
+              "aria_label": "Restore content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ___ppucdm0_19l2w6j f",
+              "aria_label": "Close content 'Devices'",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "tag": "div",
+          "class": "fxs-blade-actions msportalfx-unselectable az-noprint",
+          "text": "",
+          "buttons": [
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-collapser fxs-portal-hover fxs-display-none ___clxrxh",
+              "aria_label": "Hide Devices",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-shareit fxs-portal-hover msportalfx-hideonactivated f",
+              "aria_label": "Share resource",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-pin fxs-portal-hover msportalfx-hideonactivated fxs-d",
+              "aria_label": "Pin content 'Devices' to dashboard",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-edit fxs-portal-hover msportalfx-hideonactivated fxs-",
+              "aria_label": "Edit blade 'Devices'",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fxs-dropmenu-button fxs-popup-button",
+              "aria_label": "More content actions",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-minimize msportalfx-hideonactivated fxs-display-none ",
+              "aria_label": "Minimize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-maximized msportalfx-hideonactivated fxs-display-none",
+              "aria_label": "Maximize content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-restore msportalfx-hideonactivated fxs-display-none _",
+              "aria_label": "Restore content",
+              "text": ""
+            },
+            {
+              "tag": "button",
+              "class": "fui-Button r1f29ykk fxs-blade-button fxs-blade-close msportalfx-hideonactivated ___ppucdm0_19l2w6j f",
+              "aria_label": "Close content 'Devices'",
+              "text": ""
+            }
+          ]
+        }
+      ]
+    },
+    "frames": [
+      {
+        "frame_index": 1,
+        "url": "https://sandbox-1.reactblade.portal.azure.net/React/Index?reactView=true&retryCount=0&l=en.en-us&trustedAuthority=https://intune.microsoft.com&contentHash=LcU5k9bXaOOc&reactIndex=0&sessionId=be241edea",
+        "ready_state": "complete",
+        "buttons": [],
+        "inputs": [],
+        "dropdowns": [],
+        "toggles": [],
+        "tables": [],
+        "dialogs": [],
+        "command_bars": [],
+        "blade_title": []
+      }
+    ],
+    "screenshot": "D:\\EDGE\\AI\\codenew\\CN_Digital_AITesting_MCPPlaywrightCMP\\tools\\intune_region_dump\\step1_devices_menu.png"
+  },
+  "page_executor_groups_blade": {
+    "step": "step2_groups_blade",
+    "url": "https://intune.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/~/Overview",
+    "main_page": {
+      "url": "https://intune.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/~/Overview",
+      "buttons": {
+        "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+      },
+      "command_bars": {
+        "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+      },
+      "blade_title": {
+        "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+      }
+    },
+    "frames": [
+      {
+        "frame_index": 1,
+        "url": "https://sandbox-1.reactblade.portal.azure.net/React/Index?reactView=true&retryCount=0&l=en.en-us&trustedAuthority=https://intune.microsoft.com&contentHash=LcU5k9bXaOOc&reactIndex=0&sessionId=be241edea",
+        "ready_state": {
+          "error": "<lambda>: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "buttons": {
+          "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "inputs": {
+          "error": "dump_inputs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dropdowns": {
+          "error": "dump_dropdowns: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "toggles": {
+          "error": "dump_toggles: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "tables": {
+          "error": "dump_tables: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dialogs": {
+          "error": "dump_dialogs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "command_bars": {
+          "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "blade_title": {
+          "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+        }
+      },
+      {
+        "frame_index": 2,
+        "url": "https://sandbox-2.reactblade.portal.azure.net/React/Index?reactView=true&retryCount=0&l=en.en-us&trustedAuthority=https://intune.microsoft.com&contentHash=LcU5k9bXaOOc&reactIndex=0&sessionId=be241edea",
+        "ready_state": {
+          "error": "<lambda>: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "buttons": {
+          "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "inputs": {
+          "error": "dump_inputs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dropdowns": {
+          "error": "dump_dropdowns: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "toggles": {
+          "error": "dump_toggles: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "tables": {
+          "error": "dump_tables: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dialogs": {
+          "error": "dump_dialogs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "command_bars": {
+          "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "blade_title": {
+          "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+        }
+      }
+    ],
+    "screenshot_error": "Page.screenshot: Connection closed while reading from the driver"
+  },
+  "form_executor_addgroup": {
+    "error": "New group button not found"
+  },
+  "table_executor_groups": {
+    "step": "step4_groups_table",
+    "url": "https://intune.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/~/Overview",
+    "main_page": {
+      "url": "https://intune.microsoft.com/#view/Microsoft_AAD_IAM/GroupsManagementMenuBlade/~/Overview",
+      "buttons": {
+        "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+      },
+      "command_bars": {
+        "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+      },
+      "blade_title": {
+        "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+      }
+    },
+    "frames": [
+      {
+        "frame_index": 1,
+        "url": "https://sandbox-1.reactblade.portal.azure.net/React/Index?reactView=true&retryCount=0&l=en.en-us&trustedAuthority=https://intune.microsoft.com&contentHash=LcU5k9bXaOOc&reactIndex=0&sessionId=be241edea",
+        "ready_state": {
+          "error": "<lambda>: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "buttons": {
+          "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "inputs": {
+          "error": "dump_inputs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dropdowns": {
+          "error": "dump_dropdowns: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "toggles": {
+          "error": "dump_toggles: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "tables": {
+          "error": "dump_tables: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dialogs": {
+          "error": "dump_dialogs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "command_bars": {
+          "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "blade_title": {
+          "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+        }
+      },
+      {
+        "frame_index": 2,
+        "url": "https://sandbox-2.reactblade.portal.azure.net/React/Index?reactView=true&retryCount=0&l=en.en-us&trustedAuthority=https://intune.microsoft.com&contentHash=LcU5k9bXaOOc&reactIndex=0&sessionId=be241edea",
+        "ready_state": {
+          "error": "<lambda>: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "buttons": {
+          "error": "dump_all_buttons: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "inputs": {
+          "error": "dump_inputs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dropdowns": {
+          "error": "dump_dropdowns: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "toggles": {
+          "error": "dump_toggles: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "tables": {
+          "error": "dump_tables: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "dialogs": {
+          "error": "dump_dialogs: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "command_bars": {
+          "error": "dump_command_bars: Frame.evaluate: Connection closed while reading from the driver"
+        },
+        "blade_title": {
+          "error": "dump_blade_title: Frame.evaluate: Connection closed while reading from the driver"
+        }
+      }
+    ],
+    "screenshot_error": "Page.screenshot: Connection closed while reading from the driver"
+  },
+  "errors": []
+}

@@ -1,0 +1,227 @@
+.themeTest {
+    height: 100vh;
+    // overflow-y: scroll;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 200px;
+
+    .buttonContainer {
+        flex-shrink: 0;
+        margin-bottom: 16px;
+    }
+
+    .scrollContainer {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .themeItem {
+        margin-top: 15px;
+        width: 100%;
+        min-height: 160px;
+        background: #FFFFFF;
+        box-sizing: border-box;
+        border: 1px solid #E5E5E5;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        padding: 20px;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        overflow: hidden; /* 确保进度/用户信息都在卡片内 */
+
+        &:hover {
+            border-color: #0D52D6;
+            box-shadow: 0 4px 12px rgba(13, 82, 214, 0.15);
+            transform: translateY(-2px);
+        }
+
+        &.active {
+            border: 2px solid #0D52D6;
+            background: linear-gradient(135deg, #F0F8FF 0%, #E6F0FF 100%);
+
+            .themeTitle {
+                color: #006BD3;
+            }
+        }
+
+        // 第一行：Checkbox和Title
+        .themeFirstRow {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+
+            .themeCheckbox {
+                width: 22px;
+                height: 22px;
+                border-radius: 50%;
+                border: 2px solid #D3DCE5;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 14px;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                flex-shrink: 0;
+                background: #FFFFFF;
+
+                &:hover {
+                    border-color: #006BD3;
+                }
+
+                /* 默认隐藏勾 */
+                svg {
+                    display: block;
+                    stroke: #D3DCE5; // 白色勾
+                    stroke-width: 2;
+                }
+
+                /* 选中状态：蓝色背景 + 显示白勾 */
+                &.checked {
+                    background-color: #0D52D6;
+                    border-color: #0D52D6;
+
+                    svg {
+                        display: block;
+                        stroke: #FFFFFF;
+                    }
+                }
+
+                /* 可选：hover 未选中时边框变蓝，但不改背景 */
+
+                &:not(.checked) {
+                    svg {
+                        display: block;
+                        stroke: #D3DCE5; // 灰色勾
+                    }
+                }
+
+
+                &:not(.checked):hover {
+                    border-color: #006BD3;
+                }
+            }
+
+            .themeTitle {
+                color: #1A1A1A;
+                font-family: '思源黑体', sans-serif;
+                font-size: 18px;
+                font-weight: 600;
+                line-height: 24px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                max-width: calc(100% - 40px);
+            }
+        }
+
+        // 第二行：统计信息
+        .themeSecondRow {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            background: #E4E7ED;
+            border-radius: 8px;
+            padding: 12px 0;
+            justify-content: space-around;
+
+            .statSection {
+                flex: 1;
+                text-align: center;
+                padding: 4px 8px;
+
+                .statValue {
+                    font-size: 24px;
+                    font-weight: 500;
+                    color: #000000;
+                    line-height: 28px;
+                    margin-bottom: 4px;
+                }
+
+                .statLabel {
+                    font-size: 12px;
+                    color: #000000;
+                    line-height: 18px;
+                    font-weight: 500;
+                }
+            }
+
+            .verticalDivider {
+                width: 1px;
+                height: 40px;
+                background: #D8D8D8;
+            }
+        }
+
+        // 第三行：进度条
+        .themeThirdRow {
+            margin-bottom: 16px;
+
+            .progressBarContainer {
+                .progressBarLabel {
+                    font-size: 14px;
+                    font-weight: 500;
+                    color: #666666;
+                    margin-bottom: 6px;
+                }
+
+                .progressBar {
+                    width: 100%;
+                    height: 8px;
+                    background: #F0F0F0;
+                    border-radius: 4px;
+                    overflow: hidden;
+                    position: relative;
+
+                    .progressBarFill {
+                        height: 100%;
+                        border-radius: 4px;
+                        transition: width 0.3s ease;
+                        background-color: #4FC2B0;
+                    }
+                }
+            }
+        }
+
+        // 第四行：用户信息
+        .themeFourthRow {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+
+            .userInfo {
+                display: flex;
+                align-items: center;
+                font-size: 14px;
+                color: #666666;
+                padding: 4px 8px;
+
+                div {
+                    width: 25px;
+                    height: 25px;
+                    border-radius: 50%;
+                    border: 1px solid #D3DCE5;
+                    text-align: center;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    .anticon {
+                        font-size: 14px;
+                        color: #D3DCE5;
+                    }
+                }
+
+                span {
+                    margin-left: 6px;
+                    font-size: 12px;
+                    font-weight: normal;
+                    line-height: 16px;
+                    letter-spacing: 0em;
+                    color: #000000;
+                }
+            }
+        }
+    }
+}

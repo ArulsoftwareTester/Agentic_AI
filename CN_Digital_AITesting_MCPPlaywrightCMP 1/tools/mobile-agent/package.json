@@ -1,0 +1,9 @@
+{
+  "name": "mobile-agent-mcp-tools",
+  "private": true,
+  "description": "Pinned local MCP servers used by the mobile test agent.",
+  "dependencies": {
+    "@mobilenext/mobile-mcp": "1.0.21",
+    "appium-mcp": "2.1.4"
+  }
+}

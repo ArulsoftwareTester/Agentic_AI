@@ -1,0 +1,81 @@
+{
+  "name": "ai-testing-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "preinstall": "node ./check-pnpm.js",
+    "dev": "vite",
+    "dev:uat": "vite --mode uat",
+    "dev:flow": "vite --mode uat-flow",
+    "dev:oneforma": "vite --mode uat-oneforma",
+    "dev:ups": "vite --mode dev-ups",
+    "build": "tsc -b && vite build --mode development",
+    "build:uat": "tsc -b && vite build --mode uat",
+    "build:uat_intune": "tsc -b && vite build --mode intune",
+    "build:uat_flow": "tsc -b && vite build --mode uat-flow",
+    "build:uat_oneforma": "tsc -b && vite build --mode uat-oneforma",
+    "build:prod": "tsc -b && vite build --mode production",
+    "build:dev_ups": "tsc -b && vite build --mode dev-ups",
+    "preview": "vite preview",
+    "preview:flow": "vite preview --mode uat-flow",
+    "preview:oneforma": "vite preview --mode uat-oneforma",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "packageManager": "pnpm@10.15.1",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8 <11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "overrides": {
+      "react": "19.1.0",
+      "react-dom": "19.1.0",
+      "@ant-design/icons": "6.0.0",
+      "antd": "5.25.1"
+    }
+  },
+  "dependencies": {
+    "@ant-design/icons": "6.0.0",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "@fortawesome/fontawesome-free": "^7.2.0",
+    "antd": "5.25.1",
+    "antd-style": "^3.7.1",
+    "axios": "^1.9.0",
+    "dayjs": "1.11.10",
+    "echarts": "^6.0.0",
+    "echarts-for-react": "^3.0.6",
+    "mermaid": "^11.16.0",
+    "modern-css-reset": "^1.4.0",
+    "react": "19.1.0",
+    "react-diff-viewer-continued": "^4.4.0",
+    "react-dom": "19.1.0",
+    "react-query": "^3.39.3",
+    "react-router-dom": "6",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.25.0",
+    "@types/node": "^22.15.18",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "@vitest/ui": "^4.1.9",
+    "eslint": "^9.26.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-prettier": "^5.4.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.19",
+    "globals": "^16.0.0",
+    "less": "^4.3.0",
+    "prettier": "^3.5.3",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.30.1",
+    "vite": "^6.3.5",
+    "vitest": "^1.6.1"
+  }
+}

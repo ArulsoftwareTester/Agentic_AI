@@ -1,0 +1,305 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Intune Project Ontology
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Business context for Intune (Microsoft Intune Device Management):
+#  - URL: intune.microsoft.com / endpoint.microsoft.com
+#  - Tech: FxDashboard + Fluent UI (ms-DetailsList / ms-Dropdown / ms-TextField)
+#  - Core: device management, app deployment, configuration profiles, compliance
+#  - Navigation: sidebar (fxs-sidebar) + blade-based UI (fxs-blade)
+#
+#  This file replaces degraded-mode inference with explicit authoring.
+#  Loaded by ontology_loader.load_ontology("intune").
+# ═══════════════════════════════════════════════════════════════════════
+
+project: intune
+
+entity_hierarchy:
+  page_dependencies:
+    - page: Login
+      depends_on: []
+    - page: Dashboard
+      depends_on: [Login]
+    - page: CloudPCOverview
+      depends_on: [Login, Dashboard]
+    - page: DeviceList
+      depends_on: [Login, Dashboard]
+    - page: DeviceDetail
+      depends_on: [DeviceList]
+    - page: AppList
+      depends_on: [Login, Dashboard]
+    - page: AppDetail
+      depends_on: [AppList]
+    - page: AppAssignment
+      depends_on: [AppDetail]
+    - page: ConfigurationProfiles
+      depends_on: [Login, Dashboard]
+    - page: ConfigurationProfileDetail
+      depends_on: [ConfigurationProfiles]
+    - page: CompliancePolicies
+      depends_on: [Login, Dashboard]
+    - page: CompliancePolicyDetail
+      depends_on: [CompliancePolicies]
+    - page: ConditionalAccess
+      depends_on: [Login, Dashboard]
+    - page: UserList
+      depends_on: [Login, Dashboard]
+    - page: UserDetail
+      depends_on: [UserList]
+    - page: GroupList
+      depends_on: [Login, Dashboard]
+    - page: GroupDetail
+      depends_on: [GroupList]
+    - page: TenantSettings
+      depends_on: [Login, Dashboard]
+
+  entities:
+    - name: Device
+      id_field: Id
+      label_field: DeviceName
+    - name: App
+      id_field: Id
+      label_field: AppName
+    - name: AppAssignment
+      parent: App
+      id_field: Id
+      label_field: AssignmentName
+    - name: ConfigurationProfile
+      id_field: Id
+      label_field: ProfileName
+    - name: CompliancePolicy
+      id_field: Id
+      label_field: PolicyName
+    - name: ConditionalAccessPolicy
+      id_field: Id
+      label_field: PolicyName
+    - name: User
+      id_field: Id
+      label_field: UserName
+    - name: Group
+      id_field: Id
+      label_field: GroupName
+    - name: TenantSetting
+      id_field: Key
+      label_field: SettingName
+
+test_data_naming:
+  prefix: AutoIntune
+  unique_strategy: timestamp
+  format: "{prefix}-{timestamp}"
+
+core_flows:
+  # P1 — Authentication & core device management
+  - name: Login
+    pages: [Login, Dashboard]
+    priority: P1
+  - name: ViewCloudPCOverview
+    pages: [CloudPCOverview]
+    priority: P1
+  - name: ViewDeviceList
+    pages: [DeviceList]
+    priority: P1
+  - name: ViewDeviceDetail
+    pages: [DeviceList, DeviceDetail]
+    priority: P1
+  # P2 — App & profile management
+  - name: ViewAppList
+    pages: [AppList]
+    priority: P2
+  - name: ViewAppDetail
+    pages: [AppList, AppDetail]
+    priority: P2
+  - name: AssignApp
+    pages: [AppList, AppDetail, AppAssignment]
+    priority: P2
+  - name: SearchDevices
+    pages: [DeviceList]
+    priority: P2
+  - name: FilterDevicesByCompliance
+    pages: [DeviceList]
+    priority: P2
+  # P3 — Configuration & compliance
+  - name: ManageConfigurationProfiles
+    pages: [ConfigurationProfiles, ConfigurationProfileDetail]
+    priority: P3
+  - name: ManageCompliancePolicies
+    pages: [CompliancePolicies, CompliancePolicyDetail]
+    priority: P3
+  - name: ManageConditionalAccess
+    pages: [ConditionalAccess]
+    priority: P3
+  - name: ManageUsers
+    pages: [UserList, UserDetail]
+    priority: P3
+  - name: ManageGroups
+    pages: [GroupList, GroupDetail]
+    priority: P3
+  # P4 — Edge operations
+  - name: DeleteDevice
+    pages: [DeviceList]
+    priority: P4
+  - name: DeleteApp
+    pages: [AppList]
+    priority: P4
+  - name: RetireDevice
+    pages: [DeviceList, DeviceDetail]
+    priority: P4
+  # P5 — View-only
+  - name: ViewDashboard
+    pages: [Dashboard]
+    priority: P5
+  - name: ViewTenantSettings
+    pages: [TenantSettings]
+    priority: P5
+
+triples:
+  # ── Containment ──
+  - subject: App
+    predicate: contains
+    object: AppAssignment
+    attributes:
+      cardinality: one_to_many
+  # ── References ──
+  - subject: Device
+    predicate: references
+    object: User
+    attributes:
+      cardinality: many_to_one
+      note: "Device primary user"
+  - subject: Device
+    predicate: references
+    object: ConfigurationProfile
+    attributes:
+      cardinality: many_to_many
+      note: "Profiles assigned to device"
+  - subject: Device
+    predicate: references
+    object: CompliancePolicy
+    attributes:
+      cardinality: many_to_many
+  - subject: AppAssignment
+    predicate: references
+    object: Group
+    attributes:
+      cardinality: many_to_one
+      note: "App assigned to group"
+  - subject: ConditionalAccessPolicy
+    predicate: references
+    object: Group
+    attributes:
+      cardinality: many_to_many
+  - subject: User
+    predicate: has_many
+    object: Device
+    attributes:
+      cardinality: one_to_many
+      note: "User's primary devices"
+  - subject: Group
+    predicate: contains
+    object: User
+    attributes:
+      cardinality: many_to_many
+  # ── Navigation ──
+  - subject: Login
+    predicate: navigates_to
+    object: Dashboard
+    attributes:
+      navigation_kind: redirect
+  - subject: Dashboard
+    predicate: navigates_to
+    object: CloudPCOverview
+    attributes:
+      navigation_kind: menu
+      menu_path: "Cloud PC"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: DeviceList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Devices"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: AppList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Apps"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: ConfigurationProfiles
+    attributes:
+      navigation_kind: menu
+      menu_path: "Devices->Configuration profiles"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: CompliancePolicies
+    attributes:
+      navigation_kind: menu
+      menu_path: "Devices->Compliance policies"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: ConditionalAccess
+    attributes:
+      navigation_kind: menu
+      menu_path: "Endpoint security->Conditional Access"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: UserList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Users"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: GroupList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Groups"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: TenantSettings
+    attributes:
+      navigation_kind: menu
+      menu_path: "Tenant administration->Tenant settings"
+  # ── Detail navigation ──
+  - subject: DeviceList
+    predicate: navigates_to
+    object: DeviceDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]
+      note: "Blade-based UI opens detail in new blade"
+  - subject: AppList
+    predicate: navigates_to
+    object: AppDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]
+  - subject: AppDetail
+    predicate: navigates_to
+    object: AppAssignment
+    attributes:
+      navigation_kind: blade
+      note: "Assignments tab within app blade"
+  - subject: ConfigurationProfiles
+    predicate: navigates_to
+    object: ConfigurationProfileDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]
+  - subject: CompliancePolicies
+    predicate: navigates_to
+    object: CompliancePolicyDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]
+  - subject: UserList
+    predicate: navigates_to
+    object: UserDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]
+  - subject: GroupList
+    predicate: navigates_to
+    object: GroupDetail
+    attributes:
+      navigation_kind: blade
+      path_params: [id]

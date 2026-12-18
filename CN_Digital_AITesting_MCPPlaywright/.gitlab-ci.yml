@@ -1,0 +1,32 @@
+stages:
+  - test
+
+mcp-test:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  variables:
+    MCP_TEST_SERVER: ${MCP_TEST_SERVER}
+    MCP_TEST_API_KEY: ${MCP_TEST_API_KEY}
+  script:
+    - dotnet tool install -g McpTest.Cli --version 1.0.0
+    - export PATH="$PATH:/root/.dotnet/tools"
+    - echo "MCP Test CLI installed"
+    - mcp-test --version
+    - mcp-test auth login ${MCP_TEST_SERVER} ${MCP_TEST_API_KEY}
+    - echo "Authenticated successfully"
+    - mcp-test projects list
+    - mcp-test modules list --project 1
+    - echo "Starting test run..."
+    - mcp-test run --project 1 --wait --timeout 600
+    - echo "Generating JUnit report..."
+    - LATEST_RUN=$(ls -t batch_run_* 2>/dev/null | head -1 || echo "")
+    - if [ -n "$LATEST_RUN" ]; then mcp-test report "$LATEST_RUN" --format junit --output reports/junit.xml; fi
+    - echo "Test run completed"
+  artifacts:
+    reports:
+      junit: reports/junit.xml
+    paths:
+      - reports/
+    expire_in: 1 week
+  tags:
+    - docker

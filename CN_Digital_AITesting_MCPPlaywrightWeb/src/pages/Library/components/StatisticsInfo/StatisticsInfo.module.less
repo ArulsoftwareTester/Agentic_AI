@@ -1,0 +1,185 @@
+.statisticsInfo {
+  .statisticsContainer {
+    margin: 20px 0 12px 0;
+    height: auto; // 调整高度为自动适应内容
+  }
+
+  /* Library 表头区：黄 Tips 与表格更近，与 Tips 上间距视觉一致 */
+  .statisticsContainerCompact {
+    margin: 20px 0 8px 0;
+  }
+
+  /* 汇总条：用比例替代写死宽度
+     需求：前面 3 个有颜色的稍微宽一些，灰色 Total 小一些 */
+  .statisticsRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .totalSection {
+    flex: 1 1 0; /* 默认：可伸缩 */
+    min-width: 0;
+    max-width: 320px; /* 灰色：限制更窄，形成对比 */
+  }
+
+  .totalText {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    padding-left: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .totalNumber {
+    color: #2F3133;
+    margin-left: 4px;
+  }
+
+  .newCreatedSection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #2B7B03;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0 5px;
+    height: 32px;
+    flex: 3 1 0; /* 有色：更宽（靠比例拉开） */
+    min-width: 0;
+    position: relative;
+    background: #F8FDF5;
+    border-radius: 13px;
+
+    span {
+      margin-left: 4px;
+    }
+
+    &.selected {
+      background: #F8FDF5;
+      color: #2B7B03;
+      border: 1px solid #17894A;
+      border-radius: 13px 0 0 13px;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 32px;
+        background: #17894A url('@/assets/icon/checked.png') no-repeat center center;
+        background-size: 16px 16px;
+        border-radius: 0 9px 9px 0px;
+        position: absolute;
+        right: -22px;
+      }
+    }
+
+  }
+
+  .updatedSection {
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #5E9FDF;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0 5px;
+    height: 32px;
+    line-height: 32px;
+    flex: 3 1 0; /* 有色：更宽（靠比例拉开） */
+    min-width: 0;
+    position: relative;
+    background: #F9FAFF;
+    border-radius: 13px;
+
+    &.selected {
+      background: #F8FDF5;
+      color: #5E9FDF;
+      border: 1px solid #5E9FDF;
+      border-radius: 13px 0 0 13px;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 32px;
+        background: #5E9FDF url('@/assets/icon/checked.png') no-repeat center center;
+        background-size: 16px 16px;
+        border-radius: 0 9px 9px 0px;
+        position: absolute;
+        right: -23px;
+        top: -1px;
+        margin-right: 15px;
+      }
+    }
+  }
+
+  .deletedSection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #DF3935;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0 5px;
+    height: 32px;
+    flex: 3 1 0; /* 有色：更宽（靠比例拉开） */
+    min-width: 0;
+
+  /* 大屏：强制同一行展示，让宽度对比明显 */
+  @media (min-width: 1400px) {
+    .statisticsRow {
+      flex-wrap: nowrap;
+    }
+  }
+    position: relative;
+    background: #FFFAF9;
+    border-radius: 13px;
+
+    span {
+      margin-left: 4px;
+    }
+
+    &.selected {
+      background: #F8FDF5;
+      color: #DF3935;
+      border: 1px solid #DF3935;
+      border-radius: 13px 0 0 13px;
+
+      &::after {
+        content: '';
+        display: block;
+        width: 22px;
+        height: 32px;
+        background: #DF3935 url('@/assets/icon/checked.png') no-repeat center center;
+        background-size: 16px 16px;
+        border-radius: 0 9px 9px 0px;
+        position: absolute;
+        right: -22px;
+      }
+    }
+
+
+
+  }
+}
+
+// Global styles for Ant Design components
+:global {
+  .ant-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .ant-col {
+    position: relative;
+    max-width: 100%;
+    min-height: 1px;
+  }
+}

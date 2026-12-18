@@ -1,0 +1,19 @@
+# AppiumTest project configuration for semantic harness.
+# Mobile (Android) SUT driven through Appium — no web frontend/backend source,
+# so source probes are empty and cases come from the DB Library (cases-only).
+project_name: appiumtest
+project_id: 999797014717800448
+
+# "app" routes census / standardize / dry-run onto the Appium path.
+platform: app
+
+fe_src_path: ''
+routes_config_path: ''
+layout_path: ''
+be_src_path: ''
+entity_src_path: ''
+
+output_dir: notes/appiumtest/harness
+
+login_url: ''
+dashboard_url: ''

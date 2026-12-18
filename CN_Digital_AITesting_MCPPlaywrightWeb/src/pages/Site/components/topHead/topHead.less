@@ -1,0 +1,501 @@
+.topHead {
+  display: flex;
+  margin-bottom: 8px;
+  position: relative;
+  gap: 16px;
+  overflow: visible; /* 弹层向下超出头部区域时不要被裁切 */
+
+  .topList {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap; /* 强制单行 */
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: auto; /* 小屏不够时横向滚动 */
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topItem {
+      /* 参考你截图：前三个彩色块更宽更突出 */
+      /* 目标：3 个彩色合计宽度 ≈ 灰色宽度 + 300px
+         设灰色 basis=900，则彩色每块 basis≈400（400*3=1200） */
+      /* 每个彩色块缩小约 100px */
+      /* 彩色块：固定基准宽度，但允许在小屏略收缩以避免整体溢出被裁切 */
+      flex: 0 1 320px;
+      min-width: 240px;
+      max-width: none;
+      min-height: 104px;
+      border-radius: 14px;
+      color: #fff;
+      padding: 18px 20px 14px;
+      cursor: pointer;
+      box-sizing: border-box;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        filter: brightness(1.04);
+      }
+
+      .topItemBody {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+      }
+
+      .kpiLabel {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        opacity: 0.95;
+        line-height: 1.2;
+      }
+
+      .kpiValue {
+        margin-top: 10px;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .kpiFoot {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.92;
+        line-height: 1.3;
+      }
+
+      .kpiFootLabel {
+        white-space: nowrap;
+      }
+
+      .kpiFootTime {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      &:nth-child(1) {
+        background: linear-gradient(135deg, #5b8def 0%, #2d5fc4 100%);
+      }
+
+      &:nth-child(2) {
+        background: linear-gradient(135deg, #4fc2b0 0%, #2a9d8f 100%);
+      }
+
+      &:nth-child(3) {
+        background: linear-gradient(135deg, #e8985a 0%, #d4763a 100%);
+      }
+
+      &:nth-child(4) {
+        background: linear-gradient(135deg, #7b6ef0 0%, #5a4dd1 100%);
+      }
+    }
+
+    .combinedSection {
+      /* 后面灰色区更窄 */
+      /* 灰色区优先吃剩余空间，确保内容完整 */
+      flex: 1 1 auto;
+      max-width: none;
+      min-width: 0; /* 关键：允许在父容器内收缩，不要溢出被裁切 */
+      min-height: 104px;
+      background: #ffffff;
+      // border: 1px solid var(--oneforma-border, #e5e7eb);
+      border-radius: 16px;
+      padding: 14px 8px 14px 16px;
+      display: flex;
+      align-items: stretch;
+      flex-wrap: nowrap; /* 整体不换行 */
+      gap: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      overflow: visible; /* 内容必须完整显示，不能被裁切 */
+      position: relative;
+      box-sizing: border-box;
+
+      .testPassRunTimeWrap {
+        flex: 1.2;
+        min-width: 0;
+        position: relative;
+        align-self: stretch;
+        display: flex;
+
+        > .combinedItem {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+
+      /* 小屏/缩放下：用描边层确保右侧圆角清晰可见 */
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px solid rgba(0, 0, 0, 0.10);
+        border-radius: 16px;
+        pointer-events: none;
+      }
+
+      .combinedItem {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 0 10px;
+        box-sizing: border-box;
+
+        .sectionLabel {
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--oneforma-purple, #00359b);
+          line-height: 1.3;
+          margin: 0;
+          width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          word-break: normal;
+          min-height: 17px;
+        }
+
+        .passRow {
+          width: 100%;
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
+          gap: 10px 14px;
+          min-width: 0;
+          min-height: 34px;
+        }
+
+        .passChip {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 0 14px;
+          height: 34px;
+          background: #fff;
+          border-radius: 999px;
+          border: 1px solid #e5e7eb;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+          flex-shrink: 0;
+
+          img {
+            width: 16px;
+            height: 16px;
+          }
+
+          .passChipText {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1f2937;
+            white-space: nowrap;
+          }
+        }
+
+        .passTime {
+          font-size: 13px;
+          font-weight: 700;
+          color: #1f2937;
+          white-space: nowrap;
+          flex-shrink: 0; /* 时间必须完整展示 */
+        }
+
+        &.lockedItem .switchContainer {
+          margin-top: 0;
+          min-height: 34px;
+          display: flex;
+          align-items: center;
+        }
+
+        &.envAccountItem {
+          cursor: pointer;
+
+          .envSection {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap; /* 不换行 */
+            gap: 6px;
+            min-height: 34px;
+            padding: 4px 12px;
+            background: #fff;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+            max-width: 100%;
+            min-width: 0;
+
+            .anticon {
+              color: var(--oneforma-purple, #00359b);
+              font-size: 14px;
+            }
+
+            .envName {
+              flex: 1;
+              min-width: 0;
+              white-space: nowrap;
+            }
+
+            .envSep {
+              color: #d1d5db;
+              font-weight: 400;
+              user-select: none;
+            }
+
+            .accountCount {
+              color: #4b5563;
+              font-weight: 600;
+              white-space: nowrap;
+            }
+          }
+        }
+        &.verdictRateItem {
+          cursor: default;
+
+          .verdictRateRow {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 4px 10px;
+            min-width: 0;
+            min-height: 26px;
+          }
+
+          .verdictRateValue {
+            font-size: 22px;
+            font-weight: 700;
+            color: #16a34a;
+            line-height: 1.1;
+            white-space: nowrap;
+          }
+
+          .verdictRateMuted {
+            color: #9ca3af;
+          }
+
+          .verdictRateCap {
+            font-size: 12px;
+            font-weight: 500;
+            color: #6b7280;
+            white-space: nowrap;
+          }
+
+          .verdictBreakdown {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px 8px;
+            min-width: 0;
+          }
+
+          .vChip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #374151;
+            white-space: nowrap;
+            padding: 1px 8px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 999px;
+
+            .vDot {
+              width: 7px;
+              height: 7px;
+              border-radius: 50%;
+              flex-shrink: 0;
+            }
+
+            &.vOk .vDot { background: #16a34a; }
+            &.vWall .vDot { background: #faad14; }
+            &.vEnv .vDot { background: #2f54eb; }
+            &.vVac .vDot { background: #722ed1; }
+            &.vOther .vDot { background: #9ca3af; }
+          }
+        }
+      }
+
+      .divider {
+        flex-shrink: 0;
+        width: 1px;
+        align-self: stretch;
+        margin: 8px 0;
+        background: #d1d5db;
+      }
+
+      /* 灰色区第 2/3/4 块：减少右侧留白（divider 也算子元素；
+         verdictRateItem 插入后 lockedItem/envAccountItem 位移到 5/7） */
+      .combinedItem:nth-child(3),
+      .combinedItem:nth-child(5),
+      .combinedItem:nth-child(7) {
+        padding-right: 0;
+        flex: 1;
+      }
+    }
+  }
+
+  /* 小屏：整体更紧凑，保证灰色区域内容一行完整显示 */
+  @media (max-width: 1400px) {
+    .combinedSection {
+      padding: 12px 6px 12px 12px;
+
+      .combinedItem {
+        gap: 8px;
+        padding: 0 8px;
+      }
+
+      .combinedItem:nth-child(3),
+      .combinedItem:nth-child(5),
+      .combinedItem:nth-child(7) {
+        padding-right: 0;
+      }
+
+      .combinedItem:last-child {
+        padding-right: 4px;
+      }
+
+      .combinedItem .sectionLabel {
+        font-size: 12px;
+      }
+
+      .combinedItem .passChip {
+        height: 30px;
+        padding: 0 10px;
+      }
+
+      .combinedItem .passChip .passChipText,
+      .combinedItem .passTime {
+        font-size: 12px;
+      }
+
+      .combinedItem.envAccountItem .envSection {
+        padding: 4px 10px;
+        font-size: 12px;
+      }
+    }
+  }
+
+  /* 大屏适配：整行不换行，灰色区域不掉到下一行 */
+  @media (min-width: 1600px) {
+    .topList {
+      flex-wrap: nowrap;
+    }
+
+    .topItem {
+      /* 大屏下：让 3 个彩色块合计宽度 > 灰色块 */
+      flex: 2 1 0;
+      min-width: 260px;
+    }
+
+    .combinedSection {
+      /* 灰色区域在大屏占据剩余空间，但内部仍不换行 */
+      flex: 3 1 0;
+      min-width: 0;
+    }
+  }
+
+  .histroy {
+    width: 74px;
+    height: 80px;
+    border-radius: 10px;
+    background: #ffffff;
+    margin-left: 15px;
+    padding: 14.5px 10px;
+    cursor: pointer;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+
+    div {
+      font-size: 16px;
+      margin-top: 14px;
+    }
+  }
+}
+
+.topDesc {
+  width: 288px;
+  max-width: min(288px, 100vw - 24px);
+  min-height: 179px;
+  background: #ffffff;
+  box-shadow: 0px 4px 8px 0px rgba(6, 31, 55, 0.1);
+  /* position / left / top / z-index 由行内样式 fixed + 锚点 getBoundingClientRect 控制 */
+  z-index: 1050;
+  border-radius: 12px;
+  padding: 24px;
+  transition: box-shadow 0.2s, opacity 0.2s;
+  border: 1px solid var(--oneforma-border, #e5e7eb);
+  box-sizing: border-box;
+
+  .descTitle {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    margin-bottom: 8px;
+    color: var(--oneforma-purple, #00359b);
+  }
+}
+
+.topBtn {
+  display: flex;
+  margin-top: 24px;
+  justify-content: space-between;
+
+  .btnCancel {
+    width: 78px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 1px solid #adafaf;
+    text-align: center;
+    color: #2f3133;
+    cursor: pointer;
+  }
+
+  .btnConfirm {
+    width: 93px;
+    height: 36px;
+    line-height: 36px;
+    background: var(--oneforma-gradient);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    border: 1px solid #adafaf;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    color: #ffffff;
+    cursor: pointer;
+  }
+}

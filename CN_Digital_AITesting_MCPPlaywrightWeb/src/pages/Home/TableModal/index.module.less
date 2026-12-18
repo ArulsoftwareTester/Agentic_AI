@@ -1,0 +1,232 @@
+.btns {
+  display: flex;
+  justify-content: end;
+}
+
+.newCancelBtn {
+  width: 100px;
+  height: 32px;
+  border-radius: 16px;
+  margin-top: -50px;
+}
+
+.newConfirmBtn {
+  min-width: 140px;
+  height: 32px;
+  border-radius: 16px;
+  margin: -50px 20px 0 20px;
+  border: none;
+  
+  i {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+.exportContent {
+  display: flex;
+}
+
+.downTemplate {}
+
+.title {
+  font-family: Source Han Sans;
+  font-size: 14px;
+  color: #000;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.tContent {
+  display: flex;
+  width: 300px;
+  height: 80px;
+  background: #F2F4F5;
+  align-items: center;
+  padding: 0 24px;
+
+  img {
+    width: 50px;
+  }
+}
+
+.tName {
+  margin-left: 20px;
+  flex: 1;
+}
+
+.downLoad {
+  width: 16px;
+  height: 16px;
+  background-image: url(@/assets/icon/downLoad.png);
+  background-size: 100% 100%;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.uploadStatus {
+  display: flex;
+  margin: 10px 0;
+}
+
+.uploadAll {
+  color: #3D3D3D;
+  font-weight: bold;
+}
+
+.uploadError {
+  color: #DF3935;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.uploadSuccess {
+  color: #08C35C;
+  margin-left: 15px;
+  font-weight: bold;
+}
+
+.uploadCase {
+  margin-left: 30px;
+}
+
+.uploadCaseBtn {
+  text-align: center;
+  width: 111px;
+  height: 32px;
+  line-height: 32px;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--oneforma-gradient);
+  box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+  margin-left: 12px;
+  cursor: pointer;
+  margin-left: 20px;
+  margin-top: 30px;
+
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    display: inline-block;
+    background-image: url(@/assets/icon/import.png);
+    background-size: 100% 100%;
+    vertical-align: middle;
+    margin-right: 5px;
+  }
+}
+
+// 新增样式
+.tableModal {
+  :global {
+    .ant-modal-body {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+  }
+}
+
+.tableContainer {
+  margin-top: 20px;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+  overflow-x: auto;
+
+  :global {
+    .ant-table {
+      min-width: 1200px; // 最小宽度确保列完整显示
+    }
+
+    .ant-table-thead>tr>th {
+      white-space: nowrap;
+      background-color: #fafafa;
+      font-weight: bold;
+    }
+
+    .ant-table-tbody>tr>td {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 300px;
+    }
+  }
+}
+
+// 悬停时显示完整内容
+.tableContainer :global(.ant-table-tbody > tr > td:hover) {
+  overflow: visible;
+  white-space: normal;
+  word-break: break-word;
+  z-index: 1;
+  position: relative;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.error-row td {
+  color: red !important;
+  background-color: #fff2f0 !important;
+}
+
+// 响应式调整
+@media (max-width: 1400px) {
+  .tableContainer {
+    margin-left: -24px;
+    margin-right: -24px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+  }
+}
+
+
+.nameInputContainer {
+  margin-bottom: 20px;
+  // margin: 20px 24px;
+
+  .nameLabel {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    color: #000;
+    font-weight: bold;
+    margin-bottom: 5px;
+
+    .requiredStar {
+      color: #ff4d4f;
+      margin-left: 2px;
+    }
+  }
+
+  .preprocessingNameInput {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 14px;
+
+    &:hover {
+      border-color: #2D82EB;
+    }
+
+    &:focus {
+      border-color: #2D82EB;
+      box-shadow: 0 0 0 2px rgba(45, 130, 235, 0.2);
+    }
+
+    &.inputError {
+      border-color: #ff4d4f;
+
+      &:focus {
+        box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.2);
+      }
+    }
+  }
+
+  .errorMessage {
+    color: #ff4d4f;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+}
+

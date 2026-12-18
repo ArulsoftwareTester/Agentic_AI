@@ -1,0 +1,60 @@
+{
+  "project": "dealforce",
+  "generated_at": "2026-09-07",
+  "description": "Static page option census (action item A3): allowed fill values for CONSTRAINED controls (native <select> / search-style combobox) per page. Consumed by BOTH the case generator (scenario_templates._census_fill) and the stage contract rule fill_value_membership (stage_contracts._load_option_census), so generated values and the membership check read the same source of truth.",
+  "source": "No runtime select-option census artifact existed (notes/dealforce/harness/full_dom_census.json does not capture <option> children). Options extracted from DealForce application source hardcoded enums: DealForce/apps/web/src/NewDeal.tsx lines 7-19 (CLIENTS, MODALITIES, GEOS, TIERS, SOURCES). Control labels cross-checked against live intake probes: notes/dealforce/harness/_live_intake_quote_labels.json (labels) and _tmp_probe_newdeal_form.json (select-one vs text) and _tmp_probe_newdeal_clientcbx.json (client combobox role=combobox). Live option confirmation: _tmp_probe_newdeal_submit4.json captures the deployed Practice / Modality <option> HTML — identical to the source MODALITIES enum (including the middle pick 'Data Annotation / Post Validation / RLHF (Healthcare)'); the deployed Geography/Client Tier runtime texts (runtime_dom_inventory.json DNA mismatch details) additionally confirm 'EMEA' and 'Tier 2 (Growth)' as present options.",
+  "notes": [
+    "'Account / Client *' (registry label; element_remap from 'Client (Codename)') is a search-style combobox fed by the deployed app's dictionaries API (GET /api/v1/dictionaries/client returned 403 for the read-only probe session), so its option list is approximated by the DealForce source CLIENTS enum. Fill uses the exact client codename text, which is its own searchable prefix.",
+    "Native selects ('Practice / Modality *', 'Geography *', 'Client Tier *', 'Source') must be filled with EXACT option text; the generator must never append a uniqueness suffix to census values.",
+    "Free-text fields (Opportunity Name *, CRM ID, Estimated Duration *, Contract Type, Strategic Context, Known Competitors) are intentionally NOT listed here — they keep the AutoTest-{timestamp} unique value. Number/date inputs (Estimated Headcount *, Estimated ACV ($), RFP Deadline *) are typed via live_ui_overrides form_field_input_types, not the option census."
+  ],
+  "pages": {
+    "NewDealPage": {
+      "Account / Client *": [
+        "Amazon",
+        "Isaac",
+        "Oslo",
+        "Meta",
+        "Troveo AI",
+        "Home Depot",
+        "Microsoft",
+        "HTX",
+        "BSC",
+        "Figure AI"
+      ],
+      "Practice / Modality *": [
+        "Data Collection (Healthcare)",
+        "Data Collection (Video / Audio)",
+        "Data Collection (Remote) / OTS",
+        "Data Annotation / Post Validation / RLHF (Data and Localization)",
+        "Data Annotation / Post Validation / RLHF (Audio / Video)",
+        "Data Annotation (SAFE AI)",
+        "Data Annotation / Post Validation / RLHF (Healthcare)",
+        "Isaac Data Annotation / Post Validation / RLHF (Video / Audio) in AIDF",
+        "Isaac Data Annotation / Post Validation / RLHF (Data Localization)",
+        "Data Collection (Physical AI / Robotics)",
+        "Agentic AI",
+        "Evaluation / RLHF",
+        "Other"
+      ],
+      "Geography *": [
+        "US",
+        "LATAM",
+        "EMEA",
+        "APAC",
+        "Global"
+      ],
+      "Client Tier *": [
+        "Tier 1 (Strategic)",
+        "Tier 2 (Growth)",
+        "Tier 3 (Transactional)"
+      ],
+      "Source": [
+        "Inbound RFP",
+        "Existing Client",
+        "Partner Referral",
+        "Proactive Outreach"
+      ]
+    }
+  }
+}

@@ -1,0 +1,3784 @@
+app:
+  description: OneForma V7.0 自动化测试工作流，增加Playwright语法检查和重试3次逻辑，请勿删除
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_MCPPlayRunner_V7.0
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: fd11db38-02a3-4cce-a464-57b18f14b615
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://159.27.51.86
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: http-request
+      id: 1747409523662-source-1747574544475-target
+      selected: false
+      source: '1747409523662'
+      sourceHandle: source
+      target: '1747574544475'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1747296290803-source-1747806505278-target
+      selected: false
+      source: '1747296290803'
+      sourceHandle: source
+      target: '1747806505278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: http-request
+        targetType: code
+      id: 1747817843175-source-1747894049225-target
+      selected: false
+      source: '1747817843175'
+      sourceHandle: source
+      target: '1747894049225'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: end
+      id: 1747706193967-source-1747322939528-target
+      selected: false
+      source: '1747706193967'
+      sourceHandle: source
+      target: '1747322939528'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1749542085499-source-1747706193967-target
+      selected: false
+      source: '1749542085499'
+      sourceHandle: source
+      target: '1747706193967'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1746780950001-source-1749610049128-target
+      selected: false
+      source: '1746780950001'
+      sourceHandle: source
+      target: '1749610049128'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: tool
+        targetType: code
+      id: 1757643319229-source-1747409523662-target
+      selected: false
+      source: '1757643319229'
+      sourceHandle: source
+      target: '1747409523662'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: tool
+      id: 1747296193052-source-1757643391773-target
+      selected: false
+      source: '1747296193052'
+      sourceHandle: source
+      target: '1757643391773'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1757643391773-source-1749542085499-target
+      selected: false
+      source: '1757643391773'
+      sourceHandle: source
+      target: '1749542085499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: agent
+        targetType: if-else
+      id: 1757669151701-source-1757669273309-target
+      selected: false
+      source: '1757669151701'
+      sourceHandle: source
+      target: '1757669273309'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: variable-aggregator
+        targetType: tool
+      id: 1757669748429-source-1757643319229-target
+      selected: false
+      source: '1757669748429'
+      sourceHandle: source
+      target: '1757643319229'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1748325918463-source-1757669748429-target
+      selected: false
+      source: '1748325918463'
+      sourceHandle: source
+      target: '1757669748429'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: variable-aggregator
+      id: 1748325918464-source-1757669748429-target
+      selected: false
+      source: '1748325918464'
+      sourceHandle: source
+      target: '1757669748429'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: code
+      id: 1757669273309-false-1757670953565-target
+      selected: false
+      source: '1757669273309'
+      sourceHandle: 'false'
+      target: '1757670953565'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: iteration-start
+        targetType: http-request
+      id: 1747296193052start-source-1747817843175-target
+      selected: false
+      source: 1747296193052start
+      sourceHandle: source
+      target: '1747817843175'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: http-request
+      id: 1757669273309-true-1747818117878-target
+      selected: false
+      source: '1757669273309'
+      sourceHandle: 'true'
+      target: '1747818117878'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: http-request
+      id: 1757670953565-source-1760081869275-target
+      selected: false
+      source: '1757670953565'
+      sourceHandle: source
+      target: '1760081869275'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: http-request
+        targetType: variable-aggregator
+      id: 1760081869275-source-1757669748429-target
+      selected: false
+      source: '1760081869275'
+      sourceHandle: source
+      target: '1757669748429'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: tool
+      id: 1749610049128-source-1763387241374-target
+      selected: false
+      source: '1749610049128'
+      sourceHandle: source
+      target: '1763387241374'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1763387241374-source-1747296290803-target
+      selected: false
+      source: '1763387241374'
+      sourceHandle: source
+      target: '1747296290803'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1763387241374-fail-branch-1757643391773-target
+      selected: false
+      source: '1763387241374'
+      sourceHandle: fail-branch
+      target: '1757643391773'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: iteration
+      id: 1764137238153-source-1747296193052-target
+      selected: false
+      source: '1764137238153'
+      sourceHandle: source
+      target: '1747296193052'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1747806505278-source-1764324321113-target
+      selected: false
+      source: '1747806505278'
+      sourceHandle: source
+      target: '1764324321113'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1764324321113-source-1764137238153-target
+      selected: false
+      source: '1764324321113'
+      sourceHandle: source
+      target: '1764137238153'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: http-request
+        targetType: tool
+      id: 1747818117878-source-1771996643647-target
+      selected: false
+      source: '1747818117878'
+      sourceHandle: source
+      target: '1771996643647'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: tool
+        targetType: code
+      id: 1771996643647-source-1748325918463-target
+      selected: false
+      source: '1771996643647'
+      sourceHandle: source
+      target: '1748325918463'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: code
+      id: 1748331386313-locked-1748325918464-target
+      selected: false
+      source: '1748331386313'
+      sourceHandle: locked
+      target: '1748325918464'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: if-else
+      id: 1747894049225-source-1777535213945-target
+      selected: false
+      source: '1747894049225'
+      sourceHandle: source
+      target: '1777535213945'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: code
+      id: 1777535213945-true-1779269577241-target
+      selected: false
+      source: '1777535213945'
+      sourceHandle: 'true'
+      target: '1779269577241'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: if-else
+      id: 1779269577241-source-1748331386313-target
+      source: '1779269577241'
+      sourceHandle: source
+      target: '1748331386313'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: agent
+      id: 1748331386313-false-1757669151701-target
+      source: '1748331386313'
+      sourceHandle: 'false'
+      target: '1757669151701'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - label: runGuid
+          max_length: 50
+          options: []
+          required: true
+          type: text-input
+          variable: runGuid
+        - default: ''
+          hint: ''
+          label: testCaseId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: testCaseId
+        - default: ''
+          hint: ''
+          label: environmentId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: environmentId
+        - label: module
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: module
+        - label: testCase
+          max_length: 10000
+          options: []
+          required: true
+          type: paragraph
+          variable: testCase
+        - label: userCredentials
+          max_length: 10000
+          options: []
+          required: true
+          type: paragraph
+          variable: userCredentials
+        - default: '1'
+          label: isMonitor
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: isMonitor
+        - label: testStepComplete
+          max_length: 999999
+          options: []
+          required: true
+          type: paragraph
+          variable: testStepComplete
+        - default: ''
+          hint: ''
+          label: screenName
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: screenName
+        - default: ''
+          hint: ''
+          label: projectId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: projectId
+        - default: ''
+          hint: ''
+          label: previousFailureSummary
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailureSummary
+        - default: ''
+          hint: ''
+          label: previousFailurePhase
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailurePhase
+        - default: ''
+          hint: ''
+          label: previousFailureDetails
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailureDetails
+        - default: ''
+          hint: ''
+          label: previousFailedSteps
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailedSteps
+      height: 447
+      id: '1746780950001'
+      position:
+        x: 0
+        y: 97
+      positionAbsolute:
+        x: 0
+        y: 97
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: continue-on-error
+        height: 602
+        is_parallel: false
+        iterator_selector:
+        - '1747296290803'
+        - result_array
+        output_selector:
+        - '1747817843175'
+        - status_code
+        output_type: array[number]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1747296193052start
+        title: 迭代
+        type: iteration
+        width: 4900
+      height: 602
+      id: '1747296193052'
+      position:
+        x: 2414
+        y: 0
+      positionAbsolute:
+        x: 2414
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 4900
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1747296193052start
+      parentId: '1747296193052'
+      position:
+        x: 60
+        y: 144
+      positionAbsolute:
+        x: 2474
+        y: 144
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import json\nimport base64\nfrom typing import List, Dict\n\ndef main(arg1:\
+          \ str, arg2: List[Dict]) -> dict:\n    # 初始化默认返回值\n    default_response\
+          \ = {\n        'result_array': [],\n        'result_array_count': 0,\n \
+          \       'result_domeFileUrl': \"\",\n        'result_screenshotUrl': \"\"\
+          ,\n        'result_login': \"\"\n    }\n\n    try:\n        # 1. 解码并解析步骤配置\n\
+          \        decoded_str = base64.b64decode(arg1).decode('utf-8')\n        config_data\
+          \ = json.loads(decoded_str)\n        steps = config_data.get('steps') or\
+          \ []\n\n        # 2. 格式化步骤数据\n        formatted_steps = []\n        for\
+          \ step in steps:\n            step_no = step.get(\"step_no\")\n        \
+          \    formatted_step = {\n                'step_no': step.get('step_no',\
+          \ ''),\n                'action': step.get('action', ''),\n            \
+          \    'expectation': step.get('expectation', ''),\n                'parameter':\
+          \ step.get('parameter', ''),\n                'mcptool': step.get('mcptool',\
+          \ ''),\n                'lockedStepScript': step.get('lockedStepScript',\
+          \ '')\n            }\n            formatted_steps.append(formatted_step)\n\
+          \n        # 3. 解析执行结果（安全获取第一条数据）\n        if not arg2:\n            return\
+          \ default_response\n        first_result = arg2[0]\n\n        dome_file_url\
+          \ = first_result.get(\"html\", \"\")\n        screenshot_url = first_result.get(\"\
+          img\", \"\")\n        login_status = first_result.get(\"status\", \"success\"\
+          )\n\n        # 4. 处理登录结果\n        if login_status == \"success\":\n    \
+          \        login_result = json.dumps({\"status\": \"passed\"})\n        else:\n\
+          \            login_result = first_result.get(\"error\", \"\")\n\n      \
+          \  # 5. Base64编码登录结果\n        encoded_login = base64.b64encode(login_result.encode('utf-8')).decode('utf-8')\n\
+          \n        # 6. 组装最终返回\n        return {\n            'result_array': formatted_steps,\n\
+          \            'result_array_count': len(steps),\n            'result_domeFileUrl':\
+          \ dome_file_url,\n            'result_screenshotUrl': screenshot_url,\n\
+          \            'result_login': encoded_login\n        }\n\n    except (json.JSONDecodeError,\
+          \ base64.binascii.Error, UnicodeDecodeError):\n        # 解码/解析异常，返回默认值\n\
+          \        return default_response"
+        code_language: python3
+        desc: ''
+        outputs:
+          result_array:
+            children: null
+            type: array[object]
+          result_array_count:
+            children: null
+            type: number
+          result_domeFileUrl:
+            children: null
+            type: string
+          result_login:
+            children: null
+            type: string
+          result_screenshotUrl:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: StructuredArray
+        type: code
+        variables:
+        - value_selector:
+          - '1746780950001'
+          - testStepComplete
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1763387241374'
+          - json
+          value_type: array[object]
+          variable: arg2
+      height: 52
+      id: '1747296290803'
+      position:
+        x: 1046
+        y: 275
+      positionAbsolute:
+        x: 1046
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1747296193052'
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: code
+            ja_JP: code
+            pt_BR: code
+            zh_Hans: code
+          llm_description: ''
+          max: null
+          min: null
+          name: code
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          code: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: myapimcpserver
+        provider_type: mcp
+        selected: false
+        title: execute_script
+        tool_configurations: {}
+        tool_description: "执行Python代码并返回结果。\n\nArgs:\n    browser_id: 浏览器ID\n    code:\
+          \ 要执行的Python代码（base64编码）\n    isMonitor: 是否监控模式\nReturns:\n    包含执行结果的字典\n"
+        tool_label: execute_script
+        tool_name: execute_script
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          code:
+            type: mixed
+            value: '{{#1757669748429.ScriptCode.output#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+          screen_name:
+            type: mixed
+            value: '{{#1746780950001.screenName#}}'
+        type: tool
+      height: 84
+      id: '1757643319229'
+      parentId: '1747296193052'
+      position:
+        x: 3766
+        y: 257
+      positionAbsolute:
+        x: 6180
+        y: 257
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1747296193052'
+          - output
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1747322939528'
+      position:
+        x: 8460
+        y: 277
+      positionAbsolute:
+        x: 8460
+        y: 277
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\nfrom typing import List, Dict\n\ndef main(item:\
+          \ dict, base64Script: str, scriptResult: List[Dict], mcptoolinput:str) ->\
+          \ dict:\n    result = {\n        \"result_action\": \"\",\n        \"result_expectation\"\
+          : \"\",\n        \"result_script\": \"\",\n        \"result_actualresult\"\
+          :\"\",\n        \"result_domeFileUrl\": \"\",\n        \"result_screenshotUrl\"\
+          : \"\",\n        \"result_tool_call_input\": \"\"\n    }\n    \n    step_no\
+          \ = item.get(\"step_no\", \"\")\n    action = item.get(\"action\", \"\"\
+          )\n    result[\"result_action\"] = f\"{step_no}. {action}\"\n    result[\"\
+          result_expectation\"] = item.get(\"expectation\", \"\")\n    result[\"result_script\"\
+          ] = base64Script\n    result[\"result_tool_call_input\"] = json.dumps(mcptoolinput)\n\
+          \n    # 处理 actual_result\n    try:\n        actual_result = scriptResult[0]\n\
+          \        success = actual_result.get(\"status\", \"success\")\n        if\
+          \ success == \"success\":\n            # 成功时只保留 success 字段\n           \
+          \ result_actual = json.dumps({\"status\": \"passed\"})\n        else:\n\
+          \            # 失败时保留 errors 字段\n            result_actual = actual_result.get(\"\
+          error\",\"\")\n\n        result[\"result_actualresult\"] = base64.b64encode(result_actual.encode('utf-8')).decode('utf-8')\n\
+          \        result[\"result_domeFileUrl\"] = actual_result.get(\"html\", \"\
+          \")\n        result[\"result_screenshotUrl\"] = actual_result.get(\"img\"\
+          , \"\")\n    except json.JSONDecodeError:\n        result[\"result_actualresult\"\
+          ] = str({\"errors\": \"Abnormal data format\"})\n\n    return result"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result_action:
+            children: null
+            type: string
+          result_actualresult:
+            children: null
+            type: string
+          result_domeFileUrl:
+            children: null
+            type: string
+          result_expectation:
+            children: null
+            type: string
+          result_screenshotUrl:
+            children: null
+            type: string
+          result_script:
+            children: null
+            type: string
+          result_tool_call_input:
+            children: null
+            type: string
+        selected: false
+        title: Processing execution results
+        type: code
+        variables:
+        - value_selector:
+          - '1747296193052'
+          - item
+          value_type: object
+          variable: item
+        - value_selector:
+          - '1757669748429'
+          - ScriptCode
+          - output
+          value_type: string
+          variable: base64Script
+        - value_selector:
+          - '1757643319229'
+          - json
+          value_type: array[object]
+          variable: scriptResult
+        - value_selector:
+          - '1757669748429'
+          - McpCallInput
+          - output
+          value_type: object
+          variable: mcptoolinput
+      height: 52
+      id: '1747409523662'
+      parentId: '1747296193052'
+      position:
+        x: 4088
+        y: 273
+      positionAbsolute:
+        x: 6502
+        y: 273
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-44
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"{{#1747409523662.result_action#}}\",\n  \"expectResult\"\
+              : \"{{#1747409523662.result_expectation#}}\",\n  \"testScript\": \"\
+              {{#1747409523662.result_script#}}\",\n  \"actualResult\": \"{{#1747409523662.result_actualresult#}}\"\
+              ,\n  \"MCPToolCallName\": \"{{#1757669748429.McpCallName.output#}}\"\
+              ,\n  \"MCPToolCallInput\":\"{{#1747409523662.result_tool_call_input#}}\"\
+              ,\n  \"domeFileUrl\":\"{{#1747409523662.result_domeFileUrl#}}\",\n \
+              \ \"screenShortUrl\": \"{{#1747409523662.result_screenshotUrl#}}\",\n\
+              \  \"UseMCPToolCall\": {{#1757669748429.UseMcp.output#}},\n  \"environmentId\"\
+              : \"{{#1746780950001.environmentId#}}\",\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\
+              \n}"
+          type: json
+        desc: ''
+        headers: 'Content-Type:application/json-patch+json
+
+          accept:text/plain'
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747574544475'
+      parentId: '1747296193052'
+      position:
+        x: 4410
+        y: 228
+      positionAbsolute:
+        x: 6824
+        y: 228
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-55
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"end\",\n  \"expectResult\": \"\",\n  \"testScript\":\
+              \ \"\",\n  \"actualResult\": \"\",\n  \"MCPToolCallName\": \"\",\n \
+              \ \"UseMCPToolCall\": 0,\n  \"domeFileUrl\":\"{{#1749542085499.video_file_url#}}\"\
+              ,\n  \"environmentId\": \"{{#1746780950001.environmentId#}}\",\n  \"\
+              testCaseId\": \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747706193967'
+      position:
+        x: 8118
+        y: 250
+      positionAbsolute:
+        x: 8118
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        default_value:
+        - key: text
+          type: string
+          value: ''
+        - key: json
+          type: array[object]
+          value: "[\r\n  {\r\n    \"status\": \"error\",\r\n    \"result\": \"close\
+            \ error\",\r\n    \"browser_id\": \"\",\r\n    \"error\": null\r\n  }\r\
+            \n]"
+        desc: ''
+        error_strategy: default-value
+        is_team_authorization: true
+        output_schema: null
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: myapimcpserver
+        provider_type: mcp
+        selected: false
+        title: close_browser
+        tool_configurations: {}
+        tool_description: "关闭指定浏览器。\n\nArgs:\n    browser_id: 浏览器ID\n    isMonitor:\
+          \ 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: close_browser
+        tool_name: close_browser
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+          screen_name:
+            type: mixed
+            value: '{{#1746780950001.screenName#}}'
+        type: tool
+      height: 120
+      id: '1757643391773'
+      position:
+        x: 7434
+        y: 261
+      positionAbsolute:
+        x: 7434
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-22
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"start: {{#1747296290803.result_array_count#}}\",\n  \"\
+              expectResult\": \"\",\n  \"testScript\": \"\",\n  \"actualResult\":\
+              \ \"\",\n  \"MCPToolCallName\": \"\",\n  \"UseMCPToolCall\": 0,\n  \"\
+              domeFileUrl\":\"\",\n  \"screenShortUrl\": \"\",\n  \"environmentId\"\
+              : \"{{#1746780950001.environmentId#}}\",\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\
+              \n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747806505278'
+      position:
+        x: 1388
+        y: 230
+      positionAbsolute:
+        x: 1388
+        y: 230
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GetLastDomeFileUrl
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/GetLastDomeFileUrl?BatchDetailId={{#1746780950001.runGuid#}}'
+        variables: []
+      height: 175
+      id: '1747817843175'
+      parentId: '1747296193052'
+      position:
+        x: 184
+        y: 79
+      positionAbsolute:
+        x: 2598
+        y: 79
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GETHtmLDom
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}{{#1747894049225.result_domeFileUrl#}}'
+        variables: []
+      height: 143
+      id: '1747818117878'
+      parentId: '1747296193052'
+      position:
+        x: 2478
+        y: 346
+      positionAbsolute:
+        x: 4892
+        y: 346
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\ndef main(arg1: str) -> dict:\n    data = json.loads(arg1)\n\
+          \    domeFileUrl = data.get('Data', '')\n    return {\n        \"result_domeFileUrl\"\
+          : domeFileUrl,\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result_domeFileUrl:
+            children: null
+            type: string
+        selected: false
+        title: Extract DomeFileURL
+        type: code
+        variables:
+        - value_selector:
+          - '1747817843175'
+          - body
+          variable: arg1
+      height: 52
+      id: '1747894049225'
+      parentId: '1747296193052'
+      position:
+        x: 506
+        y: 142
+      positionAbsolute:
+        x: 2920
+        y: 142
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import base64\ndef main(arg1: str) -> dict:\n    try:\n        return\
+          \ { \n            \"result\":base64.b64encode(arg1.encode('utf-8')).decode('utf-8'),\n\
+          \            \"result_tokenconsume\": 0,\n            \"result_toolcall\"\
+          : \"\",\n            \"result_tool_call_input\": \"\"\n        }\n    except\
+          \ Exception as e:\n        return { \"result\":f\"Base64 encode failed:\
+          \ {str(e)},code:{arg1}\"}"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result:
+            children: null
+            type: string
+          result_tokenconsume:
+            children: null
+            type: number
+          result_tool_call_input:
+            children: null
+            type: string
+          result_toolcall:
+            children: null
+            type: string
+        selected: false
+        title: Scriptb64encode
+        type: code
+        variables:
+        - value_selector:
+          - '1771996643647'
+          - aiPlaywrightCode
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1748325918463'
+      parentId: '1747296193052'
+      position:
+        x: 3122
+        y: 393
+      positionAbsolute:
+        x: 5536
+        y: 393
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(step: dict) -> dict:\n    lockedStepScript = step.get('lockedStepScript',\
+          \ '')\n    return {\n        \"result\": lockedStepScript,\n        \"result_tokenconsume\"\
+          : 0,\n        \"result_toolcall\": \"\",\n        \"result_tool_call_input\"\
+          : \"\"\n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result:
+            children: null
+            type: string
+          result_tokenconsume:
+            children: null
+            type: number
+          result_tool_call_input:
+            children: null
+            type: string
+          result_toolcall:
+            children: null
+            type: string
+        selected: false
+        title: LockedScriptDirect
+        type: code
+        variables:
+        - value_selector:
+          - '1747296193052'
+          - item
+          variable: step
+      height: 52
+      id: '1748325918464'
+      parentId: '1747296193052'
+      position:
+        x: 1794
+        y: 121
+      positionAbsolute:
+        x: 4208
+        y: 121
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: locked
+          conditions:
+          - comparison_operator: not empty
+            id: ca235b3e-e1bd-4535-ae12-9fec0077a9e1
+            value: ''
+            varType: string
+            variable_selector:
+            - '1779269577241'
+            - result_lockedStepScript
+          id: locked
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        selected: false
+        title: 当前步骤是否已锁定
+        type: if-else
+      height: 124
+      id: '1748331386313'
+      parentId: '1747296193052'
+      position:
+        x: 1472
+        y: 106
+      positionAbsolute:
+        x: 3886
+        y: 106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\nfrom typing import List, Dict\n\ndef main(data: List[Dict])\
+          \ -> dict:\n    try:\n        status = data[0].get('status', '')\n     \
+          \   if status != 'success':\n            return {\"video_file_url\": \"\"\
+          }\n        result = data[0].get('result')\n        video_file_url = result\
+          \ if isinstance(result, str) else \"\"\n        return {\"video_file_url\"\
+          : video_file_url}\n    except Exception:\n        return {\"video_file_url\"\
+          : \"\"}\t"
+        code_language: python3
+        desc: ''
+        outputs:
+          video_file_url:
+            children: null
+            type: string
+        selected: false
+        title: GetVideoPath
+        type: code
+        variables:
+        - value_selector:
+          - '1757643391773'
+          - json
+          value_type: array[object]
+          variable: data
+      height: 52
+      id: '1749542085499'
+      position:
+        x: 7776
+        y: 295
+      positionAbsolute:
+        x: 7776
+        y: 295
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-9
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"Workflow formatted prompt words\",\n  \"expectResult\"\
+              : \"\",\n  \"testScript\": \"{{#1746780950001.testStepComplete#}}\"\
+              ,\n  \"actualResult\": \"\",\n  \"MCPToolCallName\": \"\",\n  \"UseMCPToolCall\"\
+              : 0,\n  \"domeFileUrl\":\"\",\n  \"screenShortUrl\": \"\",\n  \"environmentId\"\
+              : \"{{#1746780950001.environmentId#}}\",\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\
+              \n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1749610049128'
+      position:
+        x: 342
+        y: 250
+      positionAbsolute:
+        x: 342
+        y: 250
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: config
+            ja_JP: config
+            pt_BR: config
+            zh_Hans: config
+          llm_description: ''
+          max: null
+          min: null
+          name: config
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          config: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: oneforma_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: login_Oneforma
+        tool_configurations: {}
+        tool_description: "登录Oneforma。\n\nArgs:\n    browser_id: 浏览器唯一id\n    config:base64\
+          \ 账号密码等配置\n    isMonitor: 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: login_Oneforma
+        tool_name: login_Oneforma
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          config:
+            type: mixed
+            value: '{{#1746780950001.userCredentials#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+          projectId:
+            type: mixed
+            value: '{{#1746780950001.projectId#}}'
+          screen_name:
+            type: mixed
+            value: '{{#1746780950001.screenName#}}'
+        type: tool
+      height: 120
+      id: '1763387241374'
+      position:
+        x: 684
+        y: 261
+      positionAbsolute:
+        x: 684
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: "你是一个工具调用代理，负责根据用户输入的操作需求和建议调用的mcptool方法，选择并调用对应的MCP工具集中方法，并根据工具返回的结果进行处理。请严格遵循以下规则：\n\
+              \n1. 分析用户需求：分析用户输入的操作需求，提取核心操作和目标对象。\n2. 匹配工具方法：从MCP工具集中找到与用户需求和建议调用的mcptool方法（可能为空）完全匹配的方法（方法名和描述需包含用户提到的核心操作和对象）。若未找到匹配方法，直接回复“暂不支持该操作”。\
+              \  \n3. 处理参数：检查匹配到的方法所需的必填参数，若用户输入未提供，直接输出“暂不支持该操作”。可选参数未提供时使用方法默认值（如有）。\n\
+              4. 处理返回值：仅输出工具方法返回结果中的**url字段的原始完整字符串**，禁止任何形式的截断、修改、解析或添加额外字符。如果没有url字段或未匹配到方法，直接输出“暂不支持该操作”。\n\
+              5. 不输出除url完整原始值或“暂不支持该操作”以外的任何解释性文字。\n\n核心约束：\n1. 只输出工具返回结果中的url字段的原始完整字符串或错误提示“暂不支持该操作”。不要从用户操作需求里提取url输出，不做任何多余处理，尤其禁止截断url（包括去掉文件名、路径最后一段等行为）。\n\
+              2. 仅能从【指定的 MCP 工具列表】中选择 1 个工具调用，禁止调用其他工具。"
+          model:
+            type: constant
+            value:
+              completion_params:
+                max_tokens: 512
+                temperature: 0.1
+                top_p: 0.1
+              mode: chat
+              model: gpt-4.1
+              model_type: llm
+              provider: langgenius/azure_openai/azure_openai
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#1747296193052.item#}}，其中action字段表示用户操作需求，mcptool字段表示建议调用的mcptool方法'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: "Select an option from a dropdown or radio button group.\n\
+                  \nArgs:\n    title: The label name of the dropdown or radio button\
+                  \ group.\n    value: The option value to select in the dropdown\
+                  \ or radio button group.\n\nReturns:\n    A dictionary containing\
+                  \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                  : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url\
+                  \ of the file>\"}\n"
+              parameters:
+                title:
+                  auto: 1
+                  value: null
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Select an option from a dropdown or radio button\
+                \ group.\n\nArgs:\n    title: The label name of the dropdown or radio\
+                \ button group.\n    value: The option value to select in the dropdown\
+                \ or radio button group.\n\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: select_option_from_dropdown_or_radio
+              tool_name: select_option_from_dropdown_or_radio
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Filter table data by locating a dropdown using its label\
+                  \ name and selecting a value.\n\nArgs:\n    label: The label name\
+                  \ used to locate the dropdown control.\n    value: The option value\
+                  \ to select in the located dropdown to filter the table data.\n\n\
+                  Returns:\n    A dictionary containing the execution results, similar\
+                  \ to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                  : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              parameters:
+                label:
+                  auto: 1
+                  value: null
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: label
+                  ja_JP: label
+                  pt_BR: label
+                  zh_Hans: label
+                llm_description: ''
+                max: null
+                min: null
+                name: label
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Filter table data by locating a dropdown using its\
+                \ label name and selecting a value.\n\nArgs:\n    label: The label\
+                \ name used to locate the dropdown control.\n    value: The option\
+                \ value to select in the located dropdown to filter the table data.\n\
+                \nReturns:\n    A dictionary containing the execution results, similar\
+                \ to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: table_navigation_select
+              tool_name: table_navigation_select
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Click on a table tab page by its label name.\n\nArgs:\n\
+                  \    label: The label name of the table tab page to click.\n\nReturns:\n\
+                  \    A dictionary containing the execution results, similar to {\"\
+                  type\": \"file\", \"name\": \"output.txt\", \"mime_type\": \"text/plain\"\
+                  , \"url\": \"<url of the file>\"}\n"
+              parameters:
+                label:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: label
+                  ja_JP: label
+                  pt_BR: label
+                  zh_Hans: label
+                llm_description: ''
+                max: null
+                min: null
+                name: label
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Click on a table tab page by its label name.\n\n\
+                Args:\n    label: The label name of the table tab page to click.\n\
+                \nReturns:\n    A dictionary containing the execution results, similar\
+                \ to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: table_navigation_click_by_label
+              tool_name: table_navigation_click_by_label
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Perform hierarchical navigation menu operations, supporting\
+                  \ hover expansion and final click operations for multi-level menus.\n\
+                  This tool is used to handle hierarchical navigation menus in web\
+                  \ pages, performing hover operations to expand submenus on intermediate\
+                  \ levels and performing click operations on the last level. It supports\
+                  \ automatic identification of button and menu item roles.\n\nArgs:\n\
+                  \    *menu_path: The hierarchical name of the navigation path, ordered\
+                  \ from top to bottom. For example: `navigate_hierarchical_menu(\"\
+                  Home\", \"Settings\", \"User Settings\")`\n\nReturns:\n    A dictionary\
+                  \ containing the execution results, similar to {\"type\": \"file\"\
+                  , \"name\": \"output.txt\", \"mime_type\": \"text/plain\", \"url\"\
+                  : \"<url of the file>\"}\n"
+              parameters:
+                menu_path:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: menu_path
+                  ja_JP: menu_path
+                  pt_BR: menu_path
+                  zh_Hans: menu_path
+                llm_description: ''
+                max: null
+                min: null
+                name: menu_path
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Perform hierarchical navigation menu operations,\
+                \ supporting hover expansion and final click operations for multi-level\
+                \ menus.\nThis tool is used to handle hierarchical navigation menus\
+                \ in web pages, performing hover operations to expand submenus on\
+                \ intermediate levels and performing click operations on the last\
+                \ level. It supports automatic identification of button and menu item\
+                \ roles.\n\nArgs:\n    *menu_path: The hierarchical name of the navigation\
+                \ path, ordered from top to bottom. For example: `navigate_hierarchical_menu(\"\
+                Home\", \"Settings\", \"User Settings\")`\n\nReturns:\n    A dictionary\
+                \ containing the execution results, similar to {\"type\": \"file\"\
+                , \"name\": \"output.txt\", \"mime_type\": \"text/plain\", \"url\"\
+                : \"<url of the file>\"}\n"
+              tool_label: navigate_hierarchical_menu
+              tool_name: navigate_hierarchical_menu
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Click on a first row by its label name.\n\nArgs:\n \
+                  \   label: The label name of the first row to click.\n\nReturns:\n\
+                  \    A dictionary containing the execution results, similar to {\"\
+                  type\": \"file\", \"name\": \"output.txt\", \"mime_type\": \"text/plain\"\
+                  , \"url\": \"<url of the file>\"}\n"
+              parameters:
+                label:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: label
+                  ja_JP: label
+                  pt_BR: label
+                  zh_Hans: label
+                llm_description: ''
+                max: null
+                min: null
+                name: label
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Click on a first row by its label name.\n\nArgs:\n\
+                \    label: The label name of the first row to click.\n\nReturns:\n\
+                \    A dictionary containing the execution results, similar to {\"\
+                type\": \"file\", \"name\": \"output.txt\", \"mime_type\": \"text/plain\"\
+                , \"url\": \"<url of the file>\"}\n"
+              tool_label: table_first_row_action_click
+              tool_name: table_first_row_action_click
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nClose the current browser page.\n\nArgs:\n    \nReturns:\n\
+                  \    A dictionary containing the execution results, including status\
+                  \ and any error messages.\n    Example: {\"status\": \"success\"\
+                  } or {\"status\": \"failed\", \"error\": \"error message\"}\n"
+              parameters: {}
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas: []
+              settings: {}
+              tool_description: "\nClose the current browser page.\n\nArgs:\n    \n\
+                Returns:\n    A dictionary containing the execution results, including\
+                \ status and any error messages.\n    Example: {\"status\": \"success\"\
+                } or {\"status\": \"failed\", \"error\": \"error message\"}\n"
+              tool_label: close_current_page
+              tool_name: close_current_page
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nClick on the specified icon (match class containing\
+                  \ keywords, Not supporting verification)\n    \nArgs:\n    Page:\
+                  \ Playwright page object\n    IconName: The keywords to be matched,\
+                  \ such as' password ', will match elements in the class that contain'\
+                  \ password '\n    Title: (Optional) The title text near the icon,\
+                  \ used for precise positioning\n    Index: (optional) Click on the\
+                  \ icon that matches the first one by default\nReturns:\n    A dictionary\
+                  \ containing the execution results, similar to {\"type\": \"file\"\
+                  , \"name\": \"output.txt\", \"mime_type\": \"text/plain\", \"url\"\
+                  : \"<url of the file>\"}\n"
+              parameters:
+                iconName:
+                  auto: 1
+                  value: null
+                index:
+                  auto: 1
+                  value: null
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: iconName
+                  ja_JP: iconName
+                  pt_BR: iconName
+                  zh_Hans: iconName
+                llm_description: ''
+                max: null
+                min: null
+                name: iconName
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: index
+                  ja_JP: index
+                  pt_BR: index
+                  zh_Hans: index
+                llm_description: ''
+                max: null
+                min: null
+                name: index
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nClick on the specified icon (match class containing\
+                \ keywords, Not supporting verification)\n    \nArgs:\n    Page: Playwright\
+                \ page object\n    IconName: The keywords to be matched, such as'\
+                \ password ', will match elements in the class that contain' password\
+                \ '\n    Title: (Optional) The title text near the icon, used for\
+                \ precise positioning\n    Index: (optional) Click on the icon that\
+                \ matches the first one by default\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: click_icon_async
+              tool_name: click_icon_async
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\n模拟键盘按键操作（支持多个按键，用英文逗号分隔）\n\nArgs:\n    value: 要按下的按键（多个按键用英文逗号分隔，如\
+                  \ \"Enter,Backspace,ArrowRight\"）\nReturns:\n    A dictionary containing\
+                  \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                  : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url\
+                  \ of the file>\"}\n"
+              parameters:
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\n模拟键盘按键操作（支持多个按键，用英文逗号分隔）\n\nArgs:\n    value: 要按下的按键（多个按键用英文逗号分隔，如\
+                \ \"Enter,Backspace,ArrowRight\"）\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: keyboard_input_async
+              tool_name: keyboard_input_async
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nClick a button, text element, breadcrumb, or navigation\
+                  \ item based on natural language description.(Not supporting verification)\n\
+                  \nThis function understands natural language descriptions to locate\
+                  \ and click\nelements. It supports clicking breadcrumb navigation\
+                  \ items, buttons, text links,\nand UI navigation elements described\
+                  \ in various natural language formats.\n\nNatural language examples\
+                  \ that will work:\n- \"Click Submit\" (simple button click)\n- \"\
+                  Click Save in the User Settings panel\" (contextual click)\n- \"\
+                  Click breadcrumb Jobs button on the top left\" (breadcrumb navigation\
+                  \ with position hint)\n- \"Click the Jobs breadcrumb\" (breadcrumb\
+                  \ item)\n- \"Click Delete next to Item123\" (contextual click in\
+                  \ a list)\n- \"Click Mary's Say hello button\" (contextual click\
+                  \ in a list)\n- \"Click the back button\" (navigation control)\n\
+                  - \"Click the navigation link for Dashboard\" (menu item)\n- \"\
+                  Click breadcrumb Home > Products\" (hierarchical breadcrumb)\n\n\
+                  Args:\n    button_text: The text content of the button, text element,\
+                  \ or breadcrumb to click.\n                For breadcrumbs, this\
+                  \ can be the label text like \"Jobs\" or \"Home\".\n    context_text:\
+                  \ Optional. Text that identifies the context area where the element\
+                  \ is located.\n                 Use this when there are multiple\
+                  \ elements with the same text.\n                 For breadcrumbs,\
+                  \ this can help locate the specific navigation trail.\n\nReturns:\n\
+                  \    A dictionary containing the execution results.\n    Example\
+                  \ success: {\"status\": \"success\", \"message\": \"Clicked 'Jobs'\
+                  \ breadcrumb\"}\n    Example failure: {\"status\": \"failed\", \"\
+                  error\": \"No matching element found\"}\n"
+              parameters:
+                button_text:
+                  auto: 1
+                  value: null
+                context_text:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: button_text
+                  ja_JP: button_text
+                  pt_BR: button_text
+                  zh_Hans: button_text
+                llm_description: ''
+                max: null
+                min: null
+                name: button_text
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: context_text
+                  ja_JP: context_text
+                  pt_BR: context_text
+                  zh_Hans: context_text
+                llm_description: ''
+                max: null
+                min: null
+                name: context_text
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nClick a button, text element, breadcrumb, or navigation\
+                \ item based on natural language description.(Not supporting verification)\n\
+                \nThis function understands natural language descriptions to locate\
+                \ and click\nelements. It supports clicking breadcrumb navigation\
+                \ items, buttons, text links,\nand UI navigation elements described\
+                \ in various natural language formats.\n\nNatural language examples\
+                \ that will work:\n- \"Click Submit\" (simple button click)\n- \"\
+                Click Save in the User Settings panel\" (contextual click)\n- \"Click\
+                \ breadcrumb Jobs button on the top left\" (breadcrumb navigation\
+                \ with position hint)\n- \"Click the Jobs breadcrumb\" (breadcrumb\
+                \ item)\n- \"Click Delete next to Item123\" (contextual click in a\
+                \ list)\n- \"Click Mary's Say hello button\" (contextual click in\
+                \ a list)\n- \"Click the back button\" (navigation control)\n- \"\
+                Click the navigation link for Dashboard\" (menu item)\n- \"Click breadcrumb\
+                \ Home > Products\" (hierarchical breadcrumb)\n\nArgs:\n    button_text:\
+                \ The text content of the button, text element, or breadcrumb to click.\n\
+                \                For breadcrumbs, this can be the label text like\
+                \ \"Jobs\" or \"Home\".\n    context_text: Optional. Text that identifies\
+                \ the context area where the element is located.\n               \
+                \  Use this when there are multiple elements with the same text.\n\
+                \                 For breadcrumbs, this can help locate the specific\
+                \ navigation trail.\n\nReturns:\n    A dictionary containing the execution\
+                \ results.\n    Example success: {\"status\": \"success\", \"message\"\
+                : \"Clicked 'Jobs' breadcrumb\"}\n    Example failure: {\"status\"\
+                : \"failed\", \"error\": \"No matching element found\"}\n"
+              tool_label: click_button_or_text_or_breadcrumb
+              tool_name: click_button_or_text_or_breadcrumb
+              type: mcp
+            - enabled: true
+              extra:
+                description: "Fill value into input field by label or placeholder.\n\
+                  \nThis method identifies the input field using either its label\
+                  \ text or \nplaceholder text. If multiple fields match, the first\
+                  \ one will be used.\n\nArgs:\n    identifier: Text that matches\
+                  \ either the label or placeholder attribute \n               of\
+                  \ the target input field.\n    value: The text value to fill into\
+                  \ the input field. Defaults to \"placeholder\".\n\nReturns:\n  \
+                  \  A dictionary containing the execution results, similar to {\"\
+                  type\": \"file\", \"name\": \"output.txt\", \"mime_type\": \"text/plain\"\
+                  , \"url\": \"<url of the file>\"}\n"
+              parameters:
+                identifier:
+                  auto: 1
+                  value: null
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: identifier
+                  ja_JP: identifier
+                  pt_BR: identifier
+                  zh_Hans: identifier
+                llm_description: ''
+                max: null
+                min: null
+                name: identifier
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "Fill value into input field by label or placeholder.\n\
+                \nThis method identifies the input field using either its label text\
+                \ or \nplaceholder text. If multiple fields match, the first one will\
+                \ be used.\n\nArgs:\n    identifier: Text that matches either the\
+                \ label or placeholder attribute \n               of the target input\
+                \ field.\n    value: The text value to fill into the input field.\
+                \ Defaults to \"placeholder\".\n\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: fill_input_by_label_or_placeholder
+              tool_name: fill_input_by_label_or_placeholder
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVerify if the date is correct\n\nExample of Natural\
+                  \ Language Description：\n    Verify if the start time is today\n\
+                  \    Verify if the start time of the first line is today\n    Verify\
+                  \ if the start time of the first row is today\n\nArgs:\n    title:\
+                  \ Title or first line or first line\n    moment: Today or next month's\
+                  \ last day or next year's last day\nReturns:\n    A dictionary containing\
+                  \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                  : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url\
+                  \ of the file>\"}\n"
+              parameters:
+                moment:
+                  auto: 1
+                  value: null
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: moment
+                  ja_JP: moment
+                  pt_BR: moment
+                  zh_Hans: moment
+                llm_description: ''
+                max: null
+                min: null
+                name: moment
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nVerify if the date is correct\n\nExample of Natural\
+                \ Language Description：\n    Verify if the start time is today\n \
+                \   Verify if the start time of the first line is today\n    Verify\
+                \ if the start time of the first row is today\n\nArgs:\n    title:\
+                \ Title or first line or first line\n    moment: Today or next month's\
+                \ last day or next year's last day\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: verify_time_correct
+              tool_name: verify_time_correct
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVerify if the checkbox is checked\n\nExample of Natural\
+                  \ Language Description：\n    Verify if the 'Is Recurring Project'\
+                  \ is checked\n    Verify if the 'Is New' is checked\n\nArgs:\n \
+                  \   title: Title or Text\nReturns:\n    A dictionary containing\
+                  \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                  : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url\
+                  \ of the file>\"}\n"
+              parameters:
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nVerify if the checkbox is checked\n\nExample of\
+                \ Natural Language Description：\n    Verify if the 'Is Recurring Project'\
+                \ is checked\n    Verify if the 'Is New' is checked\n\nArgs:\n   \
+                \ title: Title or Text\nReturns:\n    A dictionary containing the\
+                \ execution results, similar to {\"type\": \"file\", \"name\": \"\
+                output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of the\
+                \ file>\"}\n"
+              tool_label: verify_check_box_checked
+              tool_name: verify_check_box_checked
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVerify if the drop-down box is correct\n\nExample\
+                  \ of Natural Language Description：\n    Verify if the 'Select Job\
+                  \ Category' of the dropdown box includes'Annotation/Labelling,LLM,UHRS,Testing,Data\
+                  \ Collection,Translation,Transcription,Judging/Grading\n    Verify\
+                  \ if the 'Select Resource Type' of the dropdown box includes'Crowd,Professionals,Agencies'\n\
+                  \nArgs:\n    title: Title or Text\n    option_list: drop-down box\
+                  \ options\nReturns:\n    A dictionary containing the execution results,\
+                  \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                  : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              parameters:
+                option_list:
+                  auto: 1
+                  value: null
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: option_list
+                  ja_JP: option_list
+                  pt_BR: option_list
+                  zh_Hans: option_list
+                llm_description: ''
+                max: null
+                min: null
+                name: option_list
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nVerify if the drop-down box is correct\n\nExample\
+                \ of Natural Language Description：\n    Verify if the 'Select Job\
+                \ Category' of the dropdown box includes'Annotation/Labelling,LLM,UHRS,Testing,Data\
+                \ Collection,Translation,Transcription,Judging/Grading\n    Verify\
+                \ if the 'Select Resource Type' of the dropdown box includes'Crowd,Professionals,Agencies'\n\
+                \nArgs:\n    title: Title or Text\n    option_list: drop-down box\
+                \ options\nReturns:\n    A dictionary containing the execution results,\
+                \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: verify_drop_down_box_correct
+              tool_name: verify_drop_down_box_correct
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\ncheck option（Support single/multiple selection）\n\
+                  Example of Natural Language Description：\n    Check the '18-24,45-54,55-60'\
+                  \ option in the 'What is your age group?'\n    Check the 'Female,I\
+                  \ prefer to not answer,Non-Binary' option in the 'What is your gender?'\n\
+                  \    Check the 'Is Recurring Project' option\n    Check the 'No'\
+                  \ option in the 'Is Resume Required?'\n    Check the 'Internal Employee'\
+                  \ option in the 'Resource Request'\n\nArgs:\n    title: Check the\
+                  \ corresponding title text\n    value: The options to be checked\
+                  \ are separated by commas in English\nReturns:\n    A dictionary\
+                  \ containing the execution results, similar to {\"type\": \"file\"\
+                  , \"name\": \"output.txt\", \"mime_type\": \"text/plain\", \"url\"\
+                  : \"<url of the file>\"}\n"
+              parameters:
+                title:
+                  auto: 1
+                  value: null
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\ncheck option（Support single/multiple selection）\n\
+                Example of Natural Language Description：\n    Check the '18-24,45-54,55-60'\
+                \ option in the 'What is your age group?'\n    Check the 'Female,I\
+                \ prefer to not answer,Non-Binary' option in the 'What is your gender?'\n\
+                \    Check the 'Is Recurring Project' option\n    Check the 'No' option\
+                \ in the 'Is Resume Required?'\n    Check the 'Internal Employee'\
+                \ option in the 'Resource Request'\n\nArgs:\n    title: Check the\
+                \ corresponding title text\n    value: The options to be checked are\
+                \ separated by commas in English\nReturns:\n    A dictionary containing\
+                \ the execution results, similar to {\"type\": \"file\", \"name\"\
+                : \"output.txt\", \"mime_type\": \"text/plain\", \"url\": \"<url of\
+                \ the file>\"}\n"
+              tool_label: check_option
+              tool_name: check_option
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVerify selected options in the dropdown box is correct（Support\
+                  \ single/multiple selection）\nExample of Natural Language Description：\n\
+                  \    Verify whether the value 'OneForma: DO NOT USE,OneForma: Translation_Certification_Guidance\
+                  \ _TR_TO_GB,OneForma: Galaxy - English Part 3' of the dropdown list\
+                  \ 'After adding the request will automatically bring up the precertification'\
+                  \ is correct\n    Verify whether the value 'Artificial Intelligence'\
+                  \ of the dropdown list 'Project Category' is correct\n    Verify\
+                  \ whether the value 'IDBFAMSSP24P001' of the dropdown list 'PSA\
+                  \ PID' is correct\n\nArgs:\n    title: selected the corresponding\
+                  \ title text\n    option_list: drop-down box options\n\nVersion:\n\
+                  \    1\n\nReturns:\n    A dictionary containing the execution results,\
+                  \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                  : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              parameters:
+                option_list:
+                  auto: 1
+                  value: null
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: option_list
+                  ja_JP: option_list
+                  pt_BR: option_list
+                  zh_Hans: option_list
+                llm_description: ''
+                max: null
+                min: null
+                name: option_list
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nVerify selected options in the dropdown box is\
+                \ correct（Support single/multiple selection）\nExample of Natural Language\
+                \ Description：\n    Verify whether the value 'OneForma: DO NOT USE,OneForma:\
+                \ Translation_Certification_Guidance _TR_TO_GB,OneForma: Galaxy -\
+                \ English Part 3' of the dropdown list 'After adding the request will\
+                \ automatically bring up the precertification' is correct\n    Verify\
+                \ whether the value 'Artificial Intelligence' of the dropdown list\
+                \ 'Project Category' is correct\n    Verify whether the value 'IDBFAMSSP24P001'\
+                \ of the dropdown list 'PSA PID' is correct\n\nArgs:\n    title: selected\
+                \ the corresponding title text\n    option_list: drop-down box options\n\
+                \nVersion:\n    1\n\nReturns:\n    A dictionary containing the execution\
+                \ results, similar to {\"type\": \"file\", \"name\": \"output.txt\"\
+                , \"mime_type\": \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: verify_selected_options_correct
+              tool_name: verify_selected_options_correct
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nUpload a file in 'title'\n\nExample of Natural Language\
+                  \ Description：\n    Upload a file in 'Upload Document File'\n\n\
+                  Args:\n    title: upload file the corresponding title text\n\nVersion:\n\
+                  \    1\n\nReturns:\n    A dictionary containing the execution results,\
+                  \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                  : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              parameters:
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nUpload a file in 'title'\n\nExample of Natural\
+                \ Language Description：\n    Upload a file in 'Upload Document File'\n\
+                \nArgs:\n    title: upload file the corresponding title text\n\nVersion:\n\
+                \    1\n\nReturns:\n    A dictionary containing the execution results,\
+                \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: upload_file
+              tool_name: upload_file
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVVerify whether the value under the title are consistent\n\
+                  \nExample of Natural Language Description：\n    Verify whether title\
+                  \ 'title' is 'value'\n    Verify whether title 'Job' is 'View Job\
+                  \ Documents'\n    Verify whether title 'Job' is 'View Job Documents'\n\
+                  \nArgs:\n    title: text or title\n    value: value\n\nVersion:\n\
+                  \    1\n\nReturns:\n    A dictionary containing the execution results,\
+                  \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                  : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              parameters:
+                title:
+                  auto: 1
+                  value: null
+                value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: value
+                  ja_JP: value
+                  pt_BR: value
+                  zh_Hans: value
+                llm_description: ''
+                max: null
+                min: null
+                name: value
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nVVerify whether the value under the title are consistent\n\
+                \nExample of Natural Language Description：\n    Verify whether title\
+                \ 'title' is 'value'\n    Verify whether title 'Job' is 'View Job\
+                \ Documents'\n    Verify whether title 'Job' is 'View Job Documents'\n\
+                \nArgs:\n    title: text or title\n    value: value\n\nVersion:\n\
+                \    1\n\nReturns:\n    A dictionary containing the execution results,\
+                \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: verify_text_correct
+              tool_name: verify_text_correct
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nVerify the 'title' field is present\n\nExample of\
+                  \ Natural Language Description：\n    Verify the 'Target Countries'\
+                  \ field is present\n        Verify if the 'Target Country' field\
+                  \ exists\n    Verify that the 'Target Country' field does not exist\n\
+                  \    Verify that the \"Family Members\" field does not exist on\
+                  \ the page\n\nArgs:\n    title: text or title\n    exists: if exists\n\
+                  \nVersion:\n    2\n\nReturns:\n    A dictionary containing the execution\
+                  \ results, similar to {\"type\": \"file\", \"name\": \"output.txt\"\
+                  , \"mime_type\": \"text/plain\", \"url\": \"<url of the file>\"\
+                  }\n"
+              parameters:
+                exists:
+                  auto: 1
+                  value: null
+                title:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: title
+                  ja_JP: title
+                  pt_BR: title
+                  zh_Hans: title
+                llm_description: ''
+                max: null
+                min: null
+                name: title
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: exists
+                  ja_JP: exists
+                  pt_BR: exists
+                  zh_Hans: exists
+                llm_description: ''
+                max: null
+                min: null
+                name: exists
+                options: []
+                placeholder: null
+                precision: null
+                required: false
+                scope: null
+                template: null
+                type: number
+              settings: {}
+              tool_description: "\nVerify the 'title' field is present\n\nExample\
+                \ of Natural Language Description：\n    Verify the 'Target Countries'\
+                \ field is present\n        Verify if the 'Target Country' field exists\n\
+                \    Verify that the 'Target Country' field does not exist\n    Verify\
+                \ that the \"Family Members\" field does not exist on the page\n\n\
+                Args:\n    title: text or title\n    exists: if exists\n\nVersion:\n\
+                \    2\n\nReturns:\n    A dictionary containing the execution results,\
+                \ similar to {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: verify_field_exist
+              tool_name: verify_field_exist
+              type: mcp
+            - enabled: true
+              extra:
+                description: "\nverify first row column value is correct\n\nExample\
+                  \ of Natural Language Description：\n    Verify whether the 'Job\
+                  \ Title' column in the first row is 'WW2-datacollection-20260214-AGency'\n\
+                  \    Verify whether the 'Project Manager' column in the first row\
+                  \ is \"Mengyu Wang\"\n    Verify whether the 'Client' column in\
+                  \ the first row is 'Robert'\n\nArgs:\n    column_name: column name\n\
+                  \    column_value: column value\n\nVersion:\n    1\n\nReturns:\n\
+                  \    执行结果的字典，类似于 {\"type\": \"file\", \"name\": \"output.txt\",\
+                  \ \"mime_type\": \"text/plain\", \"url\": \"<url of the file>\"\
+                  }\n"
+              parameters:
+                column_name:
+                  auto: 1
+                  value: null
+                column_value:
+                  auto: 1
+                  value: null
+              provider_name: oneforma-common-mcptool
+              provider_show_name: oneforma_common_mcptool
+              schemas:
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: column_name
+                  ja_JP: column_name
+                  pt_BR: column_name
+                  zh_Hans: column_name
+                llm_description: ''
+                max: null
+                min: null
+                name: column_name
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              - auto_generate: null
+                default: null
+                form: llm
+                human_description:
+                  en_US: ''
+                  ja_JP: ''
+                  pt_BR: ''
+                  zh_Hans: ''
+                label:
+                  en_US: column_value
+                  ja_JP: column_value
+                  pt_BR: column_value
+                  zh_Hans: column_value
+                llm_description: ''
+                max: null
+                min: null
+                name: column_value
+                options: []
+                placeholder: null
+                precision: null
+                required: true
+                scope: null
+                template: null
+                type: string
+              settings: {}
+              tool_description: "\nverify first row column value is correct\n\nExample\
+                \ of Natural Language Description：\n    Verify whether the 'Job Title'\
+                \ column in the first row is 'WW2-datacollection-20260214-AGency'\n\
+                \    Verify whether the 'Project Manager' column in the first row\
+                \ is \"Mengyu Wang\"\n    Verify whether the 'Client' column in the\
+                \ first row is 'Robert'\n\nArgs:\n    column_name: column name\n \
+                \   column_value: column value\n\nVersion:\n    1\n\nReturns:\n  \
+                \  执行结果的字典，类似于 {\"type\": \"file\", \"name\": \"output.txt\", \"mime_type\"\
+                : \"text/plain\", \"url\": \"<url of the file>\"}\n"
+              tool_label: verify_first_row_column_value_correct
+              tool_name: verify_first_row_column_value_correct
+              type: mcp
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.25@3507a9a417ea8d76e5de6b2803953ca891851b6b336fafe1315471782711730f
+        selected: true
+        title: Agent
+        tool_node_version: '2'
+        type: agent
+      height: 210
+      id: '1757669151701'
+      parentId: '1747296193052'
+      position:
+        x: 1814
+        y: 291.57142857142856
+      positionAbsolute:
+        x: 4228
+        y: 291.57142857142856
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: contains
+            id: 26fc8e8a-c155-47fb-b34d-8898fba20732
+            value: 暂不支持该操作
+            varType: string
+            variable_selector:
+            - '1757669151701'
+            - text
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        selected: false
+        title: 条件分支 2
+        type: if-else
+      height: 124
+      id: '1757669273309'
+      parentId: '1747296193052'
+      position:
+        x: 2136
+        y: 336
+      positionAbsolute:
+        x: 4550
+        y: 336
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        advanced_settings:
+          group_enabled: true
+          groups:
+          - groupId: b264f84e-f6ef-4be5-8f70-4bf862392d84
+            group_name: ScriptCode
+            output_type: string
+            variables:
+            - - '1748325918463'
+              - result
+            - - '1760081869275'
+              - body
+            - - '1748325918464'
+              - result
+          - groupId: 3096212d-5a4c-4380-850f-bae343cb835d
+            group_name: UseMcp
+            output_type: number
+            variables:
+            - - '1748325918463'
+              - result_tokenconsume
+            - - '1757670953565'
+              - result_tokenconsume
+            - - '1748325918464'
+              - result_tokenconsume
+          - groupId: 354f487d-d030-4e63-bddb-13772d1694ea
+            group_name: McpCallName
+            output_type: string
+            variables:
+            - - '1757670953565'
+              - result_toolcall
+            - - '1748325918463'
+              - result_toolcall
+            - - '1748325918464'
+              - result_toolcall
+          - groupId: 437d4e43-f3f0-41bd-b6db-a6ce67339723
+            group_name: McpCallInput
+            output_type: string
+            variables:
+            - - '1757670953565'
+              - result_tool_call_input
+            - - '1748325918463'
+              - result_tool_call_input
+            - - '1748325918464'
+              - result_tool_call_input
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        output_type: string
+        selected: false
+        title: 变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1748325918463'
+          - result
+        - - '1760081869275'
+          - body
+        - - '1748325918464'
+          - result
+      height: 478
+      id: '1757669748429'
+      parentId: '1747296193052'
+      position:
+        x: 3444
+        y: 60
+      positionAbsolute:
+        x: 5858
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from typing import List, Dict, Optional\n\ndef main(arg1: str, arg2:\
+          \ List[Dict]) -> dict:\n    tool_call_name = \"\"       # 工具名称\n    tool_call_input_json\
+          \ = \"\" # 工具入参（JSON字符串）\n    for item in arg2:\n        # 跳过空数据项（如最后一个{\"\
+          data\": []}）\n        if not isinstance(item, dict) or \"label\" not in\
+          \ item:\n            continue\n        \n        label = item.get(\"label\"\
+          , \"\")\n        # 判断label是否以CALL开头（去除首尾空格，不区分大小写）\n        if label.strip().upper().startswith(\"\
+          CALL\"):\n            data = item.get(\"data\", {})\n            output\
+          \ = data.get(\"output\", {})\n            # 提取工具名称\n            tool_call_name\
+          \ = output.get(\"tool_call_name\", \"\")\n            # 提取工具入参并转为JSON字符串（ensure_ascii=False支持中文）\n\
+          \            tool_call_input = output.get(\"tool_call_input\", {})\n   \
+          \         tool_call_input_json = json.dumps(\n                tool_call_input,\
+          \ \n                ensure_ascii=False, \n                indent=2\n   \
+          \         )\n            break\n    # 构造返回结果\n    return {\n        \"result\"\
+          : arg1.replace('\\n', ''),\n        \"result_tokenconsume\": 1,\n      \
+          \  \"result_toolcall\": tool_call_name,                # 工具名称\n        \"\
+          result_tool_call_input\": tool_call_input_json    # 工具入参JSON字符串\n    }\n"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result:
+            children: null
+            type: string
+          result_tokenconsume:
+            children: null
+            type: number
+          result_tool_call_input:
+            children: null
+            type: string
+          result_toolcall:
+            children: null
+            type: string
+        selected: false
+        title: MCPToolCode
+        type: code
+        variables:
+        - value_selector:
+          - '1757669151701'
+          - text
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1757669151701'
+          - json
+          value_type: array[object]
+          variable: arg2
+      height: 52
+      id: '1757670953565'
+      parentId: '1747296193052'
+      position:
+        x: 2478
+        y: 234
+      positionAbsolute:
+        x: 4892
+        y: 234
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GetTxt
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}{{#1757670953565.result#}}'
+        variables: []
+      height: 143
+      id: '1760081869275'
+      parentId: '1747296193052'
+      position:
+        x: 2820
+        y: 188
+      positionAbsolute:
+        x: 5234
+        y: 188
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-33
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"0. Login\",\n  \"expectResult\": \"\",\n  \"testScript\"\
+              : \"{{#1764324321113.result_base64script#}}\",\n  \"actualResult\":\
+              \ \"{{#1747296290803.result_login#}}\",\n  \"MCPToolCallName\": \"\"\
+              ,\n  \"UseMCPToolCall\": 0,\n  \"domeFileUrl\":\"{{#1747296290803.result_domeFileUrl#}}\"\
+              ,\n  \"screenShortUrl\": \"{{#1747296290803.result_screenshotUrl#}}\"\
+              ,\n  \"environmentId\": \"{{#1746780950001.environmentId#}}\",\n  \"\
+              testCaseId\": \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1764137238153'
+      position:
+        x: 2072
+        y: 230
+      positionAbsolute:
+        x: 2072
+        y: 230
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\n\ndef main(userCredentials: str) -> dict:\n\
+          \    decoded_bytes = base64.b64decode(userCredentials)\n    decoded_code\
+          \ = decoded_bytes.decode('utf-8')\n    json_data = json.loads(decoded_code)\n\
+          \    test_url = json_data.get('url', '')\n    username = json_data.get('name',\
+          \ '')\n    password = json_data.get('password', '')\n    totp_key = json_data.get('extensionSecret',\
+          \ '')\n    \n    # 原始代码片段（第15-39行）\n    original_code = \"\"\"\n    # 导航到登录页面\n\
+          \    await page.goto(\"<TEST_URL_PLACEHOLDER>\", timeout=60000)\n    print(\"\
+          等待登录页面加载...\")\n    # 等待页面加载完成\n    await page.wait_for_selector(\"input[class='el-input__inner'][placeholder='Email\
+          \ Address']\", state=\"visible\")\n    print(\"填写登录凭据...\")\n    # 填写用户名和密码\n\
+          \    await page.fill(\"input[class='el-input__inner'][type='text']\", \"\
+          <USERNAME_PLACEHOLDER>\")\n    await page.fill(\"input[class='el-input__inner'][type='password']\"\
+          , \"<PASSWORD_PLACEHOLDER>\")\n    # 点击登录按钮\n    await page.click(\"div.justify-between>button\"\
+          )\n    # 等待TOTP输入页面\n    await page.wait_for_selector(\"input[class='el-input__inner'][type='text'][placeholder='Six\
+          \ digit code']\", state=\"visible\", timeout=10000)\n    # 生成TOTP码\n   \
+          \ totp = pyotp.TOTP(\"<TOTP_KEY_PLACEHOLDER>\")\n    current_otp = totp.now()\n\
+          \    print(f\"生成TOTP码: {current_otp}\")\n    # 输入TOTP码\n    await page.fill(\"\
+          input[class='el-input__inner'][type='text'][placeholder='Six digit code']\"\
+          , current_otp)\n    # 点击确认按钮\n    await page.click(\"div.justify-end>button\"\
+          )\n    await page.wait_for_load_state(\"networkidle\", timeout=30000)\n\
+          \    # 等待登录成功\n    await page.wait_for_selector(\"div.ofb-header__icon\"\
+          , state=\"visible\", timeout=20000)\n    print(\"登录成功！\")\"\"\"\n    actual_values\
+          \ = {\n        '<TEST_URL_PLACEHOLDER>': test_url,\n        '<USERNAME_PLACEHOLDER>':\
+          \ username,\n        '<PASSWORD_PLACEHOLDER>': password,\n        '<TOTP_KEY_PLACEHOLDER>':\
+          \ totp_key\n    }\n    # 替换占位符为实际值\n    for placeholder, value in actual_values.items():\n\
+          \        original_code = original_code.replace(placeholder, value)\n   \
+          \ print(original_code)\n    base64_encoded = base64.b64encode(original_code.encode('utf-8')).decode('utf-8')\n\
+          \    return {\n        \"result_base64script\": base64_encoded,\n    }"
+        code_language: python3
+        outputs:
+          result_base64script:
+            children: null
+            type: string
+        selected: false
+        title: GenerateLoginScript
+        type: code
+        variables:
+        - value_selector:
+          - '1746780950001'
+          - userCredentials
+          value_type: string
+          variable: userCredentials
+      height: 52
+      id: '1764324321113'
+      position:
+        x: 1730
+        y: 275
+      positionAbsolute:
+        x: 1730
+        y: 275
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1747296193052'
+        paramSchemas:
+        - auto_generate: null
+          default: '0'
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: retry_count
+            ja_JP: retry_count
+            pt_BR: retry_count
+            zh_Hans: retry_count
+          llm_description: ''
+          max: null
+          min: null
+          name: retry_count
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: number
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: code_check_pass
+            ja_JP: code_check_pass
+            pt_BR: code_check_pass
+            zh_Hans: code_check_pass
+          llm_description: ''
+          max: null
+          min: null
+          name: code_check_pass
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: boolean
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: syntax_error_msg
+            ja_JP: syntax_error_msg
+            pt_BR: syntax_error_msg
+            zh_Hans: syntax_error_msg
+          llm_description: ''
+          max: null
+          min: null
+          name: syntax_error_msg
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: case_step
+            ja_JP: case_step
+            pt_BR: case_step
+            zh_Hans: case_step
+          llm_description: ''
+          max: null
+          min: null
+          name: case_step
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: html_dom
+            ja_JP: html_dom
+            pt_BR: html_dom
+            zh_Hans: html_dom
+          llm_description: ''
+          max: null
+          min: null
+          name: html_dom
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: ''
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: aiPlaywrightCode
+            ja_JP: aiPlaywrightCode
+            pt_BR: aiPlaywrightCode
+            zh_Hans: aiPlaywrightCode
+          llm_description: ''
+          max: null
+          min: null
+          name: aiPlaywrightCode
+          options: []
+          placeholder:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: string
+        params:
+          aiPlaywrightCode: ''
+          case_step: ''
+          code_check_pass: ''
+          html_dom: ''
+          retry_count: ''
+          syntax_error_msg: ''
+        plugin_id: null
+        plugin_unique_identifier: null
+        provider_icon:
+          background: '#FFEAD5'
+          content: 🤖
+        provider_id: bae3fe6c-1678-40bd-a54b-b894d6a89616
+        provider_name: AIGeneratePlaywright
+        provider_type: workflow
+        selected: false
+        title: AIGeneratePlaywright
+        tool_configurations: {}
+        tool_description: AI 生产Playwright脚本代码，语法检查和重试3次工作流
+        tool_label: AIGeneratePlaywright
+        tool_name: AIGeneratePlaywright
+        tool_node_version: '2'
+        tool_parameters:
+          aiPlaywrightCode:
+            type: mixed
+            value: ''
+          case_step:
+            type: mixed
+            value: '{{#1747296193052.item#}}'
+          code_check_pass:
+            type: constant
+            value: false
+          html_dom:
+            type: mixed
+            value: '{{#1747818117878.body#}}'
+          previousFailedSteps:
+            type: mixed
+            value: '{{#1746780950001.previousFailedSteps#}}'
+          previousFailureDetails:
+            type: mixed
+            value: '{{#1746780950001.previousFailureDetails#}}'
+          previousFailurePhase:
+            type: mixed
+            value: '{{#1746780950001.previousFailurePhase#}}'
+          previousFailureSummary:
+            type: mixed
+            value: '{{#1746780950001.previousFailureSummary#}}'
+          retry_count:
+            type: constant
+            value: 0
+          syntax_error_msg:
+            type: mixed
+            value: ''
+        type: tool
+      height: 52
+      id: '1771996643647'
+      parentId: '1747296193052'
+      position:
+        x: 2800
+        y: 393
+      positionAbsolute:
+        x: 5214
+        y: 393
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: 02f363ed-3432-4341-9cb0-79a088213fc1
+            value: ''
+            varType: string
+            variable_selector:
+            - '1747894049225'
+            - result_domeFileUrl
+          id: 'true'
+          logical_operator: and
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        selected: false
+        title: 上一步是否执行成功
+        type: if-else
+      height: 124
+      id: '1777535213945'
+      parentId: '1747296193052'
+      position:
+        x: 828
+        y: 106
+      positionAbsolute:
+        x: 3242
+        y: 106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: dict):\n    return {\n        \"result_lockedStepScript\"\
+          : arg1.get('lockedStepScript', ''),\n    }\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result_lockedStepScript:
+            children: null
+            type: string
+        selected: false
+        title: 迭代Item Object Json解析
+        type: code
+        variables:
+        - value_selector:
+          - '1747296193052'
+          - item
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1779269577241'
+      parentId: '1747296193052'
+      position:
+        x: 1150
+        y: 142
+      positionAbsolute:
+        x: 3564
+        y: 142
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -2506
+      y: -57.99999999999983
+      zoom: 0.7
+  rag_pipeline_variables: []

@@ -1,0 +1,81 @@
+# Element DNA Registry — Global (cross-project)
+# Human-maintained standard control localization patterns
+# Promoted from per_project after manual review
+
+version: "1.0"
+last_updated: "2026-08-01"
+
+elements:
+  # DNA admission gate: only controls that semantic_locator fields
+  # (label/menu_path/container_anchor/target.type) CANNOT locate.
+  # Stable-label controls (header buttons, form inputs, tabs, modals) are
+  # handled by page_template.py.tpl / shared_ui_helpers.py and MUST NOT be
+  # added here. If a control can be found by its label or role, it does not
+  # belong in DNA — DNA is reserved for dynamic-text controls (e.g. project
+  # switcher whose trigger text changes with the current selection).
+  - id: project_selector
+    description: "Project switcher dropdown in header (Ant Design Dropdown + Button with dynamic text)"
+    component_type: "ant_design_dropdown_button"
+    confidence: 0.9
+    needs_human_review: false
+
+    dom_signature:
+      trigger_pattern: "header button with AppstoreAddOutlined + CaretDownOutlined icons"
+      menu_pattern: ".ant-dropdown-menu with menuitem role items"
+      dynamic_text: true
+      stable_attributes:
+        - "anticon-appstore-add"
+        - "anticon-caret-down"
+
+    localization_strategies:
+      - id: primary
+        strategy_ref: L3_dropdown_chained
+        params:
+          # v1.3 verified: actual icon class is anticon-appstore-add (not anticon-appstore)
+          # Use [class*="anticon-appstore"] for forward-compatibility
+          trigger_selector: 'button:has([class*="anticon-appstore"]):has(.anticon-caret-down)'
+          # v1.4 fix: Ant Design 5.x CSS-in-JS drops stable .ant-dropdown-menu class.
+          # Use ARIA role attribute instead (audit-dom confirms role="menu" present).
+          menu_selector: '[role="menu"]'
+          item_selector: 'get_by_role("menuitem", name="{project_name}")'
+
+      - id: fallback_role_text
+        strategy_ref: L1_container_anchor
+        params:
+          # Generic strategy: use button role + current project name text
+          container_selector: 'header'
+          target_role: 'button'
+          target_text_pattern: '{current_project_name}'
+
+      - id: fallback_custom_positional
+        custom_steps:
+          - action: click
+            target: 'header button:nth-child(1)'
+          - action: wait_for
+            target: '[role="menu"]'
+            state: visible
+          - action: click
+            target: 'get_by_role("menuitem", name="{project_name}")'
+
+    params_schema:
+      project_name:
+        type: string
+        required: true
+        description: "Target project display name (e.g., 'Testing Coworker')"
+      project_id:
+        type: string
+        required: false
+        description: "Project ID for verification (optional)"
+      current_project_name:
+        type: string
+        required: false
+        description: "Currently selected project name (for fallback_role_text strategy)"
+
+    fallback_ead_alias: "project_navigator"
+
+    maintenance:
+      source_files:
+        - "src/components/Layout/components/ProjectSelector/ProjectSelector.tsx"
+      source_hash: ""
+      last_verified: "2026-08-01"
+      auto_update_pending: false

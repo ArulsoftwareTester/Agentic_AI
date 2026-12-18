@@ -1,0 +1,60 @@
+.custom-modal {}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    background-image: url(@/assets/icon/warningBlue.png);
+    background-size: 100% 100%;
+    margin: 0 auto;
+}
+
+.title {
+    font-family: 思源黑体;
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.content {
+    font-size: 15px;
+    color:red;
+    width: 240px;
+    margin: 0 auto;
+    letter-spacing: 0em;
+    text-align: center;
+}
+
+.btns {
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirmBtn {
+    width: 215px;
+    height: 44px;
+    border-radius: 22px;
+    margin-top: 12px;
+    border: none;
+    font-size: 16px;
+    font-family: Source Han Sans;
+}
+
+.cancelBtn {
+    width: 215px;
+    height: 44px;
+    border-radius: 22px;
+    margin-top: 12px;
+    border: none;
+    background: transparent;
+    color: #8D9399;
+    font-size: 18px;
+    box-shadow: none;
+
+    &:hover {
+        color: var(--oneforma-magenta) !important;
+        background: transparent !important;
+    }
+}

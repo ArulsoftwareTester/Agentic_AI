@@ -1,0 +1,239 @@
+.searchForm {
+  margin-bottom: 8px;
+  margin-top: 10px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* 单行查询：每列结构一致（label + 控件），底部对齐，避免 Space + 单独 margin 造成高低错落 */
+.searchRow {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  width: 100%;
+  column-gap: 12px;
+  row-gap: 10px;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.searchField {
+  flex: 0 0 auto;
+  min-width: 140px;
+
+  :global(.ai-testing-form-item) {
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.fieldWide {
+  min-width: 190px;
+}
+
+.fieldDate {
+  min-width: 220px;
+}
+
+.rangePicker {
+  width: 100%;
+}
+
+.searchActions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+/* 与 .searchForm 内 label 区：min-height 22px + padding-bottom 8px 一致 */
+.actionLabelSpacer {
+  min-height: 22px;
+  margin-bottom: 8px;
+  width: 1px;
+  flex-shrink: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.actionButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 1500px) {
+  .searchField {
+    min-width: 140px;
+  }
+
+  .fieldWide {
+    min-width: 190px;
+  }
+}
+
+@media (max-width: 1700px) {
+  .searchRow {
+    column-gap: 10px;
+  }
+
+  .searchField {
+    min-width: 120px;
+  }
+
+  .fieldWide {
+    min-width: 160px;
+  }
+
+  .fieldDate {
+    min-width: 200px;
+  }
+
+  :global(.ant-picker-range),
+  :global(.ai-testing-picker-range) {
+    max-width: 220px;
+  }
+
+  .searchRow {
+    scrollbar-width: thin;
+
+    &::-webkit-scrollbar {
+      display: block;
+      height: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+}
+
+@media (max-width: 1366px) {
+  .searchRow {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .searchField {
+    min-width: 160px;
+  }
+
+  .fieldWide {
+    min-width: 220px;
+  }
+}
+
+/* 标签：统一高度，保证各列控件起点一致 */
+.searchForm :global(.ai-testing-form-item-label),
+.searchForm :global(.ant-form-item-label) {
+  margin-bottom: 0 !important;
+  padding-bottom: 8px !important;
+  min-height: 22px;
+}
+
+.searchForm :global(.ai-testing-form-item-label > label),
+.searchForm :global(.ant-form-item-label > label) {
+  font-size: 12px;
+  line-height: 22px;
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 控件统一 36px 高：单选 Select 通过外层高度与 selector 100% 对齐 Input，避免改 line-height 导致文字偏移 */
+.searchForm :global(.ai-testing-form-item-control-input),
+.searchForm :global(.ant-form-item-control-input) {
+  display: flex;
+  align-items: center;
+}
+
+.searchForm :global(.ai-testing-form-item-control-input-content),
+.searchForm :global(.ant-form-item-control-input-content) {
+  flex: 1;
+  min-width: 0;
+}
+
+.searchForm :global(.ai-testing-input),
+.searchForm :global(.ai-testing-input-outlined),
+.searchForm :global(.ant-input) {
+  height: 36px;
+  padding-block: 6px;
+  padding-inline: 10px;
+  background: #ffffff !important;
+}
+
+/* Select 与 Input 共用高度；主题里 Select controlHeight=44 时仅压扁 selector 会让整块视觉上移，需约束单选外层 */
+.searchForm :global(.ai-testing-select .ai-testing-select-selector),
+.searchForm :global(.ant-select .ant-select-selector) {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 10px !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+.searchForm :global(.ai-testing-select-single:not(.ai-testing-select-customize-input)),
+.searchForm :global(.ant-select-single:not(.ant-select-customize-input)) {
+  height: 36px;
+  display: flex;
+  align-items: stretch;
+}
+
+.searchForm :global(.ai-testing-select-single .ai-testing-select-selector),
+.searchForm :global(.ant-select-single .ant-select-selector) {
+  flex: 1;
+  min-height: 0 !important;
+  height: 100% !important;
+}
+
+.searchForm :global(.ai-testing-select-multiple .ai-testing-select-selector),
+.searchForm :global(.ant-select-multiple .ant-select-selector) {
+  min-height: 36px !important;
+  height: auto !important;
+}
+
+.searchForm :global(.ai-testing-select .ai-testing-select-selection-wrap),
+.searchForm :global(.ant-select .ant-select-selection-wrap) {
+  display: flex !important;
+  align-items: center !important;
+  align-self: stretch !important;
+}
+
+.searchForm :global(.ai-testing-select .ai-testing-select-selection-item),
+.searchForm :global(.ant-select .ant-select-selection-item),
+.searchForm :global(.ai-testing-select .ai-testing-select-selection-placeholder),
+.searchForm :global(.ant-select .ant-select-selection-placeholder) {
+  line-height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.searchForm :global(.ai-testing-picker),
+.searchForm :global(.ant-picker) {
+  height: 36px;
+  padding-block: 6px;
+  padding-inline: 10px;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}

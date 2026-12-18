@@ -1,0 +1,546 @@
+.confirmModal {
+    .modalOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+
+        &.hidden {
+            display: none;
+        }
+    }
+
+    .modal {
+        background-color: #fff;
+        border-radius: 8px;
+        width: 1700px;
+        max-height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .header {
+        padding: 24px;
+        // border-bottom: 1px solid #f0f0f0;
+        // background-color: #fafafa;
+        display: flex;
+        justify-content: space-between;
+        /* 关键修改：左右两端对齐 */
+        align-items: flex-start;
+        /* 顶部对齐 */
+    }
+
+    .infoSection {
+        display: flex;
+        gap: 40px;
+        flex: 1;
+    }
+
+    .infoItem {
+        // &:nth-child(1) {
+        //     width: 150px;
+        // }
+    }
+
+    .label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #000;
+        margin-bottom: 8px;
+        display: block;
+        width: 200px;
+    }
+
+    .displayText {
+        padding: 0;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #2F3133;
+        line-height: 16px;
+        font-family: Source Han Sans;
+        flex: 1;
+        min-width: 100px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-break: break-word;
+
+        &.large {
+            max-height: 100px;
+            /* 可根据需要调整高度 */
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+    }
+
+    .copyIcon {
+        cursor: pointer;
+    }
+
+    .actions {
+        display: flex;
+        justify-content: flex-end;
+        /* 确保按钮组内部右对齐 */
+        gap: 12px;
+        margin-left: auto;
+        /* 关键修改：自动左外边距将按钮推到右侧 */
+        flex-shrink: 0;
+        /* 防止按钮组被压缩 */
+    }
+
+    .button {
+        height: 32px;
+        border-radius: 13px;
+        padding: 0px 15px;
+        border: 1px solid #d9d9d9;
+        background-color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+
+        &.draft {
+            width: 100px;
+        }
+
+        &:hover {
+            border-color: #40a9ff;
+            color: #40a9ff;
+        }
+
+        &.primary {
+            background-color: #1890ff;
+            border-color: #1890ff;
+            color: #fff;
+
+            &:hover {
+                background-color: #40a9ff;
+                border-color: #40a9ff;
+            }
+        }
+    }
+
+    .buttonIcon {
+        width: 16px;
+        height: 16px;
+        object-fit: contain;
+    }
+
+    .content {
+        flex: 1;
+        overflow: auto;
+        padding: 24px;
+    }
+
+    .emptyContent {
+        text-align: center;
+        color: #999;
+        padding: 40px;
+    }
+
+    .testCaseItem {
+        border: 1px solid #D8D8D8;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+        background: #F8FDF5;
+        width: 50% !important;
+        padding: 10px;
+    }
+
+    .testCaseTitle {
+        margin: 0 0 16px 0;
+        color: #262626;
+        font-size: 16px;
+        // height: 40px;
+        // line-height: 40px;
+        border-bottom: 1px solid #D8D8D8;
+        width: 100%;
+        // display: flex;
+        align-items: center;
+
+        .testCaseTitleTag {
+            width: 85px;
+            height: 20px;
+            padding: 5px;
+            opacity: 1;
+            margin-left: -10px;
+            font-family: Source Han Sans;
+            font-size: 10px;
+            font-weight: normal;
+            line-height: 12px;
+            letter-spacing: 0em;
+
+            font-variation-settings: "opsz" auto;
+            font-feature-settings: "kern" on;
+            color: #2B7B03;
+            background: #E3EFD4;
+
+            z-index: 0;
+        }
+
+        .testCaseTitleFont {
+            font-weight: bold;
+            ;
+        }
+
+        .original {
+            flex: 1;
+        }
+
+        &.noBorder {
+            border-bottom: none !important;
+            justify-content: space-between;
+        }
+
+        .unlockedScript {
+            font-size: 12px;
+            color: #ADAFAF;
+            margin-right: 20px;
+        }
+
+        .pass {
+            border: 1px solid #D8D8D8;
+            background-color: #4FC2B0;
+            width: 40px;
+            height: 18px;
+            line-height: 18px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #fff;
+        }
+    }
+
+    .fieldRow {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .field {
+        flex: 1;
+    }
+
+    .input {
+        width: 100%;
+        padding: 8px 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 6px;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.3s;
+        pointer-events: auto;
+        user-select: text;
+        cursor: text;
+
+        &:focus {
+            border-color: #40a9ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        &:hover {
+            border-color: #40a9ff;
+        }
+    }
+
+    .textarea {
+        width: 100%;
+        padding: 4px 12px;
+        border: 1px solid #d9d9d9;
+        border-radius: 6px;
+        font-size: 14px;
+        line-height: 16px;
+        outline: none;
+        transition: border-color 0.3s;
+        min-height: 50px;
+        resize: vertical;
+        font-family: inherit;
+        pointer-events: auto;
+        user-select: text;
+        cursor: text;
+
+        &:focus {
+            border-color: #40a9ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+        }
+
+        &:hover {
+            border-color: #40a9ff;
+        }
+    }
+
+    .phaseTags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 8px;
+        flex: 1;
+    }
+
+    .phaseTag {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        border: 1px solid;
+
+        &.unit {
+            background-color: #f6ffed;
+            color: #52c41a;
+            border-color: #f6ffed;
+        }
+
+        &.integration {
+            background-color: #f0f5ff;
+            color: #1890ff;
+            border-color: #f0f5ff;
+        }
+
+        &.e2e {
+            background-color: #f9f0ff;
+            color: #722ed1;
+            border-color: #f9f0ff;
+        }
+
+        &.default {
+            background-color: #f0f0f0;
+            color: #333;
+            border-color: #f0f0f0;
+        }
+    }
+
+    .fieldContainer {
+        display: flex;
+        height: 55px;
+        align-items: center;
+        border-bottom: 1px solid #E8E8E8;
+
+        label {
+            font-family: 思源黑体;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 24px;
+            letter-spacing: 0em;
+
+            color: #8D9299;
+        }
+    }
+
+    .aiSuggestions {
+        margin: 0 20px;
+    }
+
+    .aiSuggestionItem {
+        background: #EAF1FC;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        padding: 10px;
+        gap: 10px;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .aiIcon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .aiContent {
+        flex: 1;
+    }
+
+    .aiTitle {
+        font-size: 14px;
+        font-weight: 500;
+        color: #006BD3;
+        margin-bottom: 4px;
+        font-weight: bold;
+    }
+
+    .aiDescription {
+        font-size: 14px;
+        line-height: 16px;
+        color: #000000;
+
+    }
+
+    /* 每个测试用例项包含箭头的容器 */
+    .testCaseItemWithArrow {
+        display: flex;
+        align-items: stretch;
+        /* 让箭头和内容等高 */
+        margin-bottom: 16px;
+        gap: 12px;
+        width: 60%;
+    }
+
+    /* 箭头容器 - 垂直居中 */
+    .arrowContainer {
+        display: flex;
+        align-items: center;
+        /* 垂直居中 */
+        justify-content: center;
+        width: 50px;
+        min-height: 100%;
+        /* 确保与测试用例内容同高 */
+        flex-shrink: 0;
+    }
+
+    /* 箭头图标 */
+    .arrowIcon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        // background-color: #1890ff;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: bold;
+
+        // box-shadow: 0 2px 6px rgba(24, 144, 255, 0.3);
+        img {
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    /* 测试用例内容区域 */
+    .testCaseContent {
+        flex: 1;
+        border: 1px solid #D8D8D8;
+        border-radius: 8px;
+        padding: 16px;
+        background: #F8FDF5;
+        min-height: 200px;
+        /* 确保有最小高度 */
+    }
+
+    /* 调整原有的测试用例项样式 */
+    .testCaseItem {
+        /* 这个类名现在可能不再需要，或者可以删除 */
+    }
+
+    /* 确保空内容区域样式不变 */
+    .emptyContent {
+        text-align: center;
+        color: #999;
+        padding: 40px;
+    }
+
+    /* 响应式设计：小屏幕时调整布局 */
+    @media (max-width: 768px) {
+        .testCaseItemWithArrow {
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .arrowContainer {
+            width: 100%;
+            justify-content: flex-start;
+            min-height: auto;
+            padding: 8px 0;
+        }
+    }
+
+    /* ConfirmModal_DU.module.less */
+
+    /* 底部弹框样式 */
+    .bottomDrawer {
+        position: fixed;
+        bottom: -100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80%;
+        max-width: 800px;
+        background: white;
+        border-radius: 12px 12px 0 0;
+        box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+        z-index: 1001;
+        transition: bottom 0.3s ease-out;
+        max-height: 70vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .bottomDrawerOpen {
+        bottom: 0;
+    }
+
+    .bottomDrawerHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 24px;
+        border-bottom: 1px solid #f0f0f0;
+        background: #fafafa;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .bottomDrawerHeader h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .bottomDrawerCloseBtn {
+        cursor: pointer;
+        font-size: 18px;
+        color: #666;
+        padding: 4px;
+        line-height: 1;
+    }
+
+    .bottomDrawerCloseBtn:hover {
+        color: #333;
+    }
+
+    .bottomDrawerContent {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+        background: white;
+    }
+
+    /* 确保弹框出现时背景变暗 */
+    .confirmModal .modalOverlay::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+    }
+
+    .confirmModal .testStepsDrawerOpen::before {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+
+}

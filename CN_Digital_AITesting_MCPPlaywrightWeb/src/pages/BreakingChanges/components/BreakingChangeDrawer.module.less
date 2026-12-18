@@ -1,0 +1,69 @@
+.breakingChangeDrawer {
+    .ant-drawer-body {
+        padding: 0;
+    }
+}
+
+.drawerContent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #fafafa;
+
+    .title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: #262626;
+    }
+
+    .closeIcon {
+        font-size: 16px;
+        color: #8c8c8c;
+        cursor: pointer;
+        padding: 4px;
+
+        &:hover {
+            color: #262626;
+        }
+    }
+}
+
+.content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.field {
+    margin-bottom: 24px;
+
+    &:last-child {
+        margin-bottom: 0;
+    }
+
+    .label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #8c8c8c;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .value {
+        font-size: 14px;
+        color: #262626;
+        line-height: 1.6;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+}

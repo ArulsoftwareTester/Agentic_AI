@@ -1,0 +1,557 @@
+.testcase-container {
+  padding: 0 24px;
+  min-height: calc(133vh - 100px);
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+
+  // 确保表格和分页区域在同一容器内
+  .table-wrapper {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+
+    .table-content {
+      flex: 1;
+    }
+
+    &.preprocessed-tab-active {
+
+      .testcase-table {
+        .ai-testing-table-thead {
+          >tr>th {
+            background-color: #e8f5e9 !important;
+            color: #333 !important;
+          }
+        }
+      }
+    }
+  }
+
+  // Header 样式
+  h1 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+    position: relative;
+    width: 300px;
+
+    .header-title {
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      background-image: url(@/assets/icon/back.png);
+      background-size: 100% 100%;
+      vertical-align: middle;
+      margin-right: 13px;
+    }
+
+    .header-tag {
+      position: absolute;
+      width: 100px;
+      height: 16px;
+      border-radius: 8px 0px 8px 0px;
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 0px 6px;
+      background: #ECC42F;
+      left: 280px;
+      font-size: 12px;
+      top: 10px;
+      color: #fff;
+      font-weight: 500;
+    }
+  }
+
+  // Header Total 区域样式
+  // Header Total 区域样式
+  .header-total {
+    position: static;
+    left: 0px;
+    top: 0px;
+    width: 100%;
+    height: 52px;
+    opacity: 1;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px; // 左右都有内边距
+
+    background: #FFFFFF;
+
+    box-sizing: border-box;
+    border-width: 0px 0px 1px 0px;
+    border-style: solid;
+    border-color: #D8D8D8;
+
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.1);
+
+    z-index: 0;
+    margin-bottom: 20px;
+    border-radius: 4px;
+
+    // 左侧蓝色竖线
+    position: relative;
+
+    &:before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 0;
+      width: 5px;
+      height: 30px;
+      background-color: #006BD3;
+    }
+
+    .stats-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8px;
+      // 左侧留出一点空间，避免文字太靠近蓝色竖线
+      margin-left: 4px;
+
+      .stats-item {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+
+        .stats-label {
+          font-size: 18px;
+          font-family: Source Han Sans;
+          line-height: 20px;
+          font-weight: 500;
+          white-space: nowrap;
+          padding: 8px;
+          display: inline-block;
+          margin-right: 10px;
+        }
+
+        .stats-label-green {
+          background: #F8FDF5;
+          color: #2B7B03;
+        }
+
+        .stats-label-red {
+          background: #FFFAF9;
+          color: #DF3935;
+        }
+
+        .stats-number {
+          font-size: 16px;
+          // color: #006BD3; // 蓝色数字
+          font-weight: 600;
+          line-height: 22px;
+          white-space: nowrap;
+        }
+      }
+
+      .divider {
+        width: 1px;
+        height: 20px;
+        background-color: #D8D8D8;
+        margin: 0 8px; // 竖线两侧的间距
+      }
+    }
+
+    .apply-button {
+      width: 209px;
+      height: 32px;
+      border-radius: 13px;
+      opacity: 1;
+
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      padding: 5px 16px;
+      gap: 6px;
+
+      background: #BCBCBC;
+
+      border: none;
+      color: #fff;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+
+      &:hover {
+        background: #A9A9A9;
+      }
+
+      &:active {
+        background: #999999;
+      }
+    }
+  }
+
+  // Tabs 样式
+
+  .ai-testing-tabs-tab-btn {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .testcase-tabs {
+    margin-bottom: 20px;
+
+    .ant-tabs {
+      .ant-tabs-nav {
+        margin-bottom: 0;
+
+        .ant-tabs-tab {
+          padding: 12px 16px;
+          font-size: 14px;
+          font-weight: 500;
+
+          &.ant-tabs-tab-active[data-node-key="preprocessed"] {
+            background-color: #e8f5e9;
+            border-radius: 8px 8px 0 0;
+
+            .ant-tabs-tab-btn {
+              color: #006BD3;
+              font-size: 18px;
+              font-weight: 500;
+            }
+
+
+          }
+
+          &:hover {
+            color: #006BD3;
+          }
+        }
+
+        .ant-tabs-ink-bar {
+          background: #006BD3;
+          height: 3px;
+        }
+      }
+    }
+  }
+
+  // 自定义样式类
+  .custom-tabs {
+    .ant-tabs-tab {
+      &:hover {
+        color: #006BD3 !important;
+      }
+
+      &.ant-tabs-tab-active {
+        .ant-tabs-tab-btn {
+          color: #006BD3 !important;
+          text-shadow: none;
+        }
+      }
+    }
+
+    .ant-tabs-ink-bar {
+      background: #006BD3 !important;
+    }
+  }
+
+  // 搜索面板样式
+  .testcase-search-panel {
+    // background: #f5f7fa;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: flex-end;
+
+      .search-item {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+          font-size: 14px;
+          color: #333;
+          font-weight: 500;
+        }
+      }
+
+      .search-buttons {
+        display: flex;
+        gap: 8px;
+        // margin-left: auto;
+
+        button {
+          min-width: 80px;
+        }
+      }
+    }
+  }
+
+  // 操作栏样式
+  .testcase-toolbar {
+    background: #fff;
+    padding: 16px 24px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // 表格样式
+  .testcase-table {
+    background: #fff;
+    padding: 24px;
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+
+    .ant-table-wrapper {
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    // 添加表格行边框
+    .ant-table-tbody>tr>td {
+      border-bottom: 1px solid #f0f0f0; // 添加行分隔线
+      position: relative; // 为绝对定位的按钮提供参考
+    }
+
+    // 可选：添加斑马纹效果，让阅读更容易
+    .ant-table-tbody>tr:nth-child(even) {
+      background-color: #fafafa;
+    }
+
+    // 隐藏Ant Design默认的分页
+    .ant-table-pagination {
+      display: none;
+    }
+  }
+
+
+  // 分页样式
+  .testcase-pagination {
+    display: flex;
+    // width: 400px;
+    // justify-content: flex-start; // 改为左侧对齐
+    // align-items: center;
+    // // height: 60px; // 固定高度
+    // // padding: 0 24px; // 和表格内边距一致
+    // background: #fff; // 白色背景
+    // margin-top: 0; // 移除顶部margin
+    // margin-left: 25px;
+
+    // 确保分页区域和表格背景无缝连接
+    position: relative;
+    z-index: 1;
+
+
+    // 自定义分页组件样式
+    :global {
+      .terminology-pagination {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  }
+
+  .tool-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+
+    &.tool-badge-yes {
+      background: #4FC2B0;
+      color: #FFFFFF;
+    }
+
+    &.tool-badge-no {
+      background: #F17A22;
+      color: #fff;
+    }
+  }
+
+  .operation-link {
+    color: var(--oneforma-link, #0060da);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    .anticon {
+      font-size: 14px;
+    }
+  }
+
+  // More按钮样式
+  .moreBtn {
+    position: absolute !important;
+    right: 8px !important; // 调整位置
+    bottom: -25px !important; // 调整位置
+    // padding: 4px !important;
+    min-width: auto !important;
+    height: auto !important;
+    color: var(--oneforma-link, #0060da) !important;
+    background: rgba(255, 255, 255, 0.9) !important; // 添加半透明背景
+    border-radius: 4px !important;
+    z-index: 10 !important; // 确保按钮在文字上层
+    opacity: 0.9; // 稍微透明
+    transition: opacity 0.2s;
+    font-weight: bold;
+
+    &:hover {
+      opacity: 1;
+      background: white !important;
+    }
+
+    // 为包含文本的容器添加相对定位
+    .anticon {
+      font-size: 20px;
+    }
+  }
+
+
+  // 详情抽屉样式
+  .detail-drawer {
+    position: fixed;
+    bottom: -50px;
+    left: 50%;
+    right: 50%;
+    z-index: 19999;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 12px 12px 0 0;
+    transition: all 0.3s ease-out;
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+    width: 65%;
+    min-height: 350px;
+    max-height: 600px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+
+    &.detail-drawer-open {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .detail-drawer-header {
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #f0f2f5;
+      border-bottom: 1px solid #e8e8e8;
+      font-size: 22px;
+      font-weight: 600;
+
+      h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 600;
+      }
+    }
+
+    .detail-drawer-close-btn {
+      cursor: pointer;
+      color: #999;
+      font-size: 20px;
+      transition: color 0.2s;
+
+      &:hover {
+        color: #333;
+      }
+    }
+
+    .detail-drawer-content {
+      flex: 1;
+      overflow: auto;
+      padding: 24px;
+      background: white;
+      font-size: 16px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      line-height: 1.8;
+
+      p {
+        margin: 12px 0;
+      }
+
+      ul,
+      ol {
+        padding-left: 24px;
+        margin: 12px 0;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      pre {
+        background: #f5f5f5;
+        padding: 12px;
+        border-radius: 4px;
+        overflow: auto;
+        margin: 12px 0;
+      }
+
+      code {
+        font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+        background: #f5f5f5;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 14px;
+      }
+    }
+  }
+
+  // Drawer样式覆盖
+  :global {
+    .ant-drawer-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .ant-drawer-body {
+      padding: 24px;
+    }
+
+    .ant-drawer-footer {
+      padding: 16px 24px;
+      border-top: 1px solid #f0f0f0;
+    }
+  }
+}

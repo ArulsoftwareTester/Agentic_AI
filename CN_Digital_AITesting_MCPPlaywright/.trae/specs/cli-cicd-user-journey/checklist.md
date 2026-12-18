@@ -1,0 +1,40 @@
+- [ ] CaseResult model includes WebUrl, CommitSha, Branch, WriteBackStatus fields
+- [ ] CliBatchResultModel includes WebUrl, ProjectId fields
+- [ ] CliBatchStatusModel includes WebUrl, ProjectId fields
+- [ ] CliTriggerRunRequest includes CiContext field
+- [ ] CiRunContext model class defined with CommitSha, Branch, PipelineName, BuildNumber, Platform
+- [ ] BatchRunEntity includes CiContext JSON field
+- [ ] EF Core migration created for BatchRunEntity.CiContext
+- [ ] WebUiBaseUrl config key added to appsettings.json
+- [ ] Web URL generation helper builds URLs from WebUiBaseUrl + entity IDs (returns null if not configured)
+- [ ] Backend GetBatchRunResultsAsync populates WebUrl for each CaseResult
+- [ ] Backend TriggerBatchRunAsync stores CiContext in BatchRunEntity
+- [ ] Backend GetBatchRunStatusAsync populates WebUrl and ProjectId
+- [ ] `mcp-test run --wait` outputs醒目Web URL区域 when failures exist
+- [ ] `mcp-test results` shows Web URL for failed cases
+- [ ] ANSI hyperlink support with plain text fallback
+- [ ] PollingEngine heartbeat every 60s with progress info (not just `.`)
+- [ ] Timeout warning before polling starts (suggests --callback-url)
+- [ ] Heartbeat output goes to stdout for CI log detection
+- [ ] Azure DevOps simple pipeline template provided (3 variables, API Key指引)
+- [ ] Azure DevOps full pipeline template provided (with JUnit publish, both --wait and --callback-url)
+- [ ] Azure DevOps notification pipeline template provided (with Teams/Slack)
+- [ ] GitHub Actions workflow template provided (with job summary)
+- [ ] GitLab CI template provided
+- [ ] CiDetector collects full CI context using env var mapping table (GitHub/GitLab/Azure/Jenkins)
+- [ ] RunCommand attaches CiContext from CiDetector to request
+- [ ] API Key entity/model defined (KeyHash, KeyPrefix, Type, Scopes, CreatedBy, etc.)
+- [ ] `/ApiKeys/GenerateCiKey` API endpoint generates scoped key for CLI only
+- [ ] API Key auth middleware enforces scope restrictions (CI key → /Cli/* only)
+- [ ] Web UI Settings > API Keys page with "Generate CI/CD Key" button (3-click flow)
+- [ ] API Key displayed once with copy button, masked after first view
+- [ ] `mcp-test open` command opens browser in local env, outputs URL in CI env
+- [ ] `mcp-test open` WSL/remote fallback — auto-degrade to --print on browser launch failure
+- [ ] `mcp-test open --failed` opens first failed case
+- [ ] `mcp-test open --print` explicit URL-only output
+- [ ] Web UI RunResultsPanel shows "CI/CD Triggered" badge
+- [ ] Web UI displays CI context (pipeline, build, commit link, branch)
+- [ ] Web UI run history shows run source indicator
+- [ ] HTML report includes deep links and "Open in Testing Copilot" button
+- [ ] JUnit report includes url attribute on testcase elements
+- [ ] `mcp-test analyze` outputs lightweight failure summary + Web URL

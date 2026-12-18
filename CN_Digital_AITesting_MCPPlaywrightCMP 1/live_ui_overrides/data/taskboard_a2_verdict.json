@@ -1,0 +1,55 @@
+{
+  "case_id": 1020772536436264960,
+  "case_name": "TaskBoardPage - Search tasks or assignees... search input behavior",
+  "batch": "bf9d5727-74d5-4df6-8027-5fde55b8c5ad",
+  "run_history_id": 1020812700512428032,
+  "run_guid": "508da617-c55c-4b04-a157-6ee276ca6abc",
+  "failed_step": 3,
+  "failed_step_action": "Verify 'Search tasks or assignees\u2026' is visible",
+  "disposition": "a",
+  "disposition_label": "executor_probe_matcher_defect",
+  "fix_target": "A",
+  "regenerate_case": false,
+  "evidence": {
+    "asserted_text": "Search tasks or assignees\u2026 (U+2026, DB TestStepComplete source=harness_standardize; generator file used ASCII '...')",
+    "expected_locator_path": "verify_runtime _verify_candidates: get_by_placeholder first; form-control hit => presence-check pass (P-Fix-VerifyPlaceholderTarget)",
+    "runtime_observation": {
+      "source": "live Playwright probe 2026-09-20 with saved SSO storage state (dealforceauth_junquan.chen), url ?view=tasklist",
+      "search_input": "input[placeholder='Search tasks or assignees...'] (ASCII dots) present and visible BEFORE and AFTER filling no-match term 'AutoTest-1758999999'",
+      "empty_state": "results area shows '\ud83d\udd0dNo tasks found' + 'Try a different search term or clear the status filter to see all tasks.'",
+      "matcher_repro": "get_by_placeholder('...\u2026')=0 (U+2026 miss), get_by_placeholder('...')=1 (ASCII hit); get_by_text('Search') binds div 'Try a different search term...' => the mis-bind that produced 'actual' in the failure"
+    },
+    "matcher_record": {
+      "source": "backend log CN_Digital_AITesting_MCPPlaywright/YiSha.Web/YiSha.Admin.WebApi/bin/Debug/net8.0/logs/2026-09-20.log lines 17905-17976",
+      "error": "Text mismatch, _root_cause=TEXT_MISMATCH, operator=equals, fallbacks_tried=[bidirectional_substring, semantic_numeric]",
+      "expected": "Search tasks or assignees\u2026",
+      "actual": "\ud83d\udd0dNo tasks foundTry a different search term or clear the status filter to see all tasks."
+    },
+    "db_record": {
+      "table": "TestCaseRunHistoryEntity",
+      "row": "Id=1020812700512428032 RunBatchGuid=bf9d5727-74d5-4df6-8027-5fde55b8c5ad TestCaseId=1020772536436264960 RunStatus=3 FailureCategory=EXEC",
+      "post_result_decoded": "1/7 steps failed. Failed steps: Step3: Text mismatch TEXT_MISMATCH ...",
+      "test_step_complete": "7 steps; step2 fill 'AutoTest-{timestamp}' into search input labeled 'Search tasks or assignees\u2026'; step3 verify label visible (U+2026)"
+    },
+    "known_drift_record": {
+      "source": "CN_Digital_AITesting_MCPPlaywrightCMP/scripts/semantic_harness/_00_config/live_ui_overrides/data/dealforce.json",
+      "element_remap": "TaskBoardPage: 'Search tasks or assignees\u2026' -> 'Search tasks or assignees...'",
+      "census_element": "TaskBoardPage search_input label 'Search tasks or assignees...'",
+      "gap": "element_remap is applied only in harness generation/precheck pipeline (live_ui_overrides/__init__.py, _80_precheck), NOT in runtime verify engine (src/mcp_server/verify_engine)"
+    }
+  },
+  "root_cause_chain": [
+    "1. Standardizer stored label with U+2026 ellipsis; live placeholder uses ASCII '...' (recorded drift in live_ui_overrides element_remap).",
+    "2. Verify engine does not apply element_remap/ellipsis normalization: get_by_placeholder('Search tasks or assignees\u2026') matched 0 elements although the input was visible.",
+    "3. First-word substring fallback get_by_text('Search') case-insensitively mis-bound the empty-state text 'Try a different search term...' (non-input element), so the form-control presence check was skipped.",
+    "4. equals('Search tasks or assignees\u2026', '\ud83d\udd0dNo tasks foundTry a different search term...') failed bidirectional_substring + semantic_numeric => TEXT_MISMATCH; reported 'actual' is the empty-state container, not the asserted element."
+  ],
+  "why_not_b": "The asserted element (search input) genuinely exists and stays visible at assertion time (live probe, selector-level); only the ellipsis character variant differs. Case intent is valid; regeneration not required.",
+  "why_not_c": "Both raw live-probe observation and matching-attempt record exist, but the page DID show the asserted element (search input visible); failure is a matcher artifact, not an honest product failure.",
+  "probe_layer_fix_suggestions": [
+    "Normalize ellipsis/punctuation variants (U+2026 vs '...') in get_by_placeholder/get_by_text candidates, or consult live_ui_overrides element_remap in the verify engine.",
+    "Guard the first-word substring fallback against mis-binding to unrelated empty-state/paragraph text (require word-boundary or role affinity); report ELEMENT_NOT_FOUND instead of TEXT_MISMATCH when the bind came from a loose fallback."
+  ],
+  "generated_at": "2026-09-20",
+  "temp_probe_files_cleaned": true
+}

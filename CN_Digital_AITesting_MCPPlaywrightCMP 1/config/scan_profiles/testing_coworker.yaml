@@ -1,0 +1,717 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Testing Coworker 项目扫描配置 (Testing Coworker Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  When the system detects URL contains localhost:5173 / 127.0.0.1:5173,
+#  this file is auto-loaded and deep-merged with default.yaml.
+#
+#  【Testing Coworker 平台特征】
+#  Testing Coworker is the AI Testing Platform itself (SUT). It is a
+#  React + TypeScript + Tailwind CSS SPA built with Vite:
+#    - Framework: React 18 (function components, hooks)
+#    - Build tool: Vite (dev server on port 5173)
+#    - Styling: Tailwind CSS (utility classes, no component prefixes)
+#    - Component files: .tsx (TypeScript JSX)
+#    - Routing: React Router (client-side)
+#
+#  【Testing Coworker URL 架构】
+#    - Dev server: http://localhost:5173
+#    - Login page: /login
+#    - Home page: /home (Recent Activity + AI Native Project Host sections)
+#    - ProjectHost list: /project-host
+#    - ProjectHost detail: /project-host/:id
+#    - TestCase pages: /project-host/:id/testcase
+#    - Library / Suite / BatchRun pages
+#
+#  【Testing Coworker DOM 特征】(React + Tailwind CSS)
+#    - Buttons: <button class="px-4 py-2 bg-blue-500 text-white rounded ...">
+#      (NO framework prefix like el-button / ant-btn — uses native <button>
+#      with Tailwind utility classes)
+#    - Inputs: <input class="border border-gray-300 rounded px-3 py-2 ...">
+#      (NO .el-input wrapper — native <input> with Tailwind)
+#    - Forms: <form> with <label> + <input> (standard HTML, Tailwind-styled)
+#    - Tables: <table><thead><tbody> with Tailwind classes
+#      (NO .el-table / .ant-table wrapper)
+#    - Modals: <div role="dialog" class="fixed inset-0 ..."> or custom
+#      React Modal component with Tailwind overlay
+#    - Tabs: <div role="tablist"> with <button role="tab">
+#    - Navigation: <nav> with <a> or <button> (NO .el-menu / .ant-menu)
+#    - Toasts: <div role="alert"> or fixed-position div with Tailwind
+#    - Dropdowns: custom React components with role="listbox" / role="option"
+#    - Loading: <div class="animate-spin"> or skeleton with Tailwind
+#    - Icons: usually <svg> inline or lucide-react icons (NO <i> tag prefix)
+#
+#  【合并规则】
+#  - categories 下的新类别：直接追加到 default 的 categories
+#  - 同名类别：Testing Coworker 的配置覆盖 default 的
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: testing_coworker
+extends: default
+
+categories:
+  # ── 框架检测：Testing Coworker 使用 React + Tailwind ──
+  # 用途：判断页面是否使用 React + Tailwind 框架
+  # React 不在 DOM 上加框架前缀，检测靠 [class*='tailwind'] / data-reactroot / role 属性
+  testing_coworker_framework_counts:
+    description: "Testing Coworker Ant Design 5 + prefixCls='ai-testing' component counts"
+    selectors: []
+    static_counts:
+      react-root: ["#root", false]
+      tailwind-classes: ["[class*='px-'], [class*='py-'], [class*='bg-'], [class*='text-']", false]
+      role-dialog: ["[role='dialog']", true]
+      role-tab: ["[role='tab']", false]
+      role-tablist: ["[role='tablist']", false]
+      role-listbox: ["[role='listbox']", true]
+      role-option: ["[role='option']", false]
+      role-alert: ["[role='alert']", true]
+      role-button: ["[role='button']", false]
+      role-menu: ["[role='menu']", true]
+      role-menuitem: ["[role='menuitem']", false]
+      native-button: ["button", false]
+      native-input: ["input", false]
+      native-select: ["select", false]
+      native-textarea: ["textarea", false]
+      native-table: ["table", false]
+      native-form: ["form", false]
+      native-nav: ["nav", false]
+      svg-icon: ["svg", false]
+      lucide-icon: ["[class*='lucide'], [data-lucide]", false]
+      fixed-overlay: [".fixed.inset-0", true]
+      animate-spin: [".animate-spin", true]
+      skeleton-pulse: [".animate-pulse", true]
+      # P-Fix-CssPrefixDiagnostic: ai-testing-* selectors mirror the prefix-aware
+      # audit_dom inline JS (see playwright_tools.py _build_prefix_aware_audit_js).
+      # Ensures generation (harness pipeline scan_profile) and execution (audit_dom)
+      # capture the same selector counts — without this, C# diagnostic could not
+      # distinguish "no table" from "table exists with custom prefix".
+      ai-testing-table: [".ai-testing-table", false]
+      ai-testing-select: [".ai-testing-select", false]
+      ai-testing-select-dropdown: [".ai-testing-select-dropdown", true]
+      ai-testing-form-item: [".ai-testing-form-item", false]
+      ai-testing-modal: [".ai-testing-modal", true]
+      ai-testing-btn: [".ai-testing-btn", false]
+      ai-testing-input: [".ai-testing-input", false]
+      ai-testing-menu: [".ai-testing-menu", false]
+      ai-testing-tabs-nav: [".ai-testing-tabs-nav", false]
+      ai-testing-pagination: [".ai-testing-pagination", false]
+      ai-testing-checkbox: [".ai-testing-checkbox", false]
+      ai-testing-switch: [".ai-testing-switch", false]
+      ai-testing-dropdown: [".ai-testing-dropdown", true]
+
+  # ── Testing Coworker 顶部导航 ──
+  # 用途：提取 nav 内的链接/按钮（Home / ProjectHost / Library / Suite / BatchRun）
+  testing_coworker_topnav_items:
+    description: "Testing Coworker top navigation items (nav a / nav button)"
+    selectors: ["nav a", "nav button", "header a", "header button"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: href, attr: "href", max_length: 150 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── Testing Coworker 侧边栏导航（如果存在） ──
+  testing_coworker_sidebar_items:
+    description: "Testing Coworker sidebar navigation items (aside a / aside button)"
+    selectors: ["aside a", "aside button", "[role='navigation'] a", "[role='navigation'] button"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: href, attr: "href", max_length: 150 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  # ── Testing Coworker 表单 ──
+  # 用途：提取 form 容器及其字段（Login / Create ProjectHost / Edit TestCase 等）
+  testing_coworker_forms:
+    description: "Testing Coworker form containers (form)"
+    selectors: ["form", ".form-container", "[role='form']"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: action, attr: "action", max_length: 100 }
+      - { name: method, attr: "method", max_length: 20 }
+      - { name: item_count, expr: "itemCount" }
+      - { name: has_file_input, expr: "el.querySelector('input[type=\"file\"]') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+    pre_compute: |
+      const itemCount = el.querySelectorAll('input, select, textarea').length;
+
+  # ── Testing Coworker 表单字段 ──
+  # 用途：提取 input/select/textarea 的 label 和 placeholder
+  testing_coworker_form_fields:
+    description: "Testing Coworker form fields (input / select / textarea)"
+    selectors: ["input:not([type='hidden']):not([type='submit']):not([type='button'])", "select", "textarea"]
+    filters:
+      max_count: 40
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: name, attr: "name", max_length: 50 }
+      - { name: id, attr: "id", max_length: 50 }
+      - { name: type, attr: "type", max_length: 20 }
+      - { name: placeholder, attr: "placeholder", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: value, expr: "(el.value || '').substring(0, 30)" }
+      - { name: required, expr: "el.required ? 'yes' : 'no'" }
+      - { name: disabled, expr: "el.disabled ? 'yes' : 'no'" }
+      - { name: class, expr: "(el.className || '')", max_length: 80 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let labelText = '';
+      if (el.id) {
+        const lbl = document.querySelector(`label[for="${el.id}"]`);
+        if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+      }
+      if (!labelText) {
+        const wrapper = el.closest('label, .form-field, .form-group, .field');
+        if (wrapper) {
+          const lbl = wrapper.querySelector('label');
+          if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+        }
+      }
+
+  # ── Testing Coworker 按钮 ──
+  # 用途：提取按钮（Save / Cancel / Submit / Create / Delete / Run 等）
+  testing_coworker_buttons:
+    description: "Testing Coworker buttons (native button + role=button)"
+    selectors: ["button", "[role='button']"]
+    filters:
+      max_count: 60
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: type, attr: "type", max_length: 20 }
+      - { name: disabled, expr: "el.disabled ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: has_icon, expr: "el.querySelector('svg, [class*=\"lucide\"], [data-lucide]') ? 'yes' : 'no'" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── Testing Coworker 表格 ──
+  # 用途：提取原生 <table> 的表头列名和首行数据
+  testing_coworker_tables:
+    description: "Testing Coworker native HTML tables"
+    selectors: ["table"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: headers, expr: "headers.join(', ')", max_length: 200 }
+      - { name: header_count, expr: "headers.length" }
+      - { name: row_count, expr: "rowCount" }
+      - { name: first_row_text, expr: "firstRow.substring(0, 200)" }
+      - { name: has_selection, expr: "el.querySelector('input[type=\"checkbox\"], input[type=\"radio\"]') ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const headerEls = el.querySelectorAll('thead th, thead td, tr:first-child th');
+      const headers = [];
+      headerEls.forEach(h => headers.push((h.innerText || '').trim()));
+      const rows = el.querySelectorAll('tbody tr');
+      const rowCount = rows.length;
+      const firstRow = rowCount > 0 ? (rows[0].innerText || '').trim() : '';
+
+  # ── Testing Coworker 表格行操作 ──
+  # 用途：扫描每行的操作按钮（Edit / Delete / Run / View 等）
+  testing_coworker_table_row_actions:
+    description: "Testing Coworker table row action buttons"
+    selectors: ["tbody tr"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    row_hover: true
+    action_selectors: ["button", "a", "[role='button']", "svg", "i"]
+
+  # ── Testing Coworker Tabs ──
+  # 用途：检测 role="tablist" 标签页（TestCase 编辑器的 tab 切换等）
+  testing_coworker_tabs:
+    description: "Testing Coworker tab lists (role=tablist)"
+    selectors: ["[role='tablist']"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: tab_count, expr: "tabs.length" }
+      - { name: active_tab, expr: "activeTab", max_length: 50 }
+      - { name: tab_texts, expr: "tabTexts" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const tabs = el.querySelectorAll('[role="tab"]');
+      const tabTexts = [];
+      tabs.forEach(t => { if (tabTexts.length < 15) tabTexts.push((t.innerText || '').trim()); });
+      const active = el.querySelector('[role="tab"][aria-selected="true"], [role="tab"].active');
+      const activeTab = active ? (active.innerText || '').trim() : '';
+
+  # ── Testing Coworker 弹窗/对话框 ──
+  # 用途：检测 React Modal/Dialog（role="dialog" / fixed inset-0 overlay）
+  testing_coworker_modals:
+    description: "Testing Coworker modals (role=dialog / fixed overlay)"
+    selectors: ["[role='dialog']:visible", "[role='alertdialog']:visible", ".fixed.inset-0:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 100 }
+      - { name: aria_label, attr: "aria-label", max_length: 60 }
+      - { name: title, expr: "titleText", max_length: 60 }
+      - { name: has_form, expr: "m.querySelector('input, select, textarea, form') ? 'yes' : 'no'" }
+      - { name: button_count, expr: "m.querySelectorAll('button').length" }
+      - { name: visible, expr: "isVisible(m)" }
+    pre_compute: |
+      let titleText = '';
+      const titleEl = m.querySelector('h1, h2, h3, [role="heading"], .modal-title, .dialog-title');
+      if (titleEl) titleText = (titleEl.innerText || '').trim();
+      if (!titleEl && m.getAttribute('aria-label')) titleText = m.getAttribute('aria-label');
+
+  # ── Testing Coworker 下拉框 ──
+  # 用途：检测 select 和自定义 React 下拉（role="listbox" / role="combobox"）
+  testing_coworker_dropdowns:
+    description: "Testing Coworker dropdowns (native select + role=listbox/combobox)"
+    selectors: ["select", "[role='listbox']", "[role='combobox']", "[aria-haspopup='listbox']"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: type, expr: "el.tagName.toLowerCase() === 'select' ? 'native-select' : 'react-listbox'" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: current_value, expr: "currentValue", max_length: 50 }
+      - { name: placeholder, attr: "placeholder", max_length: 50 }
+      - { name: expanded, expr: "el.getAttribute('aria-expanded') === 'true' ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let labelText = '';
+      if (el.id) {
+        const lbl = document.querySelector(`label[for="${el.id}"]`);
+        if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+      }
+      if (!labelText) {
+        const wrapper = el.closest('label, .form-field, .form-group');
+        if (wrapper) {
+          const lbl = wrapper.querySelector('label');
+          if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+        }
+      }
+      let currentValue = '';
+      if (el.tagName.toLowerCase() === 'select') {
+        currentValue = (el.value || '').substring(0, 50);
+      } else {
+        const selected = el.querySelector('[role="option"][aria-selected="true"]');
+        if (selected) currentValue = (selected.innerText || '').trim().substring(0, 50);
+      }
+
+  # ── Testing Coworker Toast/通知 ──
+  # 用途：检测 Toast 通知（role="alert" / 自定义 toast 容器）
+  testing_coworker_toasts:
+    description: "Testing Coworker toast notifications (role=alert)"
+    selectors: ["[role='alert']:visible", "[role='status']:visible", ".toast:visible", ".notification:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 100 }
+      - { name: message, expr: "(m.innerText || '').trim().substring(0, 150)" }
+      - { name: aria_live, attr: "aria-live", max_length: 20 }
+      - { name: visible, expr: "isVisible(m)" }
+
+  # ── Testing Coworker 加载状态 ──
+  # 用途：检测加载动画（animate-spin / animate-pulse skeleton）
+  testing_coworker_loadings:
+    description: "Testing Coworker loading indicators (animate-spin / animate-pulse)"
+    selectors: [".animate-spin:visible", ".animate-pulse:visible", ".loading:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: text, expr: "(el.innerText || '').trim().substring(0, 30)" }
+      - { name: visible, expr: "isVisible(el)" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Testing Coworker 操作知识库 (Operation Knowledge Base)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【用途】
+#  这部分沉淀 Testing Coworker 平台的操作知识，供 LLM 生成 StructuredIntent 时参考。
+#  Testing Coworker 是 AI 测试平台本身（SUT），用于演示和验证 AI Native 测试流程。
+#
+#  【Testing Coworker 业务场景】
+#  Testing Coworker 平台按以下模块组织：
+#    1. Login — 用户登录（账号密码 / SSO）
+#    2. Home — 首页（Recent Activity + AI Native Project Host）
+#    3. ProjectHost — 项目主机管理（列表 / 详情 / 创建 / 编辑）
+#    4. TestCase — 测试用例管理（编辑 / 运行 / 验证）
+#    5. Library — 测试用例库
+#    6. Suite — 测试套件
+#    7. BatchRun — 批量运行
+#
+#  【Testing Coworker 导航架构】
+#  Level 1: 顶部导航 (nav) → Home / ProjectHost / Library / Suite / BatchRun
+#  Level 2: 项目详情页内的子页面 → Overview / TestCase / Settings
+#  Level 3: TestCase 编辑器内的 tab → Steps / Verify / Settings
+# ═══════════════════════════════════════════════════════════════════════
+
+operation_knowledge:
+
+  # ── Testing Coworker 顶部导航项 ──
+  sidebar_items:
+    Home: { aria_label: "Home", selector: "nav a[href='/home'], nav button:has-text('Home')" }
+    ProjectHost: { aria_label: "ProjectHost", selector: "nav a[href*='project-host'], nav button:has-text('ProjectHost')" }
+    Library: { aria_label: "Library", selector: "nav a[href*='library'], nav button:has-text('Library')" }
+    Suite: { aria_label: "Suite", selector: "nav a[href*='suite'], nav button:has-text('Suite')" }
+    BatchRun: { aria_label: "BatchRun", selector: "nav a[href*='batch-run'], nav button:has-text('BatchRun')" }
+
+  # ── Testing Coworker 页面清单 → URL + 导航路径 ──
+  pages:
+    Login:
+      url: "http://localhost:5173/login"
+      nav_path: ""
+      module: "Auth"
+      description: "Login page"
+    Home:
+      url: "http://localhost:5173/home"
+      nav_path: "Home"
+      module: "Home"
+      description: "Home page with Recent Activity and AI Native Project Host sections"
+    ProjectHost List:
+      url: "http://localhost:5173/project-host"
+      nav_path: "ProjectHost"
+      module: "ProjectHost"
+      description: "ProjectHost list page"
+    ProjectHost Detail:
+      url: "http://localhost:5173/project-host/:id"
+      nav_path: "ProjectHost->Detail"
+      module: "ProjectHost"
+      description: "ProjectHost detail page"
+    TestCase Editor:
+      url: "http://localhost:5173/project-host/:id/testcase"
+      nav_path: "ProjectHost->Detail->TestCase"
+      module: "ProjectHost"
+      description: "TestCase editor page"
+    Library:
+      url: "http://localhost:5173/library"
+      nav_path: "Library"
+      module: "Library"
+      description: "Test case library page"
+    Suite:
+      url: "http://localhost:5173/suite"
+      nav_path: "Suite"
+      module: "Suite"
+      description: "Test suite page"
+    BatchRun:
+      url: "http://localhost:5173/batch-run"
+      nav_path: "BatchRun"
+      module: "BatchRun"
+      description: "Batch run page"
+
+  # ── Testing Coworker 典型表单操作知识 ──
+  form_patterns:
+    # 登录表单
+    login_form:
+      description: "Login form (username + password)"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Username", note: "Username or email input" }
+        - { field: "Password", note: "Password input" }
+
+    # ProjectHost 创建表单
+    projecthost_create:
+      description: "ProjectHost creation form"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Name", note: "ProjectHost name" }
+        - { field: "Description", note: "ProjectHost description (textarea)" }
+        - { field: "URL", note: "Target URL to test" }
+
+    # TestCase 编辑表单
+    testcase_edit:
+      description: "TestCase edit form"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Test Name", note: "Test case name" }
+        - { field: "Description", note: "Test case description" }
+        - { field: "Steps", note: "Test steps (textarea / list)" }
+
+  # ── Testing Coworker 表格行操作 ──
+  table_row_actions:
+    Edit: { icon: "edit", action: "edit", note: "Edit record" }
+    Delete: { icon: "trash", action: "delete", note: "Delete record (with confirm dialog)" }
+    Run: { icon: "play", action: "run", note: "Run test case" }
+    View: { icon: "eye", action: "view", note: "View record details" }
+    More: { icon: "more-vertical", action: "more", note: "More actions menu" }
+
+  # ── Testing Coworker 典型 Case 流程 ──
+  typical_cases:
+    login:
+      description: "Login to Testing Coworker platform"
+      steps:
+        - { step: 1, action: "navigate", target: "/login", note: "Navigate to login page" }
+        - { step: 2, action: "fill", target: "Username input", note: "Fill username" }
+        - { step: 3, action: "fill", target: "Password input", note: "Fill password" }
+        - { step: 4, action: "click", target: "Login button", note: "Click login" }
+        - { step: 5, action: "verify", target: "Home page", note: "Verify redirect to /home" }
+
+    create_projecthost:
+      description: "Create a new ProjectHost"
+      steps:
+        - { step: 1, action: "navigate", target: "ProjectHost", note: "Navigate to ProjectHost list" }
+        - { step: 2, action: "click", target: "Create / New button", note: "Click create button" }
+        - { step: 3, action: "fill_form", target: "Name, Description, URL", note: "Fill ProjectHost form" }
+        - { step: 4, action: "click", target: "Save / Submit button", note: "Save ProjectHost" }
+        - { step: 5, action: "verify", target: "ProjectHost list", note: "Verify new ProjectHost appears in list" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Semantic Snapshot — 结构语义定义（Ant Design + prefixCls='ai-testing'）
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个块是干什么的？】
+#  定义 Testing Coworker 页面的"结构语义"——form/table/button/modal 的容器和元素选择器。
+#  Executor 优先使用这里的 selector（fast-path），失败时 fallback 到模板内置的层级联。
+#
+#  【与 categories 的区别】
+#  - categories：DOM 扫描规则（audit_dom 用），提取元素列表供 LLM 决策
+#  - semantic_snapshot：执行 selector（executor 用），直接定位 form/table 元素
+#
+#  【Testing Coworker Ant Design + prefixCls 选择器策略】
+#  Testing Coworker 前端使用 Ant Design 5 + ConfigProvider prefixCls='ai-testing'
+#  （见 src/config/antdConfig.ts: prefixCls: PROJECT_NAME, src/constants.ts: PROJECT_NAME='ai-testing'）
+#  这会把所有 .ant-* 类前缀重写为 .ai-testing-*（如 .ant-table → .ai-testing-table）。
+#  因此：
+#    1. 优先使用 .ai-testing-{component} 选择器（harness 静态提取，executor 直接读）
+#    2. 配合 [role='xxx'] 语义属性兜底（Ant Design 会渲染 ARIA 角色）
+#    3. 不再用裸 HTML 标签（form/table）——那是 harness 不作为的占位值
+#
+#  【P-Fix-PrefixCls】
+#  - 旧值 framework="React+Tailwind" + table.container="table" 是错误的占位值
+#    （harness 没提取框架前缀，executor 被迫 runtime cascade 探测 → 失败）
+#  - 修复后 framework="antd" + css_prefix="ai-testing"，所有选择器带正确前缀
+#  - snapshot_builder._detect_prefix_cls 已实现自动扫描 antdConfig.ts，
+#    下次运行 finalizer/snapshot_builder 时 .gen.yaml 会自动同步
+# ═══════════════════════════════════════════════════════════════════════
+
+semantic_snapshot:
+  framework: "antd"   # Ant Design 5 (ConfigProvider prefixCls='ai-testing')
+  css_prefix: "ai-testing"   # prefixCls value; selectors use .ai-testing-{component}
+  form:
+    # 表单容器优先级（从高到低）：
+    # 1. dialog 内的 form（最优先，弹窗中的编辑表单）
+    # 2. 主页面 form（普通页面表单）
+    # 3. .ai-testing-form / [role='form'] 兜底
+    container: ".ai-testing-form"
+    modal_form: ".ai-testing-modal:visible form, .ai-testing-modal-wrap:visible form"
+    page_form: "main .ai-testing-form, .ai-testing-form"
+    # 表单元素选择器（Ant Design 类前缀）
+    item: ".ai-testing-form-item, .ai-testing-form-item-control"
+    item_label: ".ai-testing-form-item-label > label, .ai-testing-form-item-label"
+    input: ".ai-testing-input:not([type='hidden']):not([type='submit']):not([type='button'])"
+    textarea: ".ai-testing-input[type='textarea'], textarea.ai-testing-input"
+    select: ".ai-testing-select"
+    select_option: ".ai-testing-select-item-option"
+    radio: ".ai-testing-radio input[type='radio']"
+    radio_label: ".ai-testing-radio-wrapper"
+    checkbox: ".ai-testing-checkbox input[type='checkbox']"
+    checkbox_label: ".ai-testing-checkbox-wrapper"
+    # Ant Design custom dropdown (Select with role=listbox)
+    listbox: ".ai-testing-select-dropdown[role='listbox'], [role='listbox']"
+    listbox_option: ".ai-testing-select-item[role='option'], [role='option']"
+    combobox: ".ai-testing-select[role='combobox'], [aria-haspopup='listbox']"
+    file_upload: ".ai-testing-upload input[type='file']"
+
+  table:
+    container: ".ai-testing-table"
+    header_wrapper: ".ai-testing-table-thead"
+    body_wrapper: ".ai-testing-table-tbody"
+    header_row: ".ai-testing-table-thead tr"
+    header_cell: ".ai-testing-table-thead th"
+    # P-Fix-MeasureRowInSnapshot: exclude antd Table measure-row (height=0,
+    # aria-hidden=true, used for column width calculation) and placeholder row
+    # (the "No data" row). Without :not() filters, .first matches the measure
+    # row → click times out (Playwright can't click hidden elements).
+    # Symptom: "Row click failed: Locator.click: Timeout 5000ms exceeded.
+    #   waiting for locator('.ai-testing-table-tbody tr').first
+    #   - locator resolved to <tr aria-hidden='true'..."
+    row: ".ai-testing-table-tbody tr:not(.ai-testing-table-placeholder):not(.ai-testing-table-measure-row)"
+    cell: ".ai-testing-table-tbody td"
+    checkbox: ".ai-testing-table-tbody .ai-testing-checkbox input[type='checkbox']"
+    empty_block: ".ai-testing-table-placeholder, .ai-testing-table-tbody tr:only-child td:has-text('No data')"
+
+  pagination:
+    container: ".ai-testing-pagination, nav[aria-label*='pagination']"
+    pager_item: ".ai-testing-pagination-item, .ai-testing-pagination-prev, .ai-testing-pagination-next"
+    active_page: ".ai-testing-pagination-item-active"
+    prev: ".ai-testing-pagination-prev"
+    next: ".ai-testing-pagination-next"
+
+  dialog:
+    container: ".ai-testing-modal, [role='dialog'], [role='alertdialog']"
+    wrapper: ".ai-testing-modal-wrap, .ai-testing-modal-root"
+    title: ".ai-testing-modal-title, .modal-title, [role='heading']"
+    header: ".ai-testing-modal-header"
+    body: ".ai-testing-modal-body"
+    footer: ".ai-testing-modal-footer"
+    close: ".ai-testing-modal-close, button[aria-label*='close'], button[aria-label*='Close']"
+
+  menu:
+    container: ".ai-testing-menu, nav, [role='menu']"
+    submenu: ".ai-testing-menu-submenu[aria-haspopup='true']"
+    submenu_title: ".ai-testing-menu-submenu-title"
+    item: ".ai-testing-menu-item, nav a, nav button, [role='menuitem']"
+    active_item: ".ai-testing-menu-item-selected, nav a.active, [aria-current='page']"
+
+  tabs:
+    container: ".ai-testing-tabs"
+    header: ".ai-testing-tabs-nav"
+    item: ".ai-testing-tabs-tab"
+    active_item: ".ai-testing-tabs-tab-active"
+    content: ".ai-testing-tabs-tabpane"
+    pane: ".ai-testing-tabs-tabpane-active"
+
+  button:
+    primary: ".ai-testing-btn-primary"
+    success: ".ai-testing-btn-success"
+    danger: ".ai-testing-btn-dangerous, button[class*='danger'], button[class*='delete']"
+    warning: ".ai-testing-btn-warning"
+    default: ".ai-testing-btn"
+    icon: ".ai-testing-btn:has(svg), .ai-testing-btn-icon-only"
+
+  icon:
+    impl: "svg"  # Ant Design 5 uses @ant-design/icons (inline svg)
+    prefix: ""   # No prefix on icons — they are <svg> elements with aria-label
+    lucide: "[class*='lucide'], [data-lucide], [aria-label]"
+
+  # ── P3-PhaseC1: Selectors (flat dict for runtime _resolve_selectors) ──────
+  # Harness pre-computes all framework-prefixed selectors as a flat dict.
+  # Runtime sample_code replaces 90+ lines of `_BTN_SEL = _CSS_PREFIX + "btn"`
+  # with a single `_SEL = _semantic_snapshot["selectors"]` lookup.
+  # B15 lesson: `tbody_tr_no_measure` includes `:not()` filters for measure-row
+  # and placeholder row, so runtime doesn't need defensive upgrade logic.
+  selectors:
+    # Button variants
+    button: ".ai-testing-btn"
+    button_primary: ".ai-testing-btn-primary"
+    button_dangerous: ".ai-testing-btn-dangerous"
+    button_link: ".ai-testing-btn-link"
+    button_icon_only: ".ai-testing-btn-icon-only"
+    # Loaders
+    skeleton: ".ai-testing-skeleton"
+    spin_spinning: ".ai-testing-spin-spinning"
+    # Collapse
+    collapse_header: ".ai-testing-collapse-header"
+    # Dropdown
+    dropdown_trigger: "button.ai-testing-dropdown-trigger"
+    dropdown: ".ai-testing-dropdown"
+    select_dropdown: ".ai-testing-select-dropdown"
+    # Tooltip
+    tooltip_inner: ".ai-testing-tooltip-inner"
+    # Tabs
+    tabs_tab: ".ai-testing-tabs-tab"
+    # Menu
+    menu_item: ".ai-testing-menu-item"
+    menu_submenu_title: ".ai-testing-menu-submenu-title"
+    # Table
+    table: ".ai-testing-table"
+    table_thead: ".ai-testing-table-thead"
+    table_tbody: ".ai-testing-table-tbody"
+    table_loading: ".ai-testing-table-loading"
+    table_placeholder: ".ai-testing-table-placeholder"
+    table_thead_th: ".ai-testing-table-thead th"
+    # B15: pre-built with :not() filters for measure-row + placeholder
+    tbody_tr_no_measure: ".ai-testing-table-tbody tr:not(.ai-testing-table-placeholder):not(.ai-testing-table-measure-row)"
+    # Steps
+    steps_item: ".ai-testing-steps-item"
+    steps_item_title: ".ai-testing-steps-item-title"
+    # Modal
+    modal: ".ai-testing-modal:visible"
+    modal_wrap: ".ai-testing-modal-wrap:visible"
+    modal_confirm: ".ai-testing-modal-confirm:visible"
+    modal_close: ".ai-testing-modal-close"
+    modal_close_icon: ".ai-testing-modal-close-icon"
+    modal_content_visible: ".ai-testing-modal-content:visible"
+    modal_wrap_content: ".ai-testing-modal-wrap:visible .ai-testing-modal-content"
+    # Form
+    form: ".ai-testing-form"
+    form_item: ".ai-testing-form-item"
+    form_item_label: ".ai-testing-form-item-label"
+    # Select (form control)
+    select: ".ai-testing-select"
+    select_selector: ".ai-testing-select-selector"
+    select_placeholder: ".ai-testing-select-selection-placeholder"
+    select_item: ".ai-testing-select-selection-item"
+    select_dropdown_visible: ".ai-testing-select-dropdown:visible"
+    select_clear: ".ai-testing-select-clear"
+    select_selection_overflow_item: ".ai-testing-select-selection-overflow-item"
+    select_selection_selected_value: ".ai-testing-select-selection-selected-value"
+    select_selection_item_remove: ".ai-testing-select-selection-item-remove"
+    # Cascader
+    cascader_dropdown_visible: ".ai-testing-cascader-dropdown:visible"
+    cascader_menu_visible: ".ai-testing-cascader-menu:visible"
+    cascader_menu_item: ".ai-testing-cascader-menu-item"
+    # Radio / Checkbox
+    radio_group: ".ai-testing-radio-group"
+    radio_wrapper: ".ai-testing-radio-wrapper"
+    checkbox_group: ".ai-testing-checkbox-group"
+    checkbox_wrapper: ".ai-testing-checkbox-wrapper"
+    # Switch
+    switch_btn: "button.ai-testing-switch"
+    switch: ".ai-testing-switch"
+    # DatePicker
+    picker: ".ai-testing-picker"
+    picker_dropdown_visible: ".ai-testing-picker-dropdown:visible"
+    picker_panel_visible: ".ai-testing-picker-dropdown:visible .ai-testing-picker-panel"
+    picker_date_panel: ".ai-testing-picker-date-panel"
+    picker_month_btn: ".ai-testing-picker-month-btn"
+    picker_year_btn: ".ai-testing-picker-year-btn"
+    picker_header_next_btn: ".ai-testing-picker-header-next-btn"
+    picker_header_prev_btn: ".ai-testing-picker-header-prev-btn"
+    picker_now_btn: ".ai-testing-picker-now-btn"
+    picker_today_btn: ".ai-testing-picker-today-btn"
+    picker_ok_btn: ".ai-testing-picker-ok-btn"
+    picker_ok: ".ai-testing-picker-ok"
+    picker_ranges: ".ai-testing-picker-ranges"
+    picker_footer: ".ai-testing-picker-footer"
+    # Upload
+    upload: ".ai-testing-upload"
+    upload_select: ".ai-testing-upload-select"
+    upload_list_item: ".ai-testing-upload-list-item"
+    upload_list_item_done_visible: ".ai-testing-upload-list-item-done:visible"
+    upload_text: ".ai-testing-upload-text"
+    # Spin
+    spin: ".ai-testing-spin"
+    # Popconfirm
+    popconfirm: ".ai-testing-popconfirm"
+    popconfirm_message_title: ".ai-testing-popconfirm-message-title"
+    # Drawer / Popover
+    drawer_content_visible: ".ai-testing-drawer-content:visible"
+    popover_content_visible: ".ai-testing-popover-content:visible"
+    popover_inner_visible: ".ai-testing-popover-inner:visible"
+    dropdown_content_visible: ".ai-testing-dropdown-content:visible"
+    dropdown_menu_visible: ".ai-testing-dropdown-menu:visible"

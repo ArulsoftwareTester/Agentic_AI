@@ -1,0 +1,312 @@
+// Environment & Account Modal（Site）— 与主列表 ai-testing 前缀一致；选中行与 Site 表格一致；弹层内不滚动
+@table-radius: 8px;
+
+.envAccountModal {
+  // antd v5 + ConfigProvider prefixCls
+  :global(.ai-testing-modal-content),
+  :global(.ant-modal-content) {
+    padding: 24px;
+    overflow: hidden;
+  }
+
+  :global(.ai-testing-modal-body),
+  :global(.ant-modal-body) {
+    overflow: hidden;
+    max-height: none;
+    padding: 0;
+  }
+
+  .modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modalHeaderRight {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #666;
+
+      .goSettingBtn {
+        color: #006bd3;
+        padding: 8px 16px;
+        border: 1px solid #006bd3;
+        border-radius: 8px;
+        margin-right: 20px;
+      }
+    }
+  }
+
+  .modalContent {
+    overflow: hidden;
+
+    .selectedInfo {
+      background: #f5f5f5;
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+
+      .selectedItem {
+        margin-bottom: 8px;
+        font-size: 14px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        .label {
+          font-weight: 500;
+          color: #333;
+          margin-right: 8px;
+        }
+
+        .value {
+          color: #666;
+        }
+      }
+    }
+
+    .mainContent {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      overflow: hidden;
+
+      .environmentSection {
+        flex: 0 0 320px;
+        border-right: 1px solid #f0f0f0;
+        padding-right: 24px;
+        overflow: visible;
+        max-height: none;
+
+        .envRadioGroup {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          width: 100%;
+
+          .envItem {
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+
+            &.selected {
+              border-radius: 12px;
+              background-color: #ffffff !important;
+              border: none !important;
+
+              &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 5px;
+                background: linear-gradient(90deg, #0452bf 0%, #00359b 53%, #cd128a 100%);
+              }
+            }
+
+            &:hover {
+              border-color: #1890ff;
+            }
+
+            :global(.ai-testing-radio-wrapper),
+            :global(.ant-radio-wrapper) {
+              width: 100%;
+              white-space: normal;
+            }
+
+            .envItemContent {
+              margin-left: 24px;
+
+              .defaultBadge {
+                background: #0452bf;
+                color: white;
+                padding: 2px 8px;
+                border-radius: 4px;
+                font-size: 10px;
+                display: inline-block;
+                margin-bottom: 8px;
+                position: absolute;
+                left: 0;
+                top: 0;
+              }
+
+              .envName {
+                font-size: 16px;
+                font-weight: 600;
+                color: #000;
+                margin-bottom: 4px;
+              }
+
+              .envLabel {
+                font-size: 14px;
+                color: #666;
+                margin-bottom: 4px;
+              }
+
+              .envUrl {
+                font-size: 12px;
+                color: #999;
+                word-break: break-all;
+              }
+            }
+          }
+        }
+      }
+
+      .accountSection {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+
+        .accountSectionHeader {
+          flex-shrink: 0;
+          margin-bottom: 10px;
+        }
+
+        /* 与 .site .table 一致：圆角卡片裁切，恢复右上/右下圆角 */
+        .accountTableShell {
+          flex: 1;
+          min-width: 0;
+          border-radius: @table-radius;
+          overflow: hidden;
+          background: #fff;
+          /* 与内部表格圆角同一值，避免壳层裁切与单元格圆角不同步产生左右差异 */
+          isolation: isolate;
+        }
+
+        .accountTableShell .accountTable {
+          flex: 1;
+          min-width: 0;
+
+          :global(.ai-testing-table),
+          :global(.ant-table) {
+            font-size: 14px;
+            border-radius: @table-radius !important;
+            overflow: hidden;
+          }
+
+          /* bordered 表格四角由单元格圆角拉齐，左右与上下对称 */
+          :global(.ai-testing-table-thead > tr:first-child > th:first-child),
+          :global(.ant-table-thead > tr:first-child > th:first-child) {
+            border-top-left-radius: @table-radius !important;
+          }
+
+          :global(.ai-testing-table-thead > tr:first-child > th:last-child),
+          :global(.ant-table-thead > tr:first-child > th:last-child) {
+            border-top-right-radius: @table-radius !important;
+          }
+
+          :global(.ai-testing-table-tbody > tr:last-child > td:first-child),
+          :global(.ant-table-tbody > tr:last-child > td:first-child) {
+            border-bottom-left-radius: @table-radius !important;
+          }
+
+          :global(.ai-testing-table-tbody > tr:last-child > td:last-child),
+          :global(.ant-table-tbody > tr:last-child > td:last-child) {
+            border-bottom-right-radius: @table-radius !important;
+          }
+
+          /* 无数据占位行：单格 colspan，底部左右圆角一次给足 */
+          :global(.ai-testing-table-tbody > tr.ai-testing-table-placeholder > td),
+          :global(.ant-table-tbody > tr.ant-table-placeholder > td) {
+            border-bottom-left-radius: @table-radius !important;
+            border-bottom-right-radius: @table-radius !important;
+          }
+
+          :global(.ai-testing-table-thead > tr > th),
+          :global(.ant-table-thead > tr > th) {
+            background: #00359b !important;
+            font-weight: 500;
+            color: #ffffff !important;
+            padding: 12px 16px;
+            border-bottom: none;
+          }
+
+          /* 与 Site.tsx customTable + antdConfig Table.rowHoverBg 完全一致，避免弹框内色差 */
+          :global(.ai-testing-table-tbody > tr > td),
+          :global(.ant-table-tbody > tr > td) {
+            padding: 12px 16px;
+            color: #666;
+            background: #fff !important;
+            transition: background-color 160ms ease, box-shadow 160ms ease;
+          }
+
+          :global(.ai-testing-table-tbody > tr:hover > td),
+          :global(.ant-table-tbody > tr:hover > td) {
+            background: rgba(0, 53, 155, 0.04) !important;
+          }
+
+          :global(.ai-testing-table-tbody > tr.ai-testing-table-row-selected > td),
+          :global(.ant-table-tbody > tr.ant-table-row-selected > td) {
+            background: rgba(0, 96, 218, 0.1) !important;
+          }
+
+          :global(.ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td),
+          :global(.ant-table-tbody > tr.ant-table-row-selected:hover > td) {
+            background: rgba(0, 96, 218, 0.14) !important;
+          }
+
+          .defaultTag {
+            background: #4fc2b0;
+            color: white;
+            height: 18px;
+            padding: 0 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            display: inline-block;
+          }
+
+          :global(.ai-testing-table-selection-column),
+          :global(.ant-table-selection-column) {
+            padding-left: 16px;
+          }
+
+          :global(.ai-testing-checkbox-wrapper),
+          :global(.ant-checkbox-wrapper) {
+            margin: 0;
+          }
+
+          :global(.ai-testing-table-container),
+          :global(.ant-table-container) {
+            overflow-x: hidden;
+            border-radius: @table-radius;
+          }
+        }
+      }
+    }
+  }
+
+  .modalFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+
+    .confirmBtn {
+      background: var(--oneforma-gradient);
+      width: 93px;
+      height: 36px;
+      border-radius: 6px;
+    }
+  }
+}

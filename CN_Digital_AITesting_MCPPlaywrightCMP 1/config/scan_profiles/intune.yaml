@@ -1,0 +1,855 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Intune 项目扫描配置 (Intune Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 intune.microsoft.com / endpoint.microsoft.com 时，
+#  会自动加载这个文件，和 default.yaml 深度合并。
+#  这里只写 Intune 独有的扫描类别，通用的在 default.yaml 里。
+#
+#  【Intune DOM 特征】
+#  Intune admin center 使用 FxDashboard + Fluent UI：
+#    - 侧边栏：nav.fxs-sidebar-bar > ul.fxs-sidebar-favorites > li.fxs-sidebar-item > a.fxs-sidebar-item-link
+#    - 顶部栏：div.fxs-topbar > a.fxs-topbar-button / button.fxs-topbar-wafflemenu
+#    - Blade：div.fxs-blade > div.fxs-blade-title > div.fxs-blade-actions
+#    - 表格：div.ms-DetailsList > div.ms-DetailsList-headerWrapper + div.ms-DetailsList-contentWrapper
+#    - 下拉：div.ms-Dropdown / div.ms-ContextualMenu-Callout
+#    - 输入：div.ms-TextField > input.ms-TextField-field / div.ms-SearchBox > input.ms-SearchBox-field
+#    - 弹窗：div.ms-Dialog / div.ms-Modal
+#    - 按钮：button.fui-Button / button.ms-Button
+#
+#  【采集验证 2026-06-29】(probe_intune_semantic.py)
+#    主页 frame[0] 已验证的 selector（CloudPCOverview blade 已渲染）：
+#      - .fxs-blade (count=1)                          ✅ blade 容器
+#      - .fxs-blade-title / .fxs-blade-header (count=1) ✅ blade 标题
+#      - .fxs-blade-actions (count=1)                   ✅ blade 操作区
+#      - .fxs-blade-button (count=9)                    ✅ blade 按钮（含 close/pin 等）
+#      - button.fxs-blade-close (count=1)               ✅ blade 关闭按钮
+#      - [role='menubar'] (count=1)                     ✅ breadcrumb menubar
+#      - a.fxs-sidebar-item-link[aria-label='X']        ✅ sidebar 13 项全部 verified
+#      - a.fxs-topbar-button[aria-label='X']            ✅ topbar 7 项全部 verified
+#    iframe 内 selector（待运行时验证，React 渲染后生效）：
+#      - .ms-DetailsList / .ms-Dropdown / .ms-TextField / .ms-SearchBox / .ms-Toggle
+#      - .ms-Dialog / .ms-ContextualMenu-Callout / button.fui-Button / button.ms-Button
+#      - .azc-toolbarButton / .azc-listView / .azc-grid
+#    注意：iframe React 未渲染时 #root-container children=0，需等 blade 加载完成
+#
+#  【合并规则】
+#  - categories 下的新类别：直接追加到 default 的 categories
+#  - 同名类别：Intune 的配置覆盖 default 的
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: intune
+extends: default
+
+categories:
+  # ── 框架检测：Intune 特有组件计数 ──
+  # 用途：判断页面是否使用 FxDashboard / Fluent UI
+  intune_framework_counts:
+    description: "Intune FxDashboard + Fluent UI component counts"
+    selectors: []
+    static_counts:
+      fxs-sidebar: [".fxs-sidebar-bar", false]
+      fxs-topbar: [".fxs-topbar", false]
+      fxs-blade: [".fxs-blade", false]
+      ms-DetailsList: [".ms-DetailsList", false]
+      ms-Dropdown: [".ms-Dropdown", false]
+      ms-TextField: [".ms-TextField", false]
+      ms-SearchBox: [".ms-SearchBox", false]
+      ms-Toggle: [".ms-Toggle", false]
+      ms-ChoiceGroup: [".ms-ChoiceGroup", false]
+      ms-Dialog: [".ms-Dialog", true]
+      ms-Callout: [".ms-Callout", true]
+      ms-ContextualMenu: [".ms-ContextualMenu-Callout", true]
+      fui-Button: ["button.fui-Button", false]
+      ms-Button: ["button.ms-Button", false]
+      azc-toolbarButton: [".azc-toolbarButton", false]
+      azc-listView: [".azc-listView", false]
+      azc-grid: [".azc-grid", false]
+      fxs-async-fileupload: [".fxs-async-fileupload-overlay", false]
+      fxs-popup: [".fxs-popup", true]
+      fxs-blade-actions: [".fxs-blade-actions", false]
+      # 以下字段为后端 ExtractAuditClueForRetry 期望的字段，必须存在
+      ms-Dropdown-items: [".ms-Dropdown-items", true]
+      fui-Dropdown: [".fui-Dropdown", false]
+      ms-Spinner: [".ms-Spinner", true]
+
+  # ── Intune 侧边栏导航项 ──
+  # 用途：提取侧边栏所有导航链接，供 LLM 路由导航步骤
+  intune_sidebar_items:
+    description: "Intune sidebar navigation items (fxs-sidebar-item-link)"
+    selectors: ["a.fxs-sidebar-item-link"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: href, attr: "href", max_length: 150 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── Intune 顶部栏按钮 ──
+  # 用途：提取顶部工具栏按钮（Search, Notifications, Settings 等）
+  intune_topbar_buttons:
+    description: "Intune topbar buttons (fxs-topbar-button)"
+    selectors: ["a.fxs-topbar-button", "button.fxs-topbar-button"]
+    filters:
+      max_count: 15
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 40 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  # ── Intune Blade 操作按钮 ──
+  # 用途：提取 blade 标题栏的操作按钮（Close, Pin, Share, Edit, More actions）
+  intune_blade_actions:
+    description: "Intune blade action buttons (fxs-blade-button / fui-Button)"
+    selectors: ["button.fxs-blade-button", "button.fui-Button", "button.fxs-dropmenu-button"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 60 }
+      - { name: title, attr: "title", max_length: 60 }
+      - { name: class, expr: "el.className", max_length: 120 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── Intune Command Bar 按钮 ──
+  # 用途：提取 blade 内命令栏按钮（Add, Edit, Delete, Refresh 等）
+  intune_command_bar:
+    description: "Intune command bar buttons (azc-toolbarButton / fxs-commandBar)"
+    selectors: [".azc-toolbarButton", ".fxs-commandBar-item", "button.ms-Button--commandBar"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  # ── Intune Fluent UI 下拉框 ──
+  # 用途：提取 ms-Dropdown 组件的标签/当前值
+  intune_ms_dropdowns:
+    description: "Intune Fluent UI Dropdown (ms-Dropdown)"
+    selectors: [".ms-Dropdown"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: current_value, expr: "titleText", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: is_placeholder, expr: "isPlaceholder ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const titleEl = el.querySelector('.ms-Dropdown-title');
+      const titleText = titleEl ? (titleEl.innerText || '').trim() : '';
+      const isPlaceholder = titleEl ? titleEl.classList.contains('ms-Dropdown-titleIsPlaceHolder') : false;
+      let labelText = '';
+      let parent = el.parentElement;
+      for (let i = 0; i < 3 && parent; i++) {
+        const lbl = parent.querySelector('label');
+        if (lbl) { labelText = (lbl.innerText || '').trim().substring(0, 50); break; }
+        parent = parent.parentElement;
+      }
+
+  # ── Intune Fluent UI 输入框 ──
+  # 用途：提取 ms-TextField / ms-SearchBox 组件
+  intune_ms_inputs:
+    description: "Intune Fluent UI inputs (ms-TextField / ms-SearchBox)"
+    selectors: [".ms-TextField input", ".ms-SearchBox input", "input.ms-TextField-field", "input.ms-SearchBox-field"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: placeholder, attr: "placeholder", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: value, expr: "(el.value || '').substring(0, 30)" }
+      - { name: class, expr: "(el.className || '')", max_length: 80 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let labelText = '';
+      const fieldParent = el.closest('.ms-TextField, .ms-SearchBox');
+      if (fieldParent) {
+        const lbl = fieldParent.querySelector('label');
+        if (lbl) labelText = (lbl.innerText || '').trim().substring(0, 50);
+      }
+
+  # ── Intune ms-DetailsList 表格 ──
+  # 用途：提取 ms-DetailsList 的表头列名和首行数据
+  intune_details_list:
+    description: "Intune ms-DetailsList table headers and first row"
+    selectors: [".ms-DetailsList"]
+    filters:
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: headers, expr: "headers.join(', ')", max_length: 200 }
+      - { name: header_count, expr: "headers.length" }
+      - { name: row_count, expr: "rowCount" }
+      - { name: first_row_text, expr: "firstRow.substring(0, 200)" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const headerEls = el.querySelectorAll('.ms-DetailsHeader-cellName');
+      const headers = [];
+      headerEls.forEach(h => headers.push((h.innerText || '').trim()));
+      const rows = el.querySelectorAll('.ms-List-cell');
+      const rowCount = rows.length;
+      const firstRow = rowCount > 0 ? (rows[0].innerText || '').trim() : '';
+
+  # ── Intune ms-DetailsList 表格行操作 ──
+  # 用途：扫描 ms-DetailsList 每行的操作按钮
+  intune_table_row_actions:
+    description: "Intune ms-DetailsList row action buttons"
+    selectors: [".ms-DetailsList-contentWrapper .ms-List-cell"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    row_hover: true
+    action_selectors: ["i[data-icon-name]", "button.ms-Button", "a", "svg", "[role='button']", ".ms-DetailsRow-cell i", ".ms-DetailsRow-cell a"]
+
+  # ── Intune 弹窗/对话框 ──
+  # 用途：检测 Fluent UI 弹窗 (ms-Dialog / ms-Modal)
+  intune_modals:
+    description: "Intune Fluent UI modals (ms-Dialog / ms-Modal / fxs-popup)"
+    selectors: [".ms-Dialog", ".ms-Modal", ".fxs-popup:visible", "[role='dialog']:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 100 }
+      - { name: title, expr: "(m.querySelector('.ms-Dialog-title, .ms-Modal-title, .fxs-popup-title')?.innerText || '').substring(0, 50)" }
+      - { name: has_form, expr: "m.querySelector('input, select, textarea') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(m)" }
+
+  # ── Intune ContextualMenu 下拉菜单 ──
+  # 用途：检测已展开的 ContextualMenu
+  intune_contextual_menus:
+    description: "Intune visible ContextualMenu / Callout"
+    selectors: [".ms-ContextualMenu-Callout:visible", ".ms-Callout:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 80 }
+      - { name: option_count, expr: "opts.length" }
+      - { name: option_texts, expr: "optTexts" }
+    pre_compute: |
+      const opts = m.querySelectorAll('.ms-ContextualMenu-item, .ms-ContextualMenu-link');
+      const optTexts = [];
+      opts.forEach(o => { if (optTexts.length < 10) optTexts.push((o.innerText || '').trim()); });
+
+  # ── Intune Toggle/Switch 组件 ──
+  # 用途：提取 ms-Toggle 组件状态
+  intune_toggles:
+    description: "Intune Fluent UI Toggle switches (ms-Toggle)"
+    selectors: [".ms-Toggle"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: state, expr: "isChecked ? 'on' : 'off'" }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const toggleBtn = el.querySelector('.ms-Toggle, button[role="switch"]');
+      const isChecked = toggleBtn ? (toggleBtn.getAttribute('aria-checked') === 'true' || toggleBtn.classList.contains('is-checked')) : false;
+      const lbl = el.querySelector('label, .ms-Toggle-label');
+      const labelText = lbl ? (lbl.innerText || '').trim().substring(0, 50) : '';
+
+  # ── Intune Spinner/加载状态 ──
+  # 用途：检测页面加载状态（ms-Spinner / fxs-progress）
+  intune_spinners:
+    description: "Intune loading spinners (ms-Spinner / fxs-progress)"
+    selectors: [".ms-Spinner", ".ms-Spinner-label", ".fxs-progress"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "(s.querySelector('.ms-Spinner-label')?.innerText || '').substring(0, 50)" }
+      - { name: class, expr: "s.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(s)" }
+
+  # ── Intune iframe 检测 ──
+  # 用途：Intune blade 可能使用 iframe 加载扩展内容
+  intune_iframes:
+    description: "Intune blade iframes"
+    selectors: ["iframe"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: id, attr: "id", max_length: 50 }
+      - { name: src, attr: "src", max_length: 150 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: width, expr: "el.offsetWidth" }
+      - { name: height, expr: "el.offsetHeight" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Intune 操作知识库 (Operation Knowledge Base)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【用途】
+#  这部分不是扫描配置，而是沉淀 Intune 页面的操作知识，供 LLM 生成
+#  StructuredIntent 时参考。包括：
+#    1. 导航路径 → 侧边栏 + Blade子菜单的 data-itemid 映射
+#    2. 向导式表单 → 卡片选择、模板选择、步骤导航的 context/action/type
+#    3. 典型 Case 的 13 步操作完整映射
+#    4. DOM 定位策略注释
+#
+#  【Intune 导航架构】
+#  Intune 使用 FxDashboard 三级导航：
+#    Level 1: 侧边栏 (fxs-sidebar) → Devices / Apps / Users / ...
+#    Level 2: Blade子菜单 (fxc-menu-item) → Windows / macOS / Android / ...
+#    Level 3: Blade内容区 (fxc-menu-item) → Configuration profiles / Compliance / ...
+#
+#  关键发现（来自 DOM 审计）：
+#    - Level 2/3 菜单项的 DOM 结构是 li.azc-listView-item > a.fxc-menu-item
+#    - data-itemid 在内部 div.fxc-menu-favoriteicon 上，不在 li 上
+#    - 正确选择器：li:has(div[data-itemid='xxx']) > a.fxc-menu-item
+#    - 子菜单项可能 visible=false，需要 scroll_into_view + force click
+# ═══════════════════════════════════════════════════════════════════════
+
+operation_knowledge:
+
+  # ── 侧边栏菜单项 → aria-label 映射 ──
+  # 侧边栏一级菜单用 a.fxs-sidebar-item-link[aria-label='xxx'] 定位
+  # 【采集验证 2026-06-29】主页 frame[0] 采到 13 项，以下 selector 全部 verified count=1
+  sidebar_items:
+    Home: { aria_label: "Azure home", selector: "a.fxs-sidebar-item-link[aria-label='Azure home']" }
+    Dashboard: { aria_label: "Dashboard", selector: "a.fxs-sidebar-item-link[aria-label='Dashboard']" }
+    All services: { aria_label: "All services", selector: "a.fxs-sidebar-item-link[aria-label='All services']" }
+    Explorer: { aria_label: "Explorer", selector: "a.fxs-sidebar-item-link[aria-label='Explorer']" }
+    Devices: { aria_label: "Devices", selector: "a.fxs-sidebar-item-link[aria-label='Devices']" }
+    Apps: { aria_label: "Apps", selector: "a.fxs-sidebar-item-link[aria-label='Apps']" }
+    Endpoint security: { aria_label: "Endpoint security", selector: "a.fxs-sidebar-item-link[aria-label='Endpoint security']" }
+    Agents: { aria_label: "Agents", selector: "a.fxs-sidebar-item-link[aria-label='Agents']" }
+    Reports: { aria_label: "Reports", selector: "a.fxs-sidebar-item-link[aria-label='Reports']" }
+    Users: { aria_label: "Users", selector: "a.fxs-sidebar-item-link[aria-label='Users']" }
+    Groups: { aria_label: "Groups", selector: "a.fxs-sidebar-item-link[aria-label='Groups']" }
+    Tenant administration: { aria_label: "Tenant administration", selector: "a.fxs-sidebar-item-link[aria-label='Tenant administration']" }
+    Troubleshooting + support: { aria_label: "Troubleshooting + support", selector: "a.fxs-sidebar-item-link[aria-label='Troubleshooting + support']" }
+    # Windows 365 可能在部分租户不显示，保留作为 fallback
+    Windows 365: { aria_label: "Windows 365", selector: "a.fxs-sidebar-item-link[aria-label='Windows 365']" }
+
+  # ── Blade 子菜单 → data-itemid 映射 ──
+  # 点击侧边栏项后，blade 内的子菜单用 li:has(div[data-itemid='xxx']) > a.fxc-menu-item 定位
+  # 注意：data-itemid 在 div.fxc-menu-favoriteicon 上，不在 li 上
+  blade_submenu_items:
+    # Devices 下的子菜单
+    Overview: { data_itemid: "overview", parent_sidebar: "Devices" }
+    All devices: { data_itemid: "allDevices", parent_sidebar: "Devices" }
+    Device query: { data_itemid: "DeviceQuery", parent_sidebar: "Devices" }
+    Monitor: { data_itemid: "monitor", parent_sidebar: "Devices" }
+    # Windows 下的子菜单
+    Windows devices: { data_itemid: "windowsDevices", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Enrollment: { data_itemid: "windowsEnrollment", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Windows 365: { data_itemid: "Cloud PC", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Configuration profiles: { data_itemid: "configuration", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Compliance policies: { data_itemid: "compliance", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Conditional access: { data_itemid: "conditionalAccess", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Scripts and remediations: { data_itemid: "scripts", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Group policy analytics: { data_itemid: "policyAnalyticsReport", parent_sidebar: "Devices", parent_blade: "Windows" }
+    eSIM cellular profiles: { data_itemid: "eSIMCellularProfiles", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Policy sets: { data_itemid: "policySets", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Device categories: { data_itemid: "deviceCategories", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Device clean-up rules: { data_itemid: "deviceCleanUp", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Windows updates: { data_itemid: "windows10Update", parent_sidebar: "Devices", parent_blade: "Windows" }
+    Assignment filters: { data_itemid: "assignmentFilters", parent_sidebar: "Devices", parent_blade: "Windows" }
+    # macOS 下的子菜单
+    Apple mobile: { data_itemid: "platformIos", parent_sidebar: "Devices" }
+    macOS: { data_itemid: "platformMacos", parent_sidebar: "Devices" }
+    Android: { data_itemid: "platformAndroid", parent_sidebar: "Devices" }
+    Linux: { data_itemid: "platformLinux", parent_sidebar: "Devices" }
+    # 其他
+    Help and support: { data_itemid: "helpSupport", parent_sidebar: "Devices" }
+    Partner portals: { data_itemid: "partnerPortals", parent_sidebar: "Devices" }
+
+  # ── 向导式表单操作知识 ──
+  # Intune 的 "Create profile" 使用向导式表单，有以下特殊交互：
+  wizard_form_patterns:
+    # Step 1: 选择 Profile type（卡片式选择，不是传统 radio）
+    # DOM: div[role='button'] 或 div.fui-Card 包含 "Templates" / "Custom" 文字
+    profile_type_selection:
+      description: "选择 Profile type，使用卡片式 UI 而非传统 radio"
+      context: "form"
+      action: "select"
+      target_type: "card"
+      examples:
+        - { value: "Templates", note: "选择 Templates 卡片" }
+        - { value: "Custom", note: "选择 Custom 卡片" }
+      dom_selectors:
+        - "div[role='button']:has-text('Templates')"
+        - "div[role='option']:has-text('Templates')"
+        - "div.fui-Card[aria-label*='Templates']"
+        - "div.ms-DocumentCard:has-text('Templates')"
+
+    # Step 2: 选择具体模板（如 Email / WiFi / VPN 等）
+    # DOM: div.ms-DocumentCard 或 div.fui-Card 包含模板名称
+    template_selection:
+      description: "选择具体配置模板（Email/WiFi/VPN等），在 Templates 卡片内"
+      context: "form"
+      action: "select"
+      target_type: "template"
+      examples:
+        - { value: "Email", note: "选择 Email 模板" }
+        - { value: "WiFi", note: "选择 WiFi 模板" }
+        - { value: "VPN", note: "选择 VPN 模板" }
+        - { value: "Device restrictions", note: "选择 Device restrictions 模板" }
+      dom_selectors:
+        - "div[class*='template']:has-text('Email')"
+        - "div.ms-DocumentCard:has-text('Email')"
+        - "div.ms-Card:has-text('Email')"
+        - "get_by_text('Email', exact=True)"
+
+    # Step 3: 向导步骤导航（Next / Review + Create）
+    # DOM: button.ms-Button 或 [role='tab'] 包含步骤名称
+    wizard_navigation:
+      description: "向导步骤导航，点击 Next/Review+Create 按钮"
+      context: "form"
+      action: "click"
+      target_type: "button"
+      examples:
+        - { label: "Next", note: "点击 Next 进入下一步" }
+        - { label: "Review + Create", note: "点击 Review + Create 进入最终审核" }
+        - { label: "Create", note: "点击 Create 最终创建" }
+      dom_selectors:
+        - "get_by_role('button', name='Next')"
+        - "button.fui-Button[aria-label*='Next']"
+        - "button.ms-Button:has-text('Next')"
+        - "[role='tab']:has-text('Review + Create')"
+
+    # Step 4: Platform 下拉选择
+    # DOM: div.ms-Dropdown > div.ms-Dropdown-title 显示当前值
+    # 点击后展开 .ms-ContextualMenu-Callout
+    platform_dropdown:
+      description: "Platform 下拉选择，使用 ms-Dropdown 组件"
+      context: "form"
+      action: "select"
+      target_type: "dropdown"
+      examples:
+        - { label: "Platform", value: "Windows 10 and later", note: "选择 Windows 平台" }
+        - { label: "Platform", value: "macOS", note: "选择 macOS 平台" }
+        - { label: "Platform", value: "iOS/iPadOS", note: "选择 iOS 平台" }
+      dom_selectors:
+        - ".ms-Dropdown:has(label:has-text('Platform'))"
+        - ".ms-Dropdown-title"
+        - ".ms-ContextualMenu-item:has-text('Windows 10 and later')"
+
+    # Step 5: 表单输入框填充
+    # DOM: div.ms-TextField > input.ms-TextField-field，label 在父级
+    form_inputs:
+      description: "Intune 表单输入框，使用 ms-TextField 组件"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { label: "Name", value: "email_RA", note: "配置文件名称" }
+        - { label: "Description", value: "...", note: "配置文件描述" }
+        - { label: "Email server", value: "outlook.office365.com", note: "邮件服务器地址" }
+        - { label: "Account name", value: "raac1", note: "账户名称" }
+      dom_selectors:
+        - ".ms-TextField label:has-text('Name') + input"
+        - "input.ms-TextField-field[aria-label*='Name']"
+        - ".ms-TextField input"
+
+    # Step 6: 属性下拉选择（如 Username attribute / Email address attribute）
+    # DOM: 同 platform_dropdown，但选项是预定义属性值
+    attribute_dropdown:
+      description: "属性下拉选择（User Principal Name / SAM account name 等）"
+      context: "form"
+      action: "select"
+      target_type: "dropdown"
+      examples:
+        - { label: "Username", value: "User Principal Name", note: "用户名属性" }
+        - { label: "Email address", value: "User Principal Name", note: "邮箱地址属性" }
+      dom_selectors:
+        - ".ms-Dropdown:has(label:has-text('Username'))"
+        - ".ms-ContextualMenu-item:has-text('User Principal Name')"
+
+    # Step 7: 分配组（Assignments）
+    # DOM: 点击 "Add groups" 按钮 → 搜索框 + 列表选择
+    assignment:
+      description: "分配组（Assignments），点击 Add groups 按钮后搜索并选择组"
+      context: "form"
+      action: "click"
+      target_type: "button"
+      examples:
+        - { label: "Add groups", note: "点击添加组按钮" }
+        - { label: "RA", note: "搜索并选择 RA 组" }
+      dom_selectors:
+        - "button:has-text('Add groups')"
+        - "input.ms-SearchBox-field"
+        - ".ms-DetailsList .ms-List-cell:has-text('RA')"
+
+  # ── 操作模式（Operation Patterns） ──
+  # 不穷举 case，而是沉淀操作模式。LLM 根据模式 + 页面上下文自动推导 intent。
+  # 每个模式定义：触发条件 → intent 模板 → executor 路由 → DOM 定位策略
+  operation_patterns:
+
+    # ── 模式 P1: 多级导航 ──
+    # NL 特征: "Navigate to X → Y → Z" / "Go to X > Y > Z"
+    # 路由: context=page/menu, action=navigate
+    # 规则: 用逗号/箭头分隔路径，每级依次点击
+    - id: P1
+      name: "multi_level_navigation"
+      trigger: "NL 中包含 'Navigate to' / 'Go to' + 多级路径（→ > , 分隔）"
+      intent_template:
+        action: "navigate"
+        target:
+          type: "menu"
+          semantic_locator:
+            context: "page"
+            menu_path: "{path_with_commas}"
+      executor: "intune_pageexecutor"
+      navigation_rules:
+        - level: "sidebar (Level 1)"
+          locator: "a.fxs-sidebar-item-link[aria-label='{item}']"
+          note: "侧边栏一级菜单，用 aria-label 精确匹配"
+        - level: "blade submenu (Level 2+)"
+          locator: "li:has(div[data-itemid='{itemid}']) > a.fxc-menu-item"
+          note: "Blade 子菜单，data-itemid 在 div.fxc-menu-favoriteicon 上，不在 li 上"
+          fallback_locators:
+            - ".fxc-menu-item:has-text('{item}')"
+            - "get_by_role('link', name='{item}')"
+      click_strategy: "先 scroll_into_view，再 click，失败则 force=True"
+      wait_after_click: "domcontentloaded + spinner hidden"
+
+    # ── 模式 P2: 命令栏按钮点击 ──
+    # NL 特征: "Click Create profile" / "Click Add" / "Click Refresh"
+    # 路由: context=page, action=click, type=button
+    - id: P2
+      name: "command_bar_button_click"
+      trigger: "NL 中包含 'Click' + 动词/操作名（Create/Add/Delete/Refresh/Edit/Import/Export）"
+      intent_template:
+        action: "click"
+        target:
+          type: "button"
+          semantic_locator:
+            context: "page"
+            label: "{button_text}"
+      executor: "intune_pageexecutor"
+      locator_priority:
+        - "get_by_role('button', name='{text}')"
+        - "button.fui-Button[aria-label*='{text}']"
+        - "button.ms-Button:has-text('{text}')"
+        - ".azc-toolbarButton:has-text('{text}')"
+        - ".fxs-commandBar-item:has-text('{text}')"
+
+    # ── 模式 P3: 向导入口（卡片/模板选择） ──
+    # NL 特征: "Select Platform = X" / "Select Templates" / "Select Email template"
+    # 路由: context=form, action=select, type=card|template|dropdown
+    - id: P3
+      name: "wizard_entry_selection"
+      trigger: "NL 中包含 'Select' + 选项名，且当前页面是向导入口"
+      sub_patterns:
+        - sub_id: P3a
+          name: "card_selection"
+          trigger: "选择 Profile type（Templates/Custom）"
+          intent_template:
+            action: "select"
+            target:
+              type: "card"
+              semantic_locator: { context: "form" }
+              value: "{card_name}"
+          locator: "div[role='button']:has-text('{name}') / div.fui-Card / div.ms-DocumentCard"
+          note: "卡片式 UI，不是传统 radio"
+
+        - sub_id: P3b
+          name: "template_selection"
+          trigger: "选择具体模板（Email/WiFi/VPN 等）"
+          intent_template:
+            action: "select"
+            target:
+              type: "template"
+              semantic_locator: { context: "form" }
+              value: "{template_name}"
+          locator: "div.ms-DocumentCard:has-text('{name}') / get_by_text('{name}', exact=True)"
+
+        - sub_id: P3c
+          name: "dropdown_selection"
+          trigger: "下拉选择（Platform/属性等）"
+          intent_template:
+            action: "select"
+            target:
+              type: "dropdown"
+              semantic_locator: { context: "form", label: "{label}" }
+              value: "{option}"
+          locator: ".ms-Dropdown → .ms-ContextualMenu-item:has-text('{option}')"
+          note: "两步操作：先点击展开，再选择选项"
+
+    # ── 模式 P4: 表单填充 ──
+    # NL 特征: "Enter X in Y" / "Set X = Y" / "Fill X with Y"
+    # 路由: context=form, action=fill, type=input
+    - id: P4
+      name: "form_fill"
+      trigger: "NL 中包含 'Enter'/'Set'/'Fill'/'Input' + 字段名 + 值"
+      intent_template:
+        action: "fill"
+        target:
+          type: "input"
+          semantic_locator: { context: "form", label: "{field_label}" }
+          value: "{value}"
+      executor: "intune_formexecutor"
+      locator: ".ms-TextField label:has-text('{label}') → input.ms-TextField-field"
+      fallback_locators:
+        - "input[aria-label*='{label}']"
+        - "input[placeholder*='{label}']"
+
+    # ── 模式 P5: 向导步骤导航 ──
+    # NL 特征: "Click Next" / "Click Review + Create" / "Click Create"
+    # 路由: context=form, action=click, type=button
+    - id: P5
+      name: "wizard_step_navigation"
+      trigger: "NL 中包含 'Click Next'/'Click Review'/'Click Create' 且在向导流程中"
+      intent_template:
+        action: "click"
+        target:
+          type: "button"
+          semantic_locator: { context: "form", label: "{step_name}" }
+      executor: "intune_formexecutor"
+      locator_priority:
+        - "get_by_role('button', name='{text}')"
+        - "button.fui-Button[aria-label*='{text}']"
+        - "button.ms-Button:has-text('{text}')"
+        - "[role='tab']:has-text('{text}')"
+      note: "Review + Create 可能渲染为 tab 或 button"
+
+    # ── 模式 P6: 分配操作 ──
+    # NL 特征: "Assign X group" / "Add X to assignments"
+    # 路由: context=form, action=click → 搜索 → 选择
+    - id: P6
+      name: "assignment_operation"
+      trigger: "NL 中包含 'Assign'/'Add groups' + 组名"
+      intent_template:
+        action: "click"
+        target:
+          type: "button"
+          semantic_locator: { context: "form", label: "Add groups" }
+      executor: "intune_formexecutor"
+      follow_up: "点击 Add groups 后，在搜索框输入组名，从列表中选择"
+      locator: "button:has-text('Add groups') / input.ms-SearchBox-field / .ms-DetailsList .ms-List-cell"
+
+    # ── 模式 P7: 最终提交 ──
+    # NL 特征: "Click Review + Create → Create" / "Save" / "Submit"
+    # 路由: context=page, action=click
+    - id: P7
+      name: "final_submit"
+      trigger: "NL 中包含 'Review + Create'/'Create'/'Save'/'Submit' 且是向导最后步骤"
+      intent_template:
+        action: "click"
+        target:
+          type: "button"
+          semantic_locator: { context: "page", label: "{action_name}" }
+      executor: "intune_pageexecutor"
+      note: "Review + Create 可能是 tab，Create 是最终确认按钮"
+
+  # ── NL → Intent 路由规则 ──
+  # LLM 根据 NL 关键词匹配模式，生成对应的 StructuredIntent
+  nl_to_intent_rules:
+    - keywords: ["navigate", "go to", "navigate to"]
+      pattern: "P1"
+      context: "page"
+      action: "navigate"
+      note: "路径中的 → > , 都转为逗号分隔的 menu_path"
+
+    - keywords: ["click", "press", "tap"]
+      pattern: "P2"
+      context: "page"
+      action: "click"
+      note: "命令栏/工具栏按钮"
+
+    - keywords: ["select", "choose", "pick"]
+      pattern: "P3"
+      context: "form"
+      action: "select"
+      note: "根据 UI 类型选择 card/template/dropdown"
+
+    - keywords: ["enter", "input", "fill", "set", "type"]
+      pattern: "P4"
+      context: "form"
+      action: "fill"
+      note: "ms-TextField 输入框"
+
+    - keywords: ["next", "review", "create", "save", "submit"]
+      pattern: "P5"
+      context: "form"
+      action: "click"
+      note: "向导步骤导航"
+
+    - keywords: ["assign", "add group", "include group"]
+      pattern: "P6"
+      context: "form"
+      action: "click"
+      note: "分配操作，需要搜索和选择"
+
+  # ── Intune 向导流程（Wizard Flow）知识 ──
+  # Intune 的创建操作通常遵循固定向导流程，LLM 可据此理解步骤间关系
+  wizard_flows:
+    create_configuration_profile:
+      description: "创建配置文件的向导流程"
+      entry: "Devices → Windows → Configuration profiles → Create"
+      steps:
+        - name: "Select platform"
+          type: "dropdown (ms-Dropdown)"
+          fields: ["Platform"]
+        - name: "Select profile type"
+          type: "card selection"
+          options: ["Templates", "Custom"]
+        - name: "Select template (if Templates)"
+          type: "template selection"
+          options: ["Email", "WiFi", "VPN", "Device restrictions", "Custom configuration", "..."]
+        - name: "Click Create"
+          type: "button"
+        - name: "Basics"
+          type: "form"
+          fields: ["Name", "Description"]
+          navigation: "Next"
+        - name: "Configuration settings"
+          type: "form (varies by template)"
+          navigation: "Next"
+        - name: "Assignments"
+          type: "assignment"
+          action: "Add groups"
+          navigation: "Next"
+        - name: "Applicability rules"
+          type: "form (optional)"
+          navigation: "Next"
+        - name: "Review + Create"
+          type: "review"
+          action: "Create"
+
+    create_compliance_policy:
+      description: "创建合规策略的向导流程"
+      entry: "Devices → Windows → Compliance policies → Create"
+      steps:
+        - name: "Select platform"
+          type: "dropdown"
+        - name: "Select policy type"
+          type: "card selection"
+        - name: "Basics"
+          type: "form"
+          fields: ["Name", "Description"]
+        - name: "Compliance settings"
+          type: "form"
+        - name: "Actions for noncompliance"
+          type: "form"
+        - name: "Assignments"
+          type: "assignment"
+        - name: "Review + Create"
+          type: "review"
+
+  # ── DOM 定位策略优先级 ──
+  # 供 LLM 和 executor 开发者参考
+  locator_priority:
+    description: "Intune 元素定位策略优先级（从高到低）"
+    rules:
+      - priority: 1
+        strategy: "ARIA role + name"
+        example: "page.get_by_role('button', name='Create')"
+        note: "最语义化，优先使用"
+
+      - priority: 2
+        strategy: "aria-label 属性"
+        example: "page.locator(\"[aria-label='Devices']\")"
+        note: "侧边栏/顶部栏常用"
+
+      - priority: 3
+        strategy: "data-itemid 属性"
+        example: "page.locator(\"li:has(div[data-itemid='configuration']) > a.fxc-menu-item\")"
+        note: "Blade 子菜单定位，data-itemid 在 div.fxc-menu-favoriteicon 上"
+
+      - priority: 4
+        strategy: "Fluent UI class + text"
+        example: "page.locator(\".ms-Dropdown-title:has-text('Windows 10')\")"
+        note: "下拉框/输入框常用"
+
+      - priority: 5
+        strategy: "fui-Button / fui-Card"
+        example: "page.locator(\"button.fui-Button[aria-label*='Next']\")"
+        note: "Fluent UI React v9 组件"
+
+      - priority: 6
+        strategy: "ms-Button / ms-DocumentCard"
+        example: "page.locator(\"button.ms-Button:has-text('Create')\")"
+        note: "Fluent UI v8 组件"
+
+      - priority: 7
+        strategy: "azc-toolbarButton"
+        example: "page.locator(\".azc-toolbarButton:has-text('Create')\")"
+        note: "Azure 命令栏按钮"
+
+      - priority: 8
+        strategy: "text fallback"
+        example: "page.get_by_text('Email', exact=True)"
+        note: "最后兜底，可能匹配到多个元素"
+
+  # ── 常见陷阱与注意事项 ──
+  pitfalls:
+    - id: PITFALL-01
+      title: "Blade 子菜单 data-itemid 不在 li 上"
+      description: |
+        DOM 审计发现：li.fxc-menu-item 本身没有 data-itemid 属性，
+        data-itemid 在内部的 div.fxc-menu-favoriteicon 上。
+        错误选择器：li.fxc-menu-item[data-itemid='configuration']
+        正确选择器：li:has(div[data-itemid='configuration']) > a.fxc-menu-item
+
+    - id: PITFALL-02
+      title: "Blade 子菜单 visible=false"
+      description: |
+        Windows blade 打开后，子菜单项（Configuration profiles 等）
+        在 DOM 中存在但 visible=false，可能需要 scroll_into_view_if_needed
+        或 force=True 点击。
+
+    - id: PITFALL-03
+      title: "Profile type 是卡片不是 radio"
+      description: |
+        Intune 的 Profile type 选择（Templates / Custom）使用卡片式 UI，
+        DOM 是 div[role='button'] 或 div.fui-Card，不是传统 radio button。
+        不能用 input[type='radio'] 定位。
+
+    - id: PITFALL-04
+      title: "ms-Dropdown 需要两步操作"
+      description: |
+        Fluent UI 的 ms-Dropdown 需要先点击展开 .ms-ContextualMenu-Callout，
+        再点击 .ms-ContextualMenu-item 选择选项。不能直接 select()。
+
+    - id: PITFALL-05
+      title: "向导步骤导航可能是 tab 或 button"
+      description: |
+        Intune 向导的 "Review + Create" 可能渲染为 [role='tab'] 或 button，
+        需要两种定位策略都尝试。
+
+    - id: PITFALL-06
+      title: "侧边栏可能折叠"
+      description: |
+        Intune 侧边栏可能处于折叠状态（fxs-sidebar-is-collapsed），
+        需要先点击展开按钮（button.fxs-sidebar-hamburger）再操作。
+
+    - id: PITFALL-07
+      title: "iframe 跨域限制"
+      description: |
+        Intune blade 可能使用 iframe 加载扩展内容，但跨域限制导致
+        无法直接访问 iframe 内的 DOM。需要通过 frame_locator 处理。

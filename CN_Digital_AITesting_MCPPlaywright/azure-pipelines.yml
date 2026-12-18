@@ -1,0 +1,150 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- none
+
+pool:
+  vmImage: 'windows-latest'
+
+variables:
+  BuildConfiguration: 'Release'
+  ProjectName: 'YiSha.Admin.WebApi'
+
+stages:
+# =======================
+# Build Stage
+# =======================
+- stage: Build
+  displayName: 'Build WebApi'
+  jobs:
+  - job: BuildJob
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Install .NET 8 SDK'
+      inputs:
+        packageType: 'sdk'
+        version: '8.0.x'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'Restore'
+      inputs:
+        command: 'restore'
+        projects: '**/*.sln'
+        arguments: '--force'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'Build'
+      inputs:
+        command: 'build'
+        projects: '**/$(ProjectName).csproj'
+        arguments: '--configuration $(BuildConfiguration) --no-restore'
+
+    - task: DotNetCoreCLI@2
+      displayName: 'Publish'
+      inputs:
+        command: 'publish'
+        publishWebProjects: false
+        projects: '**/$(ProjectName).csproj'
+        arguments: '--configuration $(BuildConfiguration) --output $(Build.ArtifactStagingDirectory) --no-build'
+        zipAfterPublish: false
+
+    - task: PowerShell@2
+      displayName: 'Inject ASPNETCORE_ENVIRONMENT into web.config'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $publishDir = "$(Build.ArtifactStagingDirectory)\$(ProjectName)"
+          $webConfigPath = Join-Path $publishDir "web.config"
+          $envValue = "$(Environment)"
+          
+          Write-Host "发布目录：$publishDir"
+          Write-Host "目标web.config：$webConfigPath"
+          Write-Host "设置环境：$envValue"
+
+          # 加载 XML，禁用命名空间检查（兼容你的配置文件）
+          $xml = New-Object System.Xml.XmlDocument
+          $xml.Load($webConfigPath)
+
+          # 查找 aspNetCore 节点
+          $aspNetCoreNode = $xml.SelectSingleNode("//aspNetCore")
+
+          # 如果已存在 environmentVariables 则删除，避免重复
+          $existingEnv = $aspNetCoreNode.SelectSingleNode("environmentVariables")
+          if ($existingEnv) {
+              $aspNetCoreNode.RemoveChild($existingEnv) | Out-Null
+          }
+
+          # 创建环境变量节点
+          $envVars = $xml.CreateElement("environmentVariables")
+          $envVar = $xml.CreateElement("environmentVariable")
+          $envVar.SetAttribute("name", "ASPNETCORE_ENVIRONMENT")
+          $envVar.SetAttribute("value", $envValue)
+          $envVars.AppendChild($envVar)
+          $aspNetCoreNode.AppendChild($envVars)
+
+          # 保存
+          $xml.Save($webConfigPath)
+          Write-Host "web.config 环境变量写入完成！"
+
+    # 重新压缩
+    - task: PowerShell@2
+      displayName: 'Zip published files'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $sourceDir = "$(Build.ArtifactStagingDirectory)\$(ProjectName)"
+          $zipFile = "$(Build.ArtifactStagingDirectory)\$(ProjectName).zip"
+          Write-Host "源目录: $sourceDir"
+          Write-Host "压缩到: $zipFile"
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          If (Test-Path $zipFile) { Remove-Item $zipFile -Force }
+          [System.IO.Compression.ZipFile]::CreateFromDirectory($sourceDir, $zipFile)
+          Write-Host "压缩完成：$zipFile"
+    
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Artifact'
+      inputs:
+        pathToPublish: '$(Build.ArtifactStagingDirectory)'
+        artifactName: 'drop'
+
+# =======================
+# Deploy Stage
+# =======================
+- stage: Deploy
+  displayName: 'Deploy to IIS'
+  dependsOn: Build
+  jobs:
+  - job: DeployJob
+    displayName: 'Web Deploy to IIS Server'
+    steps:
+    - task: DownloadBuildArtifacts@0
+      displayName: 'Download Artifact'
+      inputs:
+        artifactName: 'drop'
+        downloadPath: '$(Pipeline.Workspace)'
+
+    - task: PowerShell@2
+      displayName: 'Deploy using Web Deploy'
+      inputs:
+        targetType: 'inline'
+        script: |
+          $msdeploy = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          $packagePath = "$(Pipeline.Workspace)\drop\$(ProjectName).zip"
+          $serverUrl = "https://$(ServerIP):8172/msdeploy.axd"
+          $userName = "$(DeployUser)"
+          $password = "$(DeployPassword)"
+          $siteName = "$(SiteName)"
+
+          Write-Host "Deploying package: $packagePath → IIS site: $siteName"
+
+          & "$msdeploy" `
+            -verb:sync `
+            -source:package="$packagePath" `
+            -dest:contentpath="$siteName",computerName="$serverUrl",userName="$userName",password="$password",authType=Basic `
+            -allowUntrusted `
+            -enableRule:AppOffline `
+            -enableRule:DoNotDeleteRule
+# -enableRule:AppOffline 可以实现自动解除文件占用，但是contentpath需要是SiteName不能是绝对路径

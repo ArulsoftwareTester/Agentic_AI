@@ -1,0 +1,1514 @@
+project: testing_coworker
+industry: ''
+entity_hierarchy:
+  page_dependencies:
+  - page: ProjectHostDetail
+    depends_on:
+    - ProjectHostList
+  - page: TestCasePage
+    depends_on:
+    - ProjectHostDetail
+  - page: SuitePage
+    depends_on:
+    - ProjectHostDetail
+  - page: LibraryPage
+    depends_on:
+    - ProjectHostDetail
+  - page: BatchRunPage
+    depends_on:
+    - ProjectHostDetail
+  - page: CaseList
+    depends_on:
+    - SuitePage
+  entities:
+  - name: Project
+    parent: null
+    id_field: Id
+    label_field: ProjectName
+    properties: []
+    pages: []
+  - name: ProjectHost
+    parent: Project
+    id_field: Id
+    label_field: ProjectName
+    properties: []
+    pages: []
+  - name: TestSuite
+    parent: ProjectHost
+    id_field: Id
+    label_field: SuiteName
+    properties: []
+    pages: []
+  - name: TestCase
+    parent: TestSuite
+    id_field: Id
+    label_field: CaseName
+    properties: []
+    pages: []
+  - name: TestCaseRunHistory
+    parent: TestCase
+    id_field: Id
+    label_field: RunGuid
+    properties: []
+    pages: []
+  - name: Library
+    parent: ProjectHost
+    id_field: Id
+    label_field: LibraryName
+    properties: []
+    pages: []
+  - name: BatchRun
+    parent: ProjectHost
+    id_field: Id
+    label_field: BatchName
+    properties: []
+    pages: []
+  - name: TestCasePreProcess
+    parent: null
+    id_field: Id
+    label_field: TestCasePreProcessName
+    properties: []
+    pages: []
+  - name: TestCaseReference
+    parent: null
+    id_field: Id
+    label_field: TestCaseReferenceName
+    properties: []
+    pages: []
+  - name: TestCaseRunResult
+    parent: null
+    id_field: Id
+    label_field: TestCaseRunResultName
+    properties: []
+    pages: []
+  - name: Suite
+    parent: null
+    id_field: Id
+    label_field: SuiteName
+    properties: []
+    pages: []
+  - name: TermKnowledge
+    parent: null
+    id_field: Id
+    label_field: TermKnowledgeName
+    properties: []
+    pages: []
+  - name: Terminology
+    parent: null
+    id_field: Id
+    label_field: TerminologyName
+    properties: []
+    pages: []
+  - name: Intent
+    parent: null
+    id_field: Id
+    label_field: IntentName
+    properties: []
+    pages: []
+  - name: TestCaseVariable
+    parent: null
+    id_field: Id
+    label_field: TestCaseVariableName
+    properties: []
+    pages: []
+  - name: Account
+    parent: null
+    id_field: Id
+    label_field: AccountName
+    properties: []
+    pages: []
+  - name: Environment
+    parent: null
+    id_field: Id
+    label_field: EnvironmentName
+    properties: []
+    pages: []
+  - name: ServiceAccount
+    parent: null
+    id_field: Id
+    label_field: ServiceAccountName
+    properties: []
+    pages: []
+  - name: BreakingChange
+    parent: null
+    id_field: Id
+    label_field: BreakingChangeName
+    properties: []
+    pages: []
+  - name: CapabilityGap
+    parent: null
+    id_field: Id
+    label_field: CapabilityGapName
+    properties: []
+    pages: []
+  - name: CapabilityLearned
+    parent: null
+    id_field: Id
+    label_field: CapabilityLearnedName
+    properties: []
+    pages: []
+  - name: TestCaseValidation
+    parent: null
+    id_field: Id
+    label_field: TestCaseValidationName
+    properties: []
+    pages: []
+test_data_naming:
+  prefix: AutoTest
+  unique_strategy: timestamp
+  format: '{prefix}-{timestamp}'
+core_flows:
+- name: Create AccountTable
+  pages:
+  - AccountTable
+  priority: P3
+  entity: AccountTable
+  action: create
+  ui_selector: Add Account
+- name: Create CapabilityGapDrawer
+  pages:
+  - CapabilityGapDrawer
+  priority: P3
+  entity: CapabilityGapDrawer
+  action: create
+  ui_selector: "} onClick={() => activeTab === 'db' ? loadDbList() : loadMcpData()}>\n\
+    \            Refresh"
+- name: Create DynamicExecutionPlanDrawer
+  pages:
+  - DynamicExecutionPlanDrawer
+  priority: P3
+  entity: DynamicExecutionPlanDrawer
+  action: create
+  ui_selector: "}\n            onClick={() => setTraceVariable(varInfo.VariableName)}\n\
+    \            style={{ padding: 0, marginLeft: 4, fontSize: 12 }}\n          >\n\
+    \            Trace"
+- name: Create ElementAliasList
+  pages:
+  - ElementAliasListPage
+  priority: P3
+  entity: ElementAliasList
+  action: create
+  ui_selector: Add Alias
+- name: Create EnvironmentPanel
+  pages:
+  - EnvironmentPanel
+  priority: P3
+  entity: EnvironmentPanel
+  action: create
+  ui_selector: New Environment
+- name: Create ExecuteLeft
+  pages:
+  - ExecuteLeft
+  priority: P3
+  entity: ExecuteLeft
+  action: create
+  ui_selector: Add More Suites
+- name: Create Group
+  pages:
+  - GroupPage
+  priority: P3
+  entity: Group
+  action: create
+  ui_selector: Create New Group
+- name: Create Intent
+  pages:
+  - IntentView
+  priority: P3
+  entity: Intent
+  action: create
+  ui_selector: Add Intent
+- name: Create LeftPanel
+  pages:
+  - LeftPanel
+  priority: P3
+  entity: LeftPanel
+  action: create
+  ui_selector: New Library
+- name: Create MCPToolsModal
+  pages:
+  - MCPToolsModal
+  priority: P3
+  entity: MCPToolsModal
+  action: create
+  ui_selector: Add New
+- name: Create MainTable
+  pages:
+  - MainTable
+  priority: P3
+  entity: MainTable
+  action: create
+  ui_selector: "}\n        className={PRIMARY_CTA_GRADIENT_CLASS}\n        style={primaryCtaButtonStyle}\n\
+    \        onClick={() => {\n          setBatchFormValues({\n            optionType:\
+    \ 'select',\n            libraryId: '',\n            newLibraryName: '',\n   \
+    \         description: ''\n          });\n          setIsBatchModalVisible(true);\n\
+    \        }}\n      >\n        Batch add to test suite"
+- name: Create OntologyBrowser
+  pages:
+  - OntologyBrowser
+  priority: P3
+  entity: OntologyBrowser
+  action: create
+  ui_selector: "}\n              onClick={() => {\n                const input = document.createElement('input');\n\
+    \                input.type = 'file';\n                input.accept = '.md,.docx,.yaml,.yml,.json,.xlsx,.csv,.txt';\n\
+    \                input.onchange = (e: any) => {\n                  if (e.target.files?.[0])\
+    \ handleUpload(e.target.files[0]);\n                };\n                input.click();\n\
+    \              }}\n            >\n              Upload Docs"
+- name: Create OntologyConfigStep
+  pages:
+  - OntologyConfigStep
+  priority: P3
+  entity: OntologyConfigStep
+  action: create
+  ui_selector: + Add Page
+- name: Create ProjectHost
+  pages:
+  - ProjectHostList
+  priority: P3
+  entity: ProjectHost
+  action: create
+  ui_selector: New Project
+- name: Create Site
+  pages:
+  - Site
+  priority: P3
+  entity: Site
+  action: create
+  ui_selector: Create
+- name: Create StepEditor
+  pages:
+  - StepEditor
+  priority: P3
+  entity: StepEditor
+  action: create
+  ui_selector: '} onClick={handleAddIntentClick}>Add Intent'
+- name: Create Terminology
+  pages:
+  - Terminology
+  priority: P3
+  entity: Terminology
+  action: create
+  ui_selector: Add Terminology
+- name: Create TestSuite
+  pages:
+  - TestSuite
+  priority: P3
+  entity: TestSuite
+  action: create
+  ui_selector: New Test Case
+- name: Create VariableMappingModal
+  pages:
+  - VariableMappingModal
+  priority: P3
+  entity: VariableMappingModal
+  action: create
+  ui_selector: + Add Mapping
+- name: Create testCase
+  pages:
+  - testCasePage
+  priority: P3
+  entity: testCase
+  action: create
+  ui_selector: 'setAiSuggestionVisible(true)} style={{ fontWeight: ''bold'', padding:
+    ''0 4px'' }}>AI'
+- name: Create themeTest
+  pages:
+  - themeTest
+  priority: P3
+  entity: themeTest
+  action: create
+  ui_selector: New Test Suite
+- name: CreateSuite
+  pages:
+  - Site
+  priority: P3
+  entity: null
+  action: null
+  ui_selector: null
+- name: CreateTestCase
+  pages:
+  - NewProjectOnline
+  - Site
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: Delete AccountTable
+  pages:
+  - AccountTable
+  priority: P3
+  entity: AccountTable
+  action: delete
+  ui_selector: Delete
+- name: Delete ActionModal
+  pages:
+  - ActionModal
+  priority: P3
+  entity: ActionModal
+  action: delete
+  ui_selector: Delete Project
+- name: Delete ElementAliasList
+  pages:
+  - ElementAliasListPage
+  priority: P3
+  entity: ElementAliasList
+  action: delete
+  ui_selector: Delete
+- name: Delete Group
+  pages:
+  - GroupPage
+  priority: P3
+  entity: Group
+  action: delete
+  ui_selector: "}\n                        className={styles.topBtn}\n           \
+    \             style={{ color: '#F56C6C', border: '1px solid #F56C6C' }}\n    \
+    \                    onClick={handleBtnDelete}\n                    >\n      \
+    \                  Delete Group"
+- name: Delete MCPToolsModal
+  pages:
+  - MCPToolsModal
+  priority: P3
+  entity: MCPToolsModal
+  action: delete
+  ui_selector: Delete
+- name: Delete MainTable
+  pages:
+  - MainTable
+  priority: P3
+  entity: MainTable
+  action: delete
+  ui_selector: Delete
+- name: Delete McpTestSuite
+  pages:
+  - McpTestSuite
+  priority: P3
+  entity: McpTestSuite
+  action: delete
+  ui_selector: Delete
+- name: Delete Site
+  pages:
+  - Site
+  priority: P3
+  entity: Site
+  action: delete
+  ui_selector: Remove
+- name: Delete Terminology
+  pages:
+  - Terminology
+  priority: P3
+  entity: Terminology
+  action: delete
+  ui_selector: Delete
+- name: Delete TestCaseToolbar
+  pages:
+  - TestCaseToolbar
+  priority: P3
+  entity: TestCaseToolbar
+  action: delete
+  ui_selector: Delete
+- name: Delete TestSuite
+  pages:
+  - TestSuite
+  priority: P3
+  entity: TestSuite
+  action: delete
+  ui_selector: Delete
+- name: Delete testCase
+  pages:
+  - testCasePage
+  priority: P3
+  entity: testCase
+  action: delete
+  ui_selector: Delete
+- name: DeleteTestCase
+  pages:
+  - Site
+  - Library
+  priority: P4
+  entity: null
+  action: null
+  ui_selector: null
+- name: Edit AccountTable
+  pages:
+  - AccountTable
+  priority: P3
+  entity: AccountTable
+  action: edit
+  ui_selector: Edit
+- name: Edit ElementAliasList
+  pages:
+  - ElementAliasListPage
+  priority: P3
+  entity: ElementAliasList
+  action: edit
+  ui_selector: Edit
+- name: Edit MCPToolsModal
+  pages:
+  - MCPToolsModal
+  priority: P3
+  entity: MCPToolsModal
+  action: edit
+  ui_selector: Edit
+- name: Edit NoEditDrawer
+  pages:
+  - NoEditDrawer
+  priority: P3
+  entity: NoEditDrawer
+  action: edit
+  ui_selector: Edit
+- name: Edit Site
+  pages:
+  - Site
+  priority: P3
+  entity: Site
+  action: edit
+  ui_selector: Edit
+- name: Edit Terminology
+  pages:
+  - Terminology
+  priority: P3
+  entity: Terminology
+  action: edit
+  ui_selector: Edit
+- name: Edit TestCaseHarnessBar
+  pages:
+  - TestCaseHarnessBar
+  priority: P3
+  entity: TestCaseHarnessBar
+  action: edit
+  ui_selector: Edit IntentHint
+- name: Edit testCase
+  pages:
+  - testCasePage
+  priority: P3
+  entity: testCase
+  action: edit
+  ui_selector: "}\n                  loading={runMonitor.isRunLoading}\n         \
+    \         disabled={runFromStartDisabled}\n                  onClick={() => {\
+    \ setRecordingEnabled(false); recordingCompletingRef.current = false; stepEditor.resetStepEditorState();\
+    \ setSelectTestCases([{ Id: '', Tag: '', TestStepComplete: [] }]); setIsRunLaunching(true);\
+    \ message.info({ content: 'Starting run from scratch...', duration: 3 }); handleConfirm('Run');\
+    \ }}\n                >\n                  Run From Start"
+- name: EditTestCase
+  pages:
+  - Site
+  - Library
+  priority: P2
+  entity: null
+  action: null
+  ui_selector: null
+- name: Export AiSuggestionModal
+  pages:
+  - AiSuggestionModal
+  priority: P3
+  entity: AiSuggestionModal
+  action: export
+  ui_selector: Download Log
+- name: Export Drawer
+  pages:
+  - Drawer
+  priority: P3
+  entity: Drawer
+  action: export
+  ui_selector: Download
+- name: Export ExecuteTestCasesStep
+  pages:
+  - ExecuteTestCasesStep
+  priority: P3
+  entity: ExecuteTestCasesStep
+  action: export
+  ui_selector: Download All Scripts
+- name: Export MainTable
+  pages:
+  - MainTable
+  priority: P3
+  entity: MainTable
+  action: export
+  ui_selector: Export as Excel
+- name: Export Prd
+  pages:
+  - Prd
+  priority: P3
+  entity: Prd
+  action: export
+  ui_selector: "}\n                        shape=\"round\"\n                     \
+    \   style={{\n                            background: '#fff',\n              \
+    \              marginRight: '15px',\n                            border: '1px\
+    \ solid #BCC2CC',\n                            color: '#2F3133',\n           \
+    \                 boxShadow: '0px 4px 10px 0px rgba(0, 0, 0, 0.2)',\n        \
+    \                    display: 'inline-flex',\n                            alignItems:\
+    \ 'center',\n                            height: '32px'\n                    \
+    \    }}\n                        onClick={handleExportClick}\n               \
+    \     >\n                        Export as Excel {selectedRows.length > 0 ? `(${selectedRows.length})`\
+    \ : ''}"
+- name: Export Preprocessing
+  pages:
+  - Preprocessing
+  priority: P3
+  entity: Preprocessing
+  action: export
+  ui_selector: Export as Excel
+- name: Export Problems
+  pages:
+  - Problems
+  priority: P3
+  entity: Problems
+  action: export
+  ui_selector: Export as Excel
+- name: Export Site
+  pages:
+  - Site
+  priority: P3
+  entity: Site
+  action: export
+  ui_selector: Export
+- name: Export TestCaseInfoSection
+  pages:
+  - TestCaseInfoSection
+  priority: P3
+  entity: TestCaseInfoSection
+  action: export
+  ui_selector: Export Standard
+- name: Export TestCaseToolbar
+  pages:
+  - TestCaseToolbar
+  priority: P3
+  entity: TestCaseToolbar
+  action: export
+  ui_selector: Export
+- name: Export testCase
+  pages:
+  - testCasePage
+  priority: P3
+  entity: testCase
+  action: export
+  ui_selector: Export
+- name: Login
+  pages: []
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: ManageLibrary
+  pages:
+  - Library
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: ManageSuiteCases
+  pages:
+  - Site
+  priority: P2
+  entity: null
+  action: null
+  ui_selector: null
+- name: NavigateToProject
+  pages:
+  - Home
+  - NewProjectOnline
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: RecordCase
+  pages:
+  - Site
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: RunBatch
+  pages: []
+  priority: P3
+  entity: null
+  action: null
+  ui_selector: null
+- name: RunTestCase
+  pages:
+  - Site
+  priority: P1
+  entity: null
+  action: null
+  ui_selector: null
+- name: Search CapabilityGapDrawer
+  pages:
+  - CapabilityGapDrawer
+  priority: P3
+  entity: CapabilityGapDrawer
+  action: search
+  ui_selector: Search
+- name: Search ChooseTestCasesStep
+  pages:
+  - ChooseTestCasesStep
+  priority: P3
+  entity: ChooseTestCasesStep
+  action: search
+  ui_selector: Search
+- name: Search ElementAliasList
+  pages:
+  - ElementAliasListPage
+  priority: P3
+  entity: ElementAliasList
+  action: search
+  ui_selector: Search
+- name: Search Preprocessing
+  pages:
+  - Preprocessing
+  priority: P3
+  entity: Preprocessing
+  action: search
+  ui_selector: Search
+- name: Search SearchPanel
+  pages:
+  - SearchPanel
+  priority: P3
+  entity: SearchPanel
+  action: search
+  ui_selector: Search
+- name: Search Terminology
+  pages:
+  - Terminology
+  priority: P3
+  entity: Terminology
+  action: search
+  ui_selector: Search
+- name: Search TopPanel
+  pages:
+  - TopPanel
+  priority: P3
+  entity: TopPanel
+  action: search
+  ui_selector: Search
+- name: Search TroubleShootSOP
+  pages:
+  - TroubleShootSOP
+  priority: P3
+  entity: TroubleShootSOP
+  action: search
+  ui_selector: Find/Do Phase Split
+- name: SearchFilter
+  pages:
+  - Site
+  - Library
+  priority: P2
+  entity: null
+  action: null
+  ui_selector: null
+- name: ViewDetails
+  pages:
+  - NewProjectOnline
+  priority: P5
+  entity: null
+  action: null
+  ui_selector: null
+triples:
+- subject: ProjectHost
+  predicate: contains
+  object: TestSuite
+  attributes:
+    cardinality: one_to_many
+- subject: ProjectHost
+  predicate: contains
+  object: TestCase
+  attributes:
+    cardinality: one_to_many
+- subject: ProjectHost
+  predicate: contains
+  object: Library
+  attributes:
+    cardinality: one_to_many
+- subject: TestSuite
+  predicate: contains
+  object: TestCase
+  attributes:
+    cardinality: one_to_many
+- subject: TestCase
+  predicate: has_many
+  object: TestCaseRunHistory
+  attributes:
+    cardinality: one_to_many
+    cascade: true
+- subject: ProjectHost
+  predicate: owns
+  object: BatchRun
+  attributes:
+    cardinality: one_to_many
+- subject: LoginPage
+  predicate: navigates_to
+  object: HomePage
+  attributes:
+    navigation_kind: redirect
+- subject: HomePage
+  predicate: navigates_to
+  object: ProjectHostList
+  attributes:
+    navigation_kind: navigate
+- subject: ProjectHostList
+  predicate: navigates_to
+  object: ProjectHostDetail
+  attributes:
+    navigation_kind: navigate
+    path_params:
+    - id
+- subject: ProjectHostDetail
+  predicate: navigates_to
+  object: TestCasePage
+  attributes:
+    navigation_kind: navigate
+    path_params:
+    - id
+scenario_templates: []
+intent_hints: []
+snapshots: []
+workflow_templates:
+- name: User Login
+  kind: login
+  parameters: []
+  applies_to_flows: []
+  description: null
+  id: login
+  steps:
+  - navigate_to_login
+  - fill_credentials
+  - click_submit
+  - verify_redirect
+  required_data:
+  - username
+  - password
+  expected_outcome: redirected to home page
+- name: Form Submit
+  kind: form_submit
+  parameters: []
+  applies_to_flows: []
+  description: null
+  id: form_submit
+  steps:
+  - fill_form
+  - click_save
+  - verify_success_toast
+  required_data:
+  - form_data
+  expected_outcome: success toast displayed
+- name: Table Filter
+  kind: table_filter
+  parameters: []
+  applies_to_flows: []
+  description: null
+  id: table_filter
+  steps:
+  - enter_filter_text
+  - verify_filtered_results
+  required_data:
+  - filter_keyword
+  expected_outcome: table shows only matching rows
+executors: []
+executor_contracts: []
+cross_object_flows:
+- id: area_to_base_area
+  parent_entity: Area
+  child_entity: BaseArea
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'AreaId' in BaseAreaEntity
+  parent_page: ''
+  child_page: ''
+- id: batch_run_to_batch_runrelation_ship
+  parent_entity: BatchRun
+  child_entity: BatchRunRelationShip
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'BatchRunId' in BatchRunRelationShipEntity
+  parent_page: ''
+  child_page: ''
+- id: batch_run_to_problems
+  parent_entity: BatchRun
+  child_entity: Problems
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('batchRunId') in Problems.tsx; searchParams.get('environmentId')
+    in Problems.tsx
+  parent_page: BatchRunList
+  child_page: Problems
+- id: batch_to_preprocessing
+  parent_entity: Batch
+  child_entity: Preprocessing
+  relationship_type: one_to_many
+  detection_source: navigation_chain
+  detection_detail: 'navigate(''/preprocessing'', { state: { batchId } }) in Home.tsx
+    | navigate(''/preprocessing'', { state: { batchId } }) in PreprocessItem.tsx'
+  parent_page: BatchList
+  child_page: preprocessing
+- id: case_to_mcp_testsuite
+  parent_entity: Case
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: CaseList
+  child_page: McpTestSuite
+- id: case_to_test_suite
+  parent_entity: Case
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: CaseList
+  child_page: TestSuite
+- id: environment_to_base_testcase_runresult
+  parent_entity: Environment
+  child_entity: BaseTestCaseRunResult
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in BaseTestCaseRunResultEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_batch_run
+  parent_entity: Environment
+  child_entity: BatchRun
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in BatchRunEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_mcp_tooltest_casestep_relationship
+  parent_entity: Environment
+  child_entity: MCPToolTestCaseStepRelationship
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in MCPToolTestCaseStepRelationshipEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_page_crawlinginformation
+  parent_entity: Environment
+  child_entity: PageCrawlingInformation
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in PageCrawlingInformationEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_problems
+  parent_entity: Environment
+  child_entity: Problems
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('batchRunId') in Problems.tsx; searchParams.get('environmentId')
+    in Problems.tsx
+  parent_page: EnvironmentList
+  child_page: Problems
+- id: environment_to_site_awaresync_log
+  parent_entity: Environment
+  child_entity: SiteAwareSyncLog
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in SiteAwareSyncLogEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_test_casecurrent_running
+  parent_entity: Environment
+  child_entity: TestCaseCurrentRunning
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in TestCaseCurrentRunningEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_test_caserun_history
+  parent_entity: Environment
+  child_entity: TestCaseRunHistory
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in TestCaseRunHistoryEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_test_group
+  parent_entity: Environment
+  child_entity: TestGroup
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in TestGroupEntity
+  parent_page: ''
+  child_page: ''
+- id: environment_to_test_grouprun_history
+  parent_entity: Environment
+  child_entity: TestGroupRunHistory
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'EnvironmentId' in TestGroupRunHistoryEntity
+  parent_page: ''
+  child_page: ''
+- id: file_upload_to_test_case
+  parent_entity: FileUpload
+  child_entity: TestCase
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'FileUploadId' in TestCaseEntity
+  parent_page: ''
+  child_page: ''
+- id: file_upload_to_test_casepre_process
+  parent_entity: FileUpload
+  child_entity: TestCasePreProcess
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'FileUploadId' in TestCasePreProcessEntity
+  parent_page: ''
+  child_page: ''
+- id: file_upload_to_test_casetemp
+  parent_entity: FileUpload
+  child_entity: TestCaseTemp
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'FileUploadId' in TestCaseTempEntity
+  parent_page: ''
+  child_page: ''
+- id: group_to_mcp_testsuite
+  parent_entity: Group
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: GroupList
+  child_page: McpTestSuite
+- id: group_to_test_suite
+  parent_entity: Group
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: GroupList
+  child_page: TestSuite
+- id: intent_to_intent_mapping
+  parent_entity: Intent
+  child_entity: IntentMapping
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'IntentId' in IntentMappingEntity
+  parent_page: ''
+  child_page: ''
+- id: library_to_mcp_testsuite
+  parent_entity: Library
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: LibraryList
+  child_page: McpTestSuite
+- id: library_to_prd
+  parent_entity: Library
+  child_entity: Prd
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('libraryId') in Prd.tsx
+  parent_page: LibraryList
+  child_page: Prd
+- id: library_to_test_suite
+  parent_entity: Library
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: LibraryList
+  child_page: TestSuite
+- id: mcp_server_to_mcp_tool
+  parent_entity: MCPServer
+  child_entity: MCPTool
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'MCPServerId' in MCPToolEntity
+  parent_page: ''
+  child_page: ''
+- id: mcp_tool_to_mcp_toolscreenshot
+  parent_entity: MCPTool
+  child_entity: MCPToolScreenshot
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'MCPToolId' in MCPToolScreenshotEntity
+  parent_page: ''
+  child_page: ''
+- id: optimize_batchlog_to_case_temp
+  parent_entity: OptimizeBatchLog
+  child_entity: CaseTemp
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'OptimizeBatchLogId' in CaseTempEntity
+  parent_page: ''
+  child_page: ''
+- id: optimize_batchlog_to_optimize_insight
+  parent_entity: OptimizeBatchLog
+  child_entity: OptimizeInsight
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'OptimizeBatchLogId' in OptimizeInsightEntity
+  parent_page: ''
+  child_page: ''
+- id: page_batch_to_preprocessing
+  parent_entity: PageBatch
+  child_entity: Preprocessing
+  relationship_type: one_to_many
+  detection_source: navigation_chain
+  detection_detail: 'navigate(''/preprocessing'', { state: { pageBatchId } }) in Home.tsx'
+  parent_page: PageBatchList
+  child_page: preprocessing
+- id: project_host_to_project_hoststep
+  parent_entity: ProjectHost
+  child_entity: ProjectHostStep
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectHostId' in ProjectHostStepEntity
+  parent_page: ''
+  child_page: ''
+- id: project_host_to_project_hoststep_output
+  parent_entity: ProjectHost
+  child_entity: ProjectHostStepOutput
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectHostId' in ProjectHostStepOutputEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_breaking_change
+  parent_entity: Project
+  child_entity: BreakingChange
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in BreakingChangeEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_breaking_changeimport_history
+  parent_entity: Project
+  child_entity: BreakingChangeImportHistory
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in BreakingChangeImportHistoryEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_element_aliasdictionary
+  parent_entity: Project
+  child_entity: ElementAliasDictionary
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in ElementAliasDictionaryEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_environment
+  parent_entity: Project
+  child_entity: Environment
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in EnvironmentEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_file_upload
+  parent_entity: Project
+  child_entity: FileUpload
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in FileUploadEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_harness_canonicalfile
+  parent_entity: Project
+  child_entity: HarnessCanonicalFile
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in HarnessCanonicalFileEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_harness_inputs
+  parent_entity: Project
+  child_entity: HarnessInputs
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in HarnessInputsEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_harness_quarantinesuggestion
+  parent_entity: Project
+  child_entity: HarnessQuarantineSuggestion
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in HarnessQuarantineSuggestionEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_harness_run
+  parent_entity: Project
+  child_entity: HarnessRun
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in HarnessRunEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_harness_runreport
+  parent_entity: Project
+  child_entity: HarnessRunReport
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in HarnessRunReportEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_home
+  parent_entity: Project
+  child_entity: Home
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('projectId') in Home.tsx
+  parent_page: ProjectList
+  child_page: Home
+- id: project_to_library
+  parent_entity: Project
+  child_entity: Library
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in LibraryEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_mcp_server
+  parent_entity: Project
+  child_entity: MCPServer
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in MCPServerEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_optimize_batchlog
+  parent_entity: Project
+  child_entity: OptimizeBatchLog
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in OptimizeBatchLogEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_project_host
+  parent_entity: Project
+  child_entity: ProjectHost
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: useParams<projectId>() in ProjectHostDetail.tsx
+  parent_page: ProjectList
+  child_page: ProjectHostDetail
+- id: project_to_project_intenthint_override
+  parent_entity: Project
+  child_entity: ProjectIntentHintOverride
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in ProjectIntentHintOverrideEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_service_account
+  parent_entity: Project
+  child_entity: ServiceAccount
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in ServiceAccountEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_suite
+  parent_entity: Project
+  child_entity: Suite
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in SuiteEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_term_knowledge
+  parent_entity: Project
+  child_entity: TermKnowledge
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in TermKnowledgeEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_terminology
+  parent_entity: Project
+  child_entity: Terminology
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in TerminologyEntity
+  parent_page: ''
+  child_page: ''
+- id: project_to_testing_phase
+  parent_entity: Project
+  child_entity: TestingPhase
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'ProjectId' in TestingPhaseEntity
+  parent_page: ''
+  child_page: ''
+- id: role_to_agent_accountsecret
+  parent_entity: Role
+  child_entity: AgentAccountSecret
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'RoleId' in AgentAccountSecretEntity
+  parent_page: ''
+  child_page: ''
+- id: role_to_case_archive
+  parent_entity: Role
+  child_entity: CaseArchive
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'RoleId' in CaseArchiveEntity
+  parent_page: ''
+  child_page: ''
+- id: suite_to_debug_info
+  parent_entity: Suite
+  child_entity: DebugInfo
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'SuiteId' in DebugInfoEntity
+  parent_page: ''
+  child_page: ''
+- id: suite_to_detail
+  parent_entity: Suite
+  child_entity: Detail
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in Detail.tsx
+  parent_page: SuiteList
+  child_page: Detail
+- id: suite_to_intent
+  parent_entity: Suite
+  child_entity: Intent
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in Intent.tsx; searchParams.get('testCaseId')
+    in Intent.tsx
+  parent_page: SuiteList
+  child_page: Intent
+- id: suite_to_mcp_testsuite
+  parent_entity: Suite
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: SuiteList
+  child_page: McpTestSuite
+- id: suite_to_test_suite
+  parent_entity: Suite
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: SuiteList
+  child_page: TestSuite
+- id: test_case_to_execution_trace
+  parent_entity: TestCase
+  child_entity: ExecutionTrace
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in ExecutionTraceEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_group
+  parent_entity: TestCase
+  child_entity: Group
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('testCaseId') in GroupPage.tsx
+  parent_page: TestCaseList
+  child_page: GroupPage
+- id: test_case_to_intent
+  parent_entity: TestCase
+  child_entity: Intent
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in Intent.tsx; searchParams.get('testCaseId')
+    in Intent.tsx
+  parent_page: TestCaseList
+  child_page: Intent
+- id: test_case_to_mcp_testsuite
+  parent_entity: TestCase
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: TestCaseList
+  child_page: McpTestSuite
+- id: test_case_to_suit_testcase_map
+  parent_entity: TestCase
+  child_entity: SuitTestCaseMap
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in SuitTestCaseMapEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_casedependency_edge
+  parent_entity: TestCase
+  child_entity: TestCaseDependencyEdge
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseDependencyEdge
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_caselogin_mutexchain
+  parent_entity: TestCase
+  child_entity: TestCaseLoginMutexChain
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseLoginMutexChainEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_casereference
+  parent_entity: TestCase
+  child_entity: TestCaseReference
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseReferenceEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_casevalidation
+  parent_entity: TestCase
+  child_entity: TestCaseValidation
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseValidationEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_casevariable
+  parent_entity: TestCase
+  child_entity: TestCaseVariable
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseVariableEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_casevariable_history
+  parent_entity: TestCase
+  child_entity: TestCaseVariableHistory
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestCaseId' in TestCaseVariableHistoryEntity
+  parent_page: ''
+  child_page: ''
+- id: test_case_to_test_suite
+  parent_entity: TestCase
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: TestCaseList
+  child_page: TestSuite
+- id: test_group_to_test_groupcase_mapping
+  parent_entity: TestGroup
+  child_entity: TestGroupCaseMapping
+  relationship_type: one_to_many
+  detection_source: foreign_key
+  detection_detail: FK field 'TestGroupId' in TestGroupCaseMappingEntity
+  parent_page: ''
+  child_page: ''
+- id: test_to_mcp_testsuite
+  parent_entity: Test
+  child_entity: McpTestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in McpTestSuite.tsx; searchParams.get('suiteId')
+    in McpTestSuite.tsx; searchParams.get('caseId') in McpTestSuite.tsx; searchParams.get('libraryId')
+    in McpTestSuite.tsx; searchParams.get('testCaseId') in McpTestSuite.tsx; searchParams.get('testId')
+    in McpTestSuite.tsx; searchParams.get('groupId') in McpTestSuite.tsx
+  parent_page: TestList
+  child_page: McpTestSuite
+- id: test_to_test_suite
+  parent_entity: Test
+  child_entity: TestSuite
+  relationship_type: one_to_many
+  detection_source: route_param
+  detection_detail: searchParams.get('suiteId') in TestSuite.tsx; searchParams.get('suiteId')
+    in TestSuite.tsx; searchParams.get('caseId') in TestSuite.tsx; searchParams.get('libraryId')
+    in TestSuite.tsx; searchParams.get('testCaseId') in TestSuite.tsx; searchParams.get('testId')
+    in TestSuite.tsx; searchParams.get('groupId') in TestSuite.tsx
+  parent_page: TestList
+  child_page: TestSuite
+navigation:
+- action: click menu Home
+  target_url: /home
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+- action: click menu Library
+  target_url: /library
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+- action: click menu Site
+  target_url: /suite
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+- action: click menu Account
+  target_url: /account
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+- action: navigate to Capability Insights
+  target_url: /capability-insights
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+- action: navigate to New Project Online
+  target_url: /new-project-online
+  preconditions:
+  - type: project_context_ready
+    wait_for: ProjectSelector renders active project (isLoading complete)
+    timeout_ms: 5000
+    detect: .anticon-appstore-add
+rebuilder_projection:
+  fake_mappings: []
+  unmapped_routes: []
+  domain_route_coverage: {}
+  summary: {}
+  domains: []
+user_tasks: []
+runtime_states: []
+action_preconditions:
+- action: delete
+  preconditions:
+  - item_selected
+  selector_hint: button[aria-label='Delete'], button:has(.anticon-delete)
+  llm_inferred: false
+- action: save
+  preconditions:
+  - modal_open
+  selector_hint: button[type='submit'], button:has(.anticon-check)
+  llm_inferred: false
+- action: export
+  preconditions:
+  - table_has_data
+  selector_hint: button[aria-label='Export'], button:has(.anticon-export)
+  llm_inferred: false

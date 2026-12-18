@@ -1,0 +1,94 @@
+{
+  "duplicates": [
+    {
+      "name": "_locate_row",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "shared_ui_helpers.py.tpl",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_locate_row_by_text",
+      "defined_in": [
+        "centrifuge_pricing.table",
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_locate_table",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table",
+        "verify_engine.verify_runtime"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_match_option_text",
+      "defined_in": [
+        "flow.form",
+        "shared_ui_helpers.py.tpl",
+        "ups.form"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_nav_check",
+      "defined_in": [
+        "flow.page",
+        "ups.page"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_nav_leaf_click_and_wait",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_text_search_fn",
+      "defined_in": [
+        "flow.page",
+        "oneforma.page",
+        "testing_coworker.page",
+        "ups.page"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_try_click_text_in_cell",
+      "defined_in": [
+        "flow.table",
+        "oneforma.table",
+        "testing_coworker.table",
+        "ups.table"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    },
+    {
+      "name": "_verify_click_effect",
+      "defined_in": [
+        "oneforma.table",
+        "testing_coworker.table"
+      ],
+      "reason": "Defined in multiple templates without # OVERRIDDEN marker"
+    }
+  ],
+  "dead_code": []
+}

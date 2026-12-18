@@ -1,0 +1,103 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MCPPlaywright Scan & Locator Profile Schema v1",
+  "description": "Schema for DOM scan categories and element locator strategies",
+  "type": "object",
+  "required": ["version", "profile_name"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "profile_name": { "type": "string" },
+    "extends": { "type": "string", "description": "Parent profile to merge from" },
+    "categories": {
+      "type": "object",
+      "description": "Scan categories for audit_dom",
+      "additionalProperties": {
+        "$ref": "#/definitions/category"
+      }
+    },
+    "icon_strategies": {
+      "type": "array",
+      "description": "Ordered icon location strategies (first match wins)",
+      "items": { "$ref": "#/definitions/strategy" }
+    },
+    "button_strategies": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/strategy" }
+    },
+    "link_strategies": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/strategy" }
+    }
+  },
+  "definitions": {
+    "category": {
+      "type": "object",
+      "required": ["selectors"],
+      "properties": {
+        "description": { "type": "string" },
+        "selectors": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "filters": { "$ref": "#/definitions/filters" },
+        "fields": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/field" }
+        }
+      }
+    },
+    "filters": {
+      "type": "object",
+      "properties": {
+        "visible_only": { "type": "boolean" },
+        "max_count": { "type": "integer", "minimum": 1 },
+        "deduplicate": { "type": "boolean" },
+        "clickable_only": { "type": "boolean" },
+        "clickable_check": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "custom_filter": { "type": "string" }
+      }
+    },
+    "field": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "attr": { "type": "string" },
+        "expr": { "type": "string" },
+        "max_length": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "strategy": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "condition": { "type": "string" },
+        "selectors": { "type": "array", "items": { "type": "string" } },
+        "keywords_from": { "type": "string" },
+        "keyword_filter": { "type": "string" },
+        "tag_priority": { "type": "array", "items": { "type": "string" } },
+        "require_cursor_pointer": { "type": "boolean" },
+        "require_visible": { "type": "boolean" },
+        "timeout_ms": { "type": "integer" },
+        "max_candidates": { "type": "integer" },
+        "anchor_selector": { "type": "string" },
+        "scan_relative": { "type": "string" },
+        "scan_direction": { "type": "string" },
+        "max_depth": { "type": "integer" },
+        "match_fields": { "type": "array", "items": { "type": "string" } },
+        "match_text": { "type": "string" },
+        "case_insensitive": { "type": "boolean" },
+        "scan_frames": { "type": "boolean" },
+        "frame_selectors": { "type": "array", "items": { "type": "string" } },
+        "fuzzy_match": { "type": "object" },
+        "priority": { "type": "integer" }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+business_flows:
+- domain_id: P1
+  domain_name: flow_tms
+  sub_domains:
+  - view
+  - search
+  - filter
+  - sort
+  entities: []
+  pages: []
+  case_count_estimate: 40
+total_case_estimate: 40
+validation:
+  all_domains_have_entities: false
+  all_domains_have_pages: false
+  domains_missing_entities:
+  - P1
+  domains_missing_pages:
+  - P1
+  domain_count: 1
+  meets_min_total: false

@@ -1,0 +1,806 @@
+// index.module.less
+.preprocessItem {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    padding: 10px;
+    margin-bottom: 12px;
+    flex: 0 0 auto;
+    width: 17%;
+    box-shadow: 0px 5px 7px 0px rgba(0, 0, 0, 0.19);
+
+
+    /* 每个item的高度 */
+    position: relative;
+    overflow: hidden;
+    margin-right: 12px;
+    margin-left: 18px;
+    // max-width: 320px;
+
+    &:last-child {
+        margin-right: 0;
+    }
+
+    &:hover {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-color: #d9d9d9;
+    }
+
+    // 添加一个有颜色的顶部边框
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        // border-top-left-radius: 4px;
+        // border-top-right-radius: 4px;
+    }
+
+    // 根据不同状态设置不同的边框颜色
+    &.grabbing {
+        border: 1px solid #D4D4D4;
+        box-shadow: 0px 5px 7px 0px rgba(0, 0, 0, 0.19);
+        background: linear-gradient(180deg, #FFFFFF 0%, #DEEEFF 100%);
+
+        // grabbing状态的顶部边框颜色与tagGrabbing一致
+        &::before {
+            background: #f0f0f0; // 对应tagGrabbing的灰色
+        }
+    }
+
+    &.In\ progress {
+        &::before {
+            background: #F7CD5A; // 对应tagPreprocessingInProgress的黄色
+        }
+    }
+
+    &.Completed {
+        &::before {
+            background: #39B54A; // 对应tagPreprocessingCompleted的绿色
+        }
+    }
+
+    // 添加一个类来移除顶部边框（用于dropdown的那个item）
+    &.noTopBorder {
+        &::before {
+            display: none;
+        }
+    }
+}
+
+
+.header {
+    margin-bottom: 16px;
+}
+
+.tag {
+    /* 自动布局子元素 */
+    position: static;
+    left: 14px;
+    top: 20px;
+    width: 80px;
+    height: 16px;
+    border-radius: 8px 0px 8px 0px;
+    opacity: 1;
+
+    /* 自动布局 */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 0px 6px;
+
+    /* 默认背景色 */
+    background: #ECC42F;
+
+    z-index: 1;
+    font-family: Source Han Sans;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0em;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+// 不同状态下的tag样式
+.tagGrabbing {
+    background-color: #f0f0f0 !important;
+    /* 灰色背景 */
+    color: #666 !important;
+    /* 灰色文字 */
+    border-color: #d9d9d9 !important;
+
+}
+
+.tagPreprocessingInProgress {
+    background: #F7CD5A;
+    margin-top: 10px;
+}
+
+.tagPreprocessingCompleted {
+    background: #39B54A;
+    margin-top: 10px;
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    width: auto;
+    word-wrap: break-word;
+    max-width: 100%;
+}
+
+.title {
+    font-weight: 500;
+    color: #3D3D3D;
+    flex: 1;
+    font-family: Source Han Sans;
+    font-size: 14px;
+    line-height: 1.4; // 添加行高支持换行
+    margin-bottom: 8px;
+    word-wrap: break-word; // 确保换行
+    word-break: break-word; // 更积极的换行策略
+    overflow-wrap: break-word; // 现代浏览器的支持
+    white-space: normal; // 明确设置为正常换行
+    overflow: hidden; // 隐藏超出部分
+
+}
+
+.lastUpdateSection {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #8c8c8c;
+    white-space: nowrap;
+}
+
+.preUat {
+    color: #8c8c8c;
+    font-weight: 500;
+}
+
+.updateDate {
+    color: #262626;
+    font-weight: 500;
+}
+
+.updateText {
+    color: #8c8c8c;
+}
+
+.dropdownIcon {
+    font-size: 10px;
+    color: #8c8c8c;
+    margin-left: 2px;
+}
+
+.description {
+    font-size: 14px;
+    color: #595959;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+// grabbing状态下的控制区域
+.grabbingControls {
+    display: flex;
+    flex-direction: column; // 改为垂直排列
+    gap: 12px; // 增加行间距
+    align-items: stretch; // 拉伸子元素宽度
+    margin-top: 12px;
+}
+
+// 移除dropdownRow和buttonRow的单独定义，直接使用grabbingControls控制
+.selectWrapper {
+    width: 100%; // 确保宽度100%
+}
+
+.select {
+    width: 100%;
+    height: 32px;
+    padding: 4px 11px;
+    font-size: 14px;
+    color: #262626;
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 131px; // 添加圆角
+    outline: none;
+    transition: all 0.3s;
+
+    &:hover {
+        border-color: #40a9ff;
+    }
+
+    &:focus {
+        border-color: #40a9ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+    }
+}
+
+// 新增：为Dropdown按钮添加自定义样式
+.projectSelectBtn {
+    width: 100% !important;
+    height: 32px !important;
+    background-color: #DFDFDF !important;
+    border: 1px solid #BFBFBF !important;
+    border-radius: 131px !important; // 添加圆角
+    text-align: left !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 15px !important;
+    transition: all 0.3s !important;
+    font-size: 14px !important;
+
+    &:hover {
+        background-color: #CFCFCF !important;
+        border-color: #999 !important;
+    }
+
+    &:active,
+    &:focus {
+        background-color: #BFBFBF !important;
+        border-color: #666 !important;
+    }
+}
+
+.actionButton {
+    width: 100%; // 确保宽度100%
+    height: 32px;
+    padding: 4px 15px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #fff;
+    background-color: #1890ff;
+    border: 1px solid #1890ff;
+    border-radius: 131px; // 添加圆角
+    cursor: pointer;
+    transition: all 0.3s;
+
+    &:hover {
+        background-color: #40a9ff;
+        border-color: #40a9ff;
+    }
+
+    &:active {
+        background-color: #096dd9;
+        border-color: #096dd9;
+    }
+
+    &:disabled {
+        background-color: #d9d9d9;
+        cursor: not-allowed;
+    }
+}
+
+.progressSection {
+    margin-bottom: 8px;
+}
+
+.progressHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.progressTitle {
+    font-size: 14px;
+    color: #262626;
+    font-weight: 500;
+}
+
+.caseCount {
+    font-size: 14px;
+    color: #262626;
+    font-weight: 500;
+
+    span {
+        padding: 0 4px;
+    }
+
+    :first-child {
+        color: #006BD3;
+    }
+}
+
+.progressBar {
+    height: 6px;
+    background-color: #f5f5f5;
+    border-radius: 3px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.progressFill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.statusRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.statusLabel {
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.date {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    font-weight: normal;
+    line-height: normal;
+    letter-spacing: 0px;
+    color: #C0C4CC;
+}
+
+.revokeSection {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+    margin-top: 12px;
+
+    &:hover {
+        .revokeText {
+            color: #ff4d4f;
+        }
+    }
+}
+
+.revokeText {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+    text-align: center;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    font-family: Source Han Sans;
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0px;
+
+    span {
+        padding-right: 5px;
+    }
+}
+
+
+.project-create-button {
+    color: var(--ant-color-primary);
+    font-weight: bold;
+}
+
+:global {
+    .ai-testing-dropdown-menu-item-extra {
+        display: none;
+    }
+
+    .ai-testing-dropdown-menu-item:hover .ai-testing-dropdown-menu-item-extra {
+        display: block;
+    }
+}
+
+
+// 在下拉菜单样式部分添加以下内容
+.customDropdown {
+    min-width: 280px;
+}
+
+.environmentOption {
+    padding: 12px;
+    border-radius: 4px;
+    margin: 2px 0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+
+    &.selected {
+        background-color: #E6F7FF !important;
+        border: 1px solid #1890FF !important;
+    }
+
+    &:not(.selected) {
+        background-color: #F5F5F5;
+        border: 1px solid transparent;
+
+        &:hover {
+            background-color: #E8E8E8;
+        }
+    }
+}
+
+.environmentHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    //   margin-bottom: 8px;
+}
+
+.environmentName {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    font-weight: 500;
+    color: #262626;
+    padding-left: 26px;
+}
+
+.environmentDate {
+    font-family: Source Han Sans;
+    font-size: 12px;
+    color: #8c8c8c;
+}
+
+.environmentDetails {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    //   margin-bottom: 8px;
+}
+
+.radioContainer {
+    display: flex;
+    align-items: center;
+}
+
+.envTypeContainer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 8px;
+    height: 15px;
+}
+
+.envType {
+    font-family: Source Han Sans;
+    font-size: 12px;
+    color: #595959;
+
+}
+
+.environmentUrl {
+    font-family: Source Han Sans;
+    font-size: 11px;
+    color: #8c8c8c;
+    word-break: break-all;
+    line-height: 1.4;
+    padding-left: 26px;
+}
+
+// 更新下拉菜单样式，确保自定义样式生效
+.dropdownOverlay {
+    .ant-dropdown-menu {
+        background-color: #fff !important;
+        border-radius: 8px;
+        padding: 4px;
+
+        .ant-dropdown-menu-item {
+            padding: 0 !important;
+            height: auto !important;
+            line-height: normal !important;
+
+            &:hover {
+                background-color: transparent !important;
+            }
+
+            .environmentOption {
+                &:hover {
+                    background-color: #E8E8E8;
+                }
+            }
+        }
+    }
+}
+
+// 添加应用到Library的样式，与revokeSection类似
+.actionSection {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #f0f7ff;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background: #e6f0ff;
+    }
+}
+
+.applySection {
+    margin-top: 30px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.applyText {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+    text-align: center;
+    transition: color 0.2s ease;
+    cursor: pointer;
+    font-family: Source Han Sans;
+    font-size: 14px;
+    line-height: 35px;
+    letter-spacing: 0px;
+}
+
+// 修改原有的revokeSection样式，确保一致性
+.revokeSection {
+    margin-top: 30px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.revokeText {
+    font-size: 14px;
+    font-weight: 800;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+// 确保grabbingControls样式正确
+.grabbingControls {
+    display: flex;
+    flex-direction: column; // 改为垂直排列
+    gap: 12px; // 增加行间距
+    align-items: stretch; // 拉伸子元素宽度
+    margin-top: 12px;
+}
+
+.projectSelectBtn {
+    width: 100% !important;
+    height: 32px !important;
+    background-color: #fff !important;
+    border: 1px solid #BFBFBF !important;
+    border-radius: 131px !important; // 添加圆角
+    text-align: left !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 4px 15px !important;
+    transition: all 0.3s !important;
+    font-size: 14px !important;
+    position: relative; // 添加相对定位
+
+    &:hover {
+        background-color: #CFCFCF !important;
+        border-color: #999 !important;
+    }
+
+    &:active,
+    &:focus {
+        background-color: #BFBFBF !important;
+        border-color: #666 !important;
+    }
+}
+
+.projectSelectContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 8px;
+    overflow: hidden;
+}
+
+.projectName {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    font-weight: 500;
+    color: #262626;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    // min-width: 100px; // 给项目名称最小宽度
+}
+
+.projectDateInfo {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    color: #ADAFAF;
+    ;
+    white-space: nowrap;
+    padding-right: 8px; // 给箭头留出空间
+}
+
+.projectSelectArrow {
+    color: #8c8c8c;
+    font-size: 10px;
+    margin-left: 4px;
+    flex-shrink: 0;
+}
+
+/* 在 index.module.less 中添加以下样式 */
+
+/* 状态tag样式 */
+.tagNoStart {
+    background-color: #f0f0f0 !important;
+    /* 灰色背景 */
+    color: #666 !important;
+    border-color: #d9d9d9 !important;
+}
+
+.tagInProgress {
+    background-color: #1890ff !important;
+    /* 蓝色背景 */
+    color: white !important;
+    border-color: #1890ff !important;
+}
+
+.tagCompleted {
+    background-color: #52c41a !important;
+    /* 绿色背景 */
+    color: white !important;
+    border-color: #52c41a !important;
+}
+
+/* 当前选中状态的tag容器 */
+.currentStatusTag {
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+}
+
+/* 可以添加以下样式调整布局 */
+.grabbingControls {
+    .environmentSelectionArea {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+// 在原有的样式基础上添加以下样式
+
+.clockIconContainer {
+    position: absolute;
+    right: 10px;
+    top: 15px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.3s;
+}
+
+.clockIcon {
+
+    font-size: 16px;
+    color: #000000;
+}
+
+.modalContent {
+    padding: 0;
+}
+
+.modalHeader {
+    margin-bottom: 24px;
+}
+
+.modalTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.modalSubtitle {
+    font-size: 14px;
+    color: #666;
+}
+
+.tableContainer {
+    margin: 20px 0;
+}
+
+.modalFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f0f0;
+}
+
+// 表格行样式
+.tableRow {
+    cursor: pointer;
+    font-weight:normal;
+
+    &:hover {
+        background-color: #fafafa;
+    }
+}
+
+// 状态标签样式
+.statusCompleted {
+    color: #52c41a;
+    background: #f6ffed;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid #b7eb8f;
+}
+
+.statusInProgress {
+    color: #1890ff;
+    background: #e6f7ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid #91d5ff;
+}
+
+.statusPending {
+    color: #faad14;
+    background: #fffbe6;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid #ffe58f;
+}
+
+// 进度条样式
+.progressBarContainer {
+    position: relative;
+    width: 100%;
+    height: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progressBarFill {
+    height: 100%;
+    background: var(--oneforma-gradient);
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.progressText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    color: #333;
+    font-weight: bold;
+}
+
+
+.btns {
+    display: flex;
+    justify-content: end;
+}
+
+.cancleBtn {
+    width: 101px;
+    height: 32px;
+    line-height: 32px;
+    box-sizing: border-box;
+    border: 1px solid #ADAFAF;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    margin-top: -45px;
+    margin-right: 25px;
+    font-weight: normal!important;
+}

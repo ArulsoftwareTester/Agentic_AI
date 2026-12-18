@@ -1,0 +1,244 @@
+@{
+    Layout = "~/Views/Shared/_Index.cshtml";
+ }
+<div class="container-div">
+    @* Task 6 (batch-run-zero-pass-rate-fix): Aggregate cards — Fluent design
+       style matching SuiteDetail.cshtml, 中英文对照. Auto-refreshed every 30s. *@
+    <div class="row" id="cardsRow" style="margin-bottom:14px;">
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-info" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#0078D4;" id="cardTotalSuites">-</div>
+                    <div style="font-size:12px;color:#444;">总计 Total Suites</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-warning" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#F5A623;" id="cardActiveBatchRuns">-</div>
+                    <div style="font-size:12px;color:#444;">活跃批量运行 Active Batch Runs</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-success" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#107C10;" id="cardPass">-</div>
+                    <div style="font-size:12px;color:#444;">通过 Pass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-danger" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#E81123;" id="cardFail">-</div>
+                    <div style="font-size:12px;color:#444;">失败 Fail</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-warning" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#F5A623;" id="cardRunning">-</div>
+                    <div style="font-size:12px;color:#444;">运行中 Running</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#607D8B;" id="cardNoStart">-</div>
+                    <div style="font-size:12px;color:#444;">待运行 NoStart</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;line-height:60px;">
+            <span id="lastRefreshedLabel" style="font-size:12px;color:#888;"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div id="searchDiv" class="col-sm-12 search-collapse">
+            <div class="select-list">
+                <ul>
+                    <li>
+                        Name：<input id="name" col="Name" type="text" />
+                    </li>
+                    <li>
+                        <a id="btnSearch" class="btn btn-primary btn-sm" onclick="searchGrid()"><i class="fa fa-search"></i>&nbsp;搜索</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="btn-group-sm hidden-xs" id="toolbar">
+            <a id="btnAdd" class="btn btn-success" onclick="showSaveForm(true)"><i class="fa fa-plus"></i> 新增</a>
+            <a id="btnEdit" class="btn btn-primary disabled" onclick="showSaveForm(false)"><i class="fa fa-edit"></i> 修改</a>
+            <a id="btnDelete" class="btn btn-danger disabled" onclick="deleteForm()"><i class="fa fa-remove"></i> 删除</a>
+            <a id="btnViewCases" class="btn btn-info disabled" onclick="showDetailForm()"><i class="fa fa-list"></i> 查看用例 View Cases</a>
+        </div>
+        <div class="col-sm-12 select-table table-striped">
+            <table id="gridTable" data-mobile-responsive="true"></table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var aggregateRefreshTimer = null;
+
+    $(function () {
+        initGrid();
+        // P7: toggle btnViewCases enabled state based on row selection
+        $('#gridTable').on('check.bs.table uncheck.bs.table check-all.bs.table uncheck-all.bs.table', function () {
+            var ids = $('#gridTable').bootstrapTable('getSelections');
+            $('#btnViewCases').toggleClass('disabled', ids.length != 1);
+        });
+
+        // Task 6: load aggregate cards on page load and auto-refresh every 30s.
+        loadAggregateCards();
+        startAggregateAutoRefresh();
+    });
+
+    // Task 6: Fetch cross-suite aggregate counts from the new endpoint and
+    // update the Fluent-style cards at the top of the page.
+    function loadAggregateCards() {
+        ys.ajax({
+            url: '@Url.Content("~/AIMCPPlaywright/Suite/GetAllSuitesBatchProgressJson")',
+            type: 'get',
+            success: function (obj) {
+                if (obj.Tag == 1 && obj.Data) {
+                    var d = obj.Data;
+                    $('#cardTotalSuites').text(d.TotalSuites != null ? d.TotalSuites : '-');
+                    $('#cardActiveBatchRuns').text(d.ActiveBatchRuns != null ? d.ActiveBatchRuns : '-');
+                    $('#cardPass').text(d.Pass != null ? d.Pass : '-');
+                    $('#cardFail').text(d.Fail != null ? d.Fail : '-');
+                    $('#cardRunning').text(d.Running != null ? d.Running : '-');
+                    $('#cardNoStart').text(d.NoStart != null ? d.NoStart : '-');
+
+                    var refreshed = d.LastRefreshedAt
+                        ? new Date(d.LastRefreshedAt).toLocaleTimeString()
+                        : new Date().toLocaleTimeString();
+                    $('#lastRefreshedLabel').text('最近更新 Last refreshed: ' + refreshed);
+                } else {
+                    // Don't spam error toast on background polls; show '-' placeholders.
+                    $('#cardTotalSuites,#cardActiveBatchRuns,#cardPass,#cardFail,#cardRunning,#cardNoStart').text('-');
+                }
+            }
+        });
+    }
+
+    // Task 6: Auto-refresh every 30 seconds (SuiteDetail uses 5s for a single
+    // suite; cross-suite aggregation runs less frequently to limit DB load).
+    function startAggregateAutoRefresh() {
+        stopAggregateAutoRefresh();
+        aggregateRefreshTimer = setInterval(function () {
+            loadAggregateCards();
+        }, 30000);
+    }
+
+    function stopAggregateAutoRefresh() {
+        if (aggregateRefreshTimer) {
+            clearInterval(aggregateRefreshTimer);
+            aggregateRefreshTimer = null;
+        }
+    }
+
+    function initGrid() {
+        var queryUrl = '@Url.Content("~/AIMCPPlaywright/Suite/GetPageListJson")';
+        $('#gridTable').ysTable({
+            url: queryUrl,
+            columns: [
+                { checkbox: true, visible: true },
+                { field: 'Id', title: 'Id', visible: false },
+                { field: 'Name', title: 'Name' },
+                { field: 'Description', title: 'Description' },
+                {
+                    field: 'operate', title: '操作 Operate', align: 'center', width: 140,
+                    formatter: function (value, row) {
+                        return '<a href="javascript:void(0)" onclick="openDetail(' + row.Id + ')" '
+                             + 'style="color:#0078D4;text-decoration:none;">'
+                             + '<i class="fa fa-list"></i> 查看用例 View Cases</a>';
+                    }
+                },
+            ],
+            queryParams: function (params) {
+                var pagination = $('#gridTable').ysTable('getPagination', params);
+                var queryString = $('#searchDiv').getWebControls(pagination);
+                return queryString;
+            }
+        });
+    }
+
+    function searchGrid() {
+        $('#gridTable').ysTable('search');
+        resetToolbarStatus();
+    }
+
+    function showSaveForm(bAdd) {
+        var id = 0;
+        if (!bAdd) {
+            var selectedRow = $('#gridTable').bootstrapTable('getSelections');
+            if (!ys.checkRowEdit(selectedRow)) {
+                return;
+            }
+            else {
+                id = selectedRow[0].Id;
+            }
+        }
+        ys.openDialog({
+            title: id > 0 ? '编辑' : '添加',
+            content: '@Url.Content("~/AIMCPPlaywright/Suite/SuiteForm")' + '?id=' + id,
+            width: '768px',
+            height: '550px',
+            callback: function (index, layero) {
+                var iframeWin = window[layero.find('iframe')[0]['name']];
+                iframeWin.saveForm(index);
+            }
+        });
+    }
+
+    function deleteForm() {
+        var selectedRow = $('#gridTable').bootstrapTable('getSelections');
+        if (ys.checkRowDelete(selectedRow)) {
+            ys.confirm('确认要删除选中的' + selectedRow.length + '条数据吗？', function () {
+                var ids = ys.getIds(selectedRow);
+                ys.ajax({
+                    url: '@Url.Content("~/AIMCPPlaywright/Suite/DeleteFormJson")' + '?ids=' + ids,
+                    type: 'post',
+                    success: function (obj) {
+                        if (obj.Tag == 1) {
+                            ys.msgSuccess(obj.Message);
+                            searchGrid();
+                        }
+                        else {
+                            ys.msgError(obj.Message);
+                        }
+                    }
+                });
+            });
+        }
+    }
+
+    // P7: View batch run progress for the selected suite
+    function showDetailForm() {
+        var selectedRow = $('#gridTable').bootstrapTable('getSelections');
+        if (!ys.checkRowEdit(selectedRow)) {
+            return;
+        }
+        openDetail(selectedRow[0].Id);
+    }
+
+    function openDetail(id) {
+        if (!id || id <= 0) {
+            ys.msgError('请先选择 Suite / Please select a suite first');
+            return;
+        }
+        ys.openDialog({
+            title: 'Suite 批量运行进度 Batch Run Progress',
+            content: '@Url.Content("~/AIMCPPlaywright/Suite/SuiteDetail")' + '?id=' + id,
+            width: '1100px',
+            height: '680px'
+        });
+    }
+
+</script>

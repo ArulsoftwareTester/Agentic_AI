@@ -1,0 +1,23 @@
+semantic_snapshot:
+  form:
+    input_field: .el-input__inner
+    item_label: label
+    container: .el-form
+  table:
+    container: .el-table
+    row: .el-table__body tr
+    cell: .el-table__body td
+    header_row: .el-table__header tr
+  icon: i
+  button:
+    container: .el-button
+  dropdown:
+    container: .ofmain-dropdown
+  menu:
+    submenu_title: .ofmain-dropdown__default
+  framework: OneForma
+_probe_meta:
+  auto_generated: true
+  source: scripts/probes/probe_lib.py
+  do_not_edit: true
+  merge_strategy: .gen.yaml (auto) deep-merged with .yaml (manual); manual wins

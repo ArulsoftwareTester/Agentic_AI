@@ -1,0 +1,460 @@
+project: dealforce
+generated_at: '2026-09-19T15:04:24+00:00'
+total_cases: 23
+coverage_report:
+  user_task_coverage: 1.0
+  scenario_coverage: 1.0
+  workflow_coverage: 0.0
+  cross_object_flow_coverage: 1.0
+  total_cases: 23
+  by_source:
+    rule_based: 20
+    llm_enhanced: 3
+  by_boundary_kind:
+    normal: 20
+    empty_input: 3
+  by_case_type:
+    matrix: 12
+    cross_page: 11
+  dedup_stats:
+    total_before_dedup: 42
+    total_after_dedup: 23
+    duplicates_removed: 19
+    duplicates_removed_by_case_type:
+      matrix: 15
+      cross_page: 4
+cases:
+- case_id: UT-flow_create_pipeline-Pipeline-normal-36af79
+  user_task: flow_create_pipeline
+  scenario: Pipeline
+  target_url: Pipeline
+  expected_steps:
+  - navigate_to_pipeline
+  - create_pipeline
+  - verify_create_pipeline_result
+  expected_entities:
+  - Pipeline
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_pipeline-Reference-normal-c22f93
+  user_task: flow_create_pipeline
+  scenario: Reference
+  target_url: Reference
+  expected_steps:
+  - navigate_to_pipeline
+  - create_pipeline
+  - verify_create_pipeline_result
+  expected_entities:
+  - Pipeline
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_pipeline-RfpAnalyzer-normal-6cef34
+  user_task: flow_create_pipeline
+  scenario: RfpAnalyzer
+  target_url: RfpAnalyzer
+  expected_steps:
+  - navigate_to_pipeline
+  - create_pipeline
+  - verify_create_pipeline_result
+  expected_entities:
+  - Pipeline
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_reference-Pipeline-normal-d3f31a
+  user_task: flow_create_reference
+  scenario: Pipeline
+  target_url: Pipeline
+  expected_steps:
+  - navigate_to_reference
+  - create_reference
+  - verify_create_reference_result
+  expected_entities:
+  - Reference
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_reference-Reference-normal-87b1d3
+  user_task: flow_create_reference
+  scenario: Reference
+  target_url: Reference
+  expected_steps:
+  - navigate_to_reference
+  - create_reference
+  - verify_create_reference_result
+  expected_entities:
+  - Reference
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_reference-RfpAnalyzer-normal-5a8bf5
+  user_task: flow_create_reference
+  scenario: RfpAnalyzer
+  target_url: RfpAnalyzer
+  expected_steps:
+  - navigate_to_reference
+  - create_reference
+  - verify_create_reference_result
+  expected_entities:
+  - Reference
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_rfpanalyzer-Pipeline-normal-8c30c7
+  user_task: flow_create_rfpanalyzer
+  scenario: Pipeline
+  target_url: Pipeline
+  expected_steps:
+  - navigate_to_rfpanalyzer
+  - create_rfpanalyzer
+  - verify_create_rfpanalyzer_result
+  expected_entities:
+  - RfpAnalyzer
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_rfpanalyzer-Reference-normal-0d6f34
+  user_task: flow_create_rfpanalyzer
+  scenario: Reference
+  target_url: Reference
+  expected_steps:
+  - navigate_to_rfpanalyzer
+  - create_rfpanalyzer
+  - verify_create_rfpanalyzer_result
+  expected_entities:
+  - RfpAnalyzer
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_rfpanalyzer-RfpAnalyzer-normal-21f48d
+  user_task: flow_create_rfpanalyzer
+  scenario: RfpAnalyzer
+  target_url: RfpAnalyzer
+  expected_steps:
+  - navigate_to_rfpanalyzer
+  - create_rfpanalyzer
+  - verify_create_rfpanalyzer_result
+  expected_entities:
+  - RfpAnalyzer
+  source: rule_based
+  boundary_kind: normal
+  case_type: matrix
+  navigation_preconditions: []
+- case_id: UT-flow_create_pipeline-none-empty_input-1bb8d2
+  user_task: flow_create_pipeline
+  scenario: ''
+  target_url: ''
+  expected_steps:
+  - open_pipeline_page
+  - click_create_pipeline_deal
+  - leave_required_fields_empty
+  - attempt_submit
+  - verify_validation_error_on_required_fields
+  - verify_no_deal_created
+  expected_entities:
+  - CreateDealInput
+  - DealView
+  - DealPage
+  - PipelineDeal
+  source: llm_enhanced
+  boundary_kind: empty_input
+  case_type: matrix
+  description: Creating a pipeline deal with all required fields left blank should
+    show validation errors and not create a deal.
+- case_id: UT-flow_create_reference-none-empty_input-d8c90a
+  user_task: flow_create_reference
+  scenario: ''
+  target_url: ''
+  expected_steps:
+  - open_reference_page
+  - click_create_reference_project
+  - leave_reference_name_empty
+  - attempt_submit
+  - verify_validation_error
+  - verify_no_reference_created
+  expected_entities:
+  - SaveReferenceInput
+  - ReferenceProjectView
+  source: llm_enhanced
+  boundary_kind: empty_input
+  case_type: matrix
+  description: Creating a reference project with an empty name should trigger validation
+    and prevent creation.
+- case_id: UT-flow_create_rfpanalyzer-none-empty_input-47dfeb
+  user_task: flow_create_rfpanalyzer
+  scenario: ''
+  target_url: ''
+  expected_steps:
+  - open_rfpanalyzer_page
+  - start_new_analysis
+  - leave_required_inputs_empty
+  - attempt_submit_or_run_analysis
+  - verify_validation_error_or_blocking_message
+  - verify_no_analysis_started
+  expected_entities:
+  - AnalyzeAccepted
+  - EditDraftInput
+  - DraftView
+  - AnalysisView
+  source: llm_enhanced
+  boundary_kind: empty_input
+  case_type: matrix
+  description: Starting an RFP analysis with missing required inputs (e.g., no document/content)
+    should be blocked with validation.
+- case_id: CP-deal-view-to-create-dealinput-164354
+  user_task: cross_page
+  scenario: NewDealPage
+  target_url: NewDealPage
+  expected_steps:
+  - navigate_to_NewDealPage
+  - select_DealView
+  - navigate_to_NewDealPage
+  - verify_CreateDealInput_linked_to_DealView
+  expected_entities:
+  - DealView
+  - CreateDealInput
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: deal_view_to_create_dealinput
+  parent_entity: DealView
+  child_entity: CreateDealInput
+  parent_page: NewDealPage
+  child_page: NewDealPage
+  relationship_type: one_to_many
+  description: 'Cross-page: DealView on NewDealPage → CreateDealInput on NewDealPage
+    (one_to_many)'
+- case_id: CP-deal-view-to-outcome-view-0965a6
+  user_task: cross_page
+  scenario: QuoteAnalyzerView
+  target_url: QuoteAnalyzerView
+  expected_steps:
+  - navigate_to_PipelinePage
+  - select_DealView
+  - navigate_to_QuoteAnalyzerView
+  - verify_OutcomeView_linked_to_DealView
+  expected_entities:
+  - DealView
+  - OutcomeView
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: deal_view_to_outcome_view
+  parent_entity: DealView
+  child_entity: OutcomeView
+  parent_page: PipelinePage
+  child_page: QuoteAnalyzerView
+  relationship_type: one_to_many
+  description: 'Cross-page: DealView on PipelinePage → OutcomeView on QuoteAnalyzerView
+    (one_to_many)'
+- case_id: CP-team-view-to-invite-memberinput-207c55
+  user_task: cross_page
+  scenario: TeamsView
+  target_url: TeamsView
+  expected_steps:
+  - navigate_to_TeamsView
+  - select_TeamView
+  - navigate_to_TeamsView
+  - verify_InviteMemberInput_linked_to_TeamView
+  expected_entities:
+  - TeamView
+  - InviteMemberInput
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: team_view_to_invite_memberinput
+  parent_entity: TeamView
+  child_entity: InviteMemberInput
+  parent_page: TeamsView
+  child_page: TeamsView
+  relationship_type: one_to_many
+  description: 'Cross-page: TeamView on TeamsView → InviteMemberInput on TeamsView
+    (one_to_many)'
+- case_id: CP-team-view-to-user-view-ed28df
+  user_task: cross_page
+  scenario: UsersView
+  target_url: UsersView
+  expected_steps:
+  - navigate_to_TeamsView
+  - select_TeamView
+  - navigate_to_UsersView
+  - verify_UserView_linked_to_TeamView
+  expected_entities:
+  - TeamView
+  - UserView
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: team_view_to_user_view
+  parent_entity: TeamView
+  child_entity: UserView
+  parent_page: TeamsView
+  child_page: UsersView
+  relationship_type: one_to_many
+  description: 'Cross-page: TeamView on TeamsView → UserView on UsersView (one_to_many)'
+- case_id: CP-user-view-to-create-teaminput-e5ffa8
+  user_task: cross_page
+  scenario: TeamsView
+  target_url: TeamsView
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_TeamsView
+  - verify_CreateTeamInput_linked_to_UserView
+  expected_entities:
+  - UserView
+  - CreateTeamInput
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_create_teaminput
+  parent_entity: UserView
+  child_entity: CreateTeamInput
+  parent_page: UsersView
+  child_page: TeamsView
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → CreateTeamInput on TeamsView (one_to_many)'
+- case_id: CP-user-view-to-deal-page-b4707b
+  user_task: cross_page
+  scenario: NewDealPage
+  target_url: NewDealPage
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_NewDealPage
+  - verify_DealPage_linked_to_UserView
+  expected_entities:
+  - UserView
+  - DealPage
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_deal_page
+  parent_entity: UserView
+  child_entity: DealPage
+  parent_page: UsersView
+  child_page: NewDealPage
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → DealPage on NewDealPage (one_to_many)'
+- case_id: CP-user-view-to-deal-view-ce340c
+  user_task: cross_page
+  scenario: NewDealPage
+  target_url: NewDealPage
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_NewDealPage
+  - verify_DealView_linked_to_UserView
+  expected_entities:
+  - UserView
+  - DealView
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_deal_view
+  parent_entity: UserView
+  child_entity: DealView
+  parent_page: UsersView
+  child_page: NewDealPage
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → DealView on NewDealPage (one_to_many)'
+- case_id: CP-user-view-to-history-entry-ef4936
+  user_task: cross_page
+  scenario: HistoricalPage
+  target_url: HistoricalPage
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_HistoricalPage
+  - verify_HistoryEntry_linked_to_UserView
+  expected_entities:
+  - UserView
+  - HistoryEntry
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_history_entry
+  parent_entity: UserView
+  child_entity: HistoryEntry
+  parent_page: UsersView
+  child_page: HistoricalPage
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → HistoryEntry on HistoricalPage
+    (one_to_many)'
+- case_id: CP-user-view-to-member-view-5bf122
+  user_task: cross_page
+  scenario: TeamsView
+  target_url: TeamsView
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_TeamsView
+  - verify_MemberView_linked_to_UserView
+  expected_entities:
+  - UserView
+  - MemberView
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_member_view
+  parent_entity: UserView
+  child_entity: MemberView
+  parent_page: UsersView
+  child_page: TeamsView
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → MemberView on TeamsView (one_to_many)'
+- case_id: CP-user-view-to-team-view-a82874
+  user_task: cross_page
+  scenario: TeamsView
+  target_url: TeamsView
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_TeamsView
+  - verify_TeamView_linked_to_UserView
+  expected_entities:
+  - UserView
+  - TeamView
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_team_view
+  parent_entity: UserView
+  child_entity: TeamView
+  parent_page: UsersView
+  child_page: TeamsView
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → TeamView on TeamsView (one_to_many)'
+- case_id: CP-user-view-to-version-summary-2a82a1
+  user_task: cross_page
+  scenario: RfpAnalyzerPage
+  target_url: RfpAnalyzerPage
+  expected_steps:
+  - navigate_to_UsersView
+  - select_UserView
+  - navigate_to_RfpAnalyzerPage
+  - verify_VersionSummary_linked_to_UserView
+  expected_entities:
+  - UserView
+  - VersionSummary
+  source: rule_based
+  boundary_kind: normal
+  case_type: cross_page
+  flow_id: user_view_to_version_summary
+  parent_entity: UserView
+  child_entity: VersionSummary
+  parent_page: UsersView
+  child_page: RfpAnalyzerPage
+  relationship_type: one_to_many
+  description: 'Cross-page: UserView on UsersView → VersionSummary on RfpAnalyzerPage
+    (one_to_many)'

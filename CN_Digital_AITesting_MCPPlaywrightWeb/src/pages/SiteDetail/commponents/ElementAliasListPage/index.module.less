@@ -1,0 +1,28 @@
+// Wave 4 Task 13: Drawer / header / actions shell styles moved to
+// ElementRegistryDrawer/index.module.less. This file now keeps only the
+// alias-specific filter-row classes used by the `beforeTable` prop.
+
+.filterRow {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.statsBar {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: #fafafa;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #666;
+
+  .statItem {
+    span {
+      color: #1677ff;
+      font-weight: 500;
+    }
+  }
+}

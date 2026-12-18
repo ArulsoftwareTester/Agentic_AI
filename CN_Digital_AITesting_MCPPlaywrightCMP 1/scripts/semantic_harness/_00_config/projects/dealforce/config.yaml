@@ -1,0 +1,32 @@
+# Dealforce project configuration for semantic harness.
+# Paths are relative to the CMP repo root.
+project_name: dealforce
+project_id: 1013446403617202176
+
+# Frontend source — the DealForce app repo (Vite + React + Tailwind).
+# Structure: single App.tsx with a NAV constant + view-state switching
+# (no routes.config.tsx / Layout.tsx like the platform web app), so the
+# source_probe uses the generic nav-constant probe (fe_probe_generic).
+fe_src_path: ../../Dealforce/apps/web/src
+routes_config_path: ''
+layout_path: ''
+
+# Backend source — DealForce FastAPI (Python) routers.
+# Structure: apps/api/src/dealforce/api/routers/*.py with FastAPI
+# decorators (@router.get("/...")); be_probe scans *.py for route handlers.
+be_src_path: ../../Dealforce/apps/api/src/dealforce/api/routers
+# Entity source — pydantic BaseModel DTOs (Quote, Analysis, Intake, ...)
+# define the business entities; ontology entity inference + FK cross-object
+# flow detection scan this tree for `class X(BaseModel)` definitions.
+entity_src_path: ../../Dealforce/packages/application/src
+
+# Output directory (within CMP repo: notes/dealforce/harness)
+output_dir: notes/dealforce/harness
+
+# Login configuration (SSO via saved Azure AD storage state)
+login_url: https://trustproxy.oneforma2.com/apps/dealforce-test/?view=dashboard
+dashboard_url: https://trustproxy.oneforma2.com/apps/dealforce-test/?view=dashboard
+
+# P4 Code Coverage Spec: enable CDP V8 precise JS coverage collection
+# (started on login, collected in close_browser before browser destroy).
+js_coverage_enabled: true

@@ -1,0 +1,242 @@
+/* 引入Font Awesome */
+@import '@fortawesome/fontawesome-free/css/all.css';
+
+/* 引入Inter字体 */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  /* Brand Colors (OneForma Modernized) */
+  --oneforma-purple: #00359b;
+  /* New Navy Blue Primary */
+  --oneforma-blue: #0452bf;
+  --oneforma-magenta: #e6007e;
+  --oneforma-gradient: linear-gradient(90deg, #00359b 0%, #5b21b6 45%, #e6007e 100%);
+  --oneforma-link: #0060da;
+  --oneforma-bg: #f8f9fc;
+  --oneforma-card-bg: #ffffff;
+  --oneforma-text-primary: #1f2937;
+  --oneforma-text-secondary: #4b5563;
+  --oneforma-border: #e5e7eb;
+
+  /* Ant Design Overrides */
+  --ant-color-primary: #00359b;
+  --ant-border-radius: 12px;
+  /* 全局背景色 */
+  --common-gb-color: var(--oneforma-bg);
+
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+html {
+  height: 100%;
+}
+
+#root {
+  height: 100%;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 保证路由/Layout 能接到 #root 的纵向 flex，避免中间 Provider 无 DOM 导致高度链断裂 */
+.app-root-shell {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--oneforma-bg);
+  color: var(--oneforma-text-primary);
+  zoom: 0.75;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* 全局滚动条优化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* 为表格内容区域应用统一滚动条样式 */
+.ai-testing-table-body,
+.ant-table-content {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+  scrollbar-gutter: stable;
+}
+
+/* Base Card Style */
+.oneforma-card {
+  background: var(--oneforma-card-bg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--oneforma-border);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.oneforma-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Glassmorphism Effect for certain elements */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ========== OneForma 全局组件气质（与 antd 主题互补） ========== */
+
+.ai-testing-typography h1,
+.ai-testing-typography h2,
+.ai-testing-typography h3,
+.ai-testing-typography h4 {
+  color: var(--oneforma-purple);
+  font-weight: 700;
+}
+
+.ai-testing-form-item {
+  margin-bottom: 22px;
+}
+
+.ai-testing-form-item-label>label {
+  font-weight: 600;
+}
+
+/* 表格：弱化竖线，偏「横向分隔」的扁平表 */
+.ai-testing-table-wrapper .ai-testing-table-cell,
+.ai-testing-table-wrapper .ai-testing-table-thead>tr>th {
+  border-inline-end: none !important;
+}
+
+.ai-testing-table-wrapper .ai-testing-table-container {
+  border-start-start-radius: 12px;
+  border-start-end-radius: 12px;
+}
+
+/* 纵向滚动拆表头时：表头容器四角 12px 圆角 */
+.ai-testing-table-wrapper .ai-testing-table-header {
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+/* 表头列分隔线隐藏（主题 headerSplitColor 同步） */
+.ai-testing-table-wrapper .ai-testing-table-thead>tr>th::before {
+  display: none !important;
+}
+
+/* 表格 / 弹窗内文字链色 */
+.ai-testing-table-wrapper a,
+.ai-testing-modal .ai-testing-typography a {
+  color: var(--oneforma-link);
+}
+
+.ai-testing-table-wrapper a:hover,
+.ai-testing-modal .ai-testing-typography a:hover {
+  color: var(--oneforma-magenta);
+}
+
+.ai-testing-btn {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.ai-testing-btn-default:not(:disabled) {
+  font-weight: 600;
+}
+
+/* 查询条常用横向 Space：略增间距 */
+.ai-testing-space.ai-testing-space-horizontal {
+  row-gap: 12px;
+}
+
+/* 品牌主 CTA 渐变（与顶栏同款）；hover 时 antd 会改 background，需一并覆盖 */
+.ai-testing-btn.ai-testing-btn-primary.primary-cta-gradient:not(:disabled):not(.ai-testing-btn-dangerous),
+.ai-testing-btn.ai-testing-btn-primary.primary-cta-gradient:not(:disabled):not(.ai-testing-btn-dangerous):hover,
+.ai-testing-btn.ai-testing-btn-primary.primary-cta-gradient:not(:disabled):not(.ai-testing-btn-dangerous):focus-visible {
+  background-image: linear-gradient(270deg, #cd128a -15.37%, #00359b 53.85%, #0452bf) !important;
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/*
+ * Modal 内 primary 按钮背景兜底（解决 PrecheckRerunModal 等通过 Portal 渲染的弹窗
+ * 在 Site 页面背景被全局 `.ai-testing-btn { background: none !important }` 清空、
+ * 导致白字白底不可见的问题）。仅作用于 `.ai-testing-modal` 容器内，不影响
+ * `.case-info-btn` / `.intent-toolbar` 等已有更具体覆盖的区域。
+ */
+.ai-testing-modal .ai-testing-btn.ai-testing-btn-primary:not(.ai-testing-btn-dangerous):not(:disabled) {
+  background: var(--oneforma-blue) !important;
+  border-color: var(--oneforma-blue) !important;
+  color: #fff !important;
+}
+.ai-testing-modal .ai-testing-btn.ai-testing-btn-primary:not(.ai-testing-btn-dangerous):not(:disabled):hover {
+  background: #00359b !important;
+  border-color: #00359b !important;
+}
+.ai-testing-modal .ai-testing-btn.ai-testing-btn-primary.ai-testing-btn-dangerous:not(:disabled) {
+  background: #dc2626 !important;
+  border-color: #dc2626 !important;
+  color: #fff !important;
+}
+.ai-testing-modal .ai-testing-btn.ai-testing-btn-primary.ai-testing-btn-dangerous:not(:disabled):hover {
+  background: #b91c1c !important;
+  border-color: #b91c1c !important;
+}
+
+/* Running Queue 手风琴：用 id + data-expanded 控制宽度，避免被 createStyles 哈希类覆盖 */
+#fixed-box {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+#fixed-box[data-expanded='false'] {
+  width: 30% !important;
+}
+
+#fixed-box[data-expanded='true'] {
+  width: 60% !important;
+}
+
+#fixed-box[data-expanded='false'] .running-queue-actions {
+  display: none;
+}

@@ -1,0 +1,297 @@
+app:
+  description: 根据测试用例日志分析失败原因
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: FlowMM_AnalyzeCaseRunIssueSummary
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: c4c5afb9-7406-4852-9dc6-40b6f0adebb5
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://143.64.213.113
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1772429108686-source-1772430556031-target
+      source: '1772429108686'
+      sourceHandle: source
+      target: '1772430556031'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1772430613282-source-1772430636823-target
+      source: '1772430613282'
+      sourceHandle: source
+      target: '1772430636823'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1772430556031-source-1772437300360-target
+      source: '1772430556031'
+      sourceHandle: source
+      target: '1772437300360'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1772437300360-source-1772430613282-target
+      source: '1772437300360'
+      sourceHandle: source
+      target: '1772430613282'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: runGuid
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: runGuid
+      height: 109
+      id: '1772429108686'
+      position:
+        x: 57
+        y: 261
+      positionAbsolute:
+        x: 57
+        y: 261
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-440
+            key: ''
+            type: text
+            value: "{\n  \"runGuid\": \"{{#1772429108686.runGuid#}}\"\n}"
+          type: json
+        headers: ''
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 获取测试用例运行日志
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/GetList'
+        variables: []
+      height: 142
+      id: '1772430556031'
+      position:
+        x: 343
+        y: 282
+      positionAbsolute:
+        x: 343
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: abdef25b-0022-4630-b588-6fc62ad84b73
+          role: system
+          text: '{{#1772437300360.result#}} 的内容是一个测试用例的日志信息。module 描述的是测试用例所属的模块。testcase
+            描述的是测试用例的名称。teststep 描述的是测试用例的每一步操作信息，正常步骤信息前后会有 start 和 end 标记。expectresult
+            描述的是测试用例每一步的期望结果。actualresult 描述的是测试步骤的实际运行结果，实际运行结果是一个 Base64 字符串，解密后正常结果应为
+            {"status": "passed"}，如果步骤运行失败，解密后的结果会包含失败信息。
+
+            请分析此测试用例的日志信息，特别是测试步骤解密后的失败信息，并总结问题原因，以英文输出。
+
+            注意：只需要输出结论总结，不用输出分析过程'
+        selected: true
+        title: AI分析日志信息
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1772430613282'
+      position:
+        x: 935
+        y: 282
+      positionAbsolute:
+        x: 935
+        y: 282
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1772430613282'
+          - text
+          value_type: string
+          variable: output
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1772430636823'
+      position:
+        x: 1247
+        y: 282
+      positionAbsolute:
+        x: 1247
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = json.loads(arg1)\n\n\
+          \    result_list = []\n\n    for item in data.get(\"Data\", []):\n     \
+          \   module = item.get(\"Scheme\")\n        testcase = item.get(\"TestCase\"\
+          )\n        teststep = item.get(\"TestSteps\")\n        expectresult = item.get(\"\
+          ExpectResult\")\n        actualresult = item.get(\"ActualResult\")\n\n \
+          \       if testcase is not None:\n            result_list.append({\n   \
+          \             \"module\": module,\n                \"testcase\": testcase,\n\
+          \                \"teststep\": teststep,\n                \"expectresult\"\
+          : expectresult,\n                \"actualresult\": actualresult\n      \
+          \      })\n    resStr = json.dumps(result_list, ensure_ascii=False, indent=2)\n\
+          \    resStr = resStr.replace('\\n', '')\n    return {\n        \"result\"\
+          : resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 提取运行日志表
+        type: code
+        variables:
+        - value_selector:
+          - '1772430556031'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1772437300360'
+      position:
+        x: 645
+        y: 282
+      positionAbsolute:
+        x: 645
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -269
+      y: -167.5
+      zoom: 1
+  rag_pipeline_variables: []

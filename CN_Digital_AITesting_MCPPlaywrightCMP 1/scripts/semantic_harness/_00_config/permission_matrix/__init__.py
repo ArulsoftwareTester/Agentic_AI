@@ -1,0 +1,46 @@
+"""Permission matrix v2 API exports (spec role-aware-case-execution-matrix-v2)."""
+from .schema import (
+    Evidence,
+    MatrixState,
+    NeedsRoleEvidenceEntry,
+    PageCapability,
+    PermissionMatrix,
+    RoleCapability,
+    validate_matrix,
+)
+from .loader import (
+    WRITE_VERBS,
+    aggregate_flow_verdict,
+    derive_flow_verdict,
+    find_min_privileged_role,
+    get_page_capability,
+    get_role_capability,
+    list_needs_role_evidence,
+    list_stale_role_cells,
+    load_matrix,
+    resolve_read_only,
+    resolve_read_only_with_source,
+    upsert_needs_role_evidence,
+)
+
+__all__ = [
+    "Evidence",
+    "MatrixState",
+    "NeedsRoleEvidenceEntry",
+    "PageCapability",
+    "PermissionMatrix",
+    "RoleCapability",
+    "validate_matrix",
+    "WRITE_VERBS",
+    "load_matrix",
+    "get_page_capability",
+    "get_role_capability",
+    "find_min_privileged_role",
+    "list_stale_role_cells",
+    "list_needs_role_evidence",
+    "resolve_read_only",
+    "resolve_read_only_with_source",
+    "upsert_needs_role_evidence",
+    "derive_flow_verdict",
+    "aggregate_flow_verdict",
+]

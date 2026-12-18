@@ -1,0 +1,177 @@
+@navy: #00359b;
+@pink: #e6007e;
+@border-soft: #e5e7eb;
+
+.customPagination {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  background: #fff;
+}
+
+.totalText {
+  font-weight: 600;
+  color: @navy;
+  font-size: 14px;
+}
+
+/* ul 同时带 hash 与 ai-testing-pagination，需同节点匹配否则样式不生效 */
+.paginationRoot:global(.ai-testing-pagination) {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 8px;
+  font-size: 14px;
+
+  :global(.ai-testing-pagination-options) {
+    display: contents;
+  }
+
+  :global(.ai-testing-pagination-total-text) {
+    order: 1;
+    margin-inline-end: 4px;
+    padding-inline-end: 4px;
+  }
+
+  :global(.ai-testing-pagination-options-size-changer) {
+    order: 2;
+    margin-inline-end: 4px;
+    min-width: 108px;
+
+    :global(.ai-testing-select) {
+      min-width: 108px;
+    }
+
+    :global(.ai-testing-select-selector) {
+      border-radius: 10px !important;
+      border-color: @border-soft !important;
+      color: @navy;
+      font-weight: 500;
+    }
+  }
+
+  :global(.ai-testing-pagination-options-size-changer .ai-testing-select-selection-item) {
+    color: @navy;
+  }
+
+  :global(.ai-testing-pagination-prev),
+  :global(.ai-testing-pagination-item),
+  :global(.ai-testing-pagination-jump-prev),
+  :global(.ai-testing-pagination-jump-next),
+  :global(.ai-testing-pagination-next) {
+    order: 3;
+  }
+
+  :global(.ai-testing-pagination-prev) {
+    margin-inline-end: 2px;
+  }
+
+  :global(.ai-testing-pagination-next) {
+    margin-inline-start: 2px;
+  }
+
+  :global(.ai-testing-pagination-jump-prev),
+  :global(.ai-testing-pagination-jump-next) {
+    margin-inline: 1px;
+  }
+
+  :global(.ai-testing-pagination-options-quick-jumper) {
+    order: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: auto;
+    padding-inline-start: 12px;
+    color: @navy;
+    font-weight: 500;
+    white-space: nowrap;
+
+    input {
+      width: 52px;
+      height: 36px;
+      border-radius: 10px;
+      text-align: center;
+      border-color: @border-soft;
+      color: @navy;
+      font-weight: 600;
+    }
+  }
+
+  :global(.ai-testing-pagination-item) {
+    margin-inline: 2px;
+    min-width: 32px;
+    height: 36px;
+    line-height: 34px;
+    border-radius: 8px;
+    border-color: transparent;
+    background: transparent;
+
+    a {
+      color: @navy;
+      font-weight: 600;
+    }
+
+    &:global(:not(.ai-testing-pagination-item-active):not(.ai-testing-pagination-item-disabled):hover) {
+      background: rgba(0, 53, 155, 0.06);
+    }
+  }
+
+  :global(.ai-testing-pagination-item-active) {
+    border-color: transparent;
+    background: transparent;
+
+    a {
+      color: @pink;
+    }
+  }
+
+  :global(.ai-testing-pagination-item-link-icon) {
+    color: @navy;
+  }
+
+  :global(.ai-testing-pagination-prev .ai-testing-pagination-item-link),
+  :global(.ai-testing-pagination-next .ai-testing-pagination-item-link) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid @pink;
+    background: #fff;
+    color: @pink;
+  }
+
+  :global(.ai-testing-pagination-prev.ai-testing-pagination-disabled .ai-testing-pagination-item-link),
+  :global(.ai-testing-pagination-next.ai-testing-pagination-disabled .ai-testing-pagination-item-link) {
+    border-color: #d1d5db;
+    color: #9ca3af;
+  }
+
+  :global(.ai-testing-pagination-jump-prev .ai-testing-pagination-item-container .ai-testing-pagination-item-link-icon),
+  :global(.ai-testing-pagination-jump-next .ai-testing-pagination-item-container .ai-testing-pagination-item-link-icon) {
+    color: @navy;
+  }
+
+  :global(.ai-testing-pagination-jump-prev),
+  :global(.ai-testing-pagination-jump-next) {
+    :global(.ai-testing-pagination-item-container .ai-testing-pagination-item-link-icon) {
+      opacity: 1;
+    }
+  }
+}
+
+.compactEllipsis {
+  min-width: 28px !important;
+  margin-inline: 0 !important;
+  cursor: default !important;
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+}

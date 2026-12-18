@@ -1,0 +1,897 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  OneForma 项目扫描配置 (OneForma Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 oneforma.com / oneforma2.com / stg-web.oneforma /
+#  prestg-web.oneforma 时，会自动加载这个文件，和 default.yaml 深度合并。
+#
+#  【OneForma 平台特征】
+#  OneForma 是 Centific 内部的人才管理平台，使用 Vue + Element UI 前端框架：
+#    - 顶部横向主导航 (el-menu)：PROJECT / RECRUITMENT / PAYMENTS / ADMINISTRATION / TASKS
+#    - 每个主导航点开是 dropdown 子菜单 (el-submenu)
+#    - 业务表单基于 el-form + el-input/el-select/el-radio/el-checkbox
+#    - 列表页基于 el-table + el-pagination
+#    - 弹窗基于 el-dialog + el-overlay
+#
+#  【OneForma URL 架构】
+#    - 主域：ch-stg-web.oneforma2.com (pre-staging) / ch-stg-web.oneforma2.com (staging)
+#    - 登录：/center/login, /center/mfa
+#    - PROJECT 模块 (/webapp/pm/)：dashboardPage, projects
+#    - RECRUITMENT 模块 (/webapp/rm/)：jobs, applicants, certifications, ...
+#    - PAYMENTS 模块 (/webapp/pym/)：payments
+#    - ADMINISTRATION 模块 (/webapp/um/)：users, groupsAndRoles, template-management, whitelist
+#    - TASKS 模块 (/webapp/emt/)：tasks
+#
+#  【OneForma DOM 特征】（Element UI 2.x）
+#    - 顶部导航：ul.el-menu > li.el-submenu > div.el-submenu__title (悬停展开 el-submenu)
+#    - 子菜单项：li.el-menu-item
+#    - 表单容器：form.el-form / div.el-form
+#    - 表单项：div.el-form-item > label.el-form-item__label + div.el-form-item__content
+#    - 输入框：div.el-input > input.el-input__inner
+#    - 下拉框：div.el-select > div.el-input (点击展开 el-select-dropdown)
+#    - 表格：div.el-table > div.el-table__header-wrapper + div.el-table__body-wrapper
+#    - 分页：div.el-pagination
+#    - 弹窗：div.el-dialog + div.el-overlay
+#    - 按钮：button.el-button (primary/success/danger)
+#    - 消息框：div.el-message-box / div.el-notification
+#    - Tabs：div.el-tabs > div.el-tabs__header + div.el-tabs__content
+#    - Switch：div.el-switch
+#    - OneForma 自定义：div.ofb-header__icon (header), .ofmain-* (业务组件)
+#
+#  【合并规则】
+#  - categories 下的新类别：直接追加到 default 的 categories
+#  - 同名类别：OneForma 的配置覆盖 default 的
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: oneforma
+extends: default
+
+categories:
+  # ── 框架检测：OneForma 使用 Vue + Element UI ──
+  # 用途：判断页面是否使用 Element UI 框架，辅助定位
+  oneforma_framework_counts:
+    description: "OneForma Vue + Element UI component counts"
+    selectors: []
+    static_counts:
+      el-menu: [".el-menu", false]
+      el-submenu: [".el-submenu", false]
+      el-menu-item: [".el-menu-item", false]
+      el-form: [".el-form", false]
+      el-form-item: [".el-form-item", false]
+      el-input: [".el-input", false]
+      el-select: [".el-select", false]
+      el-select-dropdown: [".el-select-dropdown", true]
+      el-table: [".el-table", false]
+      el-pagination: [".el-pagination", false]
+      el-dialog: [".el-dialog", true]
+      el-overlay: [".el-overlay", true]
+      el-button: ["button.el-button", false]
+      el-tabs: [".el-tabs", false]
+      el-tab-pane: [".el-tab-pane", false]
+      el-switch: [".el-switch", false]
+      el-radio: [".el-radio", false]
+      el-checkbox: [".el-checkbox", false]
+      el-date-picker: [".el-date-editor", false]
+      el-upload: [".el-upload", false]
+      el-tag: [".el-tag", false]
+      el-tree: [".el-tree", false]
+      el-message-box: [".el-message-box", true]
+      el-notification: [".el-notification", true]
+      ofb-header: [".ofb-header__icon", false]
+      ofmain: ["[class*='ofmain-']", false]
+      el-cascader: [".el-cascader", false]
+      el-tooltip: [".el-tooltip", true]
+      el-loading: [".el-loading-mask", true]
+
+  # ── OneForma 顶部主导航 ──
+  # 用途：提取 el-submenu 标题（PROJECT/RECRUITMENT/PAYMENTS/ADMINISTRATION/TASKS），
+  #       供 LLM 路由"点击 XXX 菜单"步骤
+  # 注意：OneForma 顶部是横向 el-menu，悬停 el-submenu__title 展开 dropdown
+  oneforma_topnav_items:
+    description: "OneForma top-level navigation menu (el-submenu__title)"
+    selectors: [".el-menu .el-submenu__title", ".el-menu > .el-menu-item"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: has_submenu, expr: "el.parentElement && el.parentElement.classList.contains('el-submenu') ? 'yes' : 'no'" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 80) : ''" }
+
+  # ── OneForma 子菜单项 ──
+  # 用途：提取 el-menu-item（Dashboard/Projects/Jobs/Applicants/Certifications/...），
+  #       供 LLM 路由"选择 XXX 项"步骤
+  oneforma_submenu_items:
+    description: "OneForma dropdown submenu items (el-menu-item)"
+    selectors: [".el-menu .el-menu-item", ".el-submenu .el-menu-item"]
+    filters:
+      max_count: 50
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: route_path, expr: "routePath", max_length: 100 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_submenu_text, expr: "parentSubmenuText", max_length: 50 }
+    pre_compute: |
+      let routePath = '';
+      try {
+        const a = el.querySelector('a') || el;
+        const href = a.getAttribute('href') || '';
+        if (href) routePath = href;
+      } catch(e) {}
+      let parentSubmenuText = '';
+      let p = el.parentElement;
+      while (p && !p.classList.contains('el-menu')) {
+        if (p.classList.contains('el-submenu')) {
+          const title = p.querySelector('.el-submenu__title');
+          if (title) parentSubmenuText = (title.innerText || '').trim().substring(0, 50);
+          break;
+        }
+        p = p.parentElement;
+      }
+
+  # ── OneForma 表单容器 ──
+  # 用途：提取 el-form 表单容器及其 action 按钮
+  oneforma_forms:
+    description: "OneForma Element UI form containers (el-form)"
+    selectors: ["form.el-form", ".el-form"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: label_position, attr: "label-position", max_length: 20 }
+      - { name: item_count, expr: "itemCount" }
+      - { name: has_upload, expr: "el.querySelector('.el-upload') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+    pre_compute: |
+      const itemCount = el.querySelectorAll('.el-form-item').length;
+
+  # ── OneForma 表单项 ──
+  # 用途：提取 el-form-item 的 label 和控件类型，供 LLM 理解"输入 XXX 字段"
+  oneforma_form_items:
+    description: "OneForma form items (el-form-item)"
+    selectors: [".el-form-item"]
+    filters:
+      max_count: 40
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: control_type, expr: "controlType" }
+      - { name: required, expr: "el.classList.contains('is-required') ? 'yes' : 'no'" }
+      - { name: placeholder, expr: "placeholder", max_length: 50 }
+      - { name: value, expr: "currentValue", max_length: 30 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const lbl = el.querySelector('.el-form-item__label');
+      const labelText = lbl ? (lbl.innerText || '').trim().substring(0, 50) : '';
+      let controlType = 'unknown';
+      let placeholder = '';
+      let currentValue = '';
+      if (el.querySelector('.el-input')) {
+        const input = el.querySelector('input.el-input__inner, textarea.el-textarea__inner');
+        controlType = input && input.tagName === 'TEXTAREA' ? 'textarea' : 'input';
+        placeholder = input ? (input.placeholder || '').substring(0, 50) : '';
+        currentValue = input ? (input.value || '').substring(0, 30) : '';
+      } else if (el.querySelector('.el-select')) {
+        controlType = 'select';
+        const selInput = el.querySelector('input.el-input__inner');
+        placeholder = selInput ? (selInput.placeholder || '').substring(0, 50) : '';
+        currentValue = selInput ? (selInput.value || '').substring(0, 30) : '';
+      } else if (el.querySelector('.el-radio-group')) {
+        controlType = 'radio';
+      } else if (el.querySelector('.el-checkbox-group')) {
+        controlType = 'checkbox';
+      } else if (el.querySelector('.el-switch')) {
+        controlType = 'switch';
+      } else if (el.querySelector('.el-date-editor')) {
+        controlType = 'datepicker';
+      } else if (el.querySelector('.el-upload')) {
+        controlType = 'upload';
+      } else if (el.querySelector('.el-cascader')) {
+        controlType = 'cascader';
+      }
+
+  # ── OneForma 下拉框 ──
+  # 用途：提取 el-select 的 label/当前值，供 LLM 理解"选择 XXX 选项"
+  oneforma_selects:
+    description: "OneForma Element UI Dropdown (el-select)"
+    selectors: [".el-select"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: current_value, expr: "currentValue", max_length: 50 }
+      - { name: placeholder, expr: "placeholder", max_length: 50 }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: is_multiple, expr: "el.classList.contains('el-select--multiple') ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const input = el.querySelector('input.el-input__inner');
+      const currentValue = input ? (input.value || '').substring(0, 50) : '';
+      const placeholder = input ? (input.placeholder || '').substring(0, 50) : '';
+      let labelText = '';
+      let parent = el.parentElement;
+      for (let i = 0; i < 3 && parent; i++) {
+        if (parent.classList.contains('el-form-item')) {
+          const lbl = parent.querySelector('.el-form-item__label');
+          if (lbl) { labelText = (lbl.innerText || '').trim().substring(0, 50); break; }
+        }
+        parent = parent.parentElement;
+      }
+
+  # ── OneForma 下拉框选项 ──
+  # 用途：检测已展开的 el-select-dropdown 选项列表
+  oneforma_select_dropdowns:
+    description: "OneForma visible select dropdown options"
+    selectors: [".el-select-dropdown:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: option_count, expr: "opts.length" }
+      - { name: option_texts, expr: "optTexts" }
+      - { name: class, expr: "(m.className || '')", max_length: 80 }
+    pre_compute: |
+      const opts = m.querySelectorAll('.el-select-dropdown__item');
+      const optTexts = [];
+      opts.forEach(o => { if (optTexts.length < 15) optTexts.push((o.innerText || '').trim()); });
+
+  # ── OneForma 表格 ──
+  # 用途：提取 el-table 的表头列名和首行数据
+  oneforma_tables:
+    description: "OneForma Element UI table (el-table)"
+    selectors: [".el-table"]
+    filters:
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: headers, expr: "headers.join(', ')", max_length: 200 }
+      - { name: header_count, expr: "headers.length" }
+      - { name: row_count, expr: "rowCount" }
+      - { name: first_row_text, expr: "firstRow.substring(0, 200)" }
+      - { name: has_selection, expr: "el.querySelector('.el-table-column--selection') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const headerEls = el.querySelectorAll('.el-table__header th .cell');
+      const headers = [];
+      headerEls.forEach(h => headers.push((h.innerText || '').trim()));
+      const rows = el.querySelectorAll('.el-table__body tr');
+      const rowCount = rows.length;
+      const firstRow = rowCount > 0 ? (rows[0].innerText || '').trim() : '';
+
+  # ── OneForma 表格行操作 ──
+  # 用途：扫描 el-table 每行的操作按钮（Edit/Delete/View 等）
+  oneforma_table_row_actions:
+    description: "OneForma el-table row action buttons"
+    selectors: [".el-table__body-wrapper .el-table__body tr"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    row_hover: true
+    action_selectors: ["button.el-button", "a", "i[class*='el-icon-']", "[role='button']", ".el-table__row .cell button"]
+
+  # ── OneForma 按钮组 ──
+  # 用途：提取页面上的按钮（Save/Cancel/Submit/Search/Reset 等）
+  oneforma_buttons:
+    description: "OneForma Element UI buttons (el-button)"
+    selectors: ["button.el-button"]
+    filters:
+      max_count: 40
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: type, expr: "btnType" }
+      - { name: icon_class, expr: "iconClass", max_length: 50 }
+      - { name: disabled, expr: "el.disabled ? 'yes' : 'no'" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let btnType = 'default';
+      if (el.classList.contains('el-button--primary')) btnType = 'primary';
+      else if (el.classList.contains('el-button--success')) btnType = 'success';
+      else if (el.classList.contains('el-button--danger')) btnType = 'danger';
+      else if (el.classList.contains('el-button--warning')) btnType = 'warning';
+      else if (el.classList.contains('el-button--text')) btnType = 'text';
+      const icon = el.querySelector('i[class*="el-icon-"]');
+      const iconClass = icon ? (icon.className || '').substring(0, 50) : '';
+
+  # ── OneForma 分页 ──
+  # 用途：提取 el-pagination 信息（总条数/当前页/每页大小）
+  oneforma_pagination:
+    description: "OneForma Element UI pagination"
+    selectors: [".el-pagination"]
+    filters:
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: total, expr: "totalText", max_length: 30 }
+      - { name: current_page, expr: "currentPage" }
+      - { name: page_sizes, expr: "pageSizes", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const totalEl = el.querySelector('.el-pagination__total');
+      const totalText = totalEl ? (totalEl.innerText || '').trim() : '';
+      const pager = el.querySelector('.el-pager li.active');
+      const currentPage = pager ? pager.innerText : '';
+      const sizeEls = el.querySelectorAll('.el-pagination__sizes .el-input__inner');
+      const pageSizes = sizeEls.length > 0 ? (sizeEls[0].value || '') : '';
+
+  # ── OneForma Tabs 标签页 ──
+  # 用途：检测 el-tabs 及其标签页名称
+  oneforma_tabs:
+    description: "OneForma Element UI tabs (el-tabs)"
+    selectors: [".el-tabs"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: tab_count, expr: "tabs.length" }
+      - { name: active_tab, expr: "activeTab", max_length: 50 }
+      - { name: tab_texts, expr: "tabTexts" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const tabs = el.querySelectorAll('.el-tabs__item');
+      const tabTexts = [];
+      tabs.forEach(t => { if (tabTexts.length < 15) tabTexts.push((t.innerText || '').trim()); });
+      const active = el.querySelector('.el-tabs__item.is-active');
+      const activeTab = active ? (active.innerText || '').trim() : '';
+
+  # ── OneForma 弹窗/对话框 ──
+  # 用途：检测 el-dialog 弹窗（编辑表单/确认操作/查看详情）
+  oneforma_dialogs:
+    description: "OneForma Element UI dialogs (el-dialog)"
+    selectors: [".el-dialog:visible", ".el-overlay:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: title, expr: "titleText", max_length: 60 }
+      - { name: class, expr: "(m.className || '')", max_length: 100 }
+      - { name: has_form, expr: "m.querySelector('.el-form, input, select, textarea') ? 'yes' : 'no'" }
+      - { name: button_count, expr: "m.querySelectorAll('button.el-button').length" }
+      - { name: visible, expr: "isVisible(m)" }
+    pre_compute: |
+      const titleEl = m.querySelector('.el-dialog__title, .el-dialog__header');
+      const titleText = titleEl ? (titleEl.innerText || '').trim() : '';
+
+  # ── OneForma 消息框/通知 ──
+  # 用途：检测 el-message-box / el-notification（确认提示/错误反馈）
+  oneforma_message_boxes:
+    description: "OneForma message boxes and notifications"
+    selectors: [".el-message-box:visible", ".el-notification:visible"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: type, expr: "msgType" }
+      - { name: message, expr: "msgText", max_length: 100 }
+      - { name: title, expr: "titleText", max_length: 50 }
+      - { name: button_texts, expr: "btnTexts" }
+    pre_compute: |
+      let msgType = 'unknown';
+      if (m.classList.contains('el-notification') || m.querySelector('.el-notification__icon')) {
+        const icon = m.querySelector('[class*="el-icon-"]');
+        if (icon) {
+          if (icon.className.includes('success')) msgType = 'success';
+          else if (icon.className.includes('error')) msgType = 'error';
+          else if (icon.className.includes('warning')) msgType = 'warning';
+          else if (icon.className.includes('info')) msgType = 'info';
+        }
+      } else {
+        msgType = 'confirm';
+      }
+      const msgEl = m.querySelector('.el-message-box__message, .el-notification__content');
+      const msgText = msgEl ? (msgEl.innerText || '').trim() : '';
+      const titleEl = m.querySelector('.el-message-box__title, .el-notification__title');
+      const titleText = titleEl ? (titleEl.innerText || '').trim() : '';
+      const btns = m.querySelectorAll('button.el-button');
+      const btnTexts = [];
+      btns.forEach(b => { if (btnTexts.length < 5) btnTexts.push((b.innerText || '').trim()); });
+
+  # ── OneForma Switch 开关 ──
+  # 用途：提取 el-switch 状态（启用/禁用某功能）
+  oneforma_switches:
+    description: "OneForma Element UI switches (el-switch)"
+    selectors: [".el-switch"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: state, expr: "isChecked ? 'on' : 'off'" }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const isChecked = el.classList.contains('is-checked');
+      let labelText = '';
+      let p = el.parentElement;
+      for (let i = 0; i < 3 && p; i++) {
+        const lbl = p.querySelector('label, .el-form-item__label');
+        if (lbl) { labelText = (lbl.innerText || '').trim().substring(0, 50); break; }
+        p = p.parentElement;
+      }
+
+  # ── OneForma 单选/多选 ──
+  # 用途：提取 el-radio / el-checkbox 组的选项
+  oneforma_radio_checkbox:
+    description: "OneForma radio and checkbox groups"
+    selectors: [".el-radio-group", ".el-checkbox-group"]
+    filters:
+      max_count: 20
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: type, expr: "el.classList.contains('el-radio-group') ? 'radio' : 'checkbox'" }
+      - { name: option_count, expr: "opts.length" }
+      - { name: option_texts, expr: "optTexts" }
+      - { name: checked_texts, expr: "checkedTexts" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const opts = el.querySelectorAll('.el-radio, .el-checkbox');
+      const optTexts = [];
+      const checkedTexts = [];
+      opts.forEach(o => {
+        const lbl = o.querySelector('.el-radio__label, .el-checkbox__label');
+        const t = lbl ? (lbl.innerText || '').trim() : '';
+        if (optTexts.length < 15) optTexts.push(t);
+        const isChecked = o.classList.contains('is-checked');
+        if (isChecked && checkedTexts.length < 10) checkedTexts.push(t);
+      });
+
+  # ── OneForma 日期选择器 ──
+  # 用途：提取 el-date-picker 信息
+  oneforma_datepickers:
+    description: "OneForma Element UI date pickers"
+    selectors: [".el-date-editor"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: placeholder, expr: "placeholder", max_length: 50 }
+      - { name: value, expr: "currentValue", max_length: 30 }
+      - { name: is_range, expr: "el.classList.contains('el-date-editor--daterange') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const input = el.querySelector('input.el-input__inner, input.el-range-input');
+      const placeholder = input ? (input.placeholder || '').substring(0, 50) : '';
+      const currentValue = input ? (input.value || '').substring(0, 30) : '';
+
+  # ── OneForma 上传组件 ──
+  # 用途：检测 el-upload（文件/图片上传）
+  oneforma_uploads:
+    description: "OneForma Element UI upload components"
+    selectors: [".el-upload"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: action_text, expr: "actionText", max_length: 30 }
+      - { name: is_drag, expr: "el.classList.contains('el-upload-dragger') ? 'yes' : 'no'" }
+      - { name: accept, expr: "acceptAttr", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const btn = el.querySelector('button, .el-button');
+      const actionText = btn ? (btn.innerText || '').trim() : '';
+      const input = el.querySelector('input[type="file"]');
+      const acceptAttr = input ? (input.accept || '') : '';
+
+  # ── OneForma 标签 Tags ──
+  # 用途：提取 el-tag（状态标签如 Active/Inactive/Pending）
+  oneforma_tags:
+    description: "OneForma Element UI tags (el-tag)"
+    selectors: [".el-tag"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: type, expr: "tagType" }
+      - { name: closable, expr: "el.classList.contains('is-hit') ? 'yes' : 'no'" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let tagType = 'default';
+      if (el.classList.contains('el-tag--success')) tagType = 'success';
+      else if (el.classList.contains('el-tag--danger')) tagType = 'danger';
+      else if (el.classList.contains('el-tag--warning')) tagType = 'warning';
+      else if (el.classList.contains('el-tag--info')) tagType = 'info';
+
+  # ── OneForma Loading 加载状态 ──
+  # 用途：检测 el-loading-mask（页面/表格加载中）
+  oneforma_loadings:
+    description: "OneForma loading masks"
+    selectors: [".el-loading-mask"]
+    filters:
+      visible_only: true
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "textEl", max_length: 30 }
+      - { name: class, expr: "el.className", max_length: 80 }
+    pre_compute: |
+      const t = el.querySelector('.el-loading-text');
+      const textEl = t ? (t.innerText || '').trim() : '';
+
+# ═══════════════════════════════════════════════════════════════════════
+#  OneForma 操作知识库 (Operation Knowledge Base)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【用途】
+#  这部分沉淀 OneForma 页面的操作知识，供 LLM 生成 StructuredIntent 时参考。
+#  OneForma 是 Centific 内部人才管理平台，5 大模块覆盖项目/招聘/支付/管理/任务。
+#
+#  【OneForma 业务场景】
+#  OneForma 平台按 5 大顶级模块组织：
+#    1. PROJECT (pm) — 项目管理：Dashboard / Projects
+#    2. RECRUITMENT (rm) — 招聘管理：Jobs / Applicants / Certifications / Surveys / Resources
+#    3. PAYMENTS (pym) — 支付管理
+#    4. ADMINISTRATION (um) — 系统管理：Users / Groups / Template / Whitelist
+#    5. TASKS (emt) — 任务管理
+#
+#  【OneForma 导航架构】（顶部横向 Element UI el-menu）
+#  Level 1: 顶部主导航 (el-submenu__title) → PROJECT / RECRUITMENT / PAYMENTS / ADMINISTRATION / TASKS
+#  Level 2: 悬停展开的子菜单 (el-menu-item) → Dashboard / Projects / Jobs / Applicants / ...
+#  Level 3: 部分子菜单再展开 (如 Certifications → Certification Management / Manual Grading / Question Bank)
+#
+#  【页面 URL 速查】
+#  首页/Dashboard: https://ch-stg-web.oneforma2.com/webapp/pm/dashboardPage
+#  登录页:        https://ch-stg-web.oneforma2.com/center/login
+# ═══════════════════════════════════════════════════════════════════════
+
+operation_knowledge:
+
+  # ── OneForma 顶部主导航 → 子菜单映射 ──
+  # 注意：悬停 el-submenu__title 展开 el-submenu 内的 el-menu-item 列表
+  sidebar_items:
+    PROJECT:
+      aria_label: "PROJECT"
+      selector: ".el-menu .el-submenu__title:has-text('PROJECT'), .el-menu > .el-menu-item:has-text('PROJECT')"
+      submenu_items: [Dashboard, Projects]
+    RECRUITMENT:
+      aria_label: "RECRUITMENT"
+      selector: ".el-menu .el-submenu__title:has-text('RECRUITMENT')"
+      submenu_items: [Jobs, Applicants, Certifications, Surveys, Resources]
+    PAYMENTS:
+      aria_label: "PAYMENTS"
+      selector: ".el-menu .el-submenu__title:has-text('PAYMENTS'), .el-menu > .el-menu-item:has-text('PAYMENTS')"
+      submenu_items: [Payments]
+    ADMINISTRATION:
+      aria_label: "ADMINISTRATION"
+      selector: ".el-menu .el-submenu__title:has-text('ADMINISTRATION')"
+      submenu_items: [Groups and Roles, Users, Template Management, Whitelist Management]
+    TASKS:
+      aria_label: "TASKS"
+      selector: ".el-menu .el-submenu__title:has-text('TASKS'), .el-menu > .el-menu-item:has-text('TASKS')"
+      submenu_items: [Tasks]
+
+  # ── OneForma 页面清单 → URL + 导航路径 ──
+  # 用途：LLM 生成 navigate 步骤时，按页面名找到导航路径和目标 URL
+  pages:
+    # ── PROJECT 模块 (/webapp/pm/) ──
+    Home:
+      url: "https://ch-stg-web.oneforma2.com/webapp/pm/dashboardPage"
+      nav_path: "PROJECT->Dashboard"
+      module: "PROJECT"
+      description: "Main dashboard after login"
+    Dashboard:
+      url: "https://ch-stg-web.oneforma2.com/webapp/pm/dashboardPage"
+      nav_path: "PROJECT->Dashboard"
+      module: "PROJECT"
+      description: "项目仪表盘"
+    Projects:
+      url: "https://ch-stg-web.oneforma2.com/webapp/pm/"
+      nav_path: "PROJECT->Projects"
+      module: "PROJECT"
+      description: "项目列表页"
+
+    # ── RECRUITMENT 模块 (/webapp/rm/) ──
+    Jobs:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/"
+      nav_path: "RECRUITMENT->Jobs"
+      module: "RECRUITMENT"
+      description: "职位列表页"
+    Applicants:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/applicants"
+      nav_path: "RECRUITMENT->Applicants"
+      module: "RECRUITMENT"
+      description: "候选人列表页"
+    Certification Management:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/certifications"
+      nav_path: "RECRUITMENT->Certifications->Certification Management"
+      module: "RECRUITMENT"
+      description: "认证管理页"
+    Manual Grading:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/manual-grading-sme"
+      nav_path: "RECRUITMENT->Certifications->Manual Grading"
+      module: "RECRUITMENT"
+      description: "人工评分页（SME）"
+    Manual Grading Assignment:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/manual-grading-assignment"
+      nav_path: "RECRUITMENT->Certifications->Manual Grading Assignment"
+      module: "RECRUITMENT"
+      description: "人工评分分配页"
+    Question Bank:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/questionsBank"
+      nav_path: "RECRUITMENT->Certifications->Question Bank"
+      module: "RECRUITMENT"
+      description: "题库管理页"
+    Surveys:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/survey"
+      nav_path: "RECRUITMENT->Surveys"
+      module: "RECRUITMENT"
+      description: "问卷列表页"
+    Resources Management:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/vendor"
+      nav_path: "RECRUITMENT->Resources->Resources Management"
+      module: "RECRUITMENT"
+      description: "资源管理页（供应商）"
+    Service Management:
+      url: "https://ch-stg-web.oneforma2.com/webapp/rm/serviceOffering"
+      nav_path: "RECRUITMENT->Resources->Service Management"
+      module: "RECRUITMENT"
+      description: "服务管理页"
+
+    # ── PAYMENTS 模块 (/webapp/pym/) ──
+    Payments:
+      url: "https://ch-stg-web.oneforma2.com/webapp/pym/"
+      nav_path: "PAYMENTS"
+      module: "PAYMENTS"
+      description: "支付管理页"
+
+    # ── ADMINISTRATION 模块 (/webapp/um/) ──
+    Groups and Roles:
+      url: "https://ch-stg-web.oneforma2.com/webapp/um/groupsAndRoles"
+      nav_path: "ADMINISTRATION->Groups and Roles"
+      module: "ADMINISTRATION"
+      description: "用户组和角色管理页"
+    Users:
+      url: "https://ch-stg-web.oneforma2.com/webapp/um/users"
+      nav_path: "ADMINISTRATION->Users"
+      module: "ADMINISTRATION"
+      description: "用户列表页"
+    Template Management:
+      url: "https://ch-stg-web.oneforma2.com/webapp/um/template-management"
+      nav_path: "ADMINISTRATION->Template Management"
+      module: "ADMINISTRATION"
+      description: "模板管理页"
+    Whitelist Management:
+      url: "https://ch-stg-web.oneforma2.com/webapp/um/whitelist"
+      nav_path: "ADMINISTRATION->Whitelist Management"
+      module: "ADMINISTRATION"
+      description: "白名单管理页"
+
+    # ── TASKS 模块 (/webapp/emt/) ──
+    Tasks:
+      url: "https://ch-stg-web.oneforma2.com/webapp/emt/"
+      nav_path: "TASKS"
+      module: "TASKS"
+      description: "任务列表页"
+
+    # ── 登录页 ──
+    Login:
+      url: "https://ch-stg-web.oneforma2.com/center/login"
+      nav_path: ""
+      module: ""
+      description: "登录页"
+
+  # ── OneForma 典型表单操作知识 ──
+  # 用途：沉淀常见表单的字段定义，供 LLM 理解"输入 XXX 字段"
+  form_patterns:
+    # 用户编辑表单（ADMINISTRATION -> Users -> Edit）
+    user_edit:
+      description: "用户编辑表单（姓名、邮箱、角色等）"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Name", note: "用户姓名（必填）" }
+        - { field: "Email", note: "邮箱地址（必填）" }
+        - { field: "Role", note: "用户角色（下拉选择）" }
+        - { field: "Group", note: "所属用户组（下拉选择）" }
+        - { field: "Status", note: "启用/禁用（Switch 开关）" }
+
+    # 职位创建表单（RECRUITMENT -> Jobs -> Create）
+    job_create:
+      description: "职位创建表单（职位名、描述、技能要求等）"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Job Title", note: "职位标题" }
+        - { field: "Description", note: "职位描述（textarea）" }
+        - { field: "Required Skills", note: "技能要求（多选 tag）" }
+        - { field: "Experience Level", note: "经验等级（下拉）" }
+        - { field: "Location", note: "工作地点" }
+
+    # 认证创建表单（RECRUITMENT -> Certifications -> Create）
+    certification_create:
+      description: "认证创建表单"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Certification Name", note: "认证名称" }
+        - { field: "Description", note: "认证描述" }
+        - { field: "Valid Until", note: "有效期（日期选择器）" }
+        - { field: "Status", note: "状态（启用/禁用）" }
+
+    # 问题编辑表单（RECRUITMENT -> Certifications -> Question Bank -> Edit）
+    question_edit:
+      description: "题目编辑表单"
+      context: "form"
+      action: "fill"
+      target_type: "input"
+      examples:
+        - { field: "Question Text", note: "题干（textarea）" }
+        - { field: "Question Type", note: "题型（单选/多选/简答 radio）" }
+        - { field: "Options", note: "选项列表（动态添加）" }
+        - { field: "Correct Answer", note: "正确答案" }
+        - { field: "Score", note: "分值" }
+
+  # ── OneForma 表格行操作 ──
+  # 用途：列表页每行的操作按钮（Edit/Delete/View 等）
+  table_row_actions:
+    Edit: { icon: "el-icon-edit", action: "edit", note: "编辑记录" }
+    Delete: { icon: "el-icon-delete", action: "delete", note: "删除记录（弹确认框）" }
+    View: { icon: "el-icon-view", action: "view", note: "查看详情" }
+    More: { icon: "el-icon-more", action: "more", note: "更多操作菜单" }
+    Activate: { icon: "el-icon-check", action: "activate", note: "启用" }
+    Deactivate: { icon: "el-icon-close", action: "deactivate", note: "停用" }
+
+  # ── OneForma 典型 Case 流程 ──
+  typical_cases:
+    create_user:
+      description: "创建新用户"
+      steps:
+        - { step: 1, action: "navigate", target: "ADMINISTRATION->Users", note: "导航到 Users 页面" }
+        - { step: 2, action: "click", target: "Create User / New", note: "点击新建用户按钮" }
+        - { step: 3, action: "fill_form", target: "Name, Email, Role", note: "填写用户信息" }
+        - { step: 4, action: "switch", target: "Status", note: "设置启用状态" }
+        - { step: 5, action: "click", target: "Save / Submit", note: "保存" }
+
+    create_job:
+      description: "创建新职位"
+      steps:
+        - { step: 1, action: "navigate", target: "RECRUITMENT->Jobs", note: "导航到 Jobs 页面" }
+        - { step: 2, action: "click", target: "Create Job", note: "点击新建职位" }
+        - { step: 3, action: "fill_form", target: "Job Title, Description", note: "填写职位基础信息" }
+        - { step: 4, action: "select", target: "Required Skills", note: "选择技能要求" }
+        - { step: 5, action: "click", target: "Publish / Save", note: "发布" }
+
+    search_applicant:
+      description: "搜索候选人并查看详情"
+      steps:
+        - { step: 1, action: "navigate", target: "RECRUITMENT->Applicants", note: "导航到 Applicants 页面" }
+        - { step: 2, action: "fill", target: "Search input", note: "输入搜索关键词" }
+        - { step: 3, action: "click", target: "Search button", note: "点击搜索" }
+        - { step: 4, action: "click", target: "row View icon", note: "点击行内查看按钮" }
+
+# ═══════════════════════════════════════════════════════════════════════
+#  Semantic Snapshot — 结构语义定义（Element UI 选择器）
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个块是干什么的？】
+#  定义 OneForma 页面的"结构语义"——form/table/icon 的容器和元素选择器。
+#  Executor 优先使用这里的 selector（fast-path），失败时 fallback 到模板内置的层级联。
+#
+#  【与 categories 的区别】
+#  - categories：DOM 扫描规则（audit_dom 用），提取元素列表供 LLM 决策
+#  - semantic_snapshot：执行 selector（executor 用），直接定位 form/table 元素
+#
+#  【OneForma Element UI 选择器优先级】
+#  1. el-dialog 内的 form（弹窗表单优先）
+#  2. el-form（主页面表单）
+#  3. el-input__inner（兜底单 input）
+# ═══════════════════════════════════════════════════════════════════════
+semantic_snapshot:
+  framework: "ElementUI"   # OneForma uses Vue + Element UI 2.x
+  form:
+    # 表单容器优先级（从高到低）：
+    # 1. dialog 内的 form（最优先，弹窗中的编辑表单）
+    # 2. drawer 内的 form（侧边抽屉表单）
+    # 3. 主页面 form（普通页面表单）
+    # 4. el-form 兜底（无 form 标签时的 fallback）
+    container: ".el-form"
+    modal_form: ".el-dialog:visible form.el-form, .el-dialog:visible .el-form"
+    drawer_form: ".el-drawer:visible form.el-form, .el-drawer:visible .el-form"
+    page_form: ".el-main form.el-form, .el-main .el-form"
+    # 表单元素选择器
+    item: ".el-form-item"
+    item_label: ".el-form-item__label"
+    item_content: ".el-form-item__content"
+    input: "input.el-input__inner"
+    textarea: "textarea.el-textarea__inner"
+    select: ".el-select"
+    select_trigger: ".el-select .el-input__inner"
+    select_dropdown: ".el-select-dropdown:visible"
+    select_option: ".el-select-dropdown__item"
+    radio: ".el-radio"
+    radio_input: ".el-radio input[type='radio']"
+    radio_label: ".el-radio__label"
+    checkbox: ".el-checkbox"
+    checkbox_input: ".el-checkbox input[type='checkbox']"
+    checkbox_label: ".el-checkbox__label"
+    switch: ".el-switch"
+    switch_input: ".el-switch input[type='checkbox']"
+    datepicker: ".el-date-editor"
+    datepicker_input: ".el-date-editor input.el-input__inner"
+    cascader: ".el-cascader"
+    upload: ".el-upload"
+    upload_input: ".el-upload input[type='file']"
+
+  table:
+    container: ".el-table"
+    header_wrapper: ".el-table__header-wrapper"
+    body_wrapper: ".el-table__body-wrapper"
+    header_row: ".el-table__header tr"
+    header_cell: ".el-table__header th .cell"
+    row: ".el-table__body tr"
+    cell: ".el-table__body td .cell"
+    checkbox: ".el-table__body .el-checkbox"
+    selection_column: ".el-table__body-wrapper .el-table-column--selection"
+    empty_block: ".el-table__empty-block"
+    fixed_left: ".el-table__fixed"
+    fixed_right: ".el-table__fixed-right"
+
+  pagination:
+    container: ".el-pagination"
+    total: ".el-pagination__total"
+    pager: ".el-pager"
+    pager_item: ".el-pager li"
+    active_page: ".el-pager li.active"
+    prev: ".btn-prev"
+    next: ".btn-next"
+    sizes: ".el-pagination__sizes"
+    jump: ".el-pagination__jump .el-input__inner"
+
+  dialog:
+    container: ".el-dialog"
+    wrapper: ".el-overlay"
+    title: ".el-dialog__title"
+    header: ".el-dialog__header"
+    body: ".el-dialog__body"
+    footer: ".el-dialog__footer"
+    close: ".el-dialog__headerbtn"
+
+  menu:
+    container: ".el-menu"
+    submenu: ".el-submenu"
+    submenu_title: ".el-submenu__title"
+    item: ".el-menu-item"
+    active_item: ".el-menu-item.is-active"
+
+  tabs:
+    container: ".el-tabs"
+    header: ".el-tabs__header"
+    item: ".el-tabs__item"
+    active_item: ".el-tabs__item.is-active"
+    content: ".el-tabs__content"
+    pane: ".el-tab-pane"
+
+  button:
+    primary: "button.el-button--primary"
+    success: "button.el-button--success"
+    danger: "button.el-button--danger"
+    warning: "button.el-button--warning"
+    text: "button.el-button--text"
+    default: "button.el-button"
+
+  icon:
+    impl: "i"  # Element UI uses <i> tags for icons (el-icon-xxx)
+    prefix: "el-icon-"
+
+  # OneForma 特有组件
+  oneforma_custom:
+    header_icon: ".ofb-header__icon"
+    dashboard_title: ".dashboard-title"
+    ofmain_components: "[class*='ofmain-']"

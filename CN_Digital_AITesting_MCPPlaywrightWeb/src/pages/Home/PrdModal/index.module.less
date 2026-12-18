@@ -1,0 +1,203 @@
+.btns {
+    display: flex;
+    justify-content: end;
+}
+
+.cancleBtn {
+    width: 101px;
+    height: 32px;
+    line-height: 32px;
+    box-sizing: border-box;
+    border: 1px solid #ADAFAF;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.confirmBtn {
+    width: 134px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 13px;
+    background: var(--oneforma-gradient);
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    color: #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+    margin: 0 20px;
+    cursor: pointer;
+}
+
+.exportContent {
+    display: flex;
+}
+
+.downTemplate {}
+
+.title {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    color: #000;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.tContent {
+    display: flex;
+    width: 300px;
+    height: 80px;
+    background: #F2F4F5;
+    align-items: center;
+    padding: 0 24px;
+
+    img {
+        width: 50px;
+    }
+}
+
+.tName {
+    margin-left: 20px;
+    flex: 1;
+}
+
+.downLoad {
+    width: 16px;
+    height: 16px;
+    background-image: url(@/assets/icon/downLoad.png);
+    background-size: 100% 100%;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.uploadStatus {
+    display: flex;
+    margin: 10px 0;
+}
+
+.uploadAll {
+    color: #3D3D3D;
+    font-weight: bold;
+}
+
+.uploadError {
+    color: #DF3935;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.uploadSuccess {
+    color: #08C35C;
+    margin-left: 15px;
+    font-weight: bold;
+}
+
+.uploadCase {
+    margin-left: 30px;
+}
+
+.uploadCaseBtn {
+    text-align: center;
+    width: 111px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 13px;
+    color: #fff;
+    background: var(--oneforma-gradient);
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    margin-left: 12px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top:30px;
+
+    &::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        background-image: url(@/assets/icon/import.png);
+        background-size: 100% 100%;
+        vertical-align: middle;
+        margin-right:5px;
+    }
+}
+
+.error-row td {
+  color: red !important;
+}
+
+
+// 添加loading样式
+.loadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+// 为上传区域添加相对定位
+.uploadCase {
+  position: relative;
+}
+
+.uploadCaseBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 添加到现有的样式文件中 */
+
+.prdModal {
+  position: relative;
+}
+
+/* 模态框级别的加载遮罩 */
+.modalLoadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  border-radius: 8px;
+}
+
+.modalSpinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid #f3f3f3;
+  border-top: 6px solid #1890ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.uploadCase .loadingOverlay {
+  display: none;
+}

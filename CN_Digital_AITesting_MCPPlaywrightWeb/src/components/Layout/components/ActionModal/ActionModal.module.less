@@ -1,0 +1,170 @@
+.projectModal {
+  :global(.ant-modal-content) {
+    border-radius: 8px;
+    padding: 24px 24px 20px;
+  }
+
+  :global(.ant-modal-header) {
+    margin-bottom: 0;
+    padding: 0 0 16px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  :global(.ant-modal-body) {
+    padding: 0;
+  }
+
+  :global(.ant-modal-footer) {
+    margin-top: 24px;
+    padding: 0;
+    border-top: none;
+  }
+}
+
+.title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #262626;
+}
+
+.settingTabs {
+  :global(.ant-tabs-nav) {
+    margin-bottom: 20px;
+    border-width: 0 0 1px 0;
+    border-style: solid;
+    border-color: #d8d8d8;
+    box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.1);
+    padding-bottom: 2px;
+  }
+
+  :global(.ant-tabs-nav::before) {
+    border-bottom: none !important;
+  }
+
+  :global(.ant-tabs-tab) {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+
+  :global(.ant-tabs-tab + .ant-tabs-tab) {
+    margin: 0 0 0 32px;
+  }
+
+  :global(.ant-tabs-tab-active .ant-tabs-tab-btn) {
+    color: #2d82eb;
+    font-weight: 600;
+  }
+
+  :global(.ant-tabs-ink-bar) {
+    background: #2d82eb;
+    height: 3px;
+    border-radius: 2px;
+  }
+}
+
+.requiredTips {
+  color: #8c8c8c;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.requiredStar {
+  color: #ff4d4f;
+  margin-right: 2px;
+}
+
+.formRow {
+  margin-bottom: 0;
+}
+
+.fieldLabel {
+  font-weight: bold;
+  color: #262626;
+}
+
+/* 表单分组标题（如"App 渠道配置（Appium）"），整行、加粗，跟随现有表单字色 */
+.groupTitle {
+  font-weight: bold;
+  color: #262626;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d9d9d9;
+}
+
+.requiredMark {
+  color: #ff4d4f;
+  margin-right: 4px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.footerLeft {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btnCancel {
+  border-radius: 13px;
+  border: 1px solid #d9d9d9;
+  background: #fff !important;
+  color: #262626;
+  padding: 8px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1.5;
+
+  &:hover {
+    border-color: #2d82eb;
+    color: #2d82eb;
+    background: #fff !important;
+  }
+}
+
+.btnDelete {
+  border-radius: 13px;
+  border: 1px solid #ff4d4f;
+  color: #ff4d4f;
+  background: #fff !important;
+  padding: 8px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.5;
+
+  &:hover {
+    color: #ff7875;
+    border-color: #ff7875;
+    background: #fff !important;
+  }
+}
+
+.btnSave {
+  border-radius: 13px;
+  border: none;
+  background: linear-gradient(180deg, #7ec0f6 0%, #2d82eb 97%) !important;
+  color: #fff !important;
+  padding: 8px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.5;
+  box-shadow: none !important;
+
+  &:hover {
+    opacity: 0.92;
+    color: #fff !important;
+  }
+}
+
+.mcpTabPane {
+  margin: 0 -8px;
+  min-height: 440px;
+}

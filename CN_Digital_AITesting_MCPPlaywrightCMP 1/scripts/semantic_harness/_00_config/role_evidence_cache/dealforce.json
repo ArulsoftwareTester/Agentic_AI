@@ -1,0 +1,177 @@
+{
+  "project": "dealforce",
+  "updated_at": "2026-09-08T20:59:39.094188+08:00",
+  "entries": {
+    "1013449654450266112|fill|/api/v1/config": {
+      "role": "Admin",
+      "evidence": [
+        {
+          "role": "platform_admin",
+          "obj": "*",
+          "act": "*",
+          "file": "packages/platform/src/dealforce/platform/authz/policy.csv",
+          "line": 7,
+          "kind": "policy_row",
+          "text": "p, platform_admin, *, *"
+        },
+        {
+          "role": "owner",
+          "obj": "config",
+          "act": "write",
+          "file": "packages/platform/src/dealforce/platform/authz/policy.csv",
+          "line": 17,
+          "kind": "policy_row",
+          "text": "p, owner, config, write"
+        },
+        {
+          "obj": "config",
+          "act": "read",
+          "exact": false,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 40,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"read\")"
+        },
+        {
+          "obj": "config",
+          "act": "write",
+          "exact": true,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 49,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"write\")"
+        },
+        {
+          "obj": "config",
+          "act": "write",
+          "exact": true,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 74,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"write\")"
+        },
+        {
+          "file": "apps/web/src/App.tsx",
+          "line": 1742,
+          "kind": "fe_guard",
+          "text": "{me.email ?? \"local\"} · {me.global_role === \"platform_admin\" ? \"Platform Admin\" : \"Member\"}"
+        },
+        {
+          "file": "apps/web/src/Copilot.tsx",
+          "line": 30,
+          "kind": "fe_guard",
+          "text": "if (m.role === \"user\") {"
+        }
+      ],
+      "confidence": "high",
+      "confirmed_at": "2026-09-08T10:24:45.891774+08:00"
+    },
+    "1013449654450266112|write|/api/v1/dictionaries/client": {
+      "role": "Admin",
+      "evidence": [
+        {
+          "role": "platform_admin",
+          "obj": "*",
+          "act": "*",
+          "file": "packages/platform/src/dealforce/platform/authz/policy.csv",
+          "line": 7,
+          "kind": "policy_row",
+          "text": "p, platform_admin, *, *"
+        },
+        {
+          "role": "owner",
+          "obj": "config",
+          "act": "write",
+          "file": "packages/platform/src/dealforce/platform/authz/policy.csv",
+          "line": 17,
+          "kind": "policy_row",
+          "text": "p, owner, config, write"
+        },
+        {
+          "obj": "config",
+          "act": "read",
+          "exact": false,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 40,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"read\")"
+        },
+        {
+          "obj": "config",
+          "act": "write",
+          "exact": true,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 49,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"write\")"
+        },
+        {
+          "obj": "config",
+          "act": "write",
+          "exact": true,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 74,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"write\")"
+        },
+        {
+          "file": "apps/web/src/App.tsx",
+          "line": 1742,
+          "kind": "fe_guard",
+          "text": "{me.email ?? \"local\"} · {me.global_role === \"platform_admin\" ? \"Platform Admin\" : \"Member\"}"
+        },
+        {
+          "file": "apps/web/src/Copilot.tsx",
+          "line": 30,
+          "kind": "fe_guard",
+          "text": "if (m.role === \"user\") {"
+        }
+      ],
+      "confidence": "high",
+      "confirmed_at": "2026-09-08T20:59:39.093873+08:00",
+      "runtime_disconfirmed": {
+        "date": "2026-09-11",
+        "summary": "Write probes (remodel-p2-edit-and-close-fail-ledger Task 3): row-inline Save under BOTH Admin (junquan.chen) and SuperAdmin (jun.lu) storage states fired PATCH /api/v1/dictionaries/entries with the new value in the body and got 403 (network-captured, _p2_patch_body_probe/_p2_admin_write_probe/_p2_superadmin_write_probe); value never persisted, no AutoTest-* row ever in the table. Static policy rows (policy.csv:17 owner config write + service.py:49/:74 guards) remain on record but runtime evidence outranks them — same rule as the TeamsView 2026-09-10 downgrade.",
+        "evidence_artifacts": [
+          "notes/dealforce/harness/_p2_inline_rerun_report.json",
+          "C:/Users/Administrator/AppData/Local/Temp/p2_patch_body_probe.py",
+          "C:/Users/Administrator/AppData/Local/Temp/p2_admin_write_probe.py",
+          "C:/Users/Administrator/AppData/Local/Temp/p2_superadmin_write_probe.py"
+        ]
+      }
+    },
+    "1013449654450266112|write|/api/v1/dictionaries/entries": {
+      "role": "Admin",
+      "evidence": [
+        {
+          "role": "owner",
+          "obj": "config",
+          "act": "write",
+          "file": "packages/platform/src/dealforce/platform/authz/policy.csv",
+          "line": 17,
+          "kind": "policy_row",
+          "text": "p, owner, config, write"
+        },
+        {
+          "obj": "config",
+          "act": "write",
+          "exact": true,
+          "file": "packages/application/src/dealforce/application/config/service.py",
+          "line": 49,
+          "kind": "guard_call",
+          "text": "self._authz.require(auth, \"config\", \"write\")"
+        }
+      ],
+      "confidence": "high",
+      "confirmed_at": "2026-09-11T00:00:00+08:00",
+      "runtime_disconfirmed": {
+        "date": "2026-09-11",
+        "summary": "P2-InlineEditModel privileged rerun: 13/13 privileged cases failed at the verify step — the row-inline Save PATCH (this endpoint family) returned 403 under the Admin account (network-captured); value not persisted. Seeded here as runtime-disconfirmed so a future triage on the PATCH path cannot re-derive 'Admin writable' from the static policy scan alone.",
+        "evidence_artifacts": [
+          "notes/dealforce/harness/_p2_inline_rerun_report.json",
+          "C:/Users/Administrator/AppData/Local/Temp/p2_patch_body_probe.py"
+        ]
+      }
+    }
+  }
+}

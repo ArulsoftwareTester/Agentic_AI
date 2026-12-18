@@ -1,0 +1,76 @@
+﻿using System;
+using System.Linq;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using YiSha.Util;
+using YiSha.Util.Extension;
+using YiSha.Util.Model;
+using YiSha.Entity.AIMCPPlaywright;
+using YiSha.Model.Param.AIMCPPlaywright;
+using YiSha.Service.AIMCPPlaywright;
+
+namespace YiSha.Business.AIMCPPlaywright
+{
+    /// <summary>
+    /// 创 建：admin
+    /// 日 期：2025-06-10 09:51
+    /// 描 述：业务类
+    /// </summary>
+    public class TestCaseRunResultVideoBLL
+    {
+        private TestCaseRunResultVideoService testCaseRunResultVideoService = new TestCaseRunResultVideoService();
+
+        #region 获取数据
+        public async Task<TData<List<TestCaseRunResultVideoEntity>>> GetList(TestCaseRunResultVideoListParam param)
+        {
+            TData<List<TestCaseRunResultVideoEntity>> obj = new TData<List<TestCaseRunResultVideoEntity>>();
+            obj.Data = await testCaseRunResultVideoService.GetList(param);
+            obj.Total = obj.Data.Count;
+            obj.Tag = 1;
+            return obj;
+        }
+
+        public async Task<TData<List<TestCaseRunResultVideoEntity>>> GetPageList(TestCaseRunResultVideoListParam param, Pagination pagination)
+        {
+            TData<List<TestCaseRunResultVideoEntity>> obj = new TData<List<TestCaseRunResultVideoEntity>>();
+            obj.Data = await testCaseRunResultVideoService.GetPageList(param, pagination);
+            obj.Total = pagination.TotalCount;
+            obj.Tag = 1;
+            return obj;
+        }
+
+        public async Task<TData<TestCaseRunResultVideoEntity>> GetEntity(long id)
+        {
+            TData<TestCaseRunResultVideoEntity> obj = new TData<TestCaseRunResultVideoEntity>();
+            obj.Data = await testCaseRunResultVideoService.GetEntity(id);
+            if (obj.Data != null)
+            {
+                obj.Tag = 1;
+            }
+            return obj;
+        }
+        #endregion
+
+        #region 提交数据
+        public async Task<TData<string>> SaveForm(TestCaseRunResultVideoEntity entity)
+        {
+            TData<string> obj = new TData<string>();
+            await testCaseRunResultVideoService.SaveForm(entity);
+            obj.Data = entity.Id.ParseToString();
+            obj.Tag = 1;
+            return obj;
+        }
+
+        public async Task<TData> DeleteForm(string ids)
+        {
+            TData obj = new TData();
+            await testCaseRunResultVideoService.DeleteForm(ids);
+            obj.Tag = 1;
+            return obj;
+        }
+        #endregion
+
+        #region 私有方法
+        #endregion
+    }
+}

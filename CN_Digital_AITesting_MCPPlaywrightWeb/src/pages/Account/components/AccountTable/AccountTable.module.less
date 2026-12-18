@@ -1,0 +1,115 @@
+.accountTable {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+
+  .tableHeader {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 12px 0;
+
+    .envInfo {
+      .envLabel {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2F3133;
+      }
+    }
+  }
+
+  .tableViewport {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .table {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    
+    :global {
+      /* 选中行样式对齐 Library */
+      .ai-testing-table-tbody > tr > td,
+      .ant-table-tbody > tr > td {
+        transition: background-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td,
+      .ant-table-tbody > tr.ant-table-row-selected > td {
+        background: rgba(0, 96, 218, 0.10) !important;
+      }
+
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td,
+      .ant-table-tbody > tr.ant-table-row-selected:hover > td {
+        background: rgba(0, 96, 218, 0.14) !important;
+      }
+
+      /* fixed Operation 列：选中/hover 时保持不透明白底，避免透字 */
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-right,
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-right-first,
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-right-last,
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-left,
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-left-first,
+      .ai-testing-table-tbody > tr > td.ai-testing-table-cell-fix-left-last {
+        z-index: 200;
+        background: #fff !important;
+        background-color: #fff !important;
+      }
+
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-right,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-right-first,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-right-last,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-left,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-left-first,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected > td.ai-testing-table-cell-fix-left-last,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-right,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-right-first,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-right-last,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-left,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-left-first,
+      .ai-testing-table-tbody > tr.ai-testing-table-row-selected:hover > td.ai-testing-table-cell-fix-left-last {
+        background: #fff !important;
+        background-color: #fff !important;
+      }
+
+      .ant-table-container {
+        scrollbar-width: thin;
+        scrollbar-color: #eaeaea transparent;
+      }
+
+      .ant-table-body {
+        scrollbar-width: thin;
+        scrollbar-color: #eaeaea transparent;
+      }
+    }
+  }
+
+  .paginationWrapper {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    height: 44px;
+    padding: 0 0 5px;
+    background: #fff;
+    width: 100%;
+    /* 用 inset 阴影画线，避免被内部/相邻元素覆盖看不到 */
+    border-top: 1px solid transparent;
+    box-shadow: inset 0 1px 0 #e5e7eb;
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
+  }
+
+  /* Account 里分页条要更贴底：覆盖 CustomPagination 默认 10px 竖向 padding */
+  .compactPagination {
+    padding: 0 !important;
+  }
+}

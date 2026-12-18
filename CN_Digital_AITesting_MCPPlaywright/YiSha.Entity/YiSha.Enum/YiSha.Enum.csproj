@@ -1,0 +1,7 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+  
+    <!-- 禁用XML文档警告CS1591 -->
+    <NoWarn>$(NoWarn);1591</NoWarn></PropertyGroup>
+</Project>

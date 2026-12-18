@@ -1,0 +1,356 @@
+.breakingChangesModal {
+    position: relative;
+}
+
+.btns {
+    display: flex;
+    justify-content: end;
+    margin-bottom: 20px;
+}
+
+.cancleBtn {
+    width: 101px;
+    height: 32px;
+    line-height: 32px;
+    box-sizing: border-box;
+    border: 1px solid #ADAFAF;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    color: #2F3133;
+    background: #fff;
+}
+
+.confirmBtn {
+    width: 134px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 13px;
+    background: var(--oneforma-gradient);
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    color: #FFFFFF;
+    font-size: 14px;
+    text-align: center;
+    margin: 0 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.contentContainer {
+    margin-bottom: 20px;
+}
+
+.releaseSection {
+    margin-bottom: 20px;
+    padding: 16px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background: #F9FAFB;
+}
+
+.sectionTitle {
+    font-size: 14px;
+    font-weight: bold;
+    color: #374151;
+    margin-bottom: 8px;
+    
+    &::before {
+        content: "*";
+        color: #EF4444;
+        margin-right: 4px;
+    }
+}
+
+.releaseSelect {
+    margin-bottom: 12px;
+}
+
+.recentUploads {
+    font-size: 12px;
+    color: #6B7280;
+    
+    span {
+        margin-right: 8px;
+    }
+}
+
+.uploadLink {
+    color: #3B82F6;
+    text-decoration: underline;
+    cursor: pointer;
+    
+    &:hover {
+        color: #1D4ED8;
+    }
+}
+
+.uploadSection {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+}
+
+.templateSection {
+    flex: 1;
+}
+
+.templateItem {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: #F2F4F5;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+    &:hover {
+        background: #E5E7EB;
+    }
+    
+    span {
+        flex: 1;
+        margin-left: 12px;
+        font-size: 14px;
+        color: #374151;
+    }
+}
+
+.uploadArea {
+    flex: 1;
+}
+
+.uploadContainer {
+    border: 1px dashed #D1D5DB;
+    border-radius: 6px;
+    padding: 16px;
+    background: #FAFAFA;
+}
+
+.uploadedFile {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    
+    span {
+        flex: 1;
+        margin-left: 12px;
+        font-size: 14px;
+        color: #374151;
+    }
+}
+
+.uploadButtons {
+    display: flex;
+    gap: 8px;
+}
+
+.fileBtn {
+    padding: 8px 16px;
+    background: #1890ff;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    
+    &:hover {
+        background: #40a9ff;
+    }
+}
+
+.uploadBtn {
+    padding: 8px 16px;
+    background: var(--oneforma-gradient);
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    
+    &:hover {
+        opacity: 0.9;
+    }
+}
+
+.tabsSection {
+    margin-bottom: 16px;
+}
+
+.tabs {
+    display: flex;
+    border-bottom: 1px solid #E5E7EB;
+}
+
+.tab {
+    padding: 12px 24px;
+    cursor: pointer;
+    color: #6B7280;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    
+    &:hover {
+        color: #374151;
+        background-color: #F3F4F6;
+    }
+    
+    &:active {
+        transform: translateY(1px);
+    }
+}
+
+.tabActive {
+    padding: 12px 24px;
+    cursor: pointer;
+    color: #3B82F6;
+    border-bottom: 2px solid #3B82F6;
+    font-weight: 500;
+    background-color: #EBF8FF;
+    transition: all 0.3s ease;
+    
+    &:hover {
+        background-color: #DBEAFE;
+    }
+}
+
+.uploadStatus {
+    display: flex;
+    margin: 16px 0;
+    gap: 16px;
+}
+
+.uploadAll {
+    color: #374151;
+    font-weight: bold;
+    font-size: 14px;
+    
+    span {
+        color: #3B82F6;
+        margin-left: 4px;
+    }
+}
+
+.uploadError {
+    color: #EF4444;
+    font-weight: bold;
+    font-size: 14px;
+    
+    span {
+        margin-left: 4px;
+    }
+}
+
+.uploadSuccess {
+    color: #10B981;
+    font-weight: bold;
+    font-size: 14px;
+    
+    span {
+        margin-left: 4px;
+    }
+}
+
+// 图标样式
+.excelIcon {
+    width: 24px;
+    height: 24px;
+    background-image: url(@/assets/icon/xls.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.downloadIcon {
+    width: 16px;
+    height: 16px;
+    background-image: url(@/assets/icon/downLoad.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+.removeIcon {
+    width: 16px;
+    height: 16px;
+    background-image: url(@/assets/icon/close.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    cursor: pointer;
+}
+
+// 加载遮罩样式
+.modalLoadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    border-radius: 8px;
+}
+
+.modalSpinner {
+    width: 60px;
+    height: 60px;
+    border: 6px solid #f3f3f3;
+    border-top: 6px solid #1890ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+// 表格样式调整
+:global(.ant-table-thead > tr > th) {
+    background: #F9FAFB !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+}
+
+:global(.ant-table-tbody > tr:hover > td) {
+    background: #F3F4F6 !important;
+}
+
+.uploadCase {
+    // margin-left: 30px;
+}
+
+.uploadCaseBtn {
+    text-align: center;
+    width: 111px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 13px;
+    color: #fff;
+    background: var(--oneforma-gradient);
+    box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+    margin-left: 12px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-top: 10px;
+
+    &::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        background-image: url(@/assets/icon/import.png);
+        background-size: 100% 100%;
+        vertical-align: middle;
+        margin-right: 5px;
+    }
+}

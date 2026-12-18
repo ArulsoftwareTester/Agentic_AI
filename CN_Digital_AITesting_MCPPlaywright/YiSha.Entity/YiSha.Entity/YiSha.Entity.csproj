@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <GenerateDocumentationFile>False</GenerateDocumentationFile>
+  
+    <!-- 禁用XML文档警告CS1591 -->
+    <NoWarn>$(NoWarn);1591</NoWarn></PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="TekManage\**" />
+    <Compile Remove="ToolManage\**" />
+    <EmbeddedResource Remove="TekManage\**" />
+    <EmbeddedResource Remove="ToolManage\**" />
+    <None Remove="TekManage\**" />
+    <None Remove="ToolManage\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\YiSha.Util\YiSha.IdGenerator\YiSha.IdGenerator.csproj" />
+    <ProjectReference Include="..\..\YiSha.Util\YiSha.Util\YiSha.Util.csproj" />
+    <ProjectReference Include="..\..\YiSha.Web\YiSha.Web.Code\YiSha.Web.Code.csproj" />
+  </ItemGroup>
+</Project>

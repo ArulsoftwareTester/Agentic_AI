@@ -1,0 +1,302 @@
+.debug-info-drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.debug-info-title-main {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.debug-info-level-tag {
+  margin-left: 0;
+  font-size: 11px;
+}
+
+.debug-info-badge {
+  margin-left: 0;
+}
+
+.debug-info-drawer-actions {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 360px;
+  justify-content: flex-end;
+}
+
+.debug-info-action-checkbox {
+  font-size: 13px;
+  font-weight: 500;
+  margin-right: 8px;
+  padding: 2px 6px;
+  background: #f5f5f5;
+  border-radius: 4px;
+  border: 1px solid #d9d9d9;
+}
+
+.debug-info-action-checkbox.ant-checkbox-wrapper-checked {
+  background: #e6f7ff;
+  border-color: #1890ff;
+  color: #1890ff;
+}
+
+.debug-info-case-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.debug-info-case-filter-label {
+  font-size: 11px;
+  color: #666;
+}
+
+.debug-info-filter-tag {
+  margin-left: 0;
+  font-size: 11px;
+}
+
+/* ── Severity 过滤栏（独立行） ── */
+.debug-info-severity-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0 10px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 10px;
+}
+
+.debug-info-severity-label {
+  font-size: 12px;
+  color: #666;
+  font-weight: 500;
+}
+
+.debug-info-severity-tag {
+  cursor: pointer;
+  font-size: 11px;
+  margin: 0;
+  transition: opacity 0.2s;
+}
+
+.debug-info-loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.debug-info-tabs {
+  margin-bottom: 12px;
+}
+
+.debug-info-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.debug-info-card {
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fafafa;
+}
+
+.debug-info-card-execution {
+  border: 2px solid #ff4d4f;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff1f0;
+}
+
+.debug-info-card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.debug-info-case-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 13px;
+}
+
+.debug-info-timestamp {
+  margin-left: auto;
+  font-size: 11px;
+  color: #999;
+}
+
+.debug-info-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.debug-info-message {
+  font-weight: 500;
+  color: #333;
+  font-size: 13px;
+}
+
+.debug-info-detail {
+  color: #666;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.debug-info-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 8px;
+  background: #fff;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: monospace;
+}
+
+.debug-info-expected {
+  color: #52c41a;
+}
+
+.debug-info-actual {
+  color: #ff4d4f;
+}
+
+.debug-info-provider {
+  font-size: 12px;
+  color: #1890ff;
+}
+
+.debug-info-suggestion {
+  font-size: 12px;
+  color: #faad14;
+  padding: 6px 8px;
+  background: #fffbe6;
+  border-radius: 4px;
+  border: 1px solid #ffe58f;
+}
+
+.debug-info-suggestion-icon {
+  margin-right: 4px;
+}
+
+.debug-info-stacktrace-toggle {
+  margin-top: 4px;
+}
+
+.debug-info-stacktrace {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  max-height: 200px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* ── 崩溃事件卡片样式（置顶显示，红色高亮） ── */
+.debug-info-card-crash {
+  border: 2px solid #ff4d4f;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff1f0;
+  box-shadow: 0 2px 8px rgba(255, 77, 79, 0.15);
+}
+
+.debug-info-crash-tag {
+  margin-left: 4px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+/* ── RunGuid 分组样式（drill-down） ── */
+.debug-info-group {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.debug-info-group-crash {
+  border: 2px solid #ff4d4f;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+  background: #fffbe6;
+}
+
+.debug-info-group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #fafafa;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #f0f0f0;
+  }
+}
+
+.debug-info-group-crash .debug-info-group-header {
+  background: #fff1f0;
+
+  &:hover {
+    background: #ffe7e6;
+  }
+}
+
+.debug-info-group-label {
+  font-weight: 600;
+  color: #333;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.debug-info-group-meta {
+  font-size: 12px;
+  color: #666;
+  display: inline-flex;
+  align-items: center;
+}
+
+.debug-info-group-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: #999;
+}
+
+.debug-info-group-runguid {
+  font-size: 10px;
+  color: #bbb;
+  font-family: monospace;
+  margin-left: 8px;
+}
+
+.debug-info-group-body {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -1,0 +1,212 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Centrifuge Pricing Project Ontology
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Business context for Centrifuge Pricing (insurance/pricing platform):
+#  - URL: centrifuge-dev.azurewebsites.net
+#  - Tech: React + shadcn/ui (Tailwind CSS) + Lucide icons + Radix primitives
+#  - Core: quotations, pricing rules, admin management (users/audit)
+#  - Admin page uses horizontal tab navigation (button-style, -mb-px underline)
+#
+#  This file replaces degraded-mode inference with explicit authoring.
+#  Loaded by ontology_loader.load_ontology("centrifuge_pricing").
+# ═══════════════════════════════════════════════════════════════════════
+
+project: centrifuge_pricing
+
+entity_hierarchy:
+  page_dependencies:
+    - page: Auth
+      depends_on: []
+    - page: Dashboard
+      depends_on: [Auth]
+    - page: QuotationList
+      depends_on: [Auth, Dashboard]
+    - page: QuotationDetail
+      depends_on: [QuotationList]
+    - page: QuotationCreate
+      depends_on: [QuotationList]
+    - page: Admin
+      depends_on: [Auth, Dashboard]
+    - page: AdminUsers
+      depends_on: [Admin]
+    - page: AdminAudit
+      depends_on: [Admin]
+    - page: AdminPricingRules
+      depends_on: [Admin]
+    - page: AdminAdjustors
+      depends_on: [Admin]
+    - page: Settings
+      depends_on: [Auth, Dashboard]
+
+  entities:
+    - name: Quotation
+      id_field: Id
+      label_field: QuotationName
+    - name: PricingRule
+      id_field: Id
+      label_field: RuleName
+    - name: Adjustor
+      id_field: Id
+      label_field: AdjustorName
+    - name: AdjustorType
+      id_field: Code
+      label_field: TypeName
+    - name: User
+      id_field: Id
+      label_field: UserName
+    - name: AuditLog
+      id_field: Id
+      label_field: Action
+    - name: Setting
+      id_field: Key
+      label_field: SettingName
+
+test_data_naming:
+  prefix: AutoCP
+  unique_strategy: timestamp
+  format: "{prefix}-{timestamp}"
+
+core_flows:
+  # P1 — Authentication & core quotation
+  - name: Login
+    pages: [Auth, Dashboard]
+    priority: P1
+  - name: CreateQuotation
+    pages: [QuotationList, QuotationCreate]
+    priority: P1
+  - name: ViewQuotationDetail
+    pages: [QuotationList, QuotationDetail]
+    priority: P1
+  # P2 — Quotation management
+  - name: SearchQuotations
+    pages: [QuotationList]
+    priority: P2
+  - name: EditQuotation
+    pages: [QuotationList, QuotationDetail]
+    priority: P2
+  - name: FilterQuotationsByStatus
+    pages: [QuotationList]
+    priority: P2
+  # P3 — Admin workflows
+  - name: ManageUsers
+    pages: [Admin, AdminUsers]
+    priority: P3
+  - name: ManagePricingRules
+    pages: [Admin, AdminPricingRules]
+    priority: P3
+  - name: ManageAdjustors
+    pages: [Admin, AdminAdjustors]
+    priority: P3
+  - name: ViewAuditLog
+    pages: [Admin, AdminAudit]
+    priority: P3
+  - name: ManageSettings
+    pages: [Settings]
+    priority: P3
+  # P4 — Edge operations
+  - name: DeleteQuotation
+    pages: [QuotationList]
+    priority: P4
+  - name: DeleteUser
+    pages: [Admin, AdminUsers]
+    priority: P4
+  # P5 — View-only
+  - name: ViewDashboard
+    pages: [Dashboard]
+    priority: P5
+
+triples:
+  # ── Containment ──
+  - subject: Quotation
+    predicate: contains
+    object: PricingRule
+    attributes:
+      cardinality: one_to_many
+      note: "Quotation applies multiple pricing rules"
+  # ── References ──
+  - subject: Quotation
+    predicate: references
+    object: Adjustor
+    attributes:
+      cardinality: many_to_many
+      note: "Quotation uses adjustors for price calculation"
+  - subject: PricingRule
+    predicate: references
+    object: AdjustorType
+    attributes:
+      cardinality: many_to_one
+      note: "Rule applies to specific adjustor type"
+  - subject: Adjustor
+    predicate: references
+    object: AdjustorType
+    attributes:
+      cardinality: many_to_one
+  - subject: User
+    predicate: has_many
+    object: AuditLog
+    attributes:
+      cardinality: one_to_many
+      cascade: true
+  # ── Navigation ──
+  - subject: Auth
+    predicate: navigates_to
+    object: Dashboard
+    attributes:
+      navigation_kind: redirect
+  - subject: Dashboard
+    predicate: navigates_to
+    object: QuotationList
+    attributes:
+      navigation_kind: menu
+      menu_path: "Quotations"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Admin
+    attributes:
+      navigation_kind: menu
+      menu_path: "Admin"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: Settings
+    attributes:
+      navigation_kind: menu
+      menu_path: "Settings"
+  # ── Admin tab navigation ──
+  - subject: Admin
+    predicate: navigates_to
+    object: AdminUsers
+    attributes:
+      navigation_kind: tab
+      menu_path: "Admin->Users"
+  - subject: Admin
+    predicate: navigates_to
+    object: AdminAudit
+    attributes:
+      navigation_kind: tab
+      menu_path: "Admin->Audit"
+  - subject: Admin
+    predicate: navigates_to
+    object: AdminPricingRules
+    attributes:
+      navigation_kind: tab
+      menu_path: "Admin->Pricing Rules"
+  - subject: Admin
+    predicate: navigates_to
+    object: AdminAdjustors
+    attributes:
+      navigation_kind: tab
+      menu_path: "Admin->Adjustors"
+  # ── Detail navigation ──
+  - subject: QuotationList
+    predicate: navigates_to
+    object: QuotationDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: QuotationList
+    predicate: navigates_to
+    object: QuotationCreate
+    attributes:
+      navigation_kind: navigate
+      note: "Click 'Create Quotation' button"

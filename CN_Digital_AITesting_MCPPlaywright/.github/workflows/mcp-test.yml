@@ -1,0 +1,56 @@
+name: MCP Test CI
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  mcp-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 8.0.x
+
+    - name: Install MCP Test CLI
+      run: dotnet tool install -g McpTest.Cli --version 1.0.0
+
+    - name: Run MCP Tests
+      run: |
+        mcp-test auth login ${{ secrets.MCP_TEST_SERVER }} ${{ secrets.MCP_TEST_API_KEY }}
+        mcp-test projects list
+        mcp-test modules list --project 1
+        mcp-test run --project 1 --wait --timeout 600
+      env:
+        MCP_TEST_SERVER: ${{ secrets.MCP_TEST_SERVER }}
+        MCP_TEST_API_KEY: ${{ secrets.MCP_TEST_API_KEY }}
+
+    - name: Generate JUnit Report
+      if: always()
+      run: |
+        LATEST_RUN=$(ls -t batch_run_* 2>/dev/null | head -1 || echo "")
+        if [ -n "$LATEST_RUN" ]; then
+          mcp-test report "$LATEST_RUN" --format junit --output reports/junit.xml
+        fi
+
+    - name: Upload test report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: test-report
+        path: reports/
+        retention-days: 30
+
+    - name: Publish test results
+      if: always()
+      uses: EnricoMi/publish-unit-test-result-action@v2
+      with:
+        files: reports/junit.xml
+        check_name: MCP Test Results

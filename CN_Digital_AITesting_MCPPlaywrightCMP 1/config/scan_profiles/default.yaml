@@ -1,0 +1,529 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  默认扫描配置 (Default Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  定义 audit_dom 时要扫描哪些 DOM 元素。每个 category 是一个独立的扫描单元。
+#  系统会按这里定义的 selectors 去页面找元素，提取 fields 里指定的字段。
+#
+#  【怎么扩展？】
+#  - 加新类别：在 categories 下加一段即可（参考下面的格式）
+#  - 修改已有类别：直接改 selectors / fields
+#  - 今天是 button，明天是 canvas？加个新 category 就行，不用改代码
+#
+#  【字段说明】
+#  selectors:        CSS 选择器列表，告诉系统去哪找元素
+#  fields:           找到元素后要提取哪些信息
+#    - name:         字段名（结果 JSON 里的 key）
+#    - attr:         从 HTML 属性提取（如 aria-label, title）
+#    - expr:         从 JS 表达式提取（如 el.className, el.innerText）
+#    - max_length:   截断长度（防止超长字符串）
+#  filters:          过滤规则
+#    - visible_only:  只保留可见元素
+#    - max_count:    最多收集多少个
+#    - clickable_only: 只保留可点击元素
+#    - custom_filter: 自定义 JS 过滤表达式
+#  pre_compute:      预计算 JS 代码（在 fields 提取前执行，可定义局部变量）
+#  filter_condition:  最终过滤条件（如 "text || ariaLabel" 表示只保留有文本或aria的元素）
+#
+#  【特殊类别类型】
+#  static_counts:    只计数不提取元素（框架检测用）
+#  is_row_scan:      表格行扫描（逐行提取操作按钮）
+#  is_anchor_scan:   锚点扫描（找到某个按钮，扫描它附近的兄弟元素）
+#  is_iframe_scan:   iframe 内容扫描
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: default
+
+categories:
+  # ── 框架检测：统计各 UI 框架的元素数量 ──
+  # 用途：判断页面用的是 Ant Design 还是 Element Plus，辅助定位
+  selector_counts:
+    description: "Count framework-specific selectors for visibility"
+    selectors: []
+    static_counts:
+      el-select: [".el-select", false]              # [选择器, 是否只数可见的]
+      el-select-dropdown: [".el-select-dropdown", true]
+      ant-select: [".ant-select", false]
+      ant-select-dropdown: [".ant-select-dropdown", true]
+      el-table: [".el-table", false]
+      ant-table: [".ant-table", false]
+      pro-list-table: [".pro-list-table", false]
+      el-form-item: [".el-form-item", false]
+      ant-form-item: [".ant-form-item", false]
+      el-checkbox: [".el-checkbox", false]
+      ant-checkbox: [".ant-checkbox", false]
+      el-tabs__nav: [".el-tabs__nav", false]
+      ant-modal: [".ant-modal", true]
+      el-modal: [".el-dialog", true]
+      testing_copilot_dropdown_id: ["[testing_copilot_dropdown_id]", false]
+      skeleton-box: [".skeleton-box", true]
+      search-bar: [".search-bar", false]
+
+  # ── 下拉框标签 ──
+  # 用途：提取带 testing_copilot_dropdown_id 的下拉框标签
+  dropdown_labels:
+    description: "Dropdown labels with testing_copilot_dropdown_id"
+    selectors: ["[testing_copilot_dropdown_id]"]
+    filters:
+      max_count: 50
+    fields:
+      - { name: id, attr: "testing_copilot_dropdown_id", max_length: 50 }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+
+  # ── Ant Design 下拉框详情 ──
+  # 用途：提取 ant-select 的 label/placeholder/current_value
+  ant_select_details:
+    description: "Ant Design select dropdowns with label/placeholder/value"
+    selectors: [".ant-select"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: placeholder, expr: "placeholder ? placeholder.innerText.trim() : ''", max_length: 50 }
+      - { name: current_value, expr: "selectionItem ? selectionItem.innerText.trim() : ''", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const selector = el.querySelector('.ant-select-selector');
+      const selectionItem = el.querySelector('.ant-select-selection-item');
+      const placeholder = el.querySelector('.ant-select-selection-placeholder');
+      let labelText = '';
+      let parent = el.parentElement;
+      for (let i = 0; i < 3 && parent; i++) {
+        const text = (parent.innerText || '').trim();
+        if (text && text.length < 100) { labelText = text.substring(0, 50); break; }
+        parent = parent.parentElement;
+      }
+
+  # ── Element Plus 下拉框详情 ──
+  # 用途：提取 el-select 的 label/placeholder
+  el_select_details:
+    description: "Element Plus select dropdowns"
+    selectors: [".el-select"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: label, expr: "labelText", max_length: 50 }
+      - { name: placeholder, expr: "placeholder ? placeholder.innerText.trim() : ''", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const placeholder = el.querySelector('.el-select__placeholder');
+      let labelText = '';
+      let parent = el.parentElement;
+      for (let i = 0; i < 3 && parent; i++) {
+        const text = (parent.innerText || '').trim();
+        if (text && text.length < 100) { labelText = text.substring(0, 50); break; }
+        parent = parent.parentElement;
+      }
+
+  # ── 下拉框选项（需要先打开下拉框） ──
+  # 用途：提取已展开的下拉框中的选项列表
+  dropdown_options:
+    description: "Visible options in open dropdown"
+    selectors: [".ant-select-dropdown .ant-select-item", ".el-select-dropdown .el-select-dropdown__item"]
+    filters:
+      visible_only: true
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "true" }
+
+  # ── 表格列头 ──
+  table_headers:
+    description: "Table column headers"
+    selectors: [".pro-list-table .list-table-item-label", ".el-table th", ".ant-table th"]
+    filters:
+      max_count: 50
+    fields:
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+
+  # ── 导航菜单项 ──
+  # 用途：扫描侧边栏/顶部导航菜单项文本，供 navigate 操作的自愈机制使用
+  # 当 LLM 路由的导航目标与实际菜单文本不匹配时，auditClue 会包含这些菜单项
+  menu_items:
+    description: "Navigation menu items for self-healing navigate operations"
+    selectors:
+      - ".ant-menu-item"
+      - ".ant-menu-submenu-title"
+      - ".el-menu-item"
+      - ".el-submenu__title"
+      - ".ms-Nav-link"
+      - ".fxs-sidebar-menuItem"
+      - "nav a"
+      - ".sidebar a"
+    filters:
+      visible_only: true
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: href, attr: "href", max_length: 100 }
+      - { name: class, attr: "class", max_length: 80 }
+      - { name: is_selected, expr: "el.classList.contains('ant-menu-item-selected') || el.classList.contains('is-active') || el.classList.contains('selected')" }
+
+  # ── 按钮 ──
+  # 用途：扫描所有按钮，提取文本/aria-label/title/图标class/语义
+  # icon_semantics: 图标class → 语义映射，帮助 LLM 理解图标含义
+  buttons:
+    description: "All clickable button elements with icon semantics"
+    selectors: ["button", "a", "[role='button']", ".ant-btn", ".el-button"]
+    filters:
+      max_count: 50
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+      - { name: aria_label, attr: "aria-label", max_length: 30 }
+      - { name: title, attr: "title", max_length: 30 }
+      - { name: icon_class, expr: "iconClass", max_length: 60 }
+      - { name: semantic, expr: "semantic", max_length: 30 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      const icon = el.querySelector('i, svg, .anticon, .el-icon');
+      const iconClass = icon ? icon.className.substring(0, 60) : '';
+      let semantic = '';
+      if (iconClass) {
+        for (const [iconKey, semVal] of Object.entries(ICON_SEMANTICS)) {
+          if (iconClass.includes(iconKey)) { semantic = semVal; break; }
+        }
+      }
+    filter_condition: "text || ariaLabel || titleAttr || iconClass"
+    icon_semantics:
+      anticon-plus: "create/add/new"
+      anticon-plus-circle: "create/add/new"
+      anticon-plus-outlined: "create/add/new"
+      anticon-plus-square: "create/add/new"
+      anticon-delete: "delete/remove"
+      anticon-delete-outlined: "delete/remove"
+      anticon-trash: "delete/remove"
+      anticon-edit: "edit/modify"
+      anticon-edit-outlined: "edit/modify"
+      anticon-form: "edit/modify"
+      anticon-download: "download"
+      anticon-download-outlined: "download"
+      anticon-upload: "upload"
+      anticon-upload-outlined: "upload"
+      anticon-ellipsis: "more/menu/..."
+      anticon-more: "more/menu/..."
+      anticon-search: "search"
+      anticon-search-outlined: "search"
+      anticon-close: "close/clear"
+      anticon-close-circle: "clear/close"
+      anticon-close-outlined: "close/clear"
+      anticon-check: "check/confirm"
+      anticon-check-outlined: "check/confirm"
+      anticon-eye: "view/preview"
+      anticon-eye-outlined: "view/preview"
+      anticon-copy: "copy"
+      anticon-copy-outlined: "copy"
+      anticon-save: "save"
+      anticon-save-outlined: "save"
+      anticon-setting: "setting/config"
+      anticon-setting-outlined: "setting/config"
+      anticon-refresh: "refresh/reload"
+      anticon-reload: "refresh/reload"
+      anticon-export: "export"
+      anticon-export-outlined: "export"
+      anticon-import: "import"
+      anticon-import-outlined: "import"
+      anticon-file: "file"
+      anticon-file-outlined: "file"
+      anticon-folder: "folder"
+      anticon-folder-open: "folder"
+      anticon-user: "user"
+      anticon-user-outlined: "user"
+      anticon-team: "team"
+      anticon-lock: "lock"
+      anticon-unlock: "unlock"
+      anticon-share-alt: "share"
+      anticon-link: "link"
+      anticon-caret-down: "expand/dropdown"
+      anticon-caret-up: "collapse"
+      anticon-left: "previous/back"
+      anticon-right: "next/forward"
+
+  # ── 输入框 ──
+  # 用途：扫描文本输入框，提取 placeholder/label/id 等
+  inputs:
+    description: "Text inputs, search boxes, textareas with label info"
+    selectors: ["input[type='text']", "input[type='search']", "input:not([type])", "textarea", ".ant-input", ".el-input__inner"]
+    filters:
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: placeholder, attr: "placeholder", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 30 }
+      - { name: label, expr: "labelText", max_length: 30 }
+      - { name: title, attr: "title", max_length: 30 }
+      - { name: id, attr: "id", max_length: 30 }
+      - { name: name, attr: "name", max_length: 30 }
+      - { name: value, expr: "(el.value || '').substring(0, 30)" }
+      - { name: class, expr: "(el.className || '')", max_length: 80 }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: visible, expr: "isVisible(el)" }
+    pre_compute: |
+      let labelText = '';
+      const idAttr = el.getAttribute('id') || '';
+      if (idAttr) {
+        const lbl = document.querySelector(`label[for="${idAttr}"]`);
+        if (lbl) labelText = (lbl.innerText || '').trim();
+      }
+      if (!labelText) {
+        const parentFormItem = el.closest('.ant-form-item, .el-form-item');
+        if (parentFormItem) {
+          const lbl = parentFormItem.querySelector('.ant-form-item-label, .el-form-item__label, label');
+          if (lbl) labelText = (lbl.innerText || '').trim();
+        }
+      }
+    filter_condition: "placeholder || ariaLabel || labelText || titleAttr"
+
+  # ── 表格行操作按钮 ──
+  # 用途：扫描表格每行的操作按钮（删除/编辑等），需要 hover 触发
+  table_actions:
+    description: "Action buttons in table rows (delete/edit/etc)"
+    selectors: [".ant-table-tbody tr", ".el-table__body tr", ".pro-list-table tr", ".pro-list-table .list-table-row", ".pro-list-table .list-table-item", "[class*='list-table-row']"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    row_hover: true
+    action_selectors: ["button", "a", "[role='button']", ".ant-btn", ".el-button", ".anticon", "svg", "i[class*='icon']", "[class*='delete']", "[class*='edit']", "[class*='action']"]
+
+  # ── 表格行文本 ──
+  # 用途：提取前 N 行的文本内容，用于调试
+  table_row_texts:
+    description: "First N rows' text content for debugging"
+    selectors: [".ant-table-tbody tr", ".el-table__body tr", ".pro-list-table tr", ".pro-list-table .list-table-row", ".pro-list-table .list-table-item", "[class*='list-table-row']"]
+    filters:
+      max_count: 5
+    is_row_scan: true
+    fields:
+      - { name: row, expr: "rowIdx" }
+      - { name: text, expr: "(row.innerText || '').trim()", max_length: 200 }
+
+  # ── 省略号图标 ──
+  ellipsis_icons:
+    description: "Ellipsis/more icons on page"
+    selectors: [".anticon-ellipsis", "span[aria-label='ellipsis']", "button.ant-dropdown-trigger", "button[class*='action-button']"]
+    filters:
+      max_count: 10
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: class, expr: "(el.className || '')", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_tag, expr: "el.parentElement ? el.parentElement.tagName.toLowerCase() : ''" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 60) : ''" }
+
+  # ── 下拉框状态 ──
+  # 用途：检测哪些下拉框是展开的，以及选项数量
+  dropdown_states:
+    description: "Open dropdown menus with options"
+    selectors: [".ant-select-dropdown", ".el-select-dropdown"]
+    filters:
+      max_count: 5
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(dd.className || '')", max_length: 80 }
+      - { name: visible, expr: "isVisible(dd)" }
+      - { name: option_count, expr: "opts.length" }
+      - { name: option_texts, expr: "optTexts" }
+    pre_compute: |
+      const opts = dd.querySelectorAll('.ant-select-item, .el-select-dropdown__item');
+      const optTexts = [];
+      opts.forEach(o => { if (optTexts.length < 10) optTexts.push((o.innerText || '').trim()); });
+
+  # ── 弹窗 ──
+  # Q4 Fix: Use '.ant-modal' (not '.ant-modal-wrap') for Ant Design modals.
+  # '.ant-modal-wrap' is the outer wrapper with position:fixed; its getBoundingClientRect
+  # may return 0x0 in some Ant Design versions, causing isVisible to filter it out.
+  # '.ant-modal' is the inner content element that contains the actual buttons
+  # (including Import button). This matches static_counts (ant-modal: [".ant-modal", true])
+  # and HealSignal (collect_heal_signal L424) for consistency.
+  modals:
+    description: "Visible modal dialogs"
+    selectors: [".ant-modal", ".el-dialog", ".ant-drawer-content"]
+    filters:
+      visible_only: true
+      max_count: 3
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: class, expr: "(m.className || '')", max_length: 80 }
+      - { name: title, expr: "(m.querySelector('.ant-modal-title, .el-dialog__title, .ant-drawer-title')?.innerText || '').substring(0, 50)" }
+
+  # ── 工具栏图标（非标准图标元素） ──
+  # 用途：扫描工具栏/头部区域的自定义图标（span/div/i/svg 等）
+  # 这是解决 "Labels display switch" 这类无文本图标的关键扫描类别
+  toolbar_icons:
+    description: "Non-standard icon elements in toolbar/header area"
+    selectors:
+      - "[class*='icon']"
+      - "[class*='Icon']"
+      - "i[class]"
+      - "svg[class]"
+      - "span[class*='btn']"
+      - "div[class*='btn']"
+      - "span[class*='tool']"
+      - "div[class*='tool']"
+      - "[aria-label]"
+      - "[title]"
+      - "[data-tooltip]"
+      - "[data-tip]"
+      - ".anticon"
+      - "[role='img']"
+    filters:
+      deduplicate: true
+      clickable_only: true
+      clickable_check:
+        - "el.onclick !== null"
+        - "style.cursor === 'pointer'"
+        - "el.getAttribute('role') === 'button'"
+        - "el.tagName.toLowerCase() === 'button'"
+        - "el.classList.contains('anticon')"
+        - "el.classList.contains('ant-btn')"
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: tooltip, expr: "el.getAttribute('data-tooltip')||el.getAttribute('data-tip')||''", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: parent_tag, expr: "el.parentElement?.tagName.toLowerCase()" }
+      - { name: parent_class, expr: "el.parentElement?.className", max_length: 80 }
+      - { name: grandparent_tag, expr: "grandParent ? grandParent.tagName.toLowerCase() : ''" }
+      - { name: grandparent_class, expr: "grandParent ? (grandParent.className || '').substring(0, 80) : ''" }
+      - { name: outer_html, expr: "el.outerHTML", max_length: 200 }
+    pre_compute: |
+      const parent = el.parentElement;
+      const grandParent = parent ? parent.parentElement : null;
+    filter_condition: "text || ariaLabel || titleAttr || tooltip"
+
+  # ── 链接诊断 ──
+  # 用途：扫描所有链接，分类为 real_link / spa_link，辅助点击策略
+  link_diagnostics:
+    description: "All visible links with type classification"
+    selectors: ["a"]
+    filters:
+      visible_only: true
+      max_count: 30
+    fields:
+      - { name: index, expr: "idx" }
+      - { name: text, expr: "(a.innerText || '').trim()", max_length: 40 }
+      - { name: href, attr: "href", max_length: 150 }
+      - { name: onclick, attr: "onclick", max_length: 80 }
+      - { name: link_type, expr: "linkType" }
+      - { name: suggested_strategy, expr: "suggestedStrategy" }
+      - { name: outer_html, expr: "a.outerHTML", max_length: 200 }
+      - { name: visible, expr: "true" }
+    pre_compute: |
+      const href = a.getAttribute('href') || '';
+      const onclick = a.getAttribute('onclick') || '';
+      let linkType = 'unknown';
+      let suggestedStrategy = 'native_click_and_wait';
+      const hasRealHref = href && href !== '#' && href !== 'javascript:void(0)' && href !== 'javascript:;';
+      const hasOnclick = onclick && onclick.length > 0;
+      if (hasRealHref && !href.startsWith('/') && !href.startsWith('#')) {
+        linkType = 'real_link';
+        suggestedStrategy = 'native_click_and_wait';
+      } else if (hasOnclick || href === '' || href === '#' || href.startsWith('/') || href.startsWith('javascript')) {
+        linkType = 'spa_link';
+        suggestedStrategy = 'native_click_and_wait (no_wait_after=True + wait_for_url)';
+      }
+
+  # ── img 元素 ──
+  # 用途：扫描所有 img 标签（自定义图标可能是 img 实现的）
+  img_elements:
+    description: "All img tags — custom icons may be img-based"
+    selectors: ["img"]
+    filters:
+      visible_only: true
+      max_count: 20
+    fields:
+      - { name: idx, expr: "idx" }
+      - { name: src, attr: "src", max_length: 100 }
+      - { name: alt, attr: "alt", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: cursor, expr: "window.getComputedStyle(el).cursor" }
+      - { name: parent_class, expr: "el.parentElement ? (el.parentElement.className || '').substring(0, 80) : ''" }
+
+  # ── 背景图元素 ──
+  # 用途：扫描用 CSS background-image 实现的图标
+  bg_image_elements:
+    description: "Elements with background-image — icons via CSS"
+    selectors: ["*"]
+    filters:
+      visible_only: true
+      max_count: 30
+    pre_compute: "const bg = window.getComputedStyle(el).backgroundImage"
+    filter_condition: "bg && bg !== 'none' && bg.indexOf('url') >= 0"
+    fields:
+      - { name: idx, expr: "bgIdx++" }
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: bg_image, expr: "window.getComputedStyle(el).backgroundImage", max_length: 120 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: cursor, expr: "window.getComputedStyle(el).cursor" }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 30 }
+
+  # ── SVG 元素 ──
+  # 用途：扫描所有 svg 标签（图标字体和自定义 svg）
+  svg_elements:
+    description: "All svg elements — icon fonts and custom svgs"
+    selectors: ["svg"]
+    filters:
+      visible_only: true
+      max_count: 20
+    fields:
+      - { name: idx, expr: "idx" }
+      - { name: class, expr: "((el.className || '').baseVal || el.getAttribute('class') || '').substring(0, 60)" }
+      - { name: data_icon, attr: "data-icon", max_length: 30 }
+      - { name: aria_label, expr: "(el.getAttribute('aria-label') || (parent ? parent.getAttribute('aria-label') || '' : '')).substring(0, 50)" }
+      - { name: cursor, expr: "window.getComputedStyle(el).cursor" }
+      - { name: parent_tag, expr: "parent ? parent.tagName.toLowerCase() : ''" }
+      - { name: parent_class, expr: "parent ? (parent.className || '').substring(0, 80) : ''" }
+    pre_compute: |
+      const parent = el.parentElement;
+
+  # ── 搜索按钮附近元素 ──
+  # 用途：找到 Search 按钮，扫描它附近的兄弟元素（找无文本图标）
+  # 这是定位 "Labels display switch" 的关键策略
+  search_button_area:
+    description: "Elements near search button — siblings scan"
+    selectors: []
+    is_anchor_scan: true
+    anchor_selector: ".document-header-search, button[class*='search']"
+    anchor_text_fallback: "Search"
+    max_depth: 3
+    max_siblings_per_level: 20
+    fields:
+      - { name: level, expr: "level" }
+      - { name: sibling_idx, expr: "i" }
+      - { name: tag, expr: "sib.tagName.toLowerCase()" }
+      - { name: text, expr: "(sib.innerText || '').trim()", max_length: 40 }
+      - { name: class, expr: "(sib.className || '')", max_length: 80 }
+      - { name: cursor, expr: "window.getComputedStyle(sib).cursor" }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: outer_html, expr: "sib.outerHTML", max_length: 200 }
+
+  # ── iframe 内容扫描 ──
+  # 用途：扫描 iframe 内的按钮/图标/链接
+  # 注意：跨域 iframe 无法访问，会记录 error
+  iframes:
+    description: "iframe content scan — buttons, icons, links inside iframes"
+    selectors: ["iframe"]
+    filters:
+      max_count: 10
+    is_iframe_scan: true
+    iframe_inner_selectors: ["button", "a", "[role='button']", ".ant-btn", ".el-button", "[class*='icon']"]
+    iframe_max_elements: 30
+    iframe_keywords: ["label", "display", "switch"]

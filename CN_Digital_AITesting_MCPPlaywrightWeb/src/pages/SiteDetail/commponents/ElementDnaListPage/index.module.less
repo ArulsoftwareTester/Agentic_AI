@@ -1,0 +1,66 @@
+// Wave 4 Task 13: Drawer / header / metaBar / detailModal shell styles moved
+// to ElementRegistryDrawer/index.module.less. This file now keeps only the
+// DNA-specific detail-body classes used by the `detailRenderer` callback.
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 10px 12px;
+  background: #fafafa;
+  border-radius: 4px;
+  font-size: 13px;
+
+  .summaryItem {
+    display: flex;
+    gap: 4px;
+
+    .summaryLabel {
+      color: #888;
+    }
+  }
+}
+
+.detailSection {
+  .sectionLabel {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 4px;
+  }
+
+  .sectionText {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+}
+
+.detailCollapse {
+  .jsonBlock {
+    margin: 0;
+    padding: 10px 12px;
+    background: #f5f7fa;
+    border-radius: 4px;
+    font-size: 12px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    color: #333;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+
+  .emptyHint {
+    color: #999;
+    font-size: 12px;
+    font-style: italic;
+  }
+}

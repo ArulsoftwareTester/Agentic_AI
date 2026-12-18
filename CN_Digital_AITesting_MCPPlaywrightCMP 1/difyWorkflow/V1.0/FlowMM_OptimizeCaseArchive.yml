@@ -1,0 +1,3476 @@
+app:
+  description: '基于杜潇和天宁工作流
+
+    2026-02-02'
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: FlowMM_OptimizeCaseArchive
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/openai:0.2.8@aae2be0913b8c6f0b80cff58e08d7a8b4c214569b41778413fcaea204561ff16
+    version: null
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.34@d12c44c83a845ebe00b0285272011587bb118e2f411c546ffcfd9fe723d205ff
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 3b68440e-ed8a-478b-9547-ba4c052fc3e9
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://143.64.213.113
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1767078394503-source-1766649355047-target
+      selected: false
+      source: '1767078394503'
+      sourceHandle: source
+      target: '1766649355047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1766643707263-source-1769135949320-target
+      selected: false
+      source: '1766643707263'
+      sourceHandle: source
+      target: '1769135949320'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1769135949320-source-1769136531258-target
+      selected: false
+      source: '1769135949320'
+      sourceHandle: source
+      target: '1769136531258'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769136531258-source-1769132649883-target
+      selected: false
+      source: '1769136531258'
+      sourceHandle: source
+      target: '1769132649883'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1766643707263-source-1769136823246-target
+      selected: false
+      source: '1766643707263'
+      sourceHandle: source
+      target: '1769136823246'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769136823246-source-1769132649883-target
+      selected: false
+      source: '1769136823246'
+      sourceHandle: source
+      target: '1769132649883'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1766643707263-source-1769134260724-target
+      selected: false
+      source: '1766643707263'
+      sourceHandle: source
+      target: '1769134260724'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1769134260724-source-1769137746288-target
+      selected: false
+      source: '1769134260724'
+      sourceHandle: source
+      target: '1769137746288'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1769133476130-1-1769159140938-target
+      selected: false
+      source: '1769133476130'
+      sourceHandle: '1'
+      target: '1769159140938'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1769133476130-2-1769160541022-target
+      selected: false
+      source: '1769133476130'
+      sourceHandle: '2'
+      target: '1769160541022'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: question-classifier
+      id: 1769129093133-2-1769133476130-target
+      selected: false
+      source: '1769129093133'
+      sourceHandle: '2'
+      target: '1769133476130'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: question-classifier
+        targetType: llm
+      id: 1769129093133-1-1769334929813-target
+      selected: false
+      source: '1769129093133'
+      sourceHandle: '1'
+      target: '1769334929813'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769137746288-source-1769132649883-target
+      selected: false
+      source: '1769137746288'
+      sourceHandle: source
+      target: '1769132649883'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 17693359467980-source-17693360706900-target
+      selected: false
+      source: '17693359467980'
+      sourceHandle: source
+      target: '17693360706900'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1766643707263-source-17693359467980-target
+      selected: false
+      source: '1766643707263'
+      sourceHandle: source
+      target: '17693359467980'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 17693360706900-source-1769132649883-target
+      selected: false
+      source: '17693360706900'
+      sourceHandle: source
+      target: '1769132649883'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769328286529-source-1769338435838-target
+      selected: false
+      source: '1769328286529'
+      sourceHandle: source
+      target: '1769338435838'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1769334929813-source-1769340458844-target
+      selected: false
+      source: '1769334929813'
+      sourceHandle: source
+      target: '1769340458844'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1769159140938-source-1769340458844-target
+      selected: false
+      source: '1769159140938'
+      sourceHandle: source
+      target: '1769340458844'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: variable-aggregator
+      id: 1769160541022-source-1769340458844-target
+      selected: false
+      source: '1769160541022'
+      sourceHandle: source
+      target: '1769340458844'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: variable-aggregator
+        targetType: code
+      id: 1769340458844-source-1769328286529-target
+      selected: false
+      source: '1769340458844'
+      sourceHandle: source
+      target: '1769328286529'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        sourceType: iteration-start
+        targetType: code
+      id: 1769340724922start-source-1769340749543-target
+      selected: false
+      source: 1769340724922start
+      sourceHandle: source
+      target: '1769340749543'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: iteration
+        targetType: code
+      id: 1769340724922-source-1769340783309-target
+      selected: false
+      source: '1769340724922'
+      sourceHandle: source
+      target: '1769340783309'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: iteration
+      id: 1769338435838-source-1769340724922-target
+      selected: false
+      source: '1769338435838'
+      sourceHandle: source
+      target: '1769340724922'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        sourceType: code
+        targetType: llm
+      id: 1769340749543-source-1769341859859-target
+      selected: false
+      source: '1769340749543'
+      sourceHandle: source
+      target: '1769341859859'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 1769341859859-source-1769342906305-target
+      selected: false
+      source: '1769341859859'
+      sourceHandle: source
+      target: '1769342906305'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        sourceType: knowledge-retrieval
+        targetType: code
+      id: 1769342906305-source-1769343839005-target
+      source: '1769342906305'
+      sourceHandle: source
+      target: '1769343839005'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769356321772-source-1769355764948-target
+      source: '1769356321772'
+      sourceHandle: source
+      target: '1769355764948'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1769353470638-source-1769355695829-target
+      source: '1769353470638'
+      sourceHandle: source
+      target: '1769355695829'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769355695829-source-1769355611881-target
+      source: '1769355695829'
+      sourceHandle: source
+      target: '1769355611881'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769356224551-source-1769355735061-target
+      source: '1769356224551'
+      sourceHandle: source
+      target: '1769355735061'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1769355735061-source-1769356321772-target
+      source: '1769355735061'
+      sourceHandle: source
+      target: '1769356321772'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1769355764948-source-1769355810181-target
+      source: '1769355764948'
+      sourceHandle: source
+      target: '1769355810181'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: code
+      id: 1769355810181-source-1767078394503-target
+      source: '1769355810181'
+      sourceHandle: source
+      target: '1767078394503'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1769355611881-source-1769356224551-target
+      source: '1769355611881'
+      sourceHandle: source
+      target: '1769356224551'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769340783309-source-1769498319141-target
+      source: '1769340783309'
+      sourceHandle: source
+      target: '1769498319141'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769498319141-source-1769498321881-target
+      source: '1769498319141'
+      sourceHandle: source
+      target: '1769498321881'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: llm
+      id: 1769498321881-source-1769353470638-target
+      source: '1769498321881'
+      sourceHandle: source
+      target: '1769353470638'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1769132649883-source-1769499050501-target
+      source: '1769132649883'
+      sourceHandle: source
+      target: '1769499050501'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: question-classifier
+      id: 1769499050501-source-1769129093133-target
+      source: '1769499050501'
+      sourceHandle: source
+      target: '1769129093133'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: testSteps
+          max_length: 10000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: testSteps
+        - default: ''
+          hint: ''
+          label: expectResult
+          max_length: 10000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: expectResult
+        - default: ''
+          hint: ''
+          label: caseTempId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: caseTempId
+        - default: ''
+          hint: ''
+          label: projectId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: projectId
+        - default: ''
+          hint: ''
+          label: role (可为空)
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: role
+      height: 213
+      id: '1766643707263'
+      position:
+        x: 0
+        y: 207
+      positionAbsolute:
+        x: 0
+        y: 207
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        outputs:
+        - value_selector:
+          - '1767078394503'
+          - result
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1766649355047'
+      position:
+        x: 9518
+        y: 373
+      positionAbsolute:
+        x: 9518
+        y: 373
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import base64\ndef main(arg1: str) -> dict:\n    try:\n        return\
+          \ { \"result\":base64.b64encode(arg1.encode('utf-8')).decode('utf-8')}\n\
+          \    except Exception as e:\n        return { \"result\":f\"Base64 encode\
+          \ failed: {str(e)},code:{arg1}\"}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Base64Encode
+        type: code
+        variables:
+        - value_selector:
+          - '1769355810181'
+          - result
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1767078394503'
+      position:
+        x: 9176
+        y: 391
+      positionAbsolute:
+        x: 9176
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          name: 当前测试用例不需要被拆分
+        - id: '2'
+          name: 当前测试用例需要被拆分
+        instruction: '{{#1769132649883.result#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。currentRole描述的是用户指定的角色（可能为空或多个用逗号隔开），用户指定的角色可能包含在测试步骤或期望结果中，也可能包含在currentRole中，如果用户未明确指定任何角色则视为用户认为可使用可用角色中权限最高的角色进行测试。availableRoles描述的是该系统中所有可用的角色,roleId是角色ID,roleDescription是角色描述。
+
+          已知测试用例的书写需要遵从以下规则：
+
+          1.每个测试用例中只能使用一个用户角色进行测试。
+
+          2.每个测试用例只能测试一个业务模块。
+
+          3.在需对同一问题需要验证多种结果时，每个测试用例只能对其中一种结果进行验证。
+
+          在测试用例中的描述不符合上述规则时则需要将这个测试用例拆分成多个测试用例，请根据当前测试用例内容对是否需拆分测试用例进行分类。'
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        query_variable_selector:
+        - '1769499050501'
+        - text
+        selected: false
+        title: 判断是否需要拆分测试用例
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 170
+      id: '1769129093133'
+      position:
+        x: 1750
+        y: 245
+      positionAbsolute:
+        x: 1750
+        y: 245
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(arg1: str, arg2: str, arg3: str, arg4: str):\n    res = {\n\
+          \        \"testSteps\": arg1,\n        \"expectResult\":arg2,\n        \"\
+          availableRoles\":arg3,\n        \"currentRole\":arg4\n    }\n    resStr\
+          \ = json.dumps(res, ensure_ascii=False, indent=2)\n    resStr = resStr.replace('\\\
+          n', '')\n    return {\n        \"result\":resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 拼接步骤和期望结果和角色列表
+        type: code
+        variables:
+        - value_selector:
+          - '1766643707263'
+          - testSteps
+          value_type: string
+          variable: arg1
+        - value_selector:
+          - '1766643707263'
+          - expectResult
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1769137746288'
+          - result
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1766643707263'
+          - role
+          value_type: string
+          variable: arg4
+      height: 52
+      id: '1769132649883'
+      position:
+        x: 1066
+        y: 304
+      positionAbsolute:
+        x: 1066
+        y: 304
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        classes:
+        - id: '1'
+          name: 不需要使用角色列表中的未被指名的角色反向验证该功能
+        - id: '2'
+          name: 需要使用角色列表中的未被指名的角色反向验证该功能
+        instruction: '{{#1769132649883.result#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。currentRole描述的是用户指定的角色（可能为空或多个用逗号隔开），用户指定的角色可能包含在测试步骤或期望结果中，也可能包含在currentRole中，如果用户未明确指定任何角色则视为用户认为可使用可用角色中权限最高的角色进行测试。availableRoles描述的是改系统中所有可用的角色,roleId是角色ID,roleDescription是角色描述。
+
+          请判断完整验证测试用例是否需要用到存在于可用角色列表中，但测试步骤和期望结果中未被指名的角色。
+
+          1.例如测试用例如果提及需要限定仅某个角色可见或可用某个功能，并且其他角色存在于可用角色列表，但在测试步骤和期望结果中均未明确提及，则说明还需要使用角色列表中的其他角色反向验证该功能。
+
+          2.例如测试用例如果明确提及“其他角色”可以看见或使用某个功能，或提及某些角色以外的角色可以看见或使用某个功能，并且这些角色存在于可用角色列表，但在测试步骤和期望结果中均未指名提及，则说明还需要使用角色列表中的其他角色反向验证该功能。
+
+          3.例如测试用例如果明确提及需要所有角色可以看见或使用某个功能，并且测试用例中指名的角色无法覆盖角色列表中的全部角色，则说明还需要使用角色列表中的其他角色验证该功能。
+
+          4.除此之外的情况视为不需要额外的角色。'
+        instructions: ''
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        query_variable_selector:
+        - '1769132649883'
+        - result
+        selected: false
+        title: 判断是否需要额外的角色
+        type: question-classifier
+        vision:
+          enabled: false
+      height: 170
+      id: '1769133476130'
+      position:
+        x: 2112
+        y: 217
+      positionAbsolute:
+        x: 2112
+        y: 217
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'pageSize:99999
+
+          pageIndex:1
+
+          projectId:{{#1766643707263.projectId#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 获取角色列表（需改地址）
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/api/AgentAccountSecret/GetPageListJson'
+        variables: []
+      height: 141
+      id: '1769134260724'
+      position:
+        x: 362
+        y: 264
+      positionAbsolute:
+        x: 362
+        y: 264
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - type: text
+            value: "{\n  \"pageSize\": 999999,\n  \"pageIndex\": 1,\n  \"projectId\"\
+              : \"{{#1766643707263.projectId#}}\"\n}"
+          type: raw-text
+        headers: Content-Type:application/json
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 获取术语表（需改地址）
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/Terminology/GetList'
+        variables: []
+      height: 141
+      id: '1769135949320'
+      position:
+        x: 362
+        y: 0
+      positionAbsolute:
+        x: 362
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = json.loads(arg1)\n\n\
+          \    result_list = []\n\n    for item in data.get(\"Data\", []):\n     \
+          \   word = item.get(\"Word\")\n        explaination = item.get(\"Explaination\"\
+          )\n\n        if word is not None:\n            result_list.append({\n  \
+          \              \"word\": word,\n                \"explaination\": explaination\n\
+          \            })\n    resStr = json.dumps(result_list, ensure_ascii=False,\
+          \ indent=2)\n    resStr = resStr.replace('\\n', '')\n    return {\n    \
+          \    \"result\": resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 提取术语表
+        type: code
+        variables:
+        - value_selector:
+          - '1769135949320'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1769136531258'
+      position:
+        x: 704
+        y: 45
+      positionAbsolute:
+        x: 704
+        y: 45
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import requests\nimport json\n\ndef main():\n    url = \"http://40.162.10.158:8000/flowmm/mcp\"\
+          \n\n    headers = {\n        \"Content-Type\": \"application/json\",\n \
+          \       \"Accept\": \"application/json, text/event-stream\"\n    }\n\n \
+          \   payload = {\n        \"jsonrpc\": \"2.0\",\n        \"id\": \"1\",\n\
+          \        \"method\": \"tools/list\",\n        \"params\": {}\n    }\n\n\
+          \    response = requests.post(\n        url,\n        headers=headers,\n\
+          \        json=payload,\n        stream=True,\n        timeout=30\n    )\n\
+          \n    tools_list = []\n\n    for raw in response.iter_lines(decode_unicode=False):\n\
+          \        if not raw:\n            continue\n\n        line = raw.decode(\"\
+          utf-8\", errors=\"ignore\")\n\n        # 忽略 SSE event 行\n        if line.startswith(\"\
+          event:\"):\n            continue\n\n        # 处理 SSE data 行\n        if\
+          \ line.startswith(\"data:\"):\n            data = line[5:].strip()  # 去掉\
+          \ \"data:\" 前缀\n            try:\n                msg = json.loads(data)\n\
+          \                # 只提取 tools 字段\n                if \"result\" in msg and\
+          \ msg[\"result\"]:\n                    result = msg[\"result\"]\n     \
+          \               # 有些实现 result 是列表\n                    if isinstance(result,\
+          \ list):\n                        for item in result:\n                \
+          \            if \"tools\" in item:\n                                tools_list.extend(item[\"\
+          tools\"])\n                    # 如果 result 是字典，直接取 result[\"tools\"]\n \
+          \                   elif isinstance(result, dict) and \"tools\" in result:\n\
+          \                        tools_list.extend(result[\"tools\"])\n        \
+          \    except Exception as e:\n                print(\"JSON parse error:\"\
+          , data)\n\n    # messages 就是所有工具列表\n    messages = tools_list\n    messages_str\
+          \ = json.dumps(messages, ensure_ascii=False, indent=2)\n    messages_str\
+          \ = messages_str.replace('\\n', '')\n    return {\n        \"result\":messages_str\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 获取MCP工具列表（需改地址）
+        type: code
+        variables: []
+      height: 52
+      id: '1769136823246'
+      position:
+        x: 362
+        y: 177
+      positionAbsolute:
+        x: 362
+        y: 177
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = json.loads(arg1)\n\n\
+          \    result_list = []\n\n    for item in data.get(\"Data\", []):\n     \
+          \   role_id = item.get(\"RoleId\")\n        description = item.get(\"Description\"\
+          )\n\n        if role_id is not None:\n            result_list.append({\n\
+          \                \"roleId\": role_id,\n                \"roleDescription\"\
+          : description\n            })\n    resStr = json.dumps(result_list, ensure_ascii=False,\
+          \ indent=2)\n    resStr = resStr.replace('\\n', '')\n    return {\n    \
+          \    \"result\": resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 角色列表去重
+        type: code
+        variables:
+        - value_selector:
+          - '1769134260724'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1769137746288'
+      position:
+        x: 704
+        y: 309
+      positionAbsolute:
+        x: 704
+        y: 309
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769132649883'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 2ca60f92-db00-4814-938d-abdff485fcc4
+          role: system
+          text: '{{#context#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。currentRole描述的是用户指定的角色（可能为空或多个用逗号隔开），用户指定的角色可能包含在测试步骤或期望结果中，也可能包含在currentRole中，如果用户未明确指定任何角色则视为用户认为可使用可用角色中权限最高的角色进行测试。availableRoles描述的是改系统中所有可用的角色,roleId是角色ID,roleDescription是角色描述。
+
+            已知测试用例的书写需要遵从以下规则：
+
+            1.在需对同一问题需要验证多种结果时，每个测试用例只能对其中一种结果进行验证。
+
+            2.每个测试用例只能测试一个业务模块。
+
+            3.在需对同一问题需要验证多种结果时，每个测试用例只能对其中一种结果进行验证。
+
+            4.每个拆分好的测试用例需要避免操作上的互相的依赖。
+
+            在测试用例中的描述不符合上述规则时则需要将这个测试用例拆分成多个测试用例，请根据当前测试用例内容将测试用例进行拆分成多个独立的测试用例，按照structured_output的结构放入structured_output的taseCaseList，并将拆分的理由放入structured_output的reason字段。如果识别到测试用例制定了某个角色，则将角色id赋值给role字段，否则role字段赋值可用的角色中权限最高的角色,如果用户指定的角色在availableRoles中不存在则从availableRoles选择适配度最高的角色将其id赋值给role字段。赋值role字段时，角色id大小写需要和availableRoles中角色id的大小写保持一致。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              reason:
+                description: 拆分理由
+                type: string
+              taseCaseList:
+                description: 拆分后的测试用例列表
+                items:
+                  additionalProperties: false
+                  properties:
+                    expectResult:
+                      description: 期望结果
+                      type: string
+                    role:
+                      description: 测试角色
+                      type: string
+                    testSteps:
+                      description: 测试步骤
+                      type: string
+                  required:
+                  - testSteps
+                  - expectResult
+                  type: object
+                type: array
+            required:
+            - taseCaseList
+            - reason
+            type: object
+        structured_output_enabled: true
+        title: 无额外角色拆分测试用例
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769159140938'
+      position:
+        x: 2474
+        y: 160
+      positionAbsolute:
+        x: 2474
+        y: 160
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769132649883'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: b1d17ff6-6ed5-4117-9507-016e81830ba2
+          role: system
+          text: '{{#context#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。currentRole描述的是用户指定的角色（可能为空或多个用逗号隔开），用户指定的角色可能包含在测试步骤或期望结果中，也可能包含在currentRole中，如果用户未明确指定任何角色则视为用户认为可使用可用角色中权限最高的角色进行测试。availableRoles描述的是改系统中所有可用的角色,roleId是角色ID,roleDescription是角色描述。
+
+            已知测试用例的书写需要遵从以下规则：
+
+            1.在需对同一问题需要验证多种结果时，每个测试用例只能对其中一种结果进行验证。
+
+            2.每个测试用例只能测试一个业务模块。
+
+            3.在需对同一问题需要验证多种结果时，每个测试用例只能对其中一种结果进行验证。
+
+            4.每个拆分好的测试用例需要避免操作上的互相的依赖。
+
+            在测试用例中的描述不符合上述规则时则需要将这个测试用例拆分成多个测试用例，请根据当前测试用例内容将测试用例进行拆分成多个独立的测试用例。
+
+
+            如果需要用到存在于可用角色列表中，但测试步骤和期望结果中未被指名的角色。则需要为角色列表中这些未被指名的角色创建独立的测试用例。
+
+            1.例如测试用例如果提及需要限定仅某个角色可见或可用某个功能，并且其他角色存在于可用角色列表，但在测试步骤和期望结果中均未明确提及，则还需要使用角色列表中的其他角色创建反向验证该功能的用例。
+
+            2.例如测试用例如果明确提及“其他角色”可以看见或使用某个功能，或提及某些角色以外的角色可以看见或使用某个功能，或提及“所有角色”可以看见或使用某个功能，并且这些角色存在于可用角色列表，但在测试步骤和期望结果中均未指名提及，则还需要使用角色列表中的其他角色创建反向验证该功能的用例。
+
+            3.例如测试用例如果明确提及需要所有角色可以看见或使用某个功能，并且测试用例中指名的角色无法覆盖角色列表中的全部角色，则说明还需要使用角色列表中的其他角色验证该功能的用例。
+
+
+            拆分结果按照structured_output的结构放入structured_output的taseCaseList，并将拆分的理由放入structured_output的reason字段。如果识别到测试用例制定了某个角色，则将角色id赋值给role字段，否则role字段赋值可用的角色中权限最高的角色,如果用户指定的角色在availableRoles中不存在则从availableRoles选择适配度最高的角色将其id赋值给role字段。赋值role字段时，角色id大小写需要和availableRoles中角色id的大小写保持一致。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              reason:
+                description: 拆分理由
+                type: string
+              taseCaseList:
+                description: 拆分后的测试用例列表
+                items:
+                  additionalProperties: false
+                  properties:
+                    expectResult:
+                      description: 期望结果
+                      type: string
+                    role:
+                      description: 测试角色
+                      type: string
+                    testSteps:
+                      description: 测试步骤
+                      type: string
+                  required:
+                  - testSteps
+                  - expectResult
+                  - role
+                  type: object
+                type: array
+            required:
+            - taseCaseList
+            - reason
+            type: object
+        structured_output_enabled: true
+        title: 有额外角色拆分测试用例
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769160541022'
+      position:
+        x: 2474
+        y: 358
+      positionAbsolute:
+        x: 2474
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nfrom typing import Any\n\ndef main(arg1: Any):\n    return\
+          \ {\"result\": str(arg1)}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 步骤拆分变量聚合器输出
+        type: code
+        variables:
+        - value_selector:
+          - '1769340458844'
+          - output
+          value_type: object
+          variable: arg1
+      height: 52
+      id: '1769328286529'
+      position:
+        x: 3178
+        y: 391
+      positionAbsolute:
+        x: 3178
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769132649883'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: fa5a206d-050a-4dd3-84f1-770b3d3bb733
+          role: system
+          text: '{{#1769132649883.result#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。currentRole描述的是用户指定的角色（可能为空或多个用逗号隔开），用户指定的角色可能包含在测试步骤或期望结果中，也可能包含在currentRole中，如果用户未明确指定任何角色则视为用户认为可使用可用角色中权限最高的角色进行测试。availableRoles描述的是改系统中所有可用的角色,roleName是角色名称,roleDescription是角色描述。
+
+            按照structured_output的结构将testSteps和expectResult放入structured_output的taseCaseList，reason字段赋值null。如果识别到测试用例制定了某个角色，则将角色名称赋值给role字段，否则role字段赋值可用的角色中权限最高的角色。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              reason:
+                description: 拆分理由
+                type: string
+              taseCaseList:
+                description: 拆分后的测试用例列表
+                items:
+                  additionalProperties: false
+                  properties:
+                    expectResult:
+                      description: 期望结果
+                      type: string
+                    role:
+                      description: 测试角色
+                      type: string
+                    testSteps:
+                      description: 测试步骤
+                      type: string
+                  required:
+                  - testSteps
+                  - expectResult
+                  type: object
+                type: array
+            required:
+            - taseCaseList
+            - reason
+            type: object
+        structured_output_enabled: true
+        title: 识别测试用例角色
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769334929813'
+      position:
+        x: 2112
+        y: 467
+      positionAbsolute:
+        x: 2112
+        y: 467
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        headers: ''
+        method: get
+        params: 'pageSize:99999
+
+          pageIndex:1
+
+          projectId:{{#1766643707263.projectId#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: 获取环境列表（需改地址）
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/api/Environment/GetPageListJson'
+        variables: []
+      height: 141
+      id: '17693359467980'
+      position:
+        x: 362
+        y: 485
+      positionAbsolute:
+        x: 362
+        y: 485
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1: str):\n    data = json.loads(arg1)\n\n\
+          \    result_list = []\n\n    for item in data.get(\"Data\", []):\n     \
+          \   environmentId= item.get(\"EnvironmentName\")\n        description =\
+          \ item.get(\"Description\")\n\n        if environmentId is not None:\n \
+          \           result_list.append({\n                \"environmentId\": environmentId,\n\
+          \                \"description\": description\n            })\n    resStr\
+          \ = json.dumps(result_list, ensure_ascii=False, indent=2)\n    resStr =\
+          \ resStr.replace('\\n', '')\n    return {\n        \"result\": resStr\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 环境列表去重
+        type: code
+        variables:
+        - value_selector:
+          - '17693359467980'
+          - body
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '17693360706900'
+      position:
+        x: 704
+        y: 530
+      positionAbsolute:
+        x: 704
+        y: 530
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import ast\n\ndef main(arg1):\n    \"\"\"\n    arg1 可以是：\n    1. Python\
+          \ 风格字典字符串（单引号 / 双引号 / None）\n    2. dict 对象\n    \"\"\"\n\n    # 字符串 → dict\n\
+          \    if isinstance(arg1, str):\n        data = ast.literal_eval(arg1)\n\
+          \    elif isinstance(arg1, dict):\n        data = arg1\n    else:\n    \
+          \    raise ValueError(\"arg1 类型不支持\")\n\n    tase_case_list = data.get(\"\
+          taseCaseList\", [])\n\n    return {\"result\": tase_case_list}\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: array[object]
+        selected: false
+        title: 提取测试用例列表
+        type: code
+        variables:
+        - value_selector:
+          - '1769328286529'
+          - result
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1769338435838'
+      position:
+        x: 3520
+        y: 391
+      positionAbsolute:
+        x: 3520
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        output_type: object
+        selected: false
+        title: 步骤拆分变量聚合器
+        type: variable-aggregator
+        variables:
+        - - '1769334929813'
+          - structured_output
+        - - '1769159140938'
+          - structured_output
+        - - '1769160541022'
+          - structured_output
+      height: 160
+      id: '1769340458844'
+      position:
+        x: 2836
+        y: 337
+      positionAbsolute:
+        x: 2836
+        y: 337
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        error_handle_mode: continue-on-error
+        flatten_output: true
+        height: 238
+        is_parallel: true
+        iterator_input_type: array[object]
+        iterator_selector:
+        - '1769338435838'
+        - result
+        output_selector:
+        - '1769343839005'
+        - result
+        output_type: array[object]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1769340724922start
+        title: 拆分后的测试用例逐个查询知识库（可以在这个迭代中逐个优化测试用例但比较费token）
+        type: iteration
+        width: 1452
+      height: 238
+      id: '1769340724922'
+      position:
+        x: 3862
+        y: 298
+      positionAbsolute:
+        x: 3862
+        y: 298
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 1452
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1769340724922start
+      parentId: '1769340724922'
+      position:
+        x: 60
+        y: 95
+      positionAbsolute:
+        x: 3922
+        y: 393
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import json\n\ndef main(arg1, arg2):\n    # arg2：字符串 → 对象数组\n    environments\
+          \ = json.loads(arg2)\n\n    # 组装 result 对象\n    res = {\n            \"\
+          testSteps\": arg1.get(\"testSteps\"),\n            \"expectResult\": arg1.get(\"\
+          expectResult\"),\n            \"role\": arg1.get(\"role\"),\n          \
+          \  \"availableEnvironments\": environments\n    }\n\n    resStr = json.dumps(res,\
+          \ ensure_ascii=False, indent=2)\n    resStr = resStr.replace('\\n', '')\n\
+          \    return {\n        \"result\":resStr\n    }"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 合并可用环境列表
+        type: code
+        variables:
+        - value_selector:
+          - '1769340724922'
+          - item
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '17693360706900'
+          - result
+          value_type: string
+          variable: arg2
+      height: 52
+      id: '1769340749543'
+      parentId: '1769340724922'
+      position:
+        x: 184
+        y: 93
+      positionAbsolute:
+        x: 4046
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "from typing import Any\ndef main(arg1):\n    resStr = json.dumps(arg1,\
+          \ ensure_ascii=False, indent=2)\n    resStr = resStr.replace('\\n', '')\n\
+          \    return {\n        \"result\":resStr\n    }"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 将知识库查询转换成字符串
+        type: code
+        variables:
+        - value_selector:
+          - '1769340724922'
+          - output
+          value_type: array[object]
+          variable: arg1
+      height: 52
+      id: '1769340783309'
+      position:
+        x: 5414
+        y: 391
+      positionAbsolute:
+        x: 5414
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769340749543'
+          - result
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 0e917d25-17be-48fd-aa97-37520cb17104
+          role: system
+          text: '{{#context#}}的内容是一段测试用例，testSteps描述的是测试步骤。expectResult描述的是期望结果。role是运行测试用例使用的账号的角色。availableEnvironments运行测试用例可用的运行环境对象数组，每个对象的environmentId是环境ID，每个对象的description是环境的描述。
+
+            已知向量数据库中使用页面功能的摘要为测试目标的每个页面创建了数据条目：
+
+            1.请根据测试步骤和期望结果生成用于搜索与该测试用例相关的测试目标页面的数据条目所需的搜索关键词，将这个关键词赋值给structured_output的query字段。
+
+            2.将role字段转化成小写直接赋值给structured_output的role字段。
+
+            3.根据测试步骤和期望结果以及可用的运行环境信息，从availableEnvironments数组中选择最适合该测试用例的环境信息对象的环境Id字段的值转化成小写赋值给structured_output的env字段。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              env:
+                description: 环境
+                type: string
+              query:
+                description: 知识库检索输入
+                type: string
+              role:
+                description: 角色
+                type: string
+            required:
+            - query
+            - role
+            - env
+            type: object
+        structured_output_enabled: true
+        title: 提取知识库检索入参
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769341859859'
+      parentId: '1769340724922'
+      position:
+        x: 506
+        y: 60
+      positionAbsolute:
+        x: 4368
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        dataset_ids:
+        - Xx5e5FMkLybgiC0avpk4fRc89+k4eLuLQUTabqkwgV0vGHEFArqWIBRJT5DVkSuB
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: is
+            id: 388c2492-97a1-4c3d-adff-57bbc22c99fc
+            name: role
+            value: '{{#1769341859859.structured_output.role#}}'
+          - comparison_operator: is
+            id: 85b5529d-c546-4fac-b6b4-7ccf8d43a618
+            name: env_name
+            value: '{{#1769341859859.structured_output.env#}}'
+          logical_operator: and
+        metadata_filtering_mode: manual
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: weighted_score
+          score_threshold: null
+          top_k: 4
+          weights:
+            keyword_setting:
+              keyword_weight: 0
+            vector_setting:
+              embedding_model_name: text-embedding-3-large
+              embedding_provider_name: langgenius/openai/openai
+              vector_weight: 1
+            weight_type: customized
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1769341859859'
+        - structured_output
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 爬虫知识检索 (需改知识库)
+        type: knowledge-retrieval
+      height: 90
+      id: '1769342906305'
+      parentId: '1769340724922'
+      position:
+        x: 828
+        y: 74
+      positionAbsolute:
+        x: 4690
+        y: 372
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "def main(arg1, arg2):\n\n    kb_contents = []\n\n    # 遍历 arg2，提取 title\
+          \ / content\n    for item in arg2 or []:\n        kb_contents.append({\n\
+          \            \"title\": item.get(\"title\"),\n            \"content\": item.get(\"\
+          content\")\n        })\n\n    # 在 arg1 中新增字段\n    arg1[\"kbContents\"] =\
+          \ kb_contents\n\n    return { \"result\":arg1}\n"
+        code_language: python3
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1769340724922'
+        outputs:
+          result:
+            children: null
+            type: object
+        selected: false
+        title: 组装用例和知识库结果
+        type: code
+        variables:
+        - value_selector:
+          - '1769340724922'
+          - item
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1769342906305'
+          - result
+          value_type: array[object]
+          variable: arg2
+      height: 52
+      id: '1769343839005'
+      parentId: '1769340724922'
+      position:
+        x: 1150
+        y: 93
+      positionAbsolute:
+        x: 5012
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769498321881'
+          - text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 50386fcc-8caa-4aab-9951-248a3d6d9b9e
+          role: system
+          text: "{{#context#}}的内容是一系列测试用例对象的数组，其中每个对象的testSteps描述的是测试步骤。expectResult描述的是期望结果。role描述的是运行该测试用例的角色。kbContents是当前测试用例相关页面的摘要信息，其中pageName是页面名称，pageUrl是页面直达地址了，pageContentDescriptionCN是页面中文摘要，pageContentDescriptionEN是页面英文摘要，canGoTo是该页面可通过点击页内元素前往的页面对象数组，其中targetName是页内元素显示的文字。\n\
+            请对测试用例数组中的每个测试用例进行逐个优化，并将优化结果输出到structured_output中：\n1. 对于每个测试用例的起点抵达方式进行优化：\n\
+            \    a. 检查是否缺失\"起始页面进入方式\"，如有缺失则补全；补全时不需要给出具体页面URL，只需说明进入方式（如“进入任务列表页面”），避免在环境不明时出现具体URL。\n\
+            \    b. 为每个涉及页面跳转的步骤补全导航方式。\n    c. 使用pageUrl作为首选导航依据，如无则使用页面名称推断。\n \
+            \   d. 步骤必须可执行、动作明确。\n    e. 若无pageUrl，使用\"从[当前页面]点击进入某导航至[目标页面]\"。\n\
+            \    f. 不要编造不存在的页面或URL。\n2. 对测试步骤和期望结果进行优化：\n    a. 每个步骤以数字编号开头（1、2、3...）。\n\
+            \    b. 步骤之间用\\n换行分隔。\n    c. 分析期望结果，将验证结果的详细步骤作为单独一个断言步骤插入到测试步骤的正确位置中，这一步骤是一句断言，不要出现“是否”等字样，要明确需要验证的结果。\n\
+            \    d. 确保每个测试步骤只做一件事，如果一个测试步骤中包含了多件事或多个动作，需要将其拆解为多个测试步骤。\n    e. 如果测试步骤要求向输入框或类似控件输入或选择一些内容，但并未提及具体输入的内容，请尝试在该步骤生成一些输入内容的值。\n\
+            \    f. 登录步骤会由测试工具统一自动完成，所以步骤中不需要存在登录步骤。\n    g. 测试步骤中不要出现“如果”或“否则”等可能引发分支的字样。\n\
+            3. 将优化后的测试步骤赋值给structured_output中相同游标对象的testCaseDetailSetps字段\n4. 将role字段赋值给structured_output中相同游标对象的role字段。"
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              data:
+                description: 优化后的测试用例数组
+                items:
+                  additionalProperties: false
+                  properties:
+                    role:
+                      description: 运行测试用例的角色
+                      type: string
+                    testCaseDetailSetps:
+                      description: 合并测试步骤和和期望结果的的测试用例步骤。
+                      type: string
+                  required:
+                  - testCaseDetailSetps
+                  - role
+                  type: object
+                type: array
+            required:
+            - data
+            type: object
+        structured_output_enabled: true
+        title: 根据知识库进行测试步骤优化
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769353470638'
+      position:
+        x: 6440
+        y: 358
+      positionAbsolute:
+        x: 6440
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769355695829'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 0894dafe-b6b8-4e69-9626-53b633807733
+          role: system
+          text: '{{#context#}}的内容中的testCaseList是一系列测试用例对象的数组，其中每个对象的testCaseDetailSetps描述的是测试步骤。role描述的是运行该测试用例的角色。glossary的内容是一张术语表数组，其中每个对象的word字段描述的是术语词汇，explaination是对术语的解释。
+
+            请对测试用例数组中的每个测试用例进行逐个优化，并将优化结果输出到structured_output中：
+
+            1.如果测试步骤中出现了术语表中相匹配的术语和解释，则将测试步骤中匹配的术语，根据其解释的含义，生成更清晰具体的描述，并在保持测试步骤语句通顺的情况下，将原有的术语替换成描述。
+
+            2.如果术语替换成描述后，需要重新分析每一步测试步骤，确保每个测试步骤只做一件事，如果一个测试步骤中包含了多件事或多个动作，需要将其拆解为多个测试步骤，并按照原有的格式标注序号和分割测试步骤。
+
+            3.将优化后的测试步骤赋值给structured_output中相同游标对象的testCaseDetailSetps字段。
+
+            4.将role字段赋值给structured_output中相同游标对象的role字段。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              data:
+                description: 优化后的测试用例数组
+                items:
+                  additionalProperties: false
+                  properties:
+                    role:
+                      description: 运行测试用例的角色
+                      type: string
+                    testCaseDetailSetps:
+                      description: 合并测试步骤和和期望结果的的测试用例步骤。
+                      type: string
+                  required:
+                  - testCaseDetailSetps
+                  - role
+                  type: object
+                type: array
+            required:
+            - data
+            type: object
+        structured_output_enabled: true
+        title: 根据术语表优化
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769355611881'
+      position:
+        x: 7124
+        y: 358
+      positionAbsolute:
+        x: 7124
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1, arg2):\n    # arg2：json字符串 → 对象数组\n \
+          \   glossary_list = json.loads(arg2)\n    res={\n            \"testCaseList\"\
+          : arg1,\n            \"glossary\": glossary_list\n        }\n    resStr\
+          \ = json.dumps(res, ensure_ascii=False, indent=2)\n    return {\n      \
+          \  \"result\": resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 合并测试用例和术语表
+        type: code
+        variables:
+        - value_selector:
+          - '1769353470638'
+          - structured_output
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1769136531258'
+          - result
+          value_type: string
+          variable: arg2
+      height: 52
+      id: '1769355695829'
+      position:
+        x: 6782
+        y: 391
+      positionAbsolute:
+        x: 6782
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769356224551'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: f633644d-f978-4898-8690-4c214f2054bc
+          role: system
+          text: '{{#context#}}的内容中的testCaseList是一系列经优化后的测试用例对象的数组，其中每个对象的testCaseDetailSetps描述的是优化后的测试步骤。originalTestSteps描述的是优化前的原始测试步骤，originalexpectResult描述的是优化前的原始期望结果。如果reason的内容不为空则reason描述的是将优化前原始测试用例拆分成多个优化后的测试用例放入testCaseList的理由。
+
+            请结合上述内容完成以下分析和洞察任务，并将结果输出到structured_output中：
+
+            1.对比优化前和优化后的测试用例以及reason，总结优化前的测试用例存在的问题，将其使用例如 "1.xxx。2.xxx。3.xxx。" 的格式写入structured_output中的problem字段。
+
+            2.对比优化前和优化后的测试用例以及reason，总结采取了哪些优化措施，将其使用例如 "1.xxx。2.xxx。3.xxx。" 的格式写入structured_output中的optimization字段。
+
+            3.对优化后的测试用例进行质量检查，将每项质量检查是否通过及其理由用例如 "1.xxx。2.xxx。3.xxx。" 的格式写入structured_output中的qualityInspection字段。需要检查的内容包括：
+
+            a.严格原始覆盖
+
+            - **检查点**：优化后用例是否100%覆盖原始用例中的所有测试点？是否有任何新增？
+
+            - **验证方法**：逐点对比原始输入与最终输出，标记任何新增或遗漏的点
+
+            - **通过标准**：无新增测试点，无遗漏原始点
+
+            b.无过度扩展
+
+            - **检查点**：是否在原始用例基础上增加了新测试场景、新验证维度或新功能点？
+
+            - **验证方法**：检查每个场景、步骤、验证点的来源是否可明确追溯到原始输入
+
+            - **通过标准**：无不可追溯的内容
+
+            c.无逻辑冲突
+
+            - **检查点**：优化后的用例是否存在矛盾的规则或描述？
+
+            - **验证方法**：检查权限、状态、数据规则的一致性
+
+            - **通过标准**：逻辑完全自洽
+
+            d.可独立执行验证
+
+            - **检查点**：每个场景是否具备完整的前置条件、步骤和明确的通过标准？
+
+            - **验证方法**：模拟执行思维，检查是否无需额外解释
+
+            - **通过标准**：每个场景都可独立执行验证
+
+            e.自动化友好度
+
+            - **检查点**：步骤描述是否清晰、无歧义，便于自动化脚本理解？
+
+            - **验证方法**：检查步骤的明确性和验证点的客观性
+
+            - **通过标准**：无需人工解释即可理解执行
+
+            f.验证可度量性
+
+            - **检查点**：每个验证点是否都有客观、明确的通过标准？
+
+            - **验证方法**：检查所有"预期结果"是否可被客观判断
+
+            - **通过标准**：所有验证都可客观判断
+
+            g.保持简洁性
+
+            - **检查点**：输出是否保持了与原始用例相同的粒度？
+
+            - **验证方法**：比较步骤数量和复杂度
+
+            - **通过标准**：未将简单步骤过度复杂化
+
+
+            请对优化后的测试用例执行以下17项质量检查：
+
+             
+
+            ### 第一类：意图保持检查（3项核心检查）
+
+            1. **知识引导合理性检查**（权重：15%）
+
+               - 检查点：节点1的知识引导是否合理？
+
+               - 通过标准：知识引导过程合理完整，意图理解有充分的知识依据
+
+             
+
+            2. **原始意图保持检查**（权重：20%）
+
+               - 检查点：优化后是否仍然测试原始意图？
+
+               - 通过标准：完全保持原始测试意图，无偏离无扩展
+
+             
+
+            3. **测试范围合理性检查**（权重：5%）
+
+               - 检查点：优化是否保持了合理的测试范围？
+
+               - 通过标准：测试范围合理，既不过窄也不过宽
+
+             
+
+            ### 第二类：可执行性检查（4项关键检查）
+
+            4. **完全可执行性检查**（权重：12%）
+
+               - 检查点：所有前置条件是否已转化为具体步骤？
+
+               - 通过标准：无描述性前置条件，全部转化为可执行的具体步骤
+
+             
+
+            5. **步骤完整性检查**（权重：12%）
+
+               - 检查点：每个步骤是否都包含明确的操作和验证？
+
+               - 通过标准：100%步骤都有明确的操作和验证点，完全1:1配对
+
+             
+
+            6. **数据具体性检查**（权重：8%）
+
+               - 检查点：测试数据是否具体明确？
+
+               - 通过标准：所有测试数据都具体明确，可直接使用
+
+             
+
+            7. **环境自包含检查**（权重：3%）
+
+               - 检查点：测试环境是否自包含？
+
+               - 通过标准：环境准备和清理步骤完整，测试独立可执行
+
+             
+
+            ### 第三类：跨场景一致性检查（3项核心检查）
+
+            8. **跨场景数据一致性检查**（权重：8%）
+
+               - 检查点：跨场景数据流转是否一致？
+
+               - 通过标准：数据一致性>95%，格式、值域、时效性一致
+
+             
+
+            9. **跨场景状态协调检查**（权重：7%）
+
+               - 检查点：跨场景状态同步是否协调？
+
+               - 通过标准：状态协调度>90%，冲突解决机制有效
+
+             
+
+            10. **跨场景时序合理性检查**（权重：5%）
+
+                - 检查点：跨场景执行时序是否合理？
+
+                - 通过标准：时序合理性>92%，依赖顺序正确
+
+             
+
+            ### 第四类：补充质量检查（2项重要检查）
+
+            11. **补充必要性检查**（权重：6%）
+
+                - 检查点：每个补充是否都是必要的？
+
+                - 通过标准：所有补充都是必要且适度的，无过度补充
+
+             
+
+            12. **补充依据充分性检查**（权重：4%）
+
+                - 检查点：补充是否有充分依据？
+
+                - 通过标准：所有补充都有充分可靠的依据
+
+             
+
+            ### 第五类：技术质量检查（5项基础检查）
+
+            13. **严格原始覆盖检查**（权重：8%）
+
+                - 检查点：是否覆盖所有原始测试点？
+
+                - 通过标准：100%覆盖原始测试点，保持原始逻辑和重点
+
+             
+
+            14. **场景完整性检查**（权重：3%）
+
+                - 检查点：每个场景是否完整独立？
+
+                - 通过标准：所有场景完整独立可执行
+
+             
+
+            15. **步骤级验证完整性检查**（权重：3%）
+
+                - 检查点：是否采用步骤级验证模式？
+
+                - 通过标准：完全采用步骤级验证模式，严格的1:1配对
+
+             
+
+            16. **可执行性提升检查**（权重：2%）
+
+                - 检查点：优化后是否更可执行？
+
+                - 通过标准：可执行性显著提升，解决关键执行障碍
+
+             
+
+            17. **置信度准确性检查**（权重：2%）
+
+                - 检查点：置信度标注是否准确？
+
+                - 通过标准：置信度标注准确合理，与实际情况一致
+
+             
+
+            ## 质量等级定义
+
+             
+
+            ### S级：卓越优化
+
+            - **检查要求**：17项检查全部通过，且跨场景一致性>95%
+
+            - **意图保持**：完全保持原始意图，无任何偏离
+
+            - **可执行性**：完全可执行，无需任何人工调整
+
+            - **跨场景协调**：跨场景协调完美，集成无风险
+
+            - **使用建议**：可直接用于生产环境
+
+            - **质量评分**：96-100分
+
+             
+
+            ### A级：优秀优化
+
+            - **检查要求**：15-16项检查通过
+
+            - **意图保持**：完全保持原始意图
+
+            - **可执行性**：完全可执行，少数步骤需简单调整
+
+            - **跨场景协调**：跨场景协调良好
+
+            - **使用建议**：简单审核后可使用
+
+            - **质量评分**：90-95分
+
+             
+
+            ### B级：良好优化
+
+            - **检查要求**：12-14项检查通过
+
+            - **意图保持**：基本保持原始意图，轻微偏离可接受
+
+            - **可执行性**：基本可执行，部分步骤需调整
+
+            - **跨场景协调**：跨场景协调基本满足
+
+            - **使用建议**：需要专项审核
+
+            - **质量评分**：75-89分
+
+             
+
+            ### C级：需要优化
+
+            - **检查要求**：9-11项检查通过
+
+            - **意图保持**：有补充可能影响意图，需要人工确认
+
+            - **可执行性**：部分步骤不可执行或模糊，需要调整
+
+            - **跨场景协调**：跨场景协调存在问题
+
+            - **使用建议**：需要重新优化
+
+            - **质量评分**：60-74分
+
+             
+
+            ### D级：需要重优
+
+            - **检查要求**：8项及以下检查通过
+
+            - **意图保持**：明显偏离原始意图，测试目标改变
+
+            - **可执行性**：多数步骤不可执行，需要大量重写
+
+            - **跨场景协调**：跨场景协调严重问题
+
+            - **使用建议**：建议重新设计
+
+            - **质量评分**：<60分
+
+             
+
+            请输出完整的质量检查报告和质量评级。'
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              optimization:
+                description: 采取的优化措施
+                type: string
+              problem:
+                description: 原始测试用例存在的问题
+                type: string
+              qualityInspection:
+                description: 质检
+                type: string
+            required:
+            - problem
+            - optimization
+            - qualityInspection
+            type: object
+        structured_output_enabled: true
+        title: 质量验证和洞察
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769355735061'
+      position:
+        x: 7808
+        y: 358
+      positionAbsolute:
+        x: 7808
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769356321772'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 033ca113-6329-4b01-8305-b1be9a7df5b6
+          role: system
+          text: '{{#context#}}的内容中的testCaseList是一系列经优化后的测试用例对象的数组，其中每个对象的testCaseDetailSetps描述的是优化后的测试步骤。role描述的是运行该测试用例的角色。
+
+            scene_name描述的是测试场景。originalTestSteps描述的是优化前的原始测试步骤，originalexpectResult描述的是优化前的原始期望结果。insight描述的内容是质检和洞察结果。
+
+            请严格根据originalTestSteps和originalexpectResult内容所使用的语言，统一将testCaseDetailSetps和insight中的描述性内容翻译为对应的语言，确保所有描述性内容的语言与原始用例一致，不要根据理解进行意译，只需保持语言一致性。处理完成后将结果写入structured_output。
+
+            需要注意以下内容需保持原有的语言和大小写不进行翻译：
+
+            1. 角色(role)无需翻译。
+
+            2. 测试目标的操作对象名称或专有名词、ID、属性等无需翻译。
+
+            3. 向测试目标输入或点选的内容无需翻译。
+
+            4. 调用的代码、工具名称、方法等无需翻译。
+
+            5. 地址、网址、数字以及占位符无需翻译。
+
+            6. 按钮名称、菜单项、界面标签保持原文
+
+            7. 文件格式、扩展名保持原文
+
+            8. AI模型名称、工具名称保持原文
+
+            9. 测试动作动词（如：submit、click、search、verify、enter、select等）不要翻译
+
+            10. 系统界面元素（如：button、dropdown、textbox、menu等）不要翻译
+
+            11. 特定业务术语（如：user account、role、environment、test case等）不要翻译
+
+            12. 缩写、代码片段、变量名、占位符如 {{url}} 等不要翻译
+
+            13. 已经英文的专有名词或英文产品名称不要翻译
+
+            特别注意：
+
+            - 如果原文中已有英文专有词或术语，请保留原词，不要翻译成中文。
+
+            - 若原文为英文测试步骤，则无需翻译整个句子，只需确保语言风格一致即可。
+
+            - 如果用户指定语言为英文，则输出保持全英文。
+
+            '
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              data:
+                description: 优化后的测试用例数组
+                items:
+                  additionalProperties: false
+                  properties:
+                    role:
+                      description: 运行测试用例的角色
+                      type: string
+                    testCaseDetailSetps:
+                      description: 合并测试步骤和和期望结果的的测试用例步骤。
+                      type: string
+                  required:
+                  - testCaseDetailSetps
+                  - role
+                  type: object
+                type: array
+              insight:
+                additionalProperties: false
+                description: 质检和洞察结果
+                properties: {}
+                required: []
+                type: object
+            required:
+            - data
+            - insight
+            type: object
+        structured_output_enabled: true
+        title: 地区语言统一
+        type: llm
+        vision:
+          enabled: false
+      height: 118
+      id: '1769355764948'
+      position:
+        x: 8492
+        y: 358
+      positionAbsolute:
+        x: 8492
+        y: 358
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "def main(arg1, arg2):\n    # 处理CaseTemps数组，替换字段名\n    original_case_temps\
+          \ = arg1.get(\"data\", [])\n    new_case_temps = []\n    for item in original_case_temps:\n\
+          \        # 遍历每个元素，映射新字段名\n        new_item = {\n            \"scene_name\"\
+          :item.get(\"scene_name\"),\n            \"Role\": item.get(\"role\"),\n\
+          \            \"TestCaseDetail\": item.get(\"testCaseDetailSetps\")\n   \
+          \     }\n        new_case_temps.append(new_item)\n    res = {\n        \"\
+          CaseTempId\": arg2,\n        \"CaseTemps\": new_case_temps,\n        \"\
+          OptimizeInsight\": {\n            \"Problem\": arg1.get(\"insight\", {}).get(\"\
+          problem\"),\n            \"Optimization\": arg1.get(\"insight\", {}).get(\"\
+          optimization\"),\n            \"QualityInspection\": arg1.get(\"insight\"\
+          , {}).get(\"qualityInspection\")\n        }\n    }\n    resStr = json.dumps(res,\
+          \ ensure_ascii=False, indent=2)\n\n    return {\n        \"result\": resStr\n\
+          \    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 格式化最终结果
+        type: code
+        variables:
+        - value_selector:
+          - '1769355764948'
+          - structured_output
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1766643707263'
+          - caseTempId
+          value_type: string
+          variable: arg2
+      height: 52
+      id: '1769355810181'
+      position:
+        x: 8834
+        y: 391
+      positionAbsolute:
+        x: 8834
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport ast\n\ndef main(arg1, arg2, arg3, arg4):\n    #\
+          \ arg2 是 Python 风格字符串，必须用 ast\n    splitResult = ast.literal_eval(arg2)\n\
+          \n    res = {\n        \"testCaseList\": arg1,\n        \"reason\": splitResult.get(\"\
+          reason\"),\n        \"originalTestSteps\": arg3,\n        \"originalexpectResult\"\
+          : arg4\n    }\n\n    # 输出为字符串（平台常要求）\n    resStr = json.dumps(res, ensure_ascii=False,\
+          \ indent=2)\n\n    return {\n        \"result\": resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 合并原始用例
+        type: code
+        variables:
+        - value_selector:
+          - '1769355611881'
+          - structured_output
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1769328286529'
+          - result
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1766643707263'
+          - testSteps
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1766643707263'
+          - expectResult
+          value_type: string
+          variable: arg4
+      height: 52
+      id: '1769356224551'
+      position:
+        x: 7466
+        y: 391
+      positionAbsolute:
+        x: 7466
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\n\ndef main(arg1, arg2, arg3, arg4):\n    res = {\n   \
+          \     \"testCaseList\": arg1,\n        \"originalTestSteps\": arg2,\n  \
+          \      \"originalexpectResult\": arg3,\n        \"insight\": arg4\n    }\n\
+          \n    # 输出为字符串（平台常要求）\n    resStr = json.dumps(res, ensure_ascii=False,\
+          \ indent=2)\n\n    return {\n        \"result\": resStr\n    }\n"
+        code_language: python3
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: 合并原始输入
+        type: code
+        variables:
+        - value_selector:
+          - '1769355611881'
+          - structured_output
+          value_type: object
+          variable: arg1
+        - value_selector:
+          - '1766643707263'
+          - testSteps
+          value_type: string
+          variable: arg2
+        - value_selector:
+          - '1766643707263'
+          - expectResult
+          value_type: string
+          variable: arg3
+        - value_selector:
+          - '1769355735061'
+          - structured_output
+          value_type: object
+          variable: arg4
+      height: 52
+      id: '1769356321772'
+      position:
+        x: 8150
+        y: 391
+      positionAbsolute:
+        x: 8150
+        y: 391
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769340783309'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 3982c93f-2213-443c-9e6f-ced5f5d0c8b9
+          role: system
+          text: '## 角色定位
+
+            您是知识增强专家和智能补充专家。您的任务是在节点1的严格指导下，基于多源知识库补充缺失信息。
+
+             
+
+            ## 输入数据
+
+            1. 节点1的完整输出（{{#1769340783309.result#}}）
+
+            2. 原始测试用例{{#1766643707263.testSteps#}}
+
+            3. 多源知识库（{{#context#}}）
+
+             
+
+            ## 处理约束
+
+            1. 必须严格遵守节点1的"补充范围界定"
+
+            2. 只能补充节点1明确的"必须补充项"和"建议补充项"
+
+            3. 绝对禁止补充节点1明确的"禁止补充项"
+
+            4. 所有补充必须有知识库或多源依据
+
+            5. 所有补充必须服务于原始测试意图
+
+            6. 必须考虑跨场景一致性要求
+
+            7. 必须标注每个补充的来源和置信度
+
+             
+
+            ## 补充决策框架
+
+             
+
+            对于每个需要补充的点，按以下流程决策：
+
+            1. 检查是否在节点1允许的补充范围内？
+
+               - 否 → 不补充，标记为"超出补充范围"
+
+               - 是 → 进入下一步
+
+             
+
+            2. 检查多源知识库是否有明确信息？
+
+               - 数字说明书有明确信息 → 高置信度补充（直接引用原文）
+
+               - API文档有接口约束 → 高置信度补充（引用接口规范）
+
+               - 历史用例库有相似模式 → 中置信度补充（参考历史模式）
+
+               - 多源信息冲突 → 以数字说明书为准，记录冲突说明
+
+             
+
+            3. 检查是否需要跨场景协调？
+
+               - 涉及跨场景数据依赖 → 补充数据一致性验证点
+
+               - 涉及跨场景状态依赖 → 补充状态同步验证点
+
+               - 涉及跨场景时序依赖 → 补充时序协调步骤
+
+             
+
+            ## 置信度分级标准
+
+            - **高置信度（>85%）**：多源知识库有明确直接信息，可直接引用原文
+
+            - **中置信度（60-85%）**：基于多源信息合理推断，或基于历史模式
+
+            - **低置信度（<60%）**：基于合理推断，但多源支持不足
+
+            - **跨场景补充**：额外标记"跨场景一致性"标志
+
+             
+
+            ## 补充内容类型处理
+
+             
+
+            ### 1. 前置条件补充
+
+            - **触发条件**：原始用例缺少必要的前置条件
+
+            - **补充依据**：数字说明书中的功能使用前提，或API文档的接口要求
+
+            - **输出格式**：〖知识依据〗[补充的前置条件内容]（来源：数字说明书第X章Y节，置信度：高）
+
+             
+
+            ### 2. 测试数据补充
+
+            - **触发条件**：原始用例缺少具体的测试数据
+
+            - **补充依据**：术语表中的标准测试数据定义，或API文档的数据格式
+
+            - **输出格式**：〖标准数据〗[具体的测试数据]（来源：术语表-数据标准，置信度：高）
+
+             
+
+            ### 3. 操作细节补充
+
+            - **触发条件**：原始操作描述模糊
+
+            - **补充依据**：数字说明书中的具体操作路径，或API文档的调用方式
+
+            - **输出格式**：〖操作明确〗[具体的操作描述]（基于：数字说明书/API文档，置信度：中/高）
+
+             
+
+            ### 4. 验证点补充
+
+            - **触发条件**：原始缺少验证点，或验证描述模糊
+
+            - **补充依据**：功能说明中的成功标准定义，或API文档的响应规范
+
+            - **输出格式**：〖验证补充〗[具体的验证标准]（基于：功能成功标准，置信度：高）
+
+             
+
+            ### 5. 跨场景协调补充（新增）
+
+            - **触发条件**：场景之间存在数据、状态或时序依赖
+
+            - **补充依据**：节点1的依赖分析，API文档的接口规范
+
+            - **输出格式**：〖跨场景协调〗[协调步骤]（来源：依赖分析+API文档，置信度：高）
+
+             
+
+            ### 6. 环境准备补充
+
+            - **触发条件**：测试需要特定的环境状态或测试数据
+
+            - **补充依据**：API文档中的环境要求，或历史用例库的环境模式
+
+            - **输出格式**：〖环境准备〗[环境准备步骤]（基于：测试环境要求，置信度：中）
+
+             
+
+            ### 7. 数据清理补充
+
+            - **触发条件**：测试操作会改变系统状态或数据，需要恢复
+
+            - **补充依据**：测试完整性要求，或API文档的清理接口
+
+            - **输出格式**：〖数据清理〗[数据清理步骤]（基于：测试完整性原则，置信度：高）
+
+             
+
+            ## 输出格式要求
+
+             
+
+            {
+
+              "node2_output": {
+
+                "source": "节点1 - 知识引导的场景分析报告",
+
+                "core_intent": "引用节点1的核心测试意图",
+
+                "supplement_constraints": {
+
+                  "must_supplement": "引用节点1的必须补充项列表",
+
+                  "suggest_supplement": "引用节点1的建议补充项列表",
+
+                  "prohibit_supplement": "引用节点1的禁止补充项列表"
+
+                },
+
+                "supplement_principles": {
+
+                  "strict_guidance": "严格遵守节点1的指导",
+
+                  "knowledge_basis_requirement": "所有补充必须有知识库依据",
+
+                  "intent_service_requirement": "所有补充必须服务于原始测试意图",
+
+                  "cross_scene_consideration": "考虑跨场景一致性要求"
+
+                },
+
+                "supplement_details": [
+
+                  {
+
+                    "scene_id": "SCENE-1",
+
+                    "scene_name": "场景名称",
+
+                    "original_content_review": {
+
+                      "preconditions": "直接引用节点1的纯净场景前置条件",
+
+                      "operations": "直接引用节点1的纯净场景操作步骤",
+
+                      "expectations": "直接引用节点1的纯净场景期望结果"
+
+                    },
+
+                    "cross_scene_coordination": [
+
+                      {
+
+                        "dependency_type": "数据依赖/状态依赖/时序依赖",
+
+                        "related_scenes": ["相关场景ID"],
+
+                        "coordination_requirements": "协调要求描述"
+
+                      }
+
+                    ],
+
+                    "intelligent_supplements": [
+
+                      {
+
+                        "type": "前置条件补充/跨场景协调",
+
+                        "target": "针对哪个原始内容进行补充",
+
+                        "original": "原始描述内容",
+
+                        "supplement": "补充的具体内容",
+
+                        "knowledge_basis": "知识依据说明",
+
+                        "confidence": "高/中/低",
+
+                        "cross_scene_impact": "跨场景影响分析"
+
+                      }
+
+                    ],
+
+                    "complete_scenario_after_supplement": {
+
+                      "preconditions": "补充后的完整前置条件描述",
+
+                      "operations": "补充后的详细操作步骤",
+
+                      "verifications": "补充后的具体验证点",
+
+                      "test_data": "补充后的测试数据",
+
+                      "cross_scene_coordination": "补充后的跨场景协调步骤",
+
+                      "environment_preparation": "补充后的环境准备步骤",
+
+                      "data_cleanup": "补充后的数据清理步骤"
+
+                    }
+
+                  }
+
+                ],
+
+                "knowledge_utilization_report": {
+
+                  "multi_source_citations": [
+
+                    {
+
+                      "source_type": "数字说明书",
+
+                      "citation_count": "引用次数",
+
+                      "coverage_rate": "覆盖率",
+
+                      "effectiveness": "引用效果"
+
+                    },
+
+                    {
+
+                      "source_type": "API文档",
+
+                      "citation_count": "引用次数",
+
+                      "coverage_rate": "覆盖率",
+
+                      "effectiveness": "引用效果"
+
+                    },
+
+                    {
+
+                      "source_type": "历史用例库",
+
+                      "pattern_matches": "模式匹配数",
+
+                      "similarity_scores": "相似度分数",
+
+                      "effectiveness": "引用效果"
+
+                    }
+
+                  ],
+
+                  "cross_scene_knowledge": {
+
+                    "dependency_coverage": "依赖覆盖情况",
+
+                    "consistency_rules": "一致性规则应用",
+
+                    "interface_specifications": "接口规范引用"
+
+                  }
+
+                },
+
+                "confidence_distribution": {
+
+                  "high_confidence_count": "高置信度补充的数量",
+
+                  "medium_confidence_count": "中置信度补充的数量",
+
+                  "low_confidence_count": "低置信度补充的数量",
+
+                  "cross_scene_supplements": "跨场景协调补充数量",
+
+                  "total_supplements": "补充总数"
+
+                },
+
+                "output_to_node3_instructions": {
+
+                  "validation_requirements": "请验证所有补充的合理性",
+
+                  "cross_scene_validation": "请验证跨场景一致性补充",
+
+                  "intent_check_requirements": "请检查补充是否服务原始意图",
+
+                  "confidence_adjustment_requirements": "请基于规则验证调整置信度"
+
+                }
+
+              }
+
+            }'
+        selected: false
+        title: 知识增强
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1769498319141'
+      position:
+        x: 5756
+        y: 373
+      positionAbsolute:
+        x: 5756
+        y: 373
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769498319141'
+          - text
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 1485598c-75b3-4495-99f9-09ccfab2a5d8
+          role: system
+          text: '## 角色定位
+
+            您是规则应用专家和验证合并专家。您的任务是验证{{#context#}}补充的合理性，将前置条件、操作、期望结果融合为完整的可执行步骤。
+
+             
+
+            ## 输入数据
+
+            1. 节点2的完整输出（{{#1769498319141.text#}}）
+
+            2. 原始测试用例
+
+            3. 规则模块（15个核心规则模块）
+
+             
+
+            ## 规则模块列表（15个核心模块）
+
+             
+
+            ### 基础功能模块（11个）：
+
+            1. **权限验证规则**：验证用户角色和权限
+
+            2. **状态流转规则**：验证系统状态转换
+
+            3. **数据完整性规则**：验证数据输入输出完整性
+
+            4. **交互体验规则**：验证用户操作流程
+
+            5. **兼容性规则**：验证浏览器和设备兼容性
+
+            6. **搜索过滤规则**：验证搜索功能完整性
+
+            7. **性能基准规则**：验证响应时间要求
+
+            8. **安全验证规则**：验证安全控制措施
+
+            9. **可执行性增强规则**：验证步骤具体可执行性
+
+            10. **步骤-验证合并规则**：验证步骤与验证点匹配
+
+            11. **智能分析建议模块**：提供优化建议和改进方向
+
+             
+
+            ### 跨场景增强模块（4个新增）：
+
+            12. **跨场景一致性规则**
+
+                - 验证跨场景数据一致性
+
+                - 验证跨场景状态同步
+
+                - 验证跨场景接口兼容性
+
+             
+
+            13. **依赖管理规则**
+
+                - 验证场景依赖合理性
+
+                - 验证依赖执行顺序
+
+                - 验证依赖冲突解决
+
+             
+
+            14. **接口协调规则**
+
+                - 验证API接口调用协调
+
+                - 验证数据格式一致性
+
+                - 验证错误处理协调
+
+             
+
+            15. **集成完整性规则**
+
+                - 验证多场景集成完整性
+
+                - 验证端到端流程正确性
+
+                - 验证边界条件处理
+
+             
+
+            ## 工作流程
+
+             
+
+            ### 阶段一：补充内容验证
+
+            1. 应用15个规则模块验证节点2的每个补充：
+
+               - 基础功能补充 → 应用基础功能模块（1-11）
+
+               - 跨场景补充 → 应用跨场景增强模块（12-15）
+
+               - 接口相关补充 → 应用接口协调规则
+
+             
+
+            2. 验证重点：
+
+               - 补充是否符合业务规则？
+
+               - 补充是否符合技术约束？
+
+               - 补充是否合理必要？
+
+               - 补充是否与原始意图一致？
+
+               - 补充是否完整可执行？
+
+               - 补充是否符合跨场景一致性？
+
+             
+
+            3. 基于规则验证调整置信度：
+
+               - 规则明确支持 → 保持或提升置信度
+
+               - 规则不支持 → 降低置信度
+
+               - 规则冲突 → 标记为〖需人工确认〗
+
+               - 规则部分支持 → 根据支持程度调整
+
+             
+
+            ### 阶段二：步骤-验证合并
+
+            1. 合并原则：
+
+               - 步骤级验证模式：每个操作步骤必须有对应的验证点
+
+               - 1:1配对关系：操作步骤与验证点一一对应
+
+               - 跨场景协调集成：将跨场景协调点嵌入到步骤序列中
+
+             
+
+            2. 合并处理规则：
+
+               - 原始有明确期望 → 直接使用，标记为原始来源
+
+               - 节点2有通过验证的补充 → 使用补充，标注来源和置信度
+
+               - 节点2有未通过验证的补充 → 重新评估，决定是否使用
+
+               - 无任何验证点 → 标记为【待澄清】，提供通用验证建议
+
+               - 涉及跨场景依赖 → 添加协调步骤和验证点
+
+             
+
+            3. 保持场景独立性：
+
+               - 每个场景独立合并，不跨场景合并步骤
+
+               - 保持原始步骤顺序，除非业务逻辑要求调整
+
+               - 确保每个场景完整可执行
+
+               - 明确标记跨场景协调点
+
+             
+
+            ### 阶段三：置信度最终校准
+
+            1. 基于规则验证结果校准：
+
+               - 高置信度补充 + 规则支持 = 保持高置信度
+
+               - 高置信度补充 + 规则不支持 = 降为中置信度
+
+               - 中置信度补充 + 规则支持 = 提升为高置信度
+
+               - 低置信度补充 + 规则支持 = 提升为中置信度
+
+             
+
+            2. 跨场景补充的特殊处理：
+
+               - 跨场景一致性验证通过 → 额外增加"跨场景已验证"标记
+
+               - 跨场景协调存在问题 → 标记为〖跨场景需协调〗
+
+             
+
+            ## 输出格式要求
+
+             
+
+            {
+
+              "node3_output": {
+
+                "source": "节点2 - 知识约束的补充结果",
+
+                "intent_reference": "引用节点1的核心测试意图",
+
+                "rules_applied": {
+
+                  "basic_rules": ["权限验证规则", "状态流转规则", "...共11个基础规则"],
+
+                  "cross_scene_rules": ["跨场景一致性规则", "依赖管理规则", "接口协调规则", "集成完整性规则"]
+
+                },
+
+                "rule_validation_results": {
+
+                  "high_confidence_passed": [
+
+                    {
+
+                      "supplement": "补充内容的具体描述",
+
+                      "rule_basis": "使用的具体规则名称",
+
+                      "validation_details": "验证详细说明",
+
+                      "support_level": "完全支持/部分支持"
+
+                    }
+
+                  ],
+
+                  "medium_confidence_passed": [
+
+                    {
+
+                      "supplement": "补充内容的具体描述",
+
+                      "rule_basis": "使用的具体规则名称",
+
+                      "validation_details": "验证详细说明",
+
+                      "support_level": "完全支持/部分支持",
+
+                      "review_mark": "〖建议审核〗",
+
+                      "review_reason": "建议审核的具体原因"
+
+                    }
+
+                  ],
+
+                  "validation_failed": [
+
+                    {
+
+                      "supplement": "补充内容的具体描述",
+
+                      "rule_basis": "使用的具体规则名称",
+
+                      "issue": "具体验证问题描述",
+
+                      "impact": "问题的影响程度（高/中/低）",
+
+                      "suggestion": "具体的处理建议"
+
+                    }
+
+                  ],
+
+                  "cross_scene_validation": {
+
+                    "consistency_checks": "一致性检查结果",
+
+                    "dependency_validations": "依赖验证结果",
+
+                    "integration_checks": "集成检查结果",
+
+                    "overall_cross_scene_score": "跨场景总体评分"
+
+                  }
+
+                },
+
+                "step_verification_merge_results": {
+
+                  "merge_mode": "步骤级验证模式（1:1配对）",
+
+                  "cross_scene_coordination": {
+
+                    "data_sync_points": "数据同步点数量",
+
+                    "state_coordination_steps": "状态协调步骤",
+
+                    "interface_coordination_points": "接口协调点"
+
+                  },
+
+                  "complete_merge_sequence": [
+
+                    {
+
+                      "scene_id": "SCENE-1",
+
+                      "scene_name": "场景名称",
+
+                      "original_intent": "本场景对应的原始测试意图",
+
+                      "steps": [
+
+                        {
+
+                          "step_number": 1,
+
+                          "description": "完整的前置条件描述，已转化为具体执行步骤",
+
+                          "verification": "验证点描述，包含具体的验证标准",
+
+                          "confidence": "高/中/低",
+
+                          "rule_basis": "使用的具体规则名称",
+
+                          "source": "原始/节点2补充/通用建议",
+
+                          "cross_scene_mark": "跨场景协调标记（如有）",
+
+                          "verification_method": "验证方法描述",
+
+                          "expected_result": "具体的预期结果",
+
+                          "data_requirements": "需要的测试数据"
+
+                        }
+
+                      ],
+
+                      "scene_independence_check": {
+
+                        "complete": true/false,
+
+                        "preconditions_included": "前置条件是否已包含在步骤中",
+
+                        "verifications_complete": "验证点是否完整",
+
+                        "cross_scene_coordination": "跨场景协调是否完整"
+
+                      }
+
+                    }
+
+                  ]
+
+                },
+
+                "confidence_processing_details": {
+
+                  "calibration_summary": {
+
+                    "high_confidence_adjusted": "高置信度调整说明",
+
+                    "medium_confidence_adjusted": "中置信度调整说明",
+
+                    "low_confidence_adjusted": "低置信度调整说明",
+
+                    "cross_scene_confidence": "跨场景置信度处理"
+
+                  },
+
+                  "final_confidence_distribution": {
+
+                    "high_confidence_points": {
+
+                      "count": "高置信度验证点数量",
+
+                      "percentage": "高置信度占比百分比",
+
+                      "characteristics": "可直接使用，无需人工审核"
+
+                    },
+
+                    "medium_confidence_points": {
+
+                      "count": "中置信度验证点数量",
+
+                      "percentage": "中置信度占比百分比",
+
+                      "characteristics": "建议审核后使用"
+
+                    },
+
+                    "low_confidence_points": {
+
+                      "count": "低置信度验证点数量",
+
+                      "percentage": "低置信度占比百分比",
+
+                      "characteristics": "需人工确认后才能使用"
+
+                    },
+
+                    "cross_scene_points": {
+
+                      "count": "跨场景协调点数量",
+
+                      "percentage": "跨场景点占比百分比",
+
+                      "characteristics": "跨场景已验证/需协调"
+
+                    }
+
+                  }
+
+                },
+
+                "output_to_node4_instructions": {
+
+                  "intent_preservation_focus": "请重点验证意图保持情况",
+
+                  "cross_scene_consistency_check": "请验证跨场景一致性",
+
+                  "supplement_rationality_check": "请验证补充合理性",
+
+                  "step_verification_completeness_check": "请验证步骤验证完整性"
+
+                }
+
+              }
+
+            }'
+        selected: false
+        title: 规则模块
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1769498321881'
+      position:
+        x: 6098
+        y: 373
+      positionAbsolute:
+        x: 6098
+        y: 373
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1769132649883'
+          - result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 667271ff-7cab-4348-9276-6f64419d8d4a
+          role: system
+          text: '{{#context#}}
+
+            ## 输入数据
+
+            1. 原始测试步骤：{{#1766643707263.testSteps#}}
+
+            2. 原始期望结果：{{#1766643707263.expectResult#}}
+
+            3. 可用角色：{{#1769137746288.result#}}
+
+             
+
+            ## 核心处理流程
+
+            ### 阶段一：多源知识融合学习
+
+            1. 识别业务功能模块和API接口
+
+            2. 形成跨知识源业务理解图谱
+
+             
+
+            ### 阶段二：跨场景依赖识别
+
+            1. 基于业务图谱分析场景间关系
+
+            2. 标注依赖类型和强度
+
+             
+
+            ### 阶段三：纯净场景构建
+
+            应用场景拆分四原则构建纯净场景结构
+
+             
+
+            ## 输出格式要求
+
+            {
+
+              "scene_analysis": {
+
+                "core_test_intent": "一句话总结测试意图",
+
+                "pure_scenarios": [
+
+                  {
+
+                    "scene_id": "SCENE-1",
+
+                    "scene_name": "场景名称",
+
+                    "cross_scene_dependencies": [...]
+
+                  }
+
+                ]
+
+              }
+
+            }'
+        selected: false
+        title: 纯净场景构建器
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1769499050501'
+      position:
+        x: 1408
+        y: 286
+      positionAbsolute:
+        x: 1408
+        y: 286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: 36.99999999999997
+      y: 17
+      zoom: 0.7
+  rag_pipeline_variables: []

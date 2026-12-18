@@ -1,0 +1,362 @@
+.containter {
+    width: 100%;
+
+    h2 {
+        width: 99%;
+        margin: 0 auto;
+        text-align: left;
+        font-family: '思源黑体', sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 32px;
+        letter-spacing: 0em;
+        color: #2F3133;
+        border-bottom: 1px solid #D8D8D8;
+        padding-bottom: 15px;
+    }
+
+    .step-content {
+        .ai-testing-card {
+            border: 0 none;
+        }
+
+        .step-card {
+            border: 0 none;
+            padding: 20px;
+            background: #FFFFFF;
+
+            /* 全选区域样式 */
+            .select-all-section {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 30px;
+                padding: 0 10px;
+
+                .square-checkbox {
+                    .ant-checkbox-inner {
+                        width: 18px;
+                        height: 18px;
+                        border-radius: 4px;
+                        border-color: #006BD3;
+
+                        &:after {
+                            border-color: white;
+                        }
+                    }
+
+                    .ant-checkbox-checked .ant-checkbox-inner {
+                        background-color: #006BD3;
+                        border-color: #006BD3;
+                    }
+
+                    .ant-checkbox+span {
+                        font-family: sans-serif;
+                        font-size: 16px;
+                        font-weight: normal;
+                        color: #2F3133;
+                    }
+                }
+
+                .selected-count {
+                    font-family: sans-serif;
+                    font-size: 14px;
+                    color: #666;
+                }
+            }
+
+            /* Test Cases 网格布局 */
+            .test-cases-grid {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 20px;
+
+                @media (max-width: 1600px) {
+                    grid-template-columns: repeat(5, 1fr);
+                }
+
+                @media (max-width: 1200px) {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+
+                @media (max-width: 768px) {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+
+                @media (max-width: 480px) {
+                    grid-template-columns: 1fr;
+                }
+
+                /* 单个 Test Case Item */
+                .test-case-item {
+                    border: 1px solid #E4E7EC;
+                    border-radius: 8px;
+                    overflow: hidden;
+                    background: #FFFFFF;
+                    transition: all 0.3s ease;
+
+                    &:hover {
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                    }
+
+                    &.selected {
+                        border: 2px solid #006BD3 !important;
+                        background: #F0F8FF !important;
+                        box-shadow: 0 0 0 1px #006BD3, 0 4px 12px rgba(0, 107, 211, 0.2) !important;
+                    }
+
+                    /* 上半部分 */
+                    .item-top {
+                        display: flex;
+                        padding: 12px 16px 5px 16px;
+
+                        .item-col {
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: center;
+
+                            &.checkbox-col {
+                                flex: 0 0 20px;
+                            }
+
+                            &.name-col {
+                                flex: 1;
+                                min-width: 0;
+                                padding: 0 12px;
+                            }
+
+                            &.count-col {
+                                flex: 0 0 50px;
+                                align-items: flex-end;
+                                background: #E4E7ED;
+                                border-radius: 7px;
+                                padding: 8px;
+                            }
+                        }
+
+                        /* 圆形复选框 */
+                        .circle-checkbox {
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 50%;
+                            border: 2px solid #D3DCE5;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            transition: all 0.3s ease;
+                            margin-top: -50px;
+
+                            &.selected {
+                                background-color: #006BD3;
+                                border-color: #006BD3;
+
+                                svg {
+                                    display: block;
+                                }
+                            }
+
+                            &:not(.selected) {
+                                background-color: transparent;
+                                border-color: #D3DCE5;
+
+                                svg {
+                                    display: none;
+                                }
+                            }
+                        }
+
+                        /* 名称样式 */
+                        .item-name {
+                            font-family: 思源黑体;
+                            font-size: 14px;
+                            font-weight: 500;
+                            color: #006BD3;
+                            margin-bottom: 4px;
+                            // white-space: nowrap;
+                            // overflow: hidden;
+                            // text-overflow: ellipsis;
+                        }
+
+                        /* 带绿色圆点的角色 */
+                        .role-with-dot {
+                            display: flex;
+                            align-items: center;
+                            margin-bottom: 4px;
+
+                            .green-dot {
+                                width: 8px;
+                                height: 8px;
+                                background-color: #5ED895;
+                                border-radius: 50%;
+                                margin-right: 6px;
+                                flex-shrink: 0;
+                            }
+
+                            .role-text {
+                                font-family: sans-serif;
+                                font-size: 12px;
+                                color: #2F3133;
+                                white-space: nowrap;
+                                overflow: hidden;
+                                text-overflow: ellipsis;
+                            }
+                        }
+
+                        /* For Testing Engineer 文本 */
+                        .for-text {
+                            font-family: sans-serif;
+                            font-size: 12px;
+                            color: #666;
+                            white-space: nowrap;
+                            overflow: hidden;
+                            text-overflow: ellipsis;
+                        }
+
+                        /* 计数框 */
+                        .count-box {
+                            text-align: center;
+                            padding: 8px;
+                            min-width: 80px;
+                            font-family: Source Han Sans;
+
+                            .count-number {
+
+                                font-size: 24px;
+                                font-weight: 500;
+                                color: #404040;
+                                line-height: 32px;
+                                text-align: right;
+                                text-decoration: underline;
+                                padding-bottom: 5px;
+                            }
+
+                            .count-description {
+                                font-size: 12px;
+                                font-weight: normal;
+                                line-height: 13px;
+                                text-align: right;
+                                letter-spacing: 0px;
+
+                                font-variation-settings: "opsz" auto;
+                                color: #404040;
+                            }
+                        }
+                    }
+
+                    .item-add {
+                        width: 90%;
+                        margin: 0 auto;
+                        font-family: Source Han Sans;
+                        font-size: 12px;
+                        font-weight: 500;
+                        height: 45px;
+                        line-height: 45px;
+                        letter-spacing: 0em;
+                        font-variation-settings: "opsz" auto;
+                        color: #2F3133;
+
+                        .manual-checkbox-wrapper {
+                            display: flex;
+                            align-items: center;
+                            justify-content: flex-end; // 右对齐
+                            gap: 8px;
+                            width: 100%;
+                        }
+
+                        .manual-checkbox {
+                            width: 16px;
+                            height: 16px;
+                            border-radius: 4px;
+                            border: 2px solid #006BD3;
+                            background-color: transparent;
+                            cursor: pointer;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            transition: all 0.3s ease;
+                            flex-shrink: 0;
+
+                            &.selected {
+                                background-color: #006BD3;
+                                border-color: #006BD3;
+
+                                svg {
+                                    display: block;
+                                }
+                            }
+
+                            &:not(.selected) {
+                                background-color: transparent;
+                                border-color: #006BD3;
+
+                                svg {
+                                    display: none;
+                                }
+                            }
+
+                            svg {
+                                display: none;
+                            }
+                        }
+                    }
+
+                    /* 下半部分：用户输入 */
+                    .item-bottom {
+                        padding: 16px;
+                        border-top: 1px solid #F0F0F0;
+
+                        .user-input-section {
+                            display: flex;
+                            justify-content: flex-end;
+
+                            .input-icon-container {
+                                display: grid;
+                                grid-template-columns: auto 1fr; // 第一列自适应大小（icon），第二列占据剩余空间（input）
+                                gap: 8px; // 两列之间的间距
+                                align-items: center;
+
+                                .icon-container {
+                                    width: 30px;
+                                    height: 30px;
+                                    border: 1px solid #D3DCE5;
+                                    border-radius: 50%;
+                                    text-align: center;
+                                    line-height: 30px;
+
+                                    .user-icon {
+                                        color: #D3DCE5;
+                                        font-size: 16px;
+
+
+                                    }
+                                }
+
+                                .input-container {
+                                    .tester-input {
+                                        border: 1px solid #ADAFAF;
+                                        font-family: sans-serif;
+                                        height: 30px;
+                                        font-size: 14px;
+                                        color: #2F3133;
+                                        padding: 8px 12px;
+                                        border-radius: 4px;
+
+                                        &:focus {
+                                            box-shadow: none;
+                                            outline: none;
+                                        }
+
+                                        &::placeholder {
+                                            color: #999;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

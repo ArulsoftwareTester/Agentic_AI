@@ -1,0 +1,586 @@
+.library-page {
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Fill at least the viewport below the header: left gray panel and right main area share the same height, no large blank at the bottom; the table body scrolls inside MainTable */
+    min-height: calc(100vh - 64px);
+    height: 100%;
+    /*
+      The Layout content area has padding (40px 48px 48px); Library needs to be flush:
+      negative margins here cancel the global padding without affecting other pages (e.g. Home).
+    */
+    margin: -40px -48px -48px;
+
+    .library {
+        flex: 1;
+        height: 100%;
+        padding: 0;
+        display: flex;
+        align-items: stretch;
+        min-height: 0;
+        min-width: 0;
+
+        .leftPanel {
+            width: 320px;
+            flex: 0 0 320px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            align-self: stretch;
+            background-color: #f0f2f5;
+            // border-radius: 12px;
+            padding: 10px 0 0 0;
+        }
+
+        .rightPanel {
+            width: calc(100% - 300px);
+            flex: 1;
+            margin-left: 12px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            min-width: 0;
+
+            /* Search bar keeps a fixed height; the rest goes to the table card */
+            > :first-child {
+                flex-shrink: 0;
+            }
+
+            .ai-testing-form-vertical{
+                margin-bottom: 12px!important;
+            }
+        }
+    }
+
+    /* Versioned UI-drift triage + Role-permission handling stats bar (specs:
+       versioned-baseline-drift-triage / role-permission-handling-and-case-
+       dualization Task 5.1). Compacted from two stacked KPI card rows into ONE
+       slim bar so the case list below keeps the remaining height: left version
+       picker + resolved version meta, right two groups of small clickable
+       chips (drift verdicts | role-handling statuses) separated by dividers.
+       Click-to-filter behavior is unchanged — only the visual footprint shrank. */
+    .uiDriftChips {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 10px;
+        margin-bottom: 8px;
+        padding: 8px 12px;
+        flex-shrink: 0;
+        border-radius: 8px;
+        background: #f5f7fa;
+        border: 1px solid #e5e9ef;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+        /* Small gray block title (single slim title line, replaces the two
+           former card headers). */
+        .uiDriftBarTitle {
+            font-size: 12px;
+            line-height: 18px;
+            color: #8c8c8c;
+            white-space: nowrap;
+        }
+
+        .uiDriftBarLeft {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        /* Resolved version meta: "V2 · 0.1.0 · probed 09-08 10:36" */
+        .uiDriftBarVersion {
+            font-size: 12px;
+            line-height: 18px;
+            color: #595959;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 240px;
+        }
+
+        /* Group separator between the drift and role-handling chip groups. */
+        .uiDriftBarDivider {
+            flex: 0 0 1px;
+            width: 1px;
+            height: 16px;
+            background: #d9d9d9;
+        }
+
+        .uiDriftChipGroup {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        /* Tiny gray prefix keeping the former "Role Handling (N)" total. */
+        .uiDriftGroupLabel {
+            font-size: 12px;
+            line-height: 18px;
+            color: #8c8c8c;
+            white-space: nowrap;
+        }
+
+        /* Compact Tag-like chip (antd Tag size: fontSize 12, padding 2px 8px). */
+        .uiDriftChip {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            line-height: 18px;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            color: #4b5563;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, color 0.2s ease;
+
+            &:hover {
+                border-color: #1677ff;
+                color: #1677ff;
+            }
+
+            .kpiLabel {
+                font-size: 12px;
+                font-weight: 500;
+                line-height: 18px;
+                letter-spacing: 0;
+                opacity: 1;
+            }
+
+            .kpiValue {
+                margin-top: 0;
+                font-size: 12px;
+                font-weight: 700;
+                line-height: 18px;
+                letter-spacing: 0;
+            }
+        }
+
+        /* Selected states keep the previous accent hues (Changed gold /
+           Unchanged green — mirroring the Suite stat blocks). Declared after
+           :hover so the selected accent wins the cascade. */
+        .uiDriftChipChanged.uiDriftChipSelected {
+            background: linear-gradient(135deg, #ffe58f 0%, #faad14 100%);
+            border-color: #faad14;
+            color: #613400;
+        }
+
+        .uiDriftChipUnchanged.uiDriftChipSelected {
+            background: linear-gradient(135deg, #b7eb8f 0%, #52c41a 100%);
+            border-color: #52c41a;
+            color: #135200;
+        }
+
+        /* Legacy Drift (legacy "drifted" mask-source verdicts) keeps the
+           purple accent — visually distinct from versioned changed/unchanged. */
+        .uiDriftChipDrifted.uiDriftChipSelected {
+            background: linear-gradient(135deg, #ddd6fe 0%, #7c3aed 100%);
+            border-color: #7c3aed;
+            color: #4c1d95;
+        }
+
+        /* Role Handling selected states: wall = yellow / privileged = blue /
+           needs_human = gray accents. */
+        .uiDriftChipWall.uiDriftChipSelected {
+            background: linear-gradient(135deg, #ffe58f 0%, #faad14 100%);
+            border-color: #faad14;
+            color: #613400;
+        }
+
+        .uiDriftChipPrivileged.uiDriftChipSelected {
+            background: linear-gradient(135deg, #91caff 0%, #1677ff 100%);
+            border-color: #1677ff;
+            color: #003a8c;
+        }
+
+        .uiDriftChipNeedsHuman.uiDriftChipSelected {
+            background: linear-gradient(135deg, #d9d9d9 0%, #8c8c8c 100%);
+            border-color: #8c8c8c;
+            color: #262626;
+        }
+
+        /* Pending (待确认 — medium-confidence privileged clones awaiting
+           confirmation) keeps an orange accent — matches the MainTable
+           "Pending" tag (antd orange). */
+        .uiDriftChipPending.uiDriftChipSelected {
+            background: linear-gradient(135deg, #ffd591 0%, #fa8c16 100%);
+            border-color: #fa8c16;
+            color: #612500;
+        }
+
+        /* Batch re-run controls for the filtered changed set — trailing
+           inline on the same bar (only rendered while "changed" is active). */
+        .uiDriftRerunBar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-left: auto;
+
+            .uiDriftRerunHint {
+                font-size: 12px;
+                color: #8c8c8c;
+            }
+        }
+
+        /* Version-distortion guard: one small inline warning pill inside the
+           bar (visible but non-blocking, no standalone component). */
+        .uiDriftDistortionHint {
+            font-size: 12px;
+            line-height: 18px;
+            color: #d46b08;
+            background: #fff7e6;
+            border: 1px solid #ffd591;
+            border-radius: 4px;
+            padding: 2px 8px;
+            white-space: nowrap;
+        }
+    }
+
+    .main {
+        flex: 1;
+        background: #fff;
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        min-width: 0;
+        overflow: hidden;
+        /* Allow the table to scroll horizontally inside the fixed-width flex child */
+
+        /*
+          Force-remove the outer borders of the antd Table(bordered) (title + container).
+          Note: do not rely on :where(.css-dev-only-do-not-override-xxxx) hashes that change.
+        */
+        :global(.ai-testing-table-wrapper) {
+            :global(.ai-testing-table.ai-testing-table-bordered) {
+                border: 0 !important;
+                box-shadow: none !important;
+
+                > :global(.ai-testing-table-title) {
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+
+                > :global(.ai-testing-table-container) {
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            /* Fallback: some versions draw the borders on these nodes */
+            :global(.ai-testing-table-container),
+            :global(.ai-testing-table-content),
+            :global(.ai-testing-table-header),
+            :global(.ai-testing-table-body) {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+        }
+
+        //     .ant-table-wrapper {
+        //           width: 100%;
+        //        overflow-x: auto;
+
+        //         .ant-spin-nested-loading {
+        //             height: 100%;
+
+        //             .ant-spin-container {
+        //                 height: 100%;
+
+        //                 .ant-table {
+        //                       min-width: 100%;
+        //   width: auto;
+
+        //                     .ant-table-container {
+        //                         height: 100%;
+
+        //                         .ant-table-body {
+        //                             overflow-y: auto !important;
+        //                         }
+        //                     }
+        //                 }
+        //             }
+        //         }
+        //     }
+    }
+
+
+    .sidebar {
+        //   padding: 24px;
+        // height: 100vh;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #eaeaea transparent;
+        scrollbar-gutter: stable both-edges;
+
+        .ai-testing-card {
+            background-color: transparent;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        .ant-card-body {
+            padding: 16px;
+        }
+
+        .ai-testing-card-body {
+            padding: 0px;
+        }
+
+        .ai-testing-list-item {
+            border-block-end: none !important;
+        }
+
+        .ai-testing-list-item-meta {
+            background-color: #fff;
+            padding: 8px 8px;
+            border-radius: 8px;
+
+        }
+
+        .ai-testing-list-item-meta-title {
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            overflow: hidden;
+            max-width: 200px;
+            display: block;
+            min-width: 0;
+
+            a {
+                color: var(--oneforma-purple) !important;
+                font-size: 16px;
+                font-weight: 500;
+            }
+        }
+
+
+
+        .ai-testing-typography {
+            font-size: 14px;
+            font-weight: 500;
+            height: 26px;
+            line-height: 26px;
+        }
+
+        .ai-testing-typography-secondary {
+            color: #c0c4cc !important;
+            font-size: 14px;
+        }
+
+        .ant-list-item-meta-description {
+            margin-top: 8px;
+        }
+
+        // .ai-testing-input-affix-wrapper {
+        //     height: 50px;
+        // }
+
+        .ai-testing-btn {
+            margin-top: 20px;
+
+        }
+
+        :global(.ai-testing-btn-default):hover,
+        :global(.ai-testing-btn-default):focus {
+            background-color: rgba(0, 53, 155, 0.06);
+            border-color: #00359b;
+            color: #00359b;
+        }
+
+        :global(.ai-testing-btn-default):active {
+            background-color: rgba(0, 53, 155, 0.1);
+            border-color: #002a7a;
+            color: #002a7a;
+        }
+    }
+
+
+    .highlighted {
+        border-radius: 12px;
+        background-color: #ffffff !important;
+        padding: 8px;
+        position: relative;
+        overflow: hidden;
+        border: none !important;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #0452BF 0%, #00359B 53%, #CD128A 100%);
+        }
+    }
+}
+
+
+/* Ensure list items have proper spacing */
+:global(.ai-testing-list-item) {
+    margin-bottom: 8px !important;
+    border-radius: 8px;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Highlight style: pure white background + left indicator bar */
+.highlighted {
+    background-color: #ffffff !important;
+    padding: 8px 8px !important;
+}
+
+/* Hover effect */
+:global(.ai-testing-list-item):hover {
+    background-color: #f4f6f8;
+}
+
+.suite-actions {
+    width: 100%;
+    text-align: right;
+
+    span {
+        color: var(--oneforma-purple) !important;
+        padding-right: 5px;
+    }
+
+}
+
+
+
+.ellipsis-text {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    // max-width: 200px;
+    display: block;
+    min-width: 0;
+}
+
+.fontStyle {
+    font-family: Source Han Sans;
+    font-size: 14px;
+    font-weight: bold;
+    padding-right: 30px;
+}
+
+.lineStyle {
+    flex: 1;
+    border-bottom: 1px dashed #ccc;
+    margin-top: 5px
+}
+
+.iconStyle {
+    margin-left: 10px;
+    color: #595959;
+
+}
+
+.nameLable {
+    display: block;
+    text-align: left;
+    font-family: Source Han Sans;
+    font-size: 14px;
+    color: #8D9299;
+}
+
+.customContentBg .ant-modal-content {
+    background-color: #333;
+}
+
+
+
+.moreBtn {
+    position: 'absolute';
+    bottom: 0;
+    right: 0;
+    background-color: '#f5f5f5';
+    border-radius: '50%';
+    width: 20px;
+    height: 20;
+    padding: 0;
+    display: 'flex';
+    justify-content: 'center';
+    align-items: 'center';
+    border: 'none';
+    color: '#333';
+    font-size: 12px;
+    font-weight: 'bold';
+    opacity: 0.8,
+}
+
+
+.tagNameDrawer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px 0px rgba(6, 31, 55, 0.2);
+    width: 203px;
+    height: 136px;
+    padding: 10px;
+}
+
+.tagNameTitle {
+    font-weight: bold;
+    line-height: 20px;
+    font-size: 14px;
+    margin-bottom: 10px;
+
+    &::before {
+        content: '*';
+        color: red;
+        display: line-block;
+    }
+}
+
+.tagFooter {
+    display: flex;
+    height: 70px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tagCancel {
+    width: 78px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 13px;
+    box-sizing: border-box;
+    border: 1px solid #ADAFAF;
+    color: #2F3133;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.tagConfirm {
+    width: 93px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 13px;
+    box-sizing: border-box;
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    background: linear-gradient(270deg, #cd128a -15.37%, #00359b 53.85%, #0452bf);
+    cursor: pointer;
+}
+
+.ai-testing-table-title{
+    border:0 none!important;
+}
+
+.ai-testing-table-container {
+    border-inline-start: 0 none!important;
+    border-top: 0 none!important;
+}

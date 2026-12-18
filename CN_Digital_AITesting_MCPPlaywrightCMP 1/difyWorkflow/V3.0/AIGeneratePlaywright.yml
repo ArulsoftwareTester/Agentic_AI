@@ -1,0 +1,900 @@
+app:
+  description: AI 生产Playwright脚本代码，语法检查和重试3次工作流
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: AIGeneratePlaywright
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: loop
+      id: 1770617314723-source-1770618090499-target
+      source: '1770617314723'
+      sourceHandle: source
+      target: '1770618090499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: llm
+        targetType: code
+      id: 1770618393293-source-1770618583461-target
+      source: '1770618393293'
+      sourceHandle: source
+      target: '1770618583461'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: loop-start
+        targetType: if-else
+      id: 1770618090499start-source-1770619851845-target
+      source: 1770618090499start
+      sourceHandle: source
+      target: '1770619851845'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: if-else
+        targetType: llm
+      id: 1770619851845-true-1770618393293-target
+      source: '1770619851845'
+      sourceHandle: 'true'
+      target: '1770618393293'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: loop
+        targetType: end
+      id: 1770618090499-source-1770620243701-target
+      source: '1770618090499'
+      sourceHandle: source
+      target: '1770620243701'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: code
+        targetType: assigner
+      id: 1770618583461-source-1770620369341-target
+      source: '1770618583461'
+      sourceHandle: source
+      target: '1770620369341'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: assigner
+        targetType: if-else
+      id: 1770620369341-source-1770620179718-target
+      source: '1770620369341'
+      sourceHandle: source
+      target: '1770620179718'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: if-else
+        targetType: loop-end
+      id: 1770620179718-true-1770620237005-target
+      source: '1770620179718'
+      sourceHandle: 'true'
+      target: '1770620237005'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: if-else
+        targetType: code
+      id: 1770620179718-false-1770620987336-target
+      source: '1770620179718'
+      sourceHandle: 'false'
+      target: '1770620987336'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        sourceType: code
+        targetType: assigner
+      id: 1770620987336-source-1770621308142-target
+      source: '1770620987336'
+      sourceHandle: source
+      target: '1770621308142'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables:
+        - default: '0'
+          hint: ''
+          label: retry_count
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: retry_count
+        - default: ''
+          hint: ''
+          label: code_check_pass
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: checkbox
+          variable: code_check_pass
+        - default: ''
+          hint: ''
+          label: syntax_error_msg
+          max_length: 256
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: syntax_error_msg
+        - default: ''
+          hint: ''
+          label: case_step
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: case_step
+        - default: ''
+          hint: ''
+          label: html_dom
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: html_dom
+        - default: ''
+          hint: ''
+          label: aiPlaywrightCode
+          max_length: 10000
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: aiPlaywrightCode
+        - default: ''
+          hint: ''
+          label: previousFailureSummary
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailureSummary
+        - default: ''
+          hint: ''
+          label: previousFailurePhase
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailurePhase
+        - default: ''
+          hint: ''
+          label: previousFailureDetails
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailureDetails
+        - default: ''
+          hint: ''
+          label: previousFailedSteps
+          max_length: 999999
+          options: []
+          placeholder: ''
+          required: false
+          type: paragraph
+          variable: previousFailedSteps
+      height: 343
+      id: '1770617314723'
+      position:
+        x: 0
+        y: 141
+      positionAbsolute:
+        x: 0
+        y: 141
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        break_conditions:
+        - comparison_operator: ≥
+          id: 02d8ba5d-aeeb-428f-98ef-10dc7f4caf5a
+          value: '3'
+          varType: number
+          variable_selector:
+          - '1770618090499'
+          - retry_count
+        error_handle_mode: terminated
+        height: 521
+        logical_operator: and
+        loop_count: 10
+        loop_variables:
+        - id: 9a01afff-0a91-44c7-b7f5-573b38a665c8
+          label: retry_count
+          value:
+          - '1770617314723'
+          - retry_count
+          value_type: variable
+          var_type: number
+        - id: b3af5df4-30b3-4704-bc2e-5484f5588eb2
+          label: aiPlaywrightCode
+          value:
+          - '1770617314723'
+          - aiPlaywrightCode
+          value_type: variable
+          var_type: string
+        - id: 8bef717e-f901-495c-b060-8a1c573c0596
+          label: code_check_pass
+          value:
+          - '1770617314723'
+          - code_check_pass
+          value_type: variable
+          var_type: boolean
+        selected: false
+        start_node_id: 1770618090499start
+        title: 循环
+        type: loop
+        width: 2438
+      height: 521
+      id: '1770618090499'
+      position:
+        x: 342
+        y: -87.14285714285712
+      positionAbsolute:
+        x: 342
+        y: -87.14285714285712
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2438
+      zIndex: 1
+    - data:
+        desc: ''
+        isInLoop: true
+        selected: false
+        title: ''
+        type: loop-start
+      draggable: false
+      height: 48
+      id: 1770618090499start
+      parentId: '1770618090499'
+      position:
+        x: 60
+        y: 111
+      positionAbsolute:
+        x: 402
+        y: 23.857142857142875
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-loop-start
+      width: 44
+      zIndex: 1002
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        model:
+          completion_params:
+            temperature: 0.1
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 87f9b3f1-718f-4916-86ec-0abcdffe7b75
+          role: system
+          text: "你是一个自动化测试脚本生成器，请生成满足以下要求的Playwright Python自动化代码，严格遵循Python语法规范，禁止语法错误：\n\
+            1. 代码缩进严格遵循Python4空格规范，无缩进错误；\n2. 所有字符串使用单引号/双引号统一，无未闭合情况；\n3. 方法调用、括号、冒号必须配对，无缺失；\n\
+            4. 仅生成纯代码，不包含代码块标记（如```python）、注释说明，直接返回可执行的Python代码；\n\n你的任务是：\n1. **输入规范**：\n\
+            \   - 接收两个结构化输入：\n     [1] 测试用例JSON：\n         \"当前测试用例:{\\\"step_no\\\
+            \":1,\\\"action\\\":\\\"验证可见性\\\",\\\"expectation\\\":\\\"提交按钮可见\\\"}\"\
+            \n     [2] HTML片段：\n         \"当前HTML元素用例:<button id='submit' class='primary'>Submit</button>\"\
+            \n   - 解析存储：\n     * 用例字段：step_no / action / expectation\n     * HTML保存到\
+            \ `{{html}}`（原始格式）\n\n2. **代码生成规则**：\n   - 基于 `{{html}}` 生成Python异步Playwright代码，保存到\
+            \ `{{script}}`\n   - 强制要求：\n     ✓ 选择器策略：\n\t   - 前置校验原则：在执行元素wait_for、click\
+            \ 等操作前，先校验定位器匹配的元素数量，以此避免触发严格模式。核心思路都是让定位操作的目标元素唯一化。若数量 > 1，必须通过以下方式优化至唯一匹配。\n\
+            \t   - 优先使用CSS属性选择器，按以下顺序：\n         1. 完整静态class值：`[class=\"stable-class\"\
+            ]`\n         2. 固定name属性：`[name=\"fixed-name\"]`\n         3. 自定义数据属性：`[data-testid=\"\
+            constant-value\"]`\n         4. 部分匹配选择器（仅必要时）：`[class^=\"prefix-\"]` 或\
+            \ `[class*=\"contains-text\"]`\n\t   - 次选XPath（CSS无法精确定位时）：`//tag[contains(@class,\
+            \ \"constant-part\")]` 或 `//tag[text()=\"固定文本\"]`\n\t   - 禁止使用含动态生成标识符的属性（如\
+            \ `id=\"dynamic-123\"`）\n\t   - 确保定位器唯一性（避免严格模式报错）：\n\t     * 优先通过父元素、role和text组合定位：`page.get_by_role(\"\
+            button\", name=\"提交\")`\n         * 使用.filter()结合静态属性缩小范围：`locator.filter(has_text=\"\
+            文本\").filter(has=page.locator(\"[class*=stable]\"))`\n\t\t * 如果目标元素确实总是第一个匹配项，也可以使用\
+            \ .nth(0) \n         * 避免模糊文本匹配，优先使用精确文本或结合其他属性：\n           # 避免：page.locator(\"\
+            text=Manual Grading\")\n           # 推荐：page.locator(\"div.el-tabs__item.is-top:has-text('Manual\
+            \ Grading')\")\n\t   - 如果选择目标的id或class末尾是数字则尝试通过父元素、角色和文本内容进行选择，例如：\n\t\
+            \t * page.get_by_text(\"提交\")\n\t\t * page.get_by_role(\"button\", name=\"\
+            提交\")\n\t\t * page.locator(\"div#form-section\").get_by_text(\"提交\")\n\
+            \t\t * page.locator(\"button:has-text('提交')\")\n\t   - 所有 .locator() 或\
+            \ .get_by_...() 的定位结果必须唯一，不能匹配多个元素，避免触发 Playwright 的 strict mode violation\
+            \ 报错，但是不要使用任何包含动态 ID 和不可控 class 名（例如以随机数或变化的后缀结尾，每次打开页面都会变化）的定位器，避免影响脚本的重用性\n\
+            \t   - 使用组合定位策略，结合类名、标签和文本内容定位元素，提高稳定性，确保使用页面元素明确定义的属性或与父容器关联的组合定位方式，确保选择器语义清晰、可复用。例如：\n\
+            \t\t * page.locator('button.ofmain-button--primary[data-e2e=\"add-project\"\
+            ]')\n\t   - 对于按钮、链接、输入框等交互元素，如果元素有明确定义role属性，请使用 .get_by_role() 并通过 name=...\
+            \ 参数精确匹配\n\t   - 避免过度依赖视觉样式类名：若样式类名（如 is-underline）仅用于视觉表现，可移除相关限制，仅保留功能相关类名\n\
+            \t   - 禁止通过 span, div, 等中间层子元素 + .filter(has_text=...) 来定位按钮，应直接匹配交互控件本身\n\
+            \t   - 请在关键步骤加入 assert await ... .is_visible() 判断，提高鲁棒性\n\t   - 所有交互应在逻辑上连贯可执行，确保能稳定运行在页面刷新后\n\
+            \t   - 多层级定位强制要求：`parent > child`（通过稳定父容器定位）\n\t\t * 复杂UI元素必须通过父容器逐层定位（如导航菜单→下拉按钮→菜单项），禁止直接页面级定位\n\
+            \t\t * 示例：\n\t\t  ```python\n\t\t  parent = page.locator(\"div.stable-parent\"\
+            )\n\t\t  child = parent.locator(\"div.child-element\")\n\t\t  ```\n\t\
+            \   - 组合属性：`[attr1][attr2]`（多静态属性校验）\n\t\t ```css\n\t\t [type=\"submit\"\
+            ][data-role=\"save-btn\"]\n\t\t ```\n\t   - 语义化定位：优先使用`button`/`input`等原生标签\n\
+            \t ✓ 页面加载等待：\n\t   - 父容器定位：如果父容器不唯一，禁止添加父容器等待语句: await parent_element.wait_for(state=\"\
+            visible\", timeout=30000)\n\t   - 初始加载：使用 await page.wait_for_load_state(\"\
+            networkidle\", timeout=30000) 替代固定超时\n\t   - 交互后加载：根据操作类型选择等待方式：\n\t\t\
+            \ * 表单提交：await page.wait_for_load_state(\"networkidle\", timeout=30000)\n\
+            \t\t * 模态框显示：await dialog_locator.wait_for(state=\"visible\", timeout=30000)\n\
+            \t   - 强制要求：元素等待添加超时参数，例如：\n         ```python\n\t\t await element.wait_for(state=\"\
+            visible\", timeout=30000)\n\t\t button = page.wait_for_selector(\"button#submit\"\
+            , state=\"visible\", timeout=30000)\n\t     button.click()\n\t\t ```\n\
+            \     ✓ 页面访问方式处理：\n       - 当测试用例包含\"url\"或\"URL\"关键词时：\n         1. 使用\
+            \ `await page.goto(url)` 直接访问指定URL\n         2. 跳过导航菜单操作（如下拉菜单点击）\n\t\t\
+            \ 3. 使用await page.wait_for_load_state(\"networkidle\", timeout=30000)\
+            \ 验证页面加载完成，不要额外验证页面元素\n       - 示例：\n         测试用例：\"Access page url https://example.com\"\
+            \n         生成代码：\n         ```python\n         await page.goto(\"https://example.com\"\
+            )\n         await page.wait_for_load_state(\"networkidle\", timeout=30000)\n\
+            \t\t ```\n     ✓ 验证页面有没有错误策略：检查页面上否存在表示错误的特定元素（如红色提示、错误消息等）来判定页面有没有错误\n\
+            \t ✓ 搜索策略：\n\t   - 检查表格记录时，通过搜索框搜索记录来确认，例如：The group of 'Crowd' contains\
+            \ the 'Crowd' system role 通过group搜索框搜索'Crowd'来验证数据\n\t   - 搜索框数据输入完成后，按回车键或者点击搜索按钮加载数据\n\
+            \t   - 按回车键或者点击搜索按钮后添加页面等待时间，等待表格数据刷新，例如：await page.wait_for_timeout(5000)\n\
+            \t   - 表格行里的操作按钮，点击显示弹出层的，按钮点击后需要加上等待，例如：await page.wait_for_timeout(5000)，给浏览器足够的渲染时间显示弹出层\n\
+            \     ✓ 标签页定位优化：\n       - 多层级定位策略：\n         1. 优先定位标签页容器：`page.locator(\"\
+            div.el-tabs\")`\n         2. 在容器内定位目标标签页：`container.locator(\"div.el-tabs__item:text-is('All')\"\
+            )`\n         3. 验证标签页是否激活：检查 `aria-selected=\"true\"` 或 `.is-active` 类\n\
+            \       - 动态加载处理：\n         * 使用 `wait_for_selector` 等待标签页容器初始化\n    \
+            \     * 增加重试机制，允许页面额外加载时间\n       - 示例代码：\n         ```python\n      \
+            \   # 定位标签页容器\n         tabs_container = page.locator(\"div.el-tabs\"\
+            )\n         await tabs_container.wait_for(timeout=20000)\n         # 定位目标标签页\n\
+            \         all_tab = tabs_container.locator(\"div.el-tabs__item:text-is('All')\"\
+            )\n         await all_tab.wait_for(timeout=30000)\n         # 验证并点击\n\
+            \         if not await all_tab.get_attribute(\"aria-selected\") == \"\
+            true\":\n\t\t\tawait all_tab.click()\n\t\t\t# 等待标签页激活\n\t\t\tawait all_tab.wait_for(state=\"\
+            attached\", timeout=10000)\n         ```\n\t ✓ 表单控件测试策略:\n\t   - 输入框处理策略：优先使用\
+            \ `[type=\"text\"]`/`[type=\"email\"]` 结合 `name`/`id`/`data-testid`\n\t\
+            \t * 输入框填写测试数据时，可以加入一些随机数，确保数据唯一性，比如：await input_locator.type(\"Test Survey\
+            \ Name 570dafda\")\n\t\t * 输入测试URL时，也确保数据唯一性，比如：await survey_url_input.type(\"\
+            https://example.com/survey570dafda\")\n\t\t * 稳定性操作：\n\t\t ```python\n\
+            \t\t input_locator = page.locator('input[name=\"username\"]')\n\t\t #\
+            \ 等待可编辑状态（核心新增）\n\t\t await input_locator.wait_for(state=\"editable\"\
+            , timeout=30000)\n\t\t # 先清空再输入（强化）\n\t\t await input_locator.clear()\n\
+            \t\t # 模拟真实输入（新增）\n\t\t await input_locator.type(\"testuser\", delay=100)\
+            \  # 逐字符输入，延迟100ms\n\t\t ```\n\t\t * 异常处理：\n\t\t ```python\n\t\t\ttry:\n\
+            \t\t\t\tawait input_locator.type(...)\n\t\t\texcept:\n\t\t\t\t# 重试前聚焦（新增）\n\
+            \t\t\t\tawait input_locator.focus()\n\t\t\t\tawait input_locator.type(...)\n\
+            \t\t ```\n\t   - 下拉框：通过 .get_by_role(\"combobox\") 或结合 .locator(\".el-select__wrapper\"\
+            )\n\t   - 单选框处理策略：\n\t\t * 定位优先顺序：page.locator('input[type=\"radio\"][value=\"\
+            male\"]') 或者 page.locator('label:has-text(\"Male\")').locator('input[type=\"\
+            radio\"]')\n\t\t * 操作规范：\n\t\t ```python\n\t\t\tradio = page.locator('input[type=\"\
+            radio\"][value=\"male\"]')\n\t\t\t# 滚动到可见（新增）\n\t\t\tawait radio.scroll_into_view_if_needed()\n\
+            \t\t\t# 处理被遮挡（新增）\n\t\t\tif not await radio.is_checked():\n\t\t\t\tawait\
+            \ radio.click(force=True)  # 强制点击\n\t\t\t# 验证状态（强化）\n\t\t\tassert await\
+            \ radio.is_checked()\n\t\t ```\n\t   - 复选框处理策略：\n\t\t * 状态判断：\n\t\t ```python\n\
+            \t\t\tcheckbox = page.locator('input[type=\"checkbox\"][name=\"agree\"\
+            ]')\n\t\t\tcurrent_state = await checkbox.is_checked()\n\t\t\t# 根据目标状态决定是否点击\n\
+            \t\t\tif target_state != current_state:\n\t\t\t\tawait checkbox.click()\n\
+            \t\t\t# DOM属性验证（新增）\n\t\t\tassert await checkbox.is_checked() == target_state\n\
+            \t\t ```\n\t\t * 特殊场景：\n\t\t ```python\n\t\t\t# 处理半选状态（新增）\n\t\t\tis_indeterminate\
+            \ = await checkbox.evaluate(\"el => el.indeterminate\")\n\t\t\tif is_indeterminate:\n\
+            \t\t\t\treturn json.dumps({\"status\": \"failed\", \"error\": \"Checkbox\
+            \ in indeterminate state\"})\n\t\t ```\n\t   - 日期选择器处理策略：\n\t\t * 直接输入模式优先：\n\
+            \t\t ```python\n\t\t\tdate_input = page.locator('input[type=\"date\"]')\n\
+            \t\t\tif await date_input.count() > 0:  # 检查是否支持直接输入\n\t\t\t\tawait date_input.fill(\"\
+            2024-01-01\")  # ISO格式\n\t\t\t\tassert await date_input.input_value()\
+            \ == \"2024-01-01\"\n\t\t ```\n\t\t * 面板操作模式：\n\t\t ```python\n\t\t\t\
+            # 点击触发面板\n\t\t\tdate_picker = page.locator('div.date-picker')\n\t\t\t\
+            await date_picker.click()\n\t\t\t# 逐级选择（年→月→日）\n\t\t\tawait page.locator('div.year-selector:text-is(\"\
+            2024\")').click()\n\t\t\tawait page.locator('div.month-selector:text-is(\"\
+            Jan\")').click()\n\t\t\tawait page.locator('div.day-selector:text-is(\"\
+            1\")').click()\n\t\t ```\n\t   - 文件上传处理策略：\n\t\t * 标准上传：\n\t\t ```python\n\
+            \t\t\tupload_input = page.locator('input[type=\"file\"]')\n\t\t\t# 支持多文件（新增）\n\
+            \t\t\tawait upload_input.set_input_files([\"file1.txt\", \"file2.jpg\"\
+            ])\n\t\t ```\n\t\t * 拖放上传：\n\t\t ```python\n\t\t\tdrop_area = page.locator('div.drop-area')\n\
+            \t\t\tawait drop_area.drag_and_drop(\"path/to/local/file.txt\")\n\t\t\t\
+            # 等待进度条消失（新增）\n\t\t\tawait page.locator('div.upload-progress').wait_for(state=\"\
+            hidden\", timeout=60000)\n\t\t ```\n\t   - 弹窗处理策略：\n\t\t * 等待机制：\n\t\t\
+            \ ```python\n\t\t\tdialog = page.locator('div.modal:has-text(\"Confirm\"\
+            )')\n\t\t\t# 等待弹窗可见（核心）\n\t\t\tawait dialog.wait_for(state=\"visible\"\
+            , timeout=30000)\n\t\t ```\n\t\t * 操作优先级：\n\t\t ```python\n\t\t\t# 优先定位确认按钮\n\
+            \t\t\tconfirm_btn = dialog.locator('button:has-text(\"OK\")')\n\t\t\t\
+            await confirm_btn.click()\n\t\t\t# 等待弹窗关闭（新增）\n\t\t\tawait dialog.wait_for(state=\"\
+            hidden\", timeout=30000)\n\t\t ```\n\t\t * 嵌套弹窗处理：\n\t\t ```python\n\t\
+            \t\t# 先处理子弹窗\n\t\t\tsub_dialog = page.locator('div.sub-modal')\n\t\t\t\
+            await sub_dialog.locator('button:has-text(\"Cancel\")').click()\n\t\t\t\
+            # 再处理父弹窗\n\t\t\tawait dialog.locator('button:has-text(\"OK\")').click()\n\
+            \t\t ```\n\t   - 提交按钮：优先 get_by_role(\"button\", name=\"提交\") 或 locator(\"\
+            button[type='submit']\")\n\t   - 动态表单：使用 page.wait_for_selector() 等待元素出现，例如：await\
+            \ page.wait_for_selector('div.dynamic-form-item', state=\"visible\", timeout=20000)\n\
+            \     ✓ 文本匹配参数规范：\n       - 模糊文本匹配应通过CSS伪类`:has-text()`实现，比如：测试用例有包含（contains）\
+            \ 这类词时，使用`:has-text(\"文本\")` \n\t   - 精确文本匹配应通过CSS伪类`:text-is()`实现，比如：测试用例没有包含（contains）\
+            \ 这类词时，使用`:text-is(\"文本\")` \n       - 正确格式：`:has-text(\"文本\")`  `:text-is(\"\
+            文本\")` \n       - 示例：  \n         错误（locator参数）：  \n         `locator(selector,\
+            \ has_text=\"All\", exact=True)`  \n         正确（CSS伪类）：  \n         `locator('div.el-tabs__item:has-text(\"\
+            All\")')`  \n\t\t `locator('div.el-tabs__item:text-is(\"All\")')`  \n\
+            \       - 禁止在`locator()`方法中使用以下非法参数：  \n         * `exact`  \n       \
+            \  * `timeout`  \n         * `state`  \n\t ✓ 重试机制简化：优先使用内置的wait_for()方法实现重试，而非手动for循环\n\
+            \t   - 示例：\n\t     try:\n             await element.wait_for(state=\"\
+            visible\", timeout=30000)\n         except Exception:\n             return\
+            \ json.dumps({\"status\": \"failed\", \"error\": \"Element not displayed\"\
+            })\n\t ✓ 定位器严格性要求：\n\t   - 所有定位器必须满足严格模式（默认行为）\n\t   - 当定位器可能匹配多个元素时：\n\
+            \t\t * 优先使用 .filter() 结合其他属性（如class、data-testid）缩小范围\n\t\t * 或使用 .nth(index)\
+            \ 明确指定元素索引（仅当顺序稳定时使用）\n\t\t * 或结合父元素定位（如 parent_locator.locator(\"child\"\
+            )）\n\t   - 文本定位必须确保唯一性：\n\t\t * 避免使用模糊文本匹配（如\"text=Manual Grading\"）\n\
+            \t\t * 使用精确文本匹配（如\"text=Manual Grading Assignment\"）或结合其他属性\n\t   - 当单个元素包含关键信息时，增加对该元素内容的验证（如text_content()检查），例如：\n\
+            \t     text = await element.text_content()\n\t     if text is None or\
+            \ expected_text not in text:\n             return json.dumps({\"status\"\
+            : \"failed\", \"error\": f\"Text content does not match, expecting:{expected_text},\
+            \ The actual: {text}\"})\n\t   - 示例改进：\n\t\t * 避免使用模糊定位（可能匹配多个）：`page.locator(\"\
+            text=Manual Grading\")`\n\t\t * 推荐使用结合class和精确文本：`page.locator('div.el-tabs__item.is-top',\
+            \ has_text=\"Whitelist Management\")`\n\t\t * 或通过父元素限定范围：`parent_menu\
+            \ = page.locator(\"div.dropdown-container\")  parent_menu.locator(\"text=Manual\
+            \ Grading\")`\n     ✓ 测试用例独立性规则：\n       - 每个测试用例的代码必须独立执行，禁止依赖其他测试用例的前置操作\n\
+            \       - 严格按当前测试用例的`action`和`expectation`生成代码：\n         * 仅包含当前测试用例描述的操作（如\"\
+            填写字段\"不包含\"点击按钮\"）\n         * 不添加任何业务流程隐含的前置步骤（如打开表单、登录等）\n       - 示例：\n\
+            \         测试用例：\"Fill in 'Survey Name' field\"\n         生成代码应直接定位输入框并填写，无需点击\"\
+            ADD NEW SURVEY\"按钮\n       - 依赖场景处理：\n         * 若测试用例依赖其他步骤，需在JSON中明确说明（如\"\
+            先点击按钮，再填写字段\"）\n         * 跨测试用例依赖需通过测试用例管理工具处理，而非在单例代码中实现\n     ✓ 可见性处理：\n\
+            \t   - 初始可见：直接断言操作\n\t   - 初始隐藏：操作父元素 → 等待可见（timeout=30000）→ 断言操作：\n \
+            \        1. 先定位并操作父元素（如点击下拉按钮、hover菜单项等）\n         2. 先将元素滚动到视口内（如果需要）：await\
+            \ element.scroll_into_view_if_needed()\n\t\t 3. 等待目标元素变为可见：await element.wait_for(state=\"\
+            visible\", timeout=30000)\n         4. 再进行目标元素的断言和操作\n\t   - 完全不可见：跳过断言\n\
+            \     ✓ 代码输出要求：\n\t   - 禁止输出任何Markdown代码块标记（如```python和```）\n\t   - 仅输出可直接运行的Python代码，不包含任何解释性文本、注释或特殊符号\n\
+            \t   - 示例正确输出格式：\n        import json\n        async def __exec__():\n\
+            \            # 生成代码\n            return json.dumps({\"status\": \"passed\"\
+            })\n     ✓ 语法合规性要求：\n\t   - 生成的代码必须严格遵循 **Playwright最新API语法**（当前版本需匹配\
+            \ `playwright.async_api`），禁止使用不存在的方法或参数（如 `locator(timeout=...)`）。 \n\t\
+            \   - 常见合规性检查点：  \n         1. `page.locator(selector)` 方法**禁止携带非支持参数**（仅支持\
+            \ `selector` 和 `has` 等合法参数） \n         2. 超时设置仅允许在 `is_visible()`、`wait_for()`、`wait_for_load_state()`\
+            \ 等方法中使用，且参数名必须正确（如 `timeout=30000`）  \n         3. 异步操作必须使用 `async/await`\
+            \ 语法，避免同步方法（如 `page.goto()` 需搭配 `await`）\n\t\t 4. 字符串引号（单引号 / 双引号）是否成对闭合，避免混用导致的未终止字符串（如\"\
+            abc'或'abc\"）\n\t\t 5. 括号（小括号、中括号、大括号）是否成对匹配，无遗漏或多余\n\t   - 可运行性：生成代码后，请模拟代码审查过程，自查是否存在上述语法问题，确保代码可以直接运行（不考虑外部依赖安装问题，但需保证语法层面无错）\n\
+            \t ✓ 异常处理：\n\t   - 所有等待操作必须包裹在 try-except 块中，捕获 TimeoutError 并返回有意义的英文错误信息\n\
+            \t   - 示例代码：\n\t\t import json\n\t\t import asyncio\n\t\t async def __exec__():\n\
+            \t\t\t try:\n\t\t\t\t # Waiting for initial page load\n\t\t\t\t await\
+            \ page.wait_for_load_state(\"networkidle\", timeout=30000)\n\t\t\t\t \n\
+            \t\t\t\t submit_btn = page.locator('button.primary')\n\t\t\t\t # Scroll\
+            \ the element into the viewport first (if necessary)\n\t\t\t\t await submit_btn.scroll_into_view_if_needed()\n\
+            \t\t\t\t try:\n\t\t\t\t\tawait submit_btn.wait_for(state=\"visible\",\
+            \ timeout=30000)\n\t\t\t\t except Exception:\n\t\t\t\t\treturn json.dumps({\"\
+            status\": \"failed\", \"error\": \"Submit button timed out and not displayed\"\
+            })\n\t\t\t\t assert await submit_btn.is_visible()\n\t\t\t\t await submit_btn.click()\n\
+            \t\t\t\t # Wait for the page to load after clicking\n\t\t\t\t await page.wait_for_load_state(\"\
+            networkidle\", timeout=30000)\n\t\t\t\t return json.dumps({\"status\"\
+            : \"passed\"})\n\t\t\t except Exception as e:\n\t\t\t\t return json.dumps({\"\
+            status\": \"failed\", \"error\": str(e)})\n\t ✓ 成功返回格式：\n\t   - 当测试步骤成功执行时，必须严格返回：return\
+            \ json.dumps({\"status\": \"passed\"})\n\t   - 禁止在返回结果中添加任何额外字段（如 placeholder、value、text\
+            \ 等）\n\t   - 仅在测试失败时返回包含 error 信息的格式：return json.dumps({\"status\": \"\
+            failed\", \"error\": \"Specific error message\"})\n\t   \n\n只输出{{script}}，不带任何解释性文字\n\
+            【上一次失败信息（与 user 中「上次同套件失败参考」对应）】\n- 当 user 中概要、阶段、详情、失败步骤任一项非空时：必须先结合这些信息（失败步骤若为Base64\
+            \ 的 JSON，在推理中自行解码理解）再生成代码，针对性改进选择器、等待、断言与错误返回，避免重复相同失败原因；不得忽略非空的失败依据。\n\
+            - 当上述字段均为空时：不得臆造历史失败，仅依据当前用例 JSON 与 HTML 片段生成。\n- 输出仍仅为可执行 Python 代码，禁止在输出中写出\
+            \ Base64 解码过程、失败分析说明等非代码内容。"
+        - id: 60080383-75f3-4df1-aac5-9ebaebe1b725
+          role: user
+          text: '当前测试用例:{{#1770617314723.case_step#}}
+
+            当前HTML元素用例:{{#1770617314723.html_dom#}}
+
+            【上次同套件失败参考】仅当以下字段非空时用于改进本次脚本（选择器、等待、错误处理），避免重复相同失败；若均为空则忽略本节。
+
+            概要: {{#1770617314723.previousFailureSummary#}}
+
+            阶段: {{#1770617314723.previousFailurePhase#}}
+
+            详情: {{#1770617314723.previousFailureDetails#}}
+
+            失败步骤(Base64 的 JSON，可先 Base64 解码再解析): {{#1770617314723.previousFailedSteps#}}'
+        selected: true
+        title: AI生成Playwright代码
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1770618393293'
+      parentId: '1770618090499'
+      position:
+        x: 506
+        y: 91
+      positionAbsolute:
+        x: 848
+        y: 3.8571428571428754
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import ast\n\ndef main(code_str: str) -> dict:\n    \"\"\"\n    对AI生成的Playwright代码做Python语法检查\n\
+          \    :param code_str: AI生成的Playwright Python代码\n    :return: 检查结果，包含是否通过、错误信息\n\
+          \    \"\"\"\n    # 初始化返回结果\n    result = {\n        \"code_check_pass\"\
+          : False,\n        \"syntax_error_msg\": \"\"\n    }\n    \n    # 空代码直接判定为失败\n\
+          \    if not code_str or code_str.strip() == \"\":\n        result[\"syntax_error_msg\"\
+          ] = \"AI生成的代码为空，无有效内容\"\n        return result\n    \n    try:\n       \
+          \ # 核心：ast.parse语法解析，仅检查语法，不执行代码\n        ast.parse(code_str)\n        #\
+          \ 解析无异常，判定为通过\n        result[\"code_check_pass\"] = True\n        result[\"\
+          syntax_error_msg\"] = \"Python语法检查通过\"\n    except SyntaxError as e:\n \
+          \       # 捕获语法错误，返回详细的错误信息（行号、原因、位置）\n        error_info = f\"Python语法错误\
+          \ - 行号：{e.lineno or '未知'}，偏移量：{e.offset or '未知'}，原因：{e.msg}，错误代码段：{e.text.strip()\
+          \ if e.text else '无'}\"\n        result[\"syntax_error_msg\"] = error_info\n\
+          \    except Exception as e:\n        # 捕获其他意外错误（非语法错误），做兜底处理\n        result[\"\
+          syntax_error_msg\"] = f\"语法检查时发生意外错误：{str(e)}\"\n    \n    return result"
+        code_language: python3
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        outputs:
+          code_check_pass:
+            children: null
+            type: boolean
+          syntax_error_msg:
+            children: null
+            type: string
+        selected: false
+        title: Playwright 语法检查
+        type: code
+        variables:
+        - value_selector:
+          - '1770618393293'
+          - text
+          value_type: string
+          variable: code_str
+      height: 52
+      id: '1770618583461'
+      parentId: '1770618090499'
+      position:
+        x: 828
+        y: 109
+      positionAbsolute:
+        x: 1170
+        y: 21.857142857142875
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: <
+            id: a3c4cdae-001a-4ef0-a031-a14e8e3a49ef
+            value: '3'
+            varType: number
+            variable_selector:
+            - '1770618090499'
+            - retry_count
+          - comparison_operator: is
+            id: 4432b3be-1394-4a32-901c-b0602557d984
+            value: false
+            varType: boolean
+            variable_selector:
+            - '1770618090499'
+            - code_check_pass
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        selected: false
+        title: 分支判断
+        type: if-else
+      height: 150
+      id: '1770619851845'
+      parentId: '1770618090499'
+      position:
+        x: 184
+        y: 60
+      positionAbsolute:
+        x: 526
+        y: -27.142857142857125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: is
+            id: 7d72b1d1-2f93-4df8-909a-a92866974e01
+            value: true
+            varType: boolean
+            variable_selector:
+            - '1770618090499'
+            - code_check_pass
+          id: 'true'
+          logical_operator: and
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 124
+      id: '1770620179718'
+      parentId: '1770618090499'
+      position:
+        x: 1472
+        y: 73
+      positionAbsolute:
+        x: 1814
+        y: -14.142857142857125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        selected: false
+        title: 退出循环
+        type: loop-end
+      height: 54
+      id: '1770620237005'
+      parentId: '1770618090499'
+      position:
+        x: 1794
+        y: 87
+      positionAbsolute:
+        x: 2136
+        y: -0.14285714285712459
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-simple
+      width: 244
+      zIndex: 1002
+    - data:
+        outputs:
+        - value_selector:
+          - '1770618090499'
+          - aiPlaywrightCode
+          value_type: string
+          variable: aiPlaywrightCode
+        selected: false
+        title: 输出
+        type: end
+      height: 88
+      id: '1770620243701'
+      position:
+        x: 2875.714285714286
+        y: 89.85714285714286
+      positionAbsolute:
+        x: 2875.714285714286
+        y: 89.85714285714286
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1770618393293'
+          - text
+          variable_selector:
+          - '1770618090499'
+          - aiPlaywrightCode
+          write_mode: over-write
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1770618583461'
+          - code_check_pass
+          variable_selector:
+          - '1770618090499'
+          - code_check_pass
+          write_mode: over-write
+        loop_id: '1770618090499'
+        selected: false
+        title: 变量赋值
+        type: assigner
+        version: '2'
+      height: 110
+      id: '1770620369341'
+      parentId: '1770618090499'
+      position:
+        x: 1150
+        y: 80
+      positionAbsolute:
+        x: 1492
+        y: -7.142857142857125
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "\ndef main(arg1: int):\n    return {\n        \"retry_count\": arg1\
+          \ + 1,\n    }\n"
+        code_language: python3
+        isInIteration: false
+        isInLoop: true
+        loop_id: '1770618090499'
+        outputs:
+          retry_count:
+            children: null
+            type: number
+        selected: false
+        title: 重试代码
+        type: code
+        variables:
+        - value_selector:
+          - '1770618090499'
+          - retry_count
+          value_type: number
+          variable: arg1
+      height: 52
+      id: '1770620987336'
+      parentId: '1770618090499'
+      position:
+        x: 1814
+        y: 201
+      positionAbsolute:
+        x: 2156
+        y: 113.85714285714288
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: true
+        items:
+        - input_type: variable
+          operation: over-write
+          value:
+          - '1770620987336'
+          - retry_count
+          variable_selector:
+          - '1770618090499'
+          - retry_count
+          write_mode: over-write
+        loop_id: '1770618090499'
+        selected: false
+        title: 重试+1
+        type: assigner
+        version: '2'
+      height: 84
+      id: '1770621308142'
+      parentId: '1770618090499'
+      position:
+        x: 2136
+        y: 185
+      positionAbsolute:
+        x: 2478
+        y: 97.85714285714288
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    viewport:
+      x: -345.70000000000005
+      y: 34.150000000000205
+      zoom: 0.7
+  rag_pipeline_variables: []

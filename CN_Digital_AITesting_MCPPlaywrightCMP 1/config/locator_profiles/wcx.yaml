@@ -1,0 +1,286 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  WCX (Windows 365 Cloud PC) 项目定位配置 (WCX Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 windows365.microsoft.com / cloudpc.microsoft.com /
+#  windows.cloud.microsoft 时，会自动加载这个文件，和 default.yaml 深度合并。
+#  这里只写 WCX 独有的定位策略，通用的在 default.yaml 里。
+#
+#  【WCX 与 Intune 的关系】
+#  WCX 与 Intune 共用 FxDashboard + Fluent UI 前端框架，DOM 结构基本相同，
+#  但 WCX 是独立产品线，业务菜单和操作与 Intune 完全不同：
+#    - 侧边栏菜单项不同（Cloud PCs / Provisioning / Gallery images 等）
+#    - 业务按钮不同（如 Restart Cloud PC / Resize / Reconnect 等 Cloud PC 专属操作）
+#  因此 WCX 需要独立的定位配置，不能复用 intune.yaml。
+#
+#  【WCX 前端框架】（与 Intune 相同的 FxDashboard）
+#  Microsoft WCX admin center 使用 FxDashboard (Azure Portal Framework) + Fluent UI：
+#    - 侧边栏：fxs-sidebar-item-link (aria-label 精确匹配)
+#    - Blade：fxs-blade (hash-based routing #blade/xxx)
+#    - 按钮：fui-Button / fxs-topbar-button / fxs-blade-button
+#    - 下拉：ms-Dropdown / ms-ContextualMenu
+#    - 表格：ms-DetailsList (ms-DetailsHeader + ms-DetailsRow)
+#    - 输入：ms-TextField / ms-SearchBox
+#    - 弹窗：ms-Dialog / ms-Modal / fxs-popup
+#
+#  【合并规则】
+#  - icon_strategies：WCX 的策略追加到 default 后面
+#  - button_strategies / link_strategies：同上
+#  - nav_strategies：WCX 独有，default 中不存在
+#
+#  【占位符】（在 selectors 中使用）
+#  {icon}        → 原始图标名
+#  {icon_lower}  → 小写图标名
+#  {target_text} → 目标文本
+#  {keyword}     → 提取的关键词
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: wcx
+extends: default
+
+# ═══════════════════════════════════════════════════════════════════════
+#  图标定位策略 (WCX-specific Icon Strategies)
+#  WCX 侧边栏/顶部栏/Blade 操作区使用 SVG 图标 + aria-label
+#  与 Intune 共用 FxDashboard 框架，选择器结构相同
+# ═══════════════════════════════════════════════════════════════════════
+icon_strategies:
+  # 策略1：WCX 顶部栏按钮（fxs-topbar-button + aria-label）
+  # 用途：Back, Search, Notifications, Settings, Feedback 等
+  - name: "wcx_topbar_button"
+    description: "WCX topbar button with aria-label (fxs-topbar-button)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-topbar-button[aria-label='{target_text}']"
+      - "button.fxs-topbar-button[aria-label='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 80
+
+  # 策略2：WCX Blade 操作按钮（fui-Button + aria-label）
+  # 用途：Share, Pin, Edit, Minimize, Close, More actions 等
+  - name: "wcx_blade_button"
+    description: "WCX blade action button (fui-Button with aria-label)"
+    condition: "target_text"
+    selectors:
+      - "button.fui-Button[aria-label*='{target_text}']"
+      - "button.fxs-blade-button[aria-label*='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 75
+
+  # 策略3：WCX 侧边栏图标（fxs-sidebar-item-link + aria-label）
+  # 用途：Home, Cloud PCs, Provisioning, Gallery images, Network, Devices 等
+  # 注意：WCX 菜单项与 Intune 不同
+  - name: "wcx_sidebar_icon"
+    description: "WCX sidebar icon (fxs-sidebar-item-link with aria-label)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{target_text}']"
+      - "a.fxs-sidebar-item-link[title='{target_text}']"
+    require_visible: true
+    timeout_ms: 1500
+    priority: 70
+
+  # 策略4：WCX Command Bar 按钮（azc-toolbarButton + label 文本）
+  # 用途：Add, Edit, Delete, Refresh, Filter, Provision 等工具栏操作
+  - name: "wcx_command_bar_button"
+    description: "WCX command bar button (azc-toolbarButton)"
+    condition: "target_text"
+    selectors:
+      - "//div[contains(@class,'azc-toolbarButton') and .//span[contains(@class,'azc-toolbarButton-label') and contains(text(),'{target_text}')]]"
+      - "//button[contains(@class,'ms-Button') and @aria-label='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 65
+
+  # 策略5：Fluent UI 图标按钮（data-icon-name 属性）
+  # 用途：Refresh, Plug, Scale, Wrench, More 等 Cloud PC 行操作图标
+  - name: "wcx_fluent_icon"
+    description: "Fluent UI icon by data-icon-name attribute"
+    condition: "icon_name"
+    selectors:
+      - "i[data-icon-name='{icon_lower}']"
+      - "//i[contains(@data-icon-name,'{icon_lower}')]"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 60
+    return_ancestor: "button[1] | a[1] | *[@role='button'][1]"
+
+# ═══════════════════════════════════════════════════════════════════════
+#  按钮定位策略 (WCX-specific Button Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+button_strategies:
+  # 策略1：WCX Fluent UI 按钮（fui-Button + aria-label）
+  # 用途：Create policy, Save, Cancel, Next, Review + create 等
+  - name: "wcx_fluent_button"
+    description: "WCX Fluent UI button (fui-Button with aria-label)"
+    condition: "target_text"
+    selectors:
+      - "button.fui-Button[aria-label='{target_text}']"
+      - "button.fui-Button:has(span:has-text('{target_text}'))"
+      - "//button[contains(@class,'fui-Button') and .//span[contains(text(),'{target_text}')]]"
+    require_visible: true
+    timeout_ms: 2000
+    priority: 85
+
+  # 策略2：WCX Blade 操作按钮（fxs-blade-button）
+  # 用途：Add, Edit, Remove, Refresh 等 blade 工具栏按钮
+  - name: "wcx_blade_action_button"
+    description: "WCX blade action button (fxs-blade-button)"
+    condition: "target_text"
+    selectors:
+      - "button.fxs-blade-button[aria-label*='{target_text}']"
+      - "button.fxs-blade-button:has-text('{target_text}')"
+    require_visible: true
+    timeout_ms: 1500
+    priority: 80
+
+  # 策略3：WCX Command Bar 按钮（azc-toolbarButton）
+  # 用途：Add, Edit, Delete, Refresh, Provision 等命令栏按钮
+  - name: "wcx_command_button"
+    description: "WCX command bar button (azc-toolbarButton)"
+    condition: "target_text"
+    selectors:
+      - "//div[contains(@class,'azc-toolbarButton') and .//span[contains(@class,'azc-toolbarButton-label') and contains(text(),'{target_text}')]]"
+      - "//div[contains(@class,'fxs-commandBar-item') and .//span[contains(text(),'{target_text}')]]"
+    require_visible: true
+    timeout_ms: 1500
+    priority: 75
+
+  # 策略4：WCX ms-Button（通用 Fluent UI 按钮）
+  # 用途：兜底策略，匹配所有 ms-Button
+  - name: "wcx_ms_button"
+    description: "WCX generic ms-Button (fallback)"
+    condition: "target_text"
+    selectors:
+      - "button.ms-Button[aria-label*='{target_text}']"
+      - "button.ms-Button:has-text('{target_text}')"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 60
+
+# ═══════════════════════════════════════════════════════════════════════
+#  链接定位策略 (WCX-specific Link Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+link_strategies:
+  # 策略1：WCX 侧边栏链接（fxs-sidebar-item-link + aria-label）
+  # 用途：Cloud PCs, Provisioning, Gallery images, Network 等侧边栏导航
+  - name: "wcx_sidebar_link"
+    description: "WCX sidebar link (fxs-sidebar-item-link)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{target_text}']"
+      - "a.fxs-sidebar-item-link[title='{target_text}']"
+      - "a.fxs-sidebar-item-link:has-text('{target_text}')"
+    require_visible: true
+    timeout_ms: 2000
+    priority: 85
+
+  # 策略2：WCX Blade 子菜单链接（fxc-menu-item）
+  # 用途：All Cloud PCs, Provisioning policies, Gallery images 等子菜单项
+  # 注意：data-itemid 在内部 div.fxc-menu-favoriteicon 上
+  - name: "wcx_blade_submenu_link"
+    description: "WCX blade submenu link (fxc-menu-item)"
+    condition: "target_text"
+    selectors:
+      - "a.fxc-menu-item:has-text('{target_text}')"
+      - "//li[.//div[@data-itemid]]/a[contains(@class,'fxc-menu-item') and contains(text(),'{target_text}')]"
+      - "//a[contains(@class,'fxc-menu-item') and normalize-space(text())='{target_text}']"
+    require_visible: false  # 子菜单项可能需要 scroll_into_view
+    timeout_ms: 2000
+    priority: 75
+
+  # 策略3：WCX 顶部栏链接（fxs-topbar-button）
+  # 用途：Back, Search, Notifications, Settings 等
+  - name: "wcx_topbar_link"
+    description: "WCX topbar link (fxs-topbar-button)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-topbar-button[aria-label='{target_text}']"
+      - "a.fxs-topbar-button[title='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 70
+
+  # 策略4：WCX 通用链接（兜底）
+  # 用途：页面中的普通超链接
+  - name: "wcx_generic_link"
+    description: "WCX generic link (fallback)"
+    condition: "target_text"
+    selectors:
+      - "a:has-text('{target_text}')"
+      - "//a[normalize-space(text())='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 50
+
+# ═══════════════════════════════════════════════════════════════════════
+#  导航定位策略 (WCX Navigation Strategies)
+#  WCX 使用 FxDashboard 三级导航，与 Intune 结构相同但菜单项不同
+# ═══════════════════════════════════════════════════════════════════════
+nav_strategies:
+  # 策略1：WCX 侧边栏一级导航
+  # 用途：点击侧边栏主菜单项（Cloud PCs / Provisioning / Gallery images 等）
+  - name: "wcx_sidebar_nav"
+    description: "WCX sidebar level 1 navigation"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{target_text}']"
+      - "a.fxs-sidebar-item-link[title='{target_text}']"
+    require_visible: true
+    timeout_ms: 2000
+    priority: 90
+
+  # 策略2：WCX Blade 二级导航
+  # 用途：点击 blade 内的子菜单项（All Cloud PCs / Provisioning policies 等）
+  - name: "wcx_blade_submenu_nav"
+    description: "WCX blade level 2 submenu navigation"
+    selectors:
+      - "a.fxc-menu-item:has-text('{target_text}')"
+      - "//li[.//div[@data-itemid]]/a[contains(@class,'fxc-menu-item') and contains(text(),'{target_text}')]"
+    require_visible: false
+    timeout_ms: 2000
+    priority: 80
+
+  # 策略3：WCX Hash 路由导航
+  # 用途：直接通过 URL hash 跳转到指定 blade
+  - name: "wcx_hash_route_nav"
+    description: "WCX hash-based blade routing"
+    selectors:
+      - "a[href*='#blade/{target_text}']"
+      - "a[href*='microsoft_365_admin_center/{target_text}']"
+    require_visible: false
+    timeout_ms: 1500
+    priority: 70
+
+# ═══════════════════════════════════════════════════════════════════════
+#  表格行操作策略 (WCX Table Row Action Strategies)
+#  WCX Cloud PC 列表的行操作按钮（Restart / Reconnect / Resize 等）
+# ═══════════════════════════════════════════════════════════════════════
+table_row_action_strategies:
+  # 策略1：Cloud PC 行操作图标按钮
+  # 用途：点击 Cloud PC 列表行中的 Restart / Reconnect / Resize 等图标按钮
+  - name: "wcx_cloudpc_row_action"
+    description: "WCX Cloud PC row action button (icon-based)"
+    condition: "icon_name"
+    selectors:
+      - "i[data-icon-name='{icon_lower}']"
+      - "//i[contains(@data-icon-name,'{icon_lower}')]"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 85
+    return_ancestor: "button[1] | a[1] | *[@role='button'][1]"
+
+  # 策略2：Cloud PC 行操作 More 菜单
+  # 用途：点击 More actions 按钮展开下拉菜单
+  - name: "wcx_more_actions_menu"
+    description: "WCX Cloud PC More actions menu button"
+    condition: "target_text"
+    selectors:
+      - "button[aria-label='More actions']"
+      - "button.fui-Button[aria-label*='More']"
+      - "i[data-icon-name='More']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 80

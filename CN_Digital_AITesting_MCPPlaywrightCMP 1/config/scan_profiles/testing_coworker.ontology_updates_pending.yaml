@@ -1,0 +1,1209 @@
+project: testing_coworker
+generated_at: '2026-08-26T16:48:24+00:00'
+source: llm
+entity_properties:
+- entity: Terminology
+  name: word
+  dom_label: Words
+  dom_selector_hint: form item[label='Words']
+  llm_inferred: true
+- entity: Terminology
+  name: explaination
+  dom_label: Description
+  dom_selector_hint: form item[label='Description']
+  llm_inferred: true
+- entity: Terminology
+  name: isIntune
+  dom_label: Is Intent
+  dom_selector_hint: form item[label='Is Intent']
+  llm_inferred: true
+- entity: Terminology
+  name: mcpTool
+  dom_label: MCP Tool
+  dom_selector_hint: form item[label='MCP Tool']
+  llm_inferred: true
+- entity: TestCase
+  name: testCaseId
+  dom_label: Test Case ID
+  dom_selector_hint: form item[label='Test Case ID']
+  llm_inferred: true
+- entity: TestSuite
+  name: testCaseName
+  dom_label: Test Case Name
+  dom_selector_hint: form item[label='Test Case Name']
+  llm_inferred: true
+- entity: TestSuite
+  name: module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: TestSuite
+  name: priority
+  dom_label: Priority
+  dom_selector_hint: form item[label='Priority']
+  llm_inferred: true
+- entity: TestSuite
+  name: teststep
+  dom_label: Test Steps
+  dom_selector_hint: form item[label='Test Steps']
+  llm_inferred: true
+- entity: Library
+  name: libraryId
+  dom_label: From Library
+  dom_selector_hint: form item[label='From Library']
+  llm_inferred: true
+- entity: TestSuite
+  name: isAutomation
+  dom_label: Case Type
+  dom_selector_hint: form item[label='Case Type']
+  llm_inferred: true
+- entity: TestSuite
+  name: status
+  dom_label: Status
+  dom_selector_hint: form item[label='Status']
+  llm_inferred: true
+- entity: TestSuite
+  name: testDate
+  dom_label: Test Date
+  dom_selector_hint: form item[label='Test Date']
+  llm_inferred: true
+- entity: Site
+  name: testCaseName
+  dom_label: Test Case Name
+  dom_selector_hint: form item[label='Test Case Name']
+  llm_inferred: true
+- entity: Site
+  name: module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: Site
+  name: priority
+  dom_label: Priority
+  dom_selector_hint: form item[label='Priority']
+  llm_inferred: true
+- entity: Site
+  name: teststep
+  dom_label: Test Steps
+  dom_selector_hint: form item[label='Test Steps']
+  llm_inferred: true
+- entity: Site
+  name: isAutomation
+  dom_label: Case Type
+  dom_selector_hint: form item[label='Case Type']
+  llm_inferred: true
+- entity: Site
+  name: status
+  dom_label: Status
+  dom_selector_hint: form item[label='Status']
+  llm_inferred: true
+- entity: Site
+  name: testDate
+  dom_label: Test Date
+  dom_selector_hint: form item[label='Test Date']
+  llm_inferred: true
+- entity: Prd
+  name: TestName
+  dom_label: Test Name
+  dom_selector_hint: form item[label='Test Name']
+  llm_inferred: true
+- entity: Prd
+  name: TestCaseDetail
+  dom_label: Test Case Detail
+  dom_selector_hint: form item[label='Test Case Detail']
+  llm_inferred: true
+- entity: Prd
+  name: ExpectedResult
+  dom_label: Expected Result
+  dom_selector_hint: form item[label='Expected Result']
+  llm_inferred: true
+- entity: Prd
+  name: Module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: Prd
+  name: preconditions
+  dom_label: Preconditions
+  dom_selector_hint: form item[label='Preconditions']
+  llm_inferred: true
+- entity: Prd
+  name: TestPhase
+  dom_label: Test Phase
+  dom_selector_hint: form item[label='Test Phase']
+  llm_inferred: true
+- entity: Prd
+  name: testCaseName
+  dom_label: Test Case Name
+  dom_selector_hint: form item[label='Test Case Name']
+  llm_inferred: true
+- entity: Prd
+  name: module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: Prd
+  name: teststep
+  dom_label: Test Steps
+  dom_selector_hint: form item[label='Test Steps']
+  llm_inferred: true
+- entity: Prd
+  name: priority
+  dom_label: Priority
+  dom_selector_hint: form item[label='Priority']
+  llm_inferred: true
+- entity: Prd
+  name: status
+  dom_label: Status
+  dom_selector_hint: form item[label='Status']
+  llm_inferred: true
+- entity: Prd
+  name: testDate
+  dom_label: Test Date
+  dom_selector_hint: form item[label='Test Date']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: testCaseName
+  dom_label: Test Case Name
+  dom_selector_hint: form item[label='Test Case Name']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: priority
+  dom_label: Priority
+  dom_selector_hint: form item[label='Priority']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: teststep
+  dom_label: Test Steps
+  dom_selector_hint: form item[label='Test Steps']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: isAutomation
+  dom_label: Case Type
+  dom_selector_hint: form item[label='Case Type']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: status
+  dom_label: Status
+  dom_selector_hint: form item[label='Status']
+  llm_inferred: true
+- entity: McpTestSuite
+  name: testDate
+  dom_label: Test Date
+  dom_selector_hint: form item[label='Test Date']
+  llm_inferred: true
+- entity: Library
+  name: testCaseName
+  dom_label: Test Case Name
+  dom_selector_hint: form item[label='Test Case Name']
+  llm_inferred: true
+- entity: Library
+  name: module
+  dom_label: Module
+  dom_selector_hint: form item[label='Module']
+  llm_inferred: true
+- entity: Library
+  name: teststep
+  dom_label: Test Steps
+  dom_selector_hint: form item[label='Test Steps']
+  llm_inferred: true
+- entity: Account
+  name: extensionSecret
+  dom_label: Extension Secret
+  dom_selector_hint: form item[label='Extension Secret']
+  llm_inferred: true
+- entity: Account
+  name: environmentName
+  dom_label: Environment Name
+  dom_selector_hint: form item[label='Environment Name']
+  llm_inferred: true
+- entity: Account
+  name: targetServerURL
+  dom_label: Target Server URL
+  dom_selector_hint: form item[label='Target Server URL']
+  llm_inferred: true
+- entity: Account
+  name: homePageURL
+  dom_label: Home Page URL
+  dom_selector_hint: form item[label='Home Page URL']
+  llm_inferred: true
+- entity: Account
+  name: description
+  dom_label: Description
+  dom_selector_hint: form item[label='Description']
+  llm_inferred: true
+- entity: Account
+  name: isDefault
+  dom_label: Is Default Environment
+  dom_selector_hint: form item[label='Is Default Environment']
+  llm_inferred: true
+- entity: Account
+  name: accountName
+  dom_label: Account Name
+  dom_selector_hint: form item[label='Account Name']
+  llm_inferred: true
+- entity: Role
+  name: roleId
+  dom_label: Role
+  dom_selector_hint: form item[label='Role']
+  llm_inferred: true
+- entity: Account
+  name: isDefault
+  dom_label: Is Default
+  dom_selector_hint: form item[label='Is Default']
+  llm_inferred: true
+scenarios:
+- target_url: /home
+  page_name: Home
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /library
+  page_name: Library
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /suite
+  page_name: Site
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /Terminology
+  page_name: Terminology
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /account
+  page_name: Account
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /prd
+  page_name: Prd
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /suite/Detail/:id
+  page_name: Detail
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /breaking-changes
+  page_name: BreakingChanges
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /preprocessing
+  page_name: Preprocessing
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /runpass
+  page_name: RunPass
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /problemsSummary
+  page_name: ProblemsSummary
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /documentation
+  page_name: Documentation
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /cli
+  page_name: CliShowcase
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /todo
+  page_name: Todo
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /intent
+  page_name: Intent
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /mcp-guide
+  page_name: McpGuide
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /evolve-guide
+  page_name: EvolveGuide
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /context-capture
+  page_name: ContextCapture
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /new-project-online
+  page_name: NewProjectOnline
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /helper-manifest
+  page_name: HelperManifest
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /troubleshoot-sop
+  page_name: TroubleShootSOP
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /how-it-works
+  page_name: HowItWorks
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /coach-once
+  page_name: CoachOnce
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /capability-insights
+  page_name: CapabilityInsights
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /tech-share
+  page_name: TechShare
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /tips
+  page_name: Tips
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /project-host/:projectId
+  page_name: ProjectHostDetail
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /docs/ai-output-template
+  page_name: AIOutputTemplate
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /wizard/ontology
+  page_name: OntologyBrowser
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /harness-console
+  page_name: HarnessConsole
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /harness-console/quarantine-review
+  page_name: QuarantineReviewPage
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /login
+  page_name: Login
+  navigation_preconditions: []
+  llm_inferred: true
+- target_url: /groupPage
+  page_name: GroupPage
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /testSuite
+  page_name: TestSuite
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+- target_url: /mcpTestSuite
+  page_name: McpTestSuite
+  navigation_preconditions:
+  - type: project_context_ready
+    wait_for: visible
+    timeout_ms: 30000
+    detect: .anticon-appstore-add
+  llm_inferred: true
+runtime_states:
+- page: index
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: index
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: index
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: ActionModal
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: CommonButton
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: PipelineRunReportBlock
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Account
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Account
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Account
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Account
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Account
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: BreakingChanges
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: BreakingChanges
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: BreakingChanges
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: BreakingChanges
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: BreakingChanges
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: CapabilityInsights
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: CapabilityInsights
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: ContextCapture
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: CqInventory
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: CqInventory
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Documentation
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: GroupPage
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: GroupPage
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: GroupPage
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: GroupPage
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: HarnessConsole
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: HarnessConsole
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: HarnessConsole
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: HarnessConsole
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Home
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Home
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Home
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Home
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: HowItWorks
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Intent
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Intent
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Intent
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Library
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Library
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Library
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Library
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: Library
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: McpGuide
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: McpTestSuite
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: McpTestSuite
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: McpTestSuite
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: McpTestSuite
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: NewProjectOnline
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: OntologyBrowser
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: OntologyBrowser
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Prd
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Prd
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Prd
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Prd
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Prd
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: Preprocessing
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Preprocessing
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Preprocessing
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Preprocessing
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Preprocessing
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: ProblemsSummary
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: ProblemsSummary
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: ProjectHost
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: ProjectHost
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Site
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Site
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Site
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: SiteDetail
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: SiteDetail
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: SiteDetail
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: SiteDetail
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: SiteDetail
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Terminology
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: Terminology
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: Terminology
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: Terminology
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: TestSuite
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: TestSuite
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: TestSuite
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: TestSuite
+  name: drawer_open
+  detect: .ant-drawer-content
+  affects:
+  - drawer_submit
+  - drawer_cancel
+  llm_inferred: true
+- page: TroubleShootSOP
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: RunPass
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: RunPass
+  name: item_selected
+  detect: table tbody tr.ant-table-row-selected, [aria-selected="true"], .ant-table-row-selected
+  affects:
+  - edit
+  - delete
+  llm_inferred: true
+- page: RunPass
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: RunPass
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: ProjectSelector
+  name: project_selected
+  detect: .anticon-appstore-add
+  affects:
+  - navigate_to_detail
+  llm_inferred: true
+- page: ProjectSelector
+  name: modal_open
+  detect: .ant-modal-content
+  affects:
+  - modal_submit
+  - modal_cancel
+  llm_inferred: true
+- page: ProjectSelector
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: ProjectSelector
+  name: table_has_data
+  detect: table tbody tr
+  affects:
+  - delete_row
+  - edit_row
+  - row_select
+  llm_inferred: true
+- page: CustomModalBlue
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+- page: Login
+  name: data_loaded
+  detect: table tbody tr
+  affects:
+  - refresh
+  - row_select
+  llm_inferred: true
+action_preconditions:
+- action: submit
+  preconditions:
+  - modal_open
+  selector_hint: button:has-text('Submit')
+  llm_inferred: true
+- action: cancel
+  preconditions:
+  - modal_open
+  selector_hint: button:has-text('Cancel')
+  llm_inferred: true
+- action: delete
+  preconditions:
+  - item_selected
+  selector_hint: button[aria-label='Delete step']
+  llm_inferred: true

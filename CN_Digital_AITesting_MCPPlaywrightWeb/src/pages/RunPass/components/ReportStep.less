@@ -1,0 +1,520 @@
+// ReportStep.less
+.container {
+  width: 100%;
+
+  h2 {
+    width: 99%;
+    margin: 0 auto;
+    text-align: left;
+    font-family: '思源黑体', 'Source Han Sans', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 32px;
+    letter-spacing: 0em;
+    color: #2F3133;
+    border-bottom: 1px solid #D8D8D8;
+    padding-bottom: 15px;
+  }
+
+  .top-header {
+    margin-top: 20px;
+    width: 100%;
+    min-height: 103px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+    padding: 20px 24px;
+    background: #FFFFFF;
+    box-sizing: border-box;
+    border: 1px solid #C6C8CA;
+    box-shadow: 0px 10px 13px 0px rgba(17, 38, 146, 0.05);
+
+    .header-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+
+      .item-font {
+        height: 24px;
+        border-left: 4px solid #006BD3;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 24px;
+        letter-spacing: 0em;
+        font-variation-settings: "opsz" auto;
+        color: #000000;
+        padding-left: 20px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .item-time {
+        font-size: 14px;
+        font-weight: normal;
+        line-height: 1.4;
+        letter-spacing: 0px;
+        font-variation-settings: "opsz" auto;
+        color: #404040;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .report-card {
+    border: 0 none !important;
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 20px;
+
+    :global(.ant-card-body) {
+      padding: 0 !important;
+    }
+  }
+
+  .ai-testing-card-body {
+    padding: 0 !important;
+  }
+
+  .charts-container {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .charts-row {
+    display: flex;
+    gap: 24px;
+    height: 320px;
+  }
+
+  .chart-section {
+    flex: 1;
+    border: 1px solid #E8E8E8;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+
+    .section-title {
+      font-family: 'Source Han Sans', sans-serif;
+      height: 22px;
+      line-height: 22px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 20px;
+      padding-left: 10px;
+      border-left: 4px solid #006BD3;
+      display: flex;
+      align-items: center;
+    }
+
+    &.left-top-section {
+      >div {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        position: relative;
+        padding: 0 20px;
+      }
+    }
+  }
+
+  .total-number-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+
+    .total-label {
+      font-family: 'Source Han Sans', sans-serif;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    .total-number {
+      font-family: 'Source Han Sans', sans-serif;
+      font-size: 40px;
+      font-weight: bold;
+      color: #404040;
+      line-height: 1;
+    }
+  }
+
+  .divider {
+    width: 1px;
+    height: 60px;
+    background-color: #E8E8E8;
+    margin: 0 40px;
+    align-self: center;
+  }
+
+  .echarts {
+    width: 260px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chart-details {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    min-width: 160px;
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .detail-color {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .detail-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .detail-label {
+          font-family: 'Source Han Sans', sans-serif;
+          font-size: 16px;
+          color: #404040;
+        }
+
+        .detail-value {
+          font-family: 'Source Han Sans', sans-serif;
+          font-size: 28px;
+          font-weight: 500;
+          color: #404040;
+        }
+
+        >div:last-child {
+          font-family: 'Source Han Sans', sans-serif;
+          font-size: 12px;
+          color: #ADAFAF;
+          cursor: pointer;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+
+  .chart-container-medium {
+    flex: 1;
+    min-height: 0;
+    height: calc(100% - 50px);
+
+    .echarts-for-react {
+      height: 100% !important;
+      width: 100% !important;
+    }
+  }
+
+  // Problems Summary - 自定义柱状图方案
+  .problems-full-container {
+    display: flex;
+    height: calc(100% - 50px);
+    width: 100%;
+    padding: 5px 0;
+
+    // 左侧排名
+    .problems-ranks-side {
+      width: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-right: 12px;
+      border-right: 1px solid #E8E8E8;
+
+      .rank-item {
+        height: 30px;
+        display: flex;
+        align-items: center;
+        font-family: 'Source Han Sans', sans-serif;
+        font-size: 14px;
+        font-weight: bold;
+        color: #929FAF;
+        white-space: nowrap;
+      }
+    }
+
+    // 中间：自定义柱状图
+    .problems-custom-chart {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 0 15px;
+
+      .chart-bar-container {
+        height: 30px;
+        display: flex;
+        align-items: center;
+        position: relative;
+
+        .chart-bar {
+          height: 16px;
+          position: relative;
+          transition: width 0.3s ease;
+
+          .bar-value {
+            position: absolute;
+            right: 5px;
+            top: -3px;
+            font-family: 'Source Han Sans', sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            color: #404040;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+
+    // 右侧：问题描述 + Requested resolution
+    // .problems-content-side {
+    //   //   width: 380px;
+    //   display: flex;
+    //   flex-direction: column;
+    //   justify-content: space-between;
+    //   //   padding-left:5px;
+    //   //   border-left: 1px solid #E8E8E8;
+
+    //   .problem-item {
+    //     // height: 30px;
+    //     // display: flex;
+    //     // align-items: center;
+    //     // justify-content: space-between;
+    //     // gap: 15px;
+    //     // padding: 0 10px;
+    //     height: 30px;
+    //     display: flex;
+    //     align-items: center;
+    //     justify-content: space-between;
+    //     gap: 15px;
+    //     padding: 0 10px;
+    //     transition: all 0.3s ease;
+    //     border-radius: 4px;
+
+    //     .problem-name {
+    //       flex: 1;
+    //       font-family: 'Source Han Sans', sans-serif;
+    //       font-size: 12px;
+    //       color: #333;
+    //       line-height: 1.3;
+    //       overflow: hidden;
+    //       text-overflow: ellipsis;
+    //       white-space: nowrap;
+    //       padding-right: 10px;
+    //     }
+
+    //     .problem-resolution {
+    //       display: flex;
+    //       flex-direction: column;
+    //       align-items: flex-end;
+    //       min-width: 100px;
+    //       background-color: #FFF1DD;
+    //       border-radius: 4px;
+    //       padding: 4px 8px;
+    //       height: 15px;
+    //       line-height: 15px;
+
+    //       .resolution-value {
+    //         font-family: 'Source Han Sans', sans-serif;
+    //         font-size: 16px;
+    //         font-weight: bold;
+    //         color: #404040;
+    //         line-height: 1.2;
+    //       }
+
+    //       .resolution-label {
+    //         font-family: 'Source Han Sans', sans-serif;
+    //         font-size: 10px;
+    //         color: #666;
+    //         line-height: 1.2;
+    //         white-space: nowrap;
+    //       }
+    //     }
+    //   }
+    // }
+    // ReportStep.less 中的 problems-content-side 部分
+
+    .problems-content-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .problem-item {
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 0 10px;
+        transition: all 0.3s ease;
+        border-radius: 4px;
+
+        // 添加点击效果
+        &[style*="cursor: pointer"] {
+          &:hover {
+            background-color: #F5F5F5;
+            transform: translateX(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+            .problem-name {
+              color: #006BD3 !important;
+            }
+
+            .problem-resolution {
+              background-color: #FFE4C4;
+              transform: scale(1.02);
+            }
+          }
+
+          &:active {
+            transform: translateX(0);
+            background-color: #E8E8E8;
+            transition: all 0.1s ease;
+          }
+        }
+
+        // 无数据时的样式
+        &[style*="cursor: default"] {
+          &:hover {
+            background-color: transparent;
+          }
+        }
+
+        .problem-name {
+          flex: 1;
+          font-family: 'Source Han Sans', sans-serif;
+          font-size: 12px;
+          color: #333;
+          line-height: 1.3;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          padding-right: 10px;
+          text-align: left; // 确保左对齐
+          transition: color 0.3s ease;
+        }
+
+        .problem-resolution {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          min-width: 100px;
+          background-color: #FFF1DD;
+          border-radius: 4px;
+          padding: 4px 8px;
+          height: 15px;
+          line-height: 15px;
+          transition: all 0.3s ease;
+
+          .resolution-value {
+            font-family: 'Source Han Sans', sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #404040;
+            line-height: 1.2;
+          }
+
+          .resolution-label {
+            font-family: 'Source Han Sans', sans-serif;
+            font-size: 10px;
+            color: #666;
+            line-height: 1.2;
+            white-space: nowrap;
+          }
+        }
+      }
+    }
+  }
+
+  // 隐藏原来的表格样式
+  .problems-table {
+    display: none;
+  }
+}
+
+// 响应式调整
+@media (max-width: 1400px) {
+  .problems-full-container {
+    .problems-content-side {
+      width: 320px;
+
+      .problem-item {
+        .problem-name {
+          font-size: 11px;
+        }
+
+        .problem-resolution {
+          min-width: 90px;
+
+          .resolution-value {
+            font-size: 15px;
+          }
+
+          .resolution-label {
+            font-size: 9px;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .problems-full-container {
+    .problems-content-side {
+      width: 280px;
+
+      .problem-item {
+        gap: 10px;
+        padding: 0 5px;
+
+        .problem-name {
+          font-size: 10px;
+        }
+
+        .problem-resolution {
+          min-width: 80px;
+          padding: 3px 6px;
+
+          .resolution-value {
+            font-size: 14px;
+          }
+
+          .resolution-label {
+            font-size: 8px;
+          }
+        }
+      }
+    }
+
+    .problems-ranks-side {
+      width: 50px;
+      padding-right: 8px;
+
+      .rank-item {
+        font-size: 13px;
+      }
+    }
+  }
+}

@@ -1,0 +1,233 @@
+.container {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 133vh;
+    background-color: #f0f2f5;
+
+    .top {
+        height: 64px;
+        line-height: 64px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 26px;
+        background: #FFFFFF;
+        box-shadow: 0px 2px 6px 0px rgba(0, 0, 0, 0.1);
+
+        .backImg {
+            width: 24px;
+            height: 24px;
+
+            .Img {
+                width: 100%;
+            }
+        }
+
+        h1 {
+            font-family: 思源黑体;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 0em;
+            color: #2F3133;
+        }
+
+        .groupMenu {
+            border-radius: 12px;
+            opacity: 1;
+
+            /* 自动布局 */
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            height: 30px;
+            padding: 10px;
+            background: #F0F0F0;
+            margin-top: 18px;
+        }
+
+        .saveBtn {
+            padding: 5px 16px;
+            background: var(--oneforma-gradient);
+            box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.2);
+            border-radius: 13px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        .topBtn {
+            border-radius: 13px;
+            padding: 5px 16px;
+            border: 1px solid #DCDFE6;
+        }
+    }
+
+    .pageLeft {
+        width: 23%;
+        background: #fff;
+        padding: 10px 15px;
+
+        .leftHeader {
+            .leftHeaderTitle {
+                font-family: 思源黑体;
+                font-size: 16px;
+                font-weight: bold;
+                line-height: 24px;
+                letter-spacing: 0em;
+                font-variation-settings: "opsz" auto;
+                color: #2F3133;
+            }
+
+            .leftHeaderTotal {
+                font-family: Source Han Sans;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 16px;
+                letter-spacing: 0em;
+                font-variation-settings: "opsz" auto;
+                color: #BBBBBB;
+            }
+        }
+
+        .groupTitle {
+            width: 95%;
+            margin: 0 auto;
+            text-align: left;
+            font-family: Source Han Sans;
+            font-size: 14px;
+            font-weight: normal;
+            line-height: 40px;
+            letter-spacing: 0em;
+
+            font-variation-settings: "opsz" auto;
+            color: #BBBBBB;
+
+        }
+
+        .addBtn {
+            height: 45px;
+            font-family: 思源黑体;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: normal;
+            letter-spacing: 0px;
+            border: 1px solid #E5E5E5;
+            color: #006BD3;
+        }
+    }
+
+    .pageRight {
+        margin-left: 20px;
+        width: 70%;
+
+        .rightHeader {
+            padding: 10px 20px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            background: #FFFFFF;
+            box-sizing: border-box;
+            border: 1px solid #DCDCDC;
+            border-radius: 10px;
+
+            h1 {
+                font-family: 思源黑体;
+                font-size: 14px;
+                font-weight: bold;
+                line-height: 16px;
+                letter-spacing: 0em;
+                color: #2F3337;
+            }
+
+            h2 {
+                font-family: Source Han Sans CN;
+                font-size: 18px;
+                font-weight: 500;
+                line-height: 22px;
+                letter-spacing: 0px;
+                font-variation-settings: "opsz" auto;
+                color: #000000;
+                margin-bottom: 20px;
+            }
+        }
+
+        .table {
+            margin-top: 20px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px 20px;
+
+            h1 {
+                height: 40px;
+                line-height: 40px;
+                font-family: 思源黑体;
+                font-size: 14px;
+                font-weight: bold;
+                letter-spacing: 0em;
+                color: #2F3337;
+            }
+
+            .alert {
+                height: 36px;
+                line-height: 36px;
+                border-radius: 8px;
+                opacity: 1;
+                padding: 10px;
+                gap: 10px;
+                align-self: stretch;
+                background: #E3E3E3;
+                font-family: Source Han Sans;
+                font-size: 14px;
+                font-weight: normal;
+                line-height: 16px;
+                text-transform: uppercase;
+                letter-spacing: 0em;
+                font-variation-settings: "opsz" auto;
+                color: #000000;
+                margin: 20px 0;
+
+
+
+            }
+        }
+    }
+
+    .groupItemStatus {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        padding: 10px 0;
+
+    }
+
+    .runResult {
+        // width: 40px;
+        height: 18px;
+        line-height: 18px;
+        border-radius: 12px;
+        font-size: 12px;
+        display: inline-block;
+        padding: 0;
+        color: #fff;
+        text-align: center;
+        padding: 0 10px;
+        margin-left: 10px;
+
+        /* Align with Suite list "Run result" pill styles */
+        &.Pass {
+            background: #4FC2B0;
+        }
+
+        &.Fail {
+            background: #F17A22;
+        }
+
+        &.Pending {
+            background: #E7C899;
+        }
+    }
+
+}

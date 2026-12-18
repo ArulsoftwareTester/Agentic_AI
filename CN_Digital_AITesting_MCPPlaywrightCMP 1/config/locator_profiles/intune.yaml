@@ -1,0 +1,319 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Intune 项目定位配置 (Intune Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 intune.microsoft.com / endpoint.microsoft.com 时，
+#  会自动加载这个文件，和 default.yaml 深度合并。
+#  这里只写 Intune 独有的定位策略，通用的在 default.yaml 里。
+#
+#  【Intune 前端框架】
+#  Microsoft Intune admin center 使用 FxDashboard (Azure Portal Framework) + Fluent UI：
+#    - 侧边栏：fxs-sidebar-item-link (aria-label 精确匹配)
+#    - Blade：fxs-blade (hash-based routing #blade/xxx)
+#    - 按钮：fui-Button / fxs-topbar-button / fxs-blade-button
+#    - 下拉：ms-Dropdown / ms-ContextualMenu
+#    - 表格：ms-DetailsList (ms-DetailsHeader + ms-DetailsRow)
+#    - 输入：ms-TextField / ms-SearchBox
+#    - 弹窗：ms-Dialog / ms-Modal / fxs-popup
+#
+#  【合并规则】
+#  - icon_strategies：Intune 的策略追加到 default 后面（先执行 default，再执行 Intune）
+#  - button_strategies / link_strategies：同上
+#  - nav_strategies：Intune 独有，default 中不存在
+#
+#  【占位符】（在 selectors 中使用）
+#  {icon}        → 原始图标名
+#  {icon_lower}  → 小写图标名
+#  {target_text} → 目标文本
+#  {keyword}     → 提取的关键词
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: intune
+extends: default
+
+# ═══════════════════════════════════════════════════════════════════════
+#  图标定位策略 (Intune-specific Icon Strategies)
+#  Intune 侧边栏/顶部栏/Blade 操作区使用 SVG 图标 + aria-label
+# ═══════════════════════════════════════════════════════════════════════
+icon_strategies:
+  # 策略1：Intune 顶部栏按钮（fxs-topbar-button + aria-label）
+  # 用途：Back, Search, Notifications, Settings, Feedback 等
+  - name: "intune_topbar_button"
+    description: "Intune topbar button with aria-label (fxs-topbar-button)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-topbar-button[aria-label='{target_text}']"
+      - "button.fxs-topbar-button[aria-label='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 80
+
+  # 策略2：Intune Blade 操作按钮（fui-Button + aria-label）
+  # 用途：Share, Pin, Edit, Minimize, Close, More actions 等
+  - name: "intune_blade_button"
+    description: "Intune blade action button (fui-Button with aria-label)"
+    condition: "target_text"
+    selectors:
+      - "button.fui-Button[aria-label*='{target_text}']"
+      - "button.fxs-blade-button[aria-label*='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 75
+
+  # 策略3：Intune 侧边栏图标（fxs-sidebar-item-link + aria-label）
+  # 用途：Home, Dashboard, Devices, Apps, Explorer 等
+  - name: "intune_sidebar_icon"
+    description: "Intune sidebar icon (fxs-sidebar-item-link with aria-label)"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{target_text}']"
+      - "a.fxs-sidebar-item-link[title='{target_text}']"
+    require_visible: true
+    timeout_ms: 1500
+    priority: 70
+
+  # 策略4：Intune Command Bar 按钮（azc-toolbarButton + label 文本）
+  # 用途：Add, Edit, Delete, Refresh, Filter 等工具栏操作
+  - name: "intune_command_bar_button"
+    description: "Intune command bar button (azc-toolbarButton)"
+    condition: "target_text"
+    selectors:
+      - "//div[contains(@class,'azc-toolbarButton') and .//span[contains(@class,'azc-toolbarButton-label') and contains(text(),'{target_text}')]]"
+      - "//button[contains(@class,'ms-Button') and @aria-label='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 65
+
+  # 策略5：Fluent UI 图标按钮（data-icon-name 属性）
+  # 用途：FilterAdd, More, ChevronRight, Delete 等 SVG 图标
+  - name: "intune_fluent_icon"
+    description: "Fluent UI icon by data-icon-name attribute"
+    condition: "icon_name"
+    selectors:
+      - "i[data-icon-name='{icon_lower}']"
+      - "//i[contains(@data-icon-name,'{icon_lower}')]"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 60
+    return_ancestor: "button[1] | a[1] | *[@role='button'][1]"
+
+  # 策略6：Intune 下拉菜单按钮（fxs-dropmenu-button + aria-label）
+  # 用途：Account menu, More content actions, Waffle menu 等
+  - name: "intune_dropmenu_button"
+    description: "Intune dropdown menu button (fxs-dropmenu-button)"
+    condition: "target_text"
+    selectors:
+      - "button.fxs-dropmenu-button[aria-label*='{target_text}']"
+      - "button.fxs-popup-button[aria-label*='{target_text}']"
+    require_visible: true
+    timeout_ms: 1000
+    priority: 55
+
+# ═══════════════════════════════════════════════════════════════════════
+#  按钮定位策略 (Intune-specific Button Strategies)
+#  Intune 按钮使用 Fluent UI (fui-Button) + FxDashboard (fxs-*) 混合
+# ═══════════════════════════════════════════════════════════════════════
+button_strategies:
+  # 策略1：Fluent UI React Button (fui-Button)
+  - name: "fluent_ui_button"
+    description: "Fluent UI React button (fui-Button class)"
+    selectors:
+      - "button.fui-Button:has-text('{text}')"
+      - "button.fui-Button[aria-label='{text}']"
+    require_visible: true
+    timeout_ms: 5000
+
+  # 策略2：FxDashboard 按钮 (ms-Button)
+  - name: "fxs_ms_button"
+    description: "FxDashboard ms-Button (Fluent UI v7)"
+    selectors:
+      - "button.ms-Button:has-text('{text}')"
+      - "button.ms-Button[aria-label='{text}']"
+    require_visible: true
+    timeout_ms: 5000
+
+  # 策略3：FxDashboard primary 按钮
+  - name: "fxs_primary_button"
+    description: "FxDashboard primary action button"
+    selectors:
+      - "button.ms-Button--primary:has-text('{text}')"
+      - "button.fui-Button[aria-label='{text}']"
+    require_visible: true
+    timeout_ms: 5000
+
+  # 策略4：Command Bar 按钮
+  - name: "fxs_command_bar"
+    description: "FxDashboard command bar button"
+    selectors:
+      - "//div[contains(@class,'azc-toolbarButton')]//span[contains(text(),'{text}')]/.."
+      - "//button[contains(@class,'fxs-commandBar-item') and @aria-label='{text}']"
+    require_visible: true
+    timeout_ms: 3000
+
+# ═══════════════════════════════════════════════════════════════════════
+#  链接定位策略 (Intune-specific Link Strategies)
+#  Intune 侧边栏链接是 <a> 标签，使用 aria-label 精确匹配
+# ═══════════════════════════════════════════════════════════════════════
+link_strategies:
+  # 策略1：侧边栏导航链接
+  - name: "intune_sidebar_link"
+    description: "Intune sidebar navigation link"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{text}']"
+      - "a.fxs-sidebar-item-link[title='{text}']"
+    require_visible: true
+    timeout_ms: 5000
+
+  # 策略2：Blade 内链接
+  - name: "intune_blade_link"
+    description: "Intune blade content link"
+    selectors:
+      - "a.fxs-blade-link:has-text('{text}')"
+      - "a[href*='#blade']:has-text('{text}')"
+    require_visible: true
+    timeout_ms: 5000
+
+  # 策略3：通用 Fluent UI 链接
+  - name: "fluent_ui_link"
+    description: "Generic Fluent UI link"
+    selectors:
+      - "a:has-text('{text}')"
+    fuzzy_match:
+      singular_plural: true
+    require_visible: true
+    timeout_ms: 3000
+
+# ═══════════════════════════════════════════════════════════════════════
+#  导航定位策略 (Intune-specific Navigation Strategies)
+#  Intune 使用 FxDashboard 侧边栏 + Blade 架构，与 Element UI/Ant Design 菜单完全不同
+# ═══════════════════════════════════════════════════════════════════════
+nav_strategies:
+  # 策略1：侧边栏一级导航
+  # 用途：点击 Devices, Apps, Users 等侧边栏项
+  - name: "intune_sidebar_nav"
+    description: "Intune sidebar primary navigation"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-sidebar-item-link[aria-label='{target_text}']"
+      - "a.fxs-sidebar-item-link[title='{target_text}']"
+    pre_action: "expand_sidebar_if_collapsed"
+    require_visible: true
+    timeout_ms: 15000
+    priority: 90
+
+  # 策略2：侧边栏二级导航（azc-listView）
+  # 用途：点击 Devices 下的 By platform, Configuration profiles 等子菜单
+  # 这些子菜单项在 blade 内的 azc-listView-list 中
+  - name: "intune_listview_nav"
+    description: "Intune blade sub-navigation (azc-listView)"
+    condition: "target_text"
+    selectors:
+      - "//div[contains(@class,'azc-listView-list')]//div[text()='{target_text}']"
+      - "//div[contains(@class,'azc-listView-list')]//a[text()='{target_text}']"
+    wait_for_parent_blade: true
+    require_visible: true
+    timeout_ms: 10000
+    priority: 85
+
+  # 策略3：Blade 内 Tab 导航
+  # 用途：点击 blade 内的 Properties, Assignments, Monitoring 等 tab
+  - name: "intune_blade_tab"
+    description: "Intune blade tab navigation"
+    condition: "target_text"
+    selectors:
+      - "//div[@role='tablist']//button[text()='{target_text}']"
+      - "//div[@role='tablist']//a[text()='{target_text}']"
+      - "button[role='tab']:has-text('{target_text}')"
+    require_visible: true
+    timeout_ms: 5000
+    priority: 80
+
+  # 策略4：面包屑导航
+  # 用途：点击 blade 顶部的面包屑返回
+  - name: "intune_breadcrumb"
+    description: "Intune breadcrumb navigation"
+    condition: "target_text"
+    selectors:
+      - "a.fxs-breadcrumb-link:has-text('{target_text}')"
+      - "nav[aria-label='Breadcrumb'] a:has-text('{target_text}')"
+    require_visible: true
+    timeout_ms: 3000
+    priority: 75
+
+# ═══════════════════════════════════════════════════════════════════════
+#  下拉框定位策略 (Intune-specific Dropdown Strategies)
+#  Intune 使用 Fluent UI Dropdown (ms-Dropdown) 而非 Element UI / Ant Design
+# ═══════════════════════════════════════════════════════════════════════
+dropdown_strategies:
+  # 策略1：Fluent UI Dropdown (ms-Dropdown)
+  - name: "intune_ms_dropdown"
+    description: "Fluent UI Dropdown (ms-Dropdown-title)"
+    condition: "target_text"
+    selectors:
+      - "//label[contains(text(),'{target_text}')]/..//span[contains(@class,'ms-Dropdown-title')]"
+      - "//div[contains(@class,'ms-Dropdown') and @aria-label='{target_text}']"
+    option_selectors:
+      - "//div[contains(@class,'ms-Dropdown-items')]//button[text()='{value}']"
+      - "//div[contains(@class,'ms-Dropdown-items')]//span[text()='{value}']"
+    require_visible: true
+    timeout_ms: 5000
+    priority: 90
+
+  # 策略2：Fluent UI ContextualMenu 下拉
+  - name: "intune_contextual_menu"
+    description: "Fluent UI ContextualMenu dropdown"
+    condition: "target_text"
+    selectors:
+      - "//div[contains(@class,'ms-ContextualMenu') and @aria-label='{target_text}']"
+      - "//ul[contains(@class,'ms-ContextualMenu-list')]"
+    option_selectors:
+      - "//li[contains(@class,'ms-ContextualMenu-item')]//span[text()='{value}']"
+      - "//li[contains(@class,'ms-ContextualMenu-item')]//button[text()='{value}']"
+    require_visible: true
+    timeout_ms: 3000
+    priority: 85
+
+  # 策略3：aria-haspopup 下拉面板
+  - name: "intune_aria_popup"
+    description: "Intune aria-haspopup dropdown panel"
+    condition: "target_text"
+    selectors:
+      - "//div[@aria-haspopup='dialog' and contains(@aria-label,'{target_text}')]"
+      - "//div[@aria-haspopup='listbox' and contains(@aria-label,'{target_text}')]"
+    option_selectors:
+      - "//div[@id='{popup_id}']//span[text()='{value}']"
+      - "//div[@id='{popup_id}']//button[@aria-label='{value}']"
+    require_visible: true
+    timeout_ms: 3000
+    priority: 80
+
+# ═══════════════════════════════════════════════════════════════════════
+#  表格定位策略 (Intune-specific Table Strategies)
+#  Intune 使用 ms-DetailsList 而非 Element UI / Ant Design 表格
+# ═══════════════════════════════════════════════════════════════════════
+table_strategies:
+  # 策略1：ms-DetailsList 表格
+  - name: "intune_details_list"
+    description: "Intune ms-DetailsList table"
+    condition: "target_text"
+    header_selector: "//div[@class='ms-DetailsList-headerWrapper']//span[contains(@class,'ms-DetailsHeader-cellName')]"
+    row_selector: "//div[@class='ms-DetailsList-contentWrapper']//div[@class='ms-List-cell']"
+    cell_selector: "//div[contains(@class,'ms-DetailsRow-cell')]"
+    cell_data_attr: "data-automation-key"
+    action_icon_selector: "i[data-icon-name]"
+    require_visible: true
+    timeout_ms: 10000
+    priority: 90
+
+  # 策略2：azc-grid 表格
+  - name: "intune_azc_grid"
+    description: "Intune azc-grid table"
+    condition: "target_text"
+    header_selector: "//div[contains(@class,'azc-grid-header')]//div[contains(@class,'azc-grid-cellContent')]"
+    row_selector: "//div[contains(@class,'azc-grid-row')]"
+    cell_selector: "//div[contains(@class,'azc-grid-cellContent')]"
+    require_visible: true
+    timeout_ms: 10000
+    priority: 85

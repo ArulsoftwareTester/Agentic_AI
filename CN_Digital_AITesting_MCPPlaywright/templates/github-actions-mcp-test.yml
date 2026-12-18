@@ -1,0 +1,43 @@
+# =============================================================================
+# MCP Playwright Testing - GitHub Actions Workflow Template
+# =============================================================================
+
+name: MCP Playwright Tests
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+env:
+  MCP_TEST_SERVER: ${{ vars.MCP_TEST_SERVER }}
+  MCP_TEST_API_KEY: ${{ secrets.MCP_TEST_API_KEY }}
+  MCP_TEST_PROJECT_ID: ${{ vars.MCP_TEST_PROJECT_ID }}
+  MCP_TEST_TIMEOUT: '600'
+
+jobs:
+  mcp-playwright-tests:
+    name: Run MCP Playwright Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install MCP Test CLI
+        run: |
+          dotnet tool install --global McpTest.Cli || echo "CLI already installed"
+          dotnet tool update --global McpTest.Cli
+
+      - name: Run Tests
+        run: |
+          mcp-test run \
+            --project ${{ env.MCP_TEST_PROJECT_ID }} \
+            --wait \
+            --timeout ${{ env.MCP_TEST_TIMEOUT }}

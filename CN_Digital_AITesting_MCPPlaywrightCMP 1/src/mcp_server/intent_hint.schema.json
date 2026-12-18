@@ -1,0 +1,752 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcpplaywright.local/schemas/intent_hint.schema.json",
+  "title": "IntentHint",
+  "description": "Canonical post-normalize IntentHint shape (v6 P1 Milestone 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action"
+  ],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "click",
+        "fill",
+        "select",
+        "verify",
+        "navigate",
+        "toggle",
+        "scroll",
+        "upload",
+        "wait",
+        "keyboard",
+        "clear",
+        "hover",
+        "drag",
+        "submit",
+        "back",
+        "home",
+        "press_keycode",
+        "long_press",
+        "deep_link",
+        "scroll_to_element"
+      ]
+    },
+    "target": {
+      "$defs": {
+        "ContainerAnchor": {
+          "additionalProperties": false,
+          "description": "Container anchor \u2014 element ancestor chain captured by recorder or LLM.\n\nUsed by templates' _locate_in_card to scope element search to a container.\nEither `heading` or one of the specific container types (card/section/fieldset/\nrow/column) is typically present. `container` is the generic fallback when the\nspecific type is unknown.\n\n`container_type` is a discriminator string emitted by the LLM Router prompt\n(Plan-B convention syntax \"in [X] <ct>\"). It mirrors the intent of the\nspecific container-type fields above but is kept as a single string for\nprompt/schema alignment. Templates currently read `heading` (for fallback\ncard_selector construction) and `card_selector` (CSS selector from recorder);\n`container_type` is metadata-only and not consumed by templates.",
+          "properties": {
+            "heading": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Heading"
+            },
+            "card": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Card"
+            },
+            "section": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Section"
+            },
+            "fieldset": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Fieldset"
+            },
+            "row": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Row"
+            },
+            "column": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Column"
+            },
+            "container": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Container"
+            },
+            "container_type": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Container Type"
+            }
+          },
+          "title": "ContainerAnchor",
+          "type": "object"
+        },
+        "SemanticLocator": {
+          "additionalProperties": false,
+          "description": "Semantic locator \u2014 how to find the element without CSS selectors.\n\n`context` disambiguates same-label elements across page regions\n(e.g., a \"Save\" button on a form vs in a table row).\n\n`title` holds a row/card heading used by _locate_icon_button and\n_locate_card_action for row/card/icon action location. It is distinct\nfrom `label` (the element's own text) and from `container_anchor.heading`\n(Plan-B convention-syntax container heading). The LLM Router prompt\ndocuments this boundary explicitly to prevent the \"Click 'Add Service'\nbutton in [Services] card\" misrouting (runGuid=99872ab4) where the\nrouter mistakenly emitted `title=\"Services\"` instead of\n`container_anchor={heading:\"Services\"}`.\n\nDNA extension fields (`dna_id`, `dna_params`, `dna_suggested_id`):\nInjected by case_importer._enrich_with_dna_id (NOT by LLM). Declared\nhere so StandardizeTestStepsForRunStandardAsync (C#) preserves them\nacross intent_hint regeneration via JObject.Parse \u2014 eliminates the\nneed for C# ReinjectDnaFields regex workaround.\nSee spec: dna-handshake-rescope-and-cascade-discovery.",
+          "properties": {
+            "context": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "table",
+                    "form",
+                    "page",
+                    "menu"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Context"
+            },
+            "label": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Label"
+            },
+            "column": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Column"
+            },
+            "row": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Row"
+            },
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Text"
+            },
+            "menu_path": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Menu Path"
+            },
+            "url": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Url"
+            },
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Title"
+            },
+            "inherits_label_from": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Inherits Label From"
+            },
+            "container_anchor": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/ContainerAnchor"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            },
+            "row_spec": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "first",
+                    "last",
+                    "second",
+                    "third",
+                    "fourth",
+                    "fifth",
+                    "N"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Row Spec"
+            },
+            "column_spec": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "first",
+                    "last",
+                    "N"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Column Spec"
+            },
+            "dna_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Dna Id"
+            },
+            "dna_params": {
+              "anyOf": [
+                {
+                  "additionalProperties": true,
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Dna Params"
+            },
+            "dna_suggested_id": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Dna Suggested Id"
+            }
+          },
+          "title": "SemanticLocator",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "description": "Target block \u2014 what to operate on.\n\n`type` is required for most actions (click/fill/select/verify).\n`value` is the input value for fill/select actions.\n`ref_step` is the cross-step snapshot reference for state_changed assertions.\n\n`resolved_url` / `resolved_menu_path` are injected by IntentResolver\n(Task 5, see scripts/semantic_harness/_55_semantic_layer/intent_resolver.py)\nat build_sample_code entry. They are populated ONLY for menu-type targets\nwhose label is registered in nav_menu_config. page_template.py.tpl reads\nthem FIRST and falls back to label-driven _navigate_menu when absent.\nDeclared here so strict schema validation (extra=\"forbid\") accepts\nIntentResolver-enriched JSON round-tripped through DB IntentHints.",
+      "properties": {
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "link",
+                "url",
+                "button",
+                "icon",
+                "input",
+                "dropdown",
+                "checkbox",
+                "tab",
+                "cell",
+                "menu_item",
+                "body",
+                "text",
+                "switch",
+                "table",
+                "page",
+                "dialog",
+                "checkbox_group",
+                "radio",
+                "field",
+                "element",
+                "row",
+                "column",
+                "container",
+                "card",
+                "section",
+                "fieldset",
+                "form_field",
+                "table_column",
+                "modal_trigger",
+                "search_input",
+                "label",
+                "heading",
+                "pagination",
+                "stepper"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Type"
+        },
+        "semantic_locator": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SemanticLocator"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "ref_step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Step"
+        },
+        "resolved_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved Url"
+        },
+        "resolved_menu_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolved Menu Path"
+        }
+      },
+      "title": "Target",
+      "type": "object"
+    },
+    "assertion": {
+      "additionalProperties": false,
+      "description": "Assertion block \u2014 for verify actions.\n\nRequired: `type` (which kind of assertion).\nOther fields are type-dependent (e.g., state_changed needs `attribute` + `ref_step`).",
+      "properties": {
+        "type": {
+          "enum": [
+            "text",
+            "text_equals",
+            "value",
+            "value_contains",
+            "placeholder",
+            "attribute",
+            "checked",
+            "unchecked",
+            "disabled",
+            "enabled",
+            "readonly",
+            "required",
+            "visible",
+            "hidden",
+            "all_checked",
+            "all_unchecked",
+            "color",
+            "background_color",
+            "color_distinct",
+            "table_cell",
+            "table_header",
+            "row_count",
+            "row_filter_match",
+            "empty",
+            "count",
+            "sort_order",
+            "options",
+            "selected",
+            "form_error",
+            "field_error",
+            "modal_text",
+            "toast",
+            "notification",
+            "url",
+            "title",
+            "datetime_range",
+            "wait_until",
+            "tooltip",
+            "highlighted",
+            "download",
+            "clickable",
+            "cursor",
+            "state_changed"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "property": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Property"
+        },
+        "operator": {
+          "anyOf": [
+            {
+              "enum": [
+                "equals",
+                "not_equals",
+                "contains",
+                "not_contains",
+                "starts_with",
+                "ends_with",
+                "regex",
+                "equals_ignore_case",
+                "contains_all",
+                "contains_any",
+                "any_of",
+                "all_of",
+                "at_least",
+                "at_most",
+                "between",
+                "gt",
+                "gte",
+                "lt",
+                "lte"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Operator"
+        },
+        "expected": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected"
+        },
+        "expected_values": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Values"
+        },
+        "attribute": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attribute"
+        },
+        "ref_step": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ref Step"
+        },
+        "filter_scope": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Filter Scope"
+        },
+        "column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Column"
+        },
+        "group_column": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Group Column"
+        },
+        "start": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "end": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format"
+        },
+        "timeout_seconds": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timeout Seconds"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "Assertion",
+      "type": "object"
+    },
+    "expectation": {
+      "type": "string"
+    },
+    "step_text": {
+      "type": "string"
+    },
+    "case_context": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "step_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "highlight": {
+      "type": "boolean"
+    },
+    "wait_navigation": {
+      "type": "boolean"
+    },
+    "expected": {},
+    "value": {},
+    "count": {
+      "type": "integer",
+      "description": "Repeat count for keyboard actions (e.g., press Tab 3 times)."
+    },
+    "url": {
+      "type": "string"
+    },
+    "package": {
+      "type": "string"
+    },
+    "keycode": {
+      "type": "integer",
+      "description": "Android KeyEvent keycode for press_keycode (e.g. 31 = C)."
+    },
+    "metastate": {
+      "type": "integer",
+      "description": "Modifier flags for press_keycode (e.g. 4096 = META_CTRL_ON)."
+    },
+    "post_action": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "llm_fallback_eligible": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

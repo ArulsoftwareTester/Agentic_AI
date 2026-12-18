@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing Coworker · Enterprise AI Quality Governance</title>
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background-color: #f5f7fa;
+            color: #1a1f36;
+            line-height: 1.5;
+        }
+
+        .app-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 24px 32px;
+        }
+
+        /* Typography */
+        h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+        h2 { font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+        h3 { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
+        .text-secondary { color: #6b7280; font-size: 14px; }
+        .text-small { font-size: 12px; color: #6b7280; }
+
+        /* Layout */
+        .flex { display: flex; align-items: center; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            transition: all 0.2s ease;
+            border: 1px solid #f0f2f5;
+        }
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 500;
+            background: #f0f2f5;
+            color: #1a1f36;
+        }
+        .badge-success { background: #e6f7e6; color: #00a63e; }
+        .badge-warning { background: #fff4e0; color: #b76e00; }
+        .badge-active { background: #e6f0ff; color: #0066ff; }
+        .badge-dot {
+            width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px;
+        }
+        .badge-dot-green { background: #00c853; }
+        .badge-dot-blue { background: #0066ff; }
+        .badge-dot-orange { background: #ffb300; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.1s ease;
+            background: white;
+            color: #1a1f36;
+            border: 1px solid #e0e4e8;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #0066ff, #0052cc);
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover { background: #0052cc; transform: translateY(-1px); }
+        .btn-outline { background: white; border: 1px solid #d0d5dd; }
+        .btn-outline:hover { background: #f5f7fa; }
+        .btn-icon { gap: 8px; }
+        .btn-sm { padding: 4px 12px; font-size: 12px; }
+
+        /* Progress */
+        .progress-bar {
+            height: 8px;
+            background: #eef2f6;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0066ff, #4d94ff);
+            border-radius: 30px;
+            width: 0%;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, #0066ff, #0044aa);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 700; font-size: 18px;
+        }
+        .product-name { font-weight: 600; font-size: 20px; }
+        .product-tagline { color: #6b7280; font-size: 13px; margin-left: 8px; padding-left: 8px; border-left: 1px solid #e0e4e8; }
+        .nav-links { display: flex; gap: 24px; color: #6b7280; font-size: 14px; }
+        .nav-links a { color: #6b7280; text-decoration: none; }
+        .nav-links a:hover { color: #0066ff; }
+        .user-profile {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .avatar {
+            width: 40px; height: 40px; border-radius: 40px; background: #e0e4e8;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; color: #1a1f36;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 28px;
+        }
+        .welcome-left h2 { margin-bottom: 4px; }
+        .welcome-left p { color: #6b7280; }
+
+        /* Assembly Line */
+        .assembly-line {
+            background: white;
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin-bottom: 32px;
+            border: 1px solid #eef2f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .assembly-step {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .step-icon {
+            width: 36px; height: 36px;
+            background: #f5f7fa;
+            border-radius: 36px;
+            display: flex; align-items: center; justify-content: center;
+            color: #6b7280;
+        }
+        .step-icon.active { background: #e6f0ff; color: #0066ff; }
+        .step-info { display: flex; flex-direction: column; }
+        .step-title { font-weight: 600; font-size: 14px; }
+        .step-status { font-size: 12px; color: #6b7280; }
+        .step-connector { color: #d0d5dd; margin: 0 8px; }
+
+        /* Import Cards */
+        .import-cards {
+            display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 16px;
+            margin-bottom: 32px;
+        }
+        .import-card {
+            background: linear-gradient(145deg, #ffffff, #fafcff);
+            border: 1px solid #eef2f6;
+            border-radius: 20px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+        .import-card:hover { border-color: #c0d0ff; }
+        .import-icon {
+            width: 48px; height: 48px; border-radius: 16px;
+            background: linear-gradient(135deg, #f0f4ff, #ffffff);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 16px; font-size: 24px;
+        }
+        .import-title { font-weight: 600; font-size: 18px; margin-bottom: 4px; }
+        .import-desc { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+        .import-footer { display: flex; align-items: center; justify-content: space-between; }
+
+        /* Site-Aware Card */
+        .site-aware-card {
+            background: white; border-radius: 20px; padding: 20px;
+            margin-bottom: 32px; border: 1px solid #eef2f6;
+        }
+        .site-aware-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .site-aware-title { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .status-badge { background: #e6f0ff; color: #0066ff; border-radius: 30px; padding: 4px 12px; font-size: 12px; display: flex; align-items: center; gap: 6px; }
+        .stats-mini-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 16px 0; }
+        .stat-item { background: #f8fafd; padding: 12px; border-radius: 16px; }
+        .stat-label { font-size: 12px; color: #6b7280; }
+        .stat-value { font-weight: 600; font-size: 24px; margin: 4px 0; }
+        .stat-trend { font-size: 12px; color: #00a63e; }
+
+        /* Two Column Section */
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+        .recent-list { list-style: none; }
+        .recent-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 0; border-bottom: 1px solid #f0f2f5;
+        }
+        .recent-item:last-child { border-bottom: none; }
+        .item-left { display: flex; align-items: center; gap: 12px; }
+        .item-icon { width: 32px; height: 32px; background: #f0f4ff; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #0066ff; }
+        .item-info .item-title { font-weight: 500; }
+        .item-info .item-meta { font-size: 12px; color: #6b7280; }
+        .item-right { text-align: right; }
+        .item-status { display: flex; gap: 4px; }
+        .pass-badge { background: #e6f7e6; color: #00a63e; border-radius: 30px; padding: 2px 8px; font-size: 12px; }
+
+        /* Asset Library */
+        .asset-list { margin-bottom: 32px; }
+        .asset-item {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 16px; border-bottom: 1px solid #f0f2f5;
+        }
+        .asset-item:last-child { border-bottom: none; }
+        .asset-left { display: flex; align-items: center; gap: 16px; }
+        .asset-icon { font-size: 24px; }
+        .asset-details .asset-name { font-weight: 600; }
+        .asset-meta { display: flex; gap: 16px; margin-top: 4px; font-size: 12px; color: #6b7280; }
+        .quality-s { background: #ffd966; color: #7a4d00; padding: 2px 8px; border-radius: 30px; font-weight: 600; font-size: 10px; }
+
+        /* Batch Run */
+        .batch-run-card {
+            background: white; border-radius: 20px; padding: 24px;
+            margin-bottom: 20px; border: 1px solid #eef2f6;
+        }
+        .mode-selector { display: flex; gap: 24px; margin: 16px 0; }
+        .mode-option { display: flex; align-items: center; gap: 8px; }
+        .mode-option input[type=radio] { accent-color: #0066ff; width: 16px; height: 16px; }
+        .run-panel { display: flex; align-items: center; justify-content: space-between; background: #f8fafd; padding: 16px; border-radius: 16px; margin: 16px 0; }
+        .eta-card { background: white; padding: 8px 16px; border-radius: 30px; font-weight: 500; }
+        .last-run { font-size: 13px; color: #6b7280; }
+
+        /* Footer Stats */
+        .footer-stats {
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+            margin-top: 32px; padding-top: 24px; border-top: 1px solid #e0e4e8;
+        }
+        .footer-stat { text-align: center; }
+        .footer-stat-value { font-weight: 700; font-size: 20px; }
+        .footer-stat-label { font-size: 12px; color: #6b7280; }
+
+        hr { border: none; border-top: 1px solid #eef2f6; margin: 24px 0; }
+
+        /* responsiveness */
+        @media (max-width: 1024px) {
+            .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+            .import-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- ========== TOP NAVIGATION ========== -->
+        <div class="top-nav">
+            <div class="logo-area">
+                <div class="logo-icon">TC</div>
+                <span class="product-name">Testing Coworker</span>
+                <span class="product-tagline">Enterprise AI Quality Governance</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">Docs</a>
+                <a href="#">API</a>
+                <a href="#">Changelog</a>
+                <a href="#">Support</a>
+            </div>
+            <div class="user-profile">
+                <i class="far fa-bell" style="color: #6b7280;"></i>
+                <div class="avatar">SP</div>
+            </div>
+        </div>
+
+        <!-- ========== WELCOME ========== -->
+        <div class="welcome-banner">
+            <div class="welcome-left">
+                <h2>Welcome back, Sarah! 👋</h2>
+                <p>Last login 2 hours ago · 3 active projects · 12,847 total cases</p>
+            </div>
+            <div>
+                <span class="badge" style="background:#e6f0ff; color:#0066ff;"><i class="far fa-clock" style="margin-right:6px;"></i> Mar 10, 2026</span>
+            </div>
+        </div>
+
+        <!-- ========== ASSEMBLY LINE (USER JOURNEY) ========== -->
+        <div class="assembly-line">
+            <div class="assembly-step">
+                <div class="step-icon active"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div class="step-info">
+                    <span class="step-title">Upload</span>
+                    <span class="step-status">4 new today</span>
+                </div>
+            </div>
+            <span class="step-connector"><i class="fas fa-arrow-right"></i></span>
+            <div class="assembly-step">
+                <div class="step-icon active"><i class="fas fa-robot"></i></div>
+                <div class="step-info">
+                    <span class="step-title">Preprocess</span>
+                    <span class="step-status">Site-Aware · 100%</span>
+                </div>
+            </div>
+            <span class="step-connector"><i class="fas fa-arrow-right"></i></span>
+            <div class="assembly-step">
+                <div class="step-icon"><i class="fas fa-layer-group"></i></div>
+                <div class="step-info">
+                    <span class="step-title">Library</span>
+                    <span class="step-status">8 assets ready</span>
+                </div>
+            </div>
+            <span class="step-connector"><i class="fas fa-arrow-right"></i></span>
+            <div class="assembly-step">
+                <div class="step-icon"><i class="fas fa-sitemap"></i></div>
+                <div class="step-info">
+                    <span class="step-title">Suites</span>
+                    <span class="step-status">4 active</span>
+                </div>
+            </div>
+            <span class="step-connector"><i class="fas fa-arrow-right"></i></span>
+            <div class="assembly-step">
+                <div class="step-icon"><i class="fas fa-play-circle"></i></div>
+                <div class="step-info">
+                    <span class="step-title">Batch Run</span>
+                    <span class="step-status">Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== QUICK IMPORT CARDS ========== -->
+        <div class="import-cards">
+            <!-- Upload Test Cases -->
+            <div class="import-card">
+                <div class="import-icon"><i class="fas fa-file-upload" style="color:#0066ff;"></i></div>
+                <div class="import-title">Upload Test Cases</div>
+                <div class="import-desc">Excel, Word, CSV · Max 500MB</div>
+                <div class="import-footer">
+                    <button class="btn btn-outline btn-sm">Select files</button>
+                    <a href="#" style="font-size:12px;">history</a>
+                </div>
+            </div>
+            <!-- Upload PRD -->
+            <div class="import-card">
+                <div class="import-icon"><i class="fas fa-file-alt" style="color:#00a63e;"></i></div>
+                <div class="import-title">Upload PRD</div>
+                <div class="import-desc">Generate test cases from requirements</div>
+                <div class="import-footer">
+                    <button class="btn btn-outline btn-sm">Select files</button>
+                    <a href="#" style="font-size:12px;">templates</a>
+                </div>
+            </div>
+            <!-- Breaking Changes -->
+            <div class="import-card" style="background: linear-gradient(145deg, #ffffff, #f0f4ff); border-color: #c0d0ff;">
+                <div class="import-icon"><i class="fas fa-code-branch" style="color:#b76e00;"></i></div>
+                <div class="import-title">Breaking Changes</div>
+                <div class="import-desc">Upload change list · Instant impact analysis</div>
+                <div class="import-footer">
+                    <button class="btn btn-primary btn-sm">Analyze</button>
+                    <a href="#" style="font-size:12px;">4,300 cases in 3m</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SITE-AWARE DIGITAL TWIN ========== -->
+        <div class="site-aware-card">
+            <div class="site-aware-header">
+                <div class="site-aware-title">
+                    <i class="fas fa-cube" style="color:#0066ff;"></i> Site-Aware Digital Twin
+                    <span class="badge-dot badge-dot-green" style="margin-left:8px;"></span><span class="text-small">Active</span>
+                </div>
+                <div>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-redo-alt"></i> Recrawl</button>
+                    <button class="btn btn-outline btn-sm"><i class="fas fa-chart-line"></i> Analytics</button>
+                </div>
+            </div>
+            <!-- Progress -->
+            <div style="margin:8px 0 16px;">
+                <div class="flex-between"><span>Processing: OneForma project</span><span>100%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+            </div>
+            <!-- Stats mini grid -->
+            <div class="stats-mini-grid">
+                <div class="stat-item">
+                    <div class="stat-label">Cases processed</div>
+                    <div class="stat-value">4,300+</div>
+                    <div class="stat-trend">↑ OneForma</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Pass rate</div>
+                    <div class="stat-value">65%</div>
+                    <div class="stat-trend">↑ from 30%</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">Cleanup time</div>
+                    <div class="stat-value">2 min</div>
+                    <div class="stat-trend">↓ from 3 days</div>
+                </div>
+            </div>
+            <div class="flex-between">
+                <div><span class="badge"><i class="far fa-check-circle" style="color:#00a63e;"></i> Ambiguity resolved: 860</span> <span class="badge"><i class="fas fa-cut"></i> Split: 645</span></div>
+                <a href="#">View full report →</a>
+            </div>
+        </div>
+
+        <!-- ========== TWO COLUMN: RECENT UPLOADS & TEST SUITES ========== -->
+        <div class="two-col">
+            <!-- Left: Recent Uploads -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-history" style="margin-right:8px;"></i> Recent Uploads</h3>
+                    <a href="#" class="text-small">View all</a>
+                </div>
+                <ul class="recent-list">
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-file-excel"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">FlowTMS test lab</div>
+                                <div class="item-meta">4/4 cases · Today 10:30</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="badge-success badge">Completed</span></div>
+                    </li>
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-file-word"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">test upload 0309</div>
+                                <div class="item-meta">10/10 cases · Today 09:20</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="badge-success badge">Completed</span></div>
+                    </li>
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-file-code"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">Automation Check_Spring5</div>
+                                <div class="item-meta">4/4 cases · Mar 9</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="badge">Processed</span></div>
+                    </li>
+                </ul>
+            </div>
+            <!-- Right: Recent Test Suites -->
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fas fa-sitemap" style="margin-right:8px;"></i> Recent Test Suites</h3>
+                    <a href="#" class="text-small">View all</a>
+                </div>
+                <ul class="recent-list">
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">TMS test demo</div>
+                                <div class="item-meta">3 cases</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="pass-badge">3✓ 0❌</span></div>
+                    </li>
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">Test For Spring5</div>
+                                <div class="item-meta">27 cases · Mar 6</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="badge">Ready</span></div>
+                    </li>
+                    <li class="recent-item">
+                        <div class="item-left">
+                            <div class="item-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="item-info">
+                                <div class="item-title">vivit tms test suite</div>
+                                <div class="item-meta">1 case · Mar 6</div>
+                            </div>
+                        </div>
+                        <div class="item-right"><span class="badge">Ready</span></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ========== ASSET LIBRARY ========== -->
+        <div class="card" style="margin-bottom:32px;">
+            <div class="card-header">
+                <h3><i class="fas fa-database" style="margin-right:8px;"></i> Asset Library · Recently Updated</h3>
+                <div><a href="#" style="margin-right:16px;">Browse all</a><button class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> New</button></div>
+            </div>
+            <div class="asset-list">
+                <div class="asset-item">
+                    <div class="asset-left">
+                        <span class="asset-icon">📚</span>
+                        <div class="asset-details">
+                            <div class="asset-name">Test Case For Spring5</div>
+                            <div class="asset-meta">
+                                <span>4 cases</span>
+                                <span class="quality-s">S</span>
+                                <span>3 projects using</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div><button class="btn btn-outline btn-sm">Apply</button><button class="btn btn-outline btn-sm" style="margin-left:8px;">Details</button></div>
+                </div>
+                <div class="asset-item">
+                    <div class="asset-left">
+                        <span class="asset-icon">📚</span>
+                        <div class="asset-details">
+                            <div class="asset-name">Video Translation Project</div>
+                            <div class="asset-meta">
+                                <span>15 cases</span>
+                                <span class="quality-s">S</span>
+                                <span>5 projects using</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div><button class="btn btn-outline btn-sm">Apply</button><button class="btn btn-outline btn-sm" style="margin-left:8px;">Details</button></div>
+                </div>
+                <div class="asset-item">
+                    <div class="asset-left">
+                        <span class="asset-icon">📚</span>
+                        <div class="asset-details">
+                            <div class="asset-name">TMS Test Library</div>
+                            <div class="asset-meta">
+                                <span>2 cases</span>
+                                <span class="quality-s">A</span>
+                                <span>2 projects using</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div><button class="btn btn-outline btn-sm">Apply</button><button class="btn btn-outline btn-sm" style="margin-left:8px;">Details</button></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== BATCH RUN COMMAND CENTER ========== -->
+        <div class="batch-run-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3><i class="fas fa-rocket" style="color:#0066ff; margin-right:8px;"></i> Batch Run · Smart Execution</h3>
+                <span class="badge-active badge"><i class="fas fa-bolt"></i> Ready</span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:2fr 1fr; gap:24px; margin:16px 0;">
+                <div>
+                    <label style="font-weight:500; display:block; margin-bottom:8px;">Select suite</label>
+                    <select style="width:100%; padding:12px; border-radius:12px; border:1px solid #d0d5dd; background:white;">
+                        <option>TMS Regression Suite (27 cases)</option>
+                        <option>Flow Smoke Test (12 cases)</option>
+                        <option>OneForma Core (143 cases)</option>
+                    </select>
+
+                    <div class="mode-selector">
+                        <label class="mode-option"><input type="radio" name="mode" checked> <span>Silent mode <span style="color:#6b7280;">(locked scripts, fastest)</span></span></label>
+                        <label class="mode-option"><input type="radio" name="mode"> <span>Monitor mode <span style="color:#6b7280;">(debug with AI)</span></span></label>
+                    </div>
+                </div>
+                <div style="background:#f8fafd; border-radius:16px; padding:16px;">
+                    <div style="font-size:13px; color:#6b7280;">Estimated</div>
+                    <div style="font-size:32px; font-weight:600;">3 min</div>
+                    <div style="margin-top:8px;"><span class="badge-success badge">99.8% success rate</span></div>
+                </div>
+            </div>
+
+            <div class="run-panel">
+                <div><i class="fas fa-clock" style="color:#6b7280;"></i> Last run: Mar 9, 20:33 · 27✓ 0❌</div>
+                <div>
+                    <button class="btn btn-primary" style="padding:12px 32px;"><i class="fas fa-play"></i> Run Now</button>
+                    <button class="btn btn-outline" style="margin-left:8px;">History</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== FOOTER STATS ========== -->
+        <div class="footer-stats">
+            <div class="footer-stat"><div class="footer-stat-value">12,847</div><div class="footer-stat-label">Total Cases</div></div>
+            <div class="footer-stat"><div class="footer-stat-value">98.3%</div><div class="footer-stat-label">Success Rate</div></div>
+            <div class="footer-stat"><div class="footer-stat-value">2.4 min</div><div class="footer-stat-label">Avg. Run</div></div>
+            <div class="footer-stat"><div class="footer-stat-value">7</div><div class="footer-stat-label">Active Projects</div></div>
+        </div>
+
+        <!-- tiny footer -->
+        <div style="display:flex; justify-content:space-between; margin-top:32px; font-size:12px; color:#b0b7c4;">
+            <span>© Centific 2026 ·  Terms  ·  Privacy  ·  SOC2/GDPR compliant</span>
+            <span><i class="fas fa-circle" style="color:#00c853; font-size:8px;"></i> All systems operational</span>
+        </div>
+
+    </div> <!-- app-container -->
+</body>
+</html>

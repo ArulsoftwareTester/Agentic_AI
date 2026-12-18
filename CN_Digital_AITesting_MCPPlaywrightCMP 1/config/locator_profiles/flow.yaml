@@ -1,0 +1,85 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  flow 项目定位配置 (Flow Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#  【注意】此文件包含 AutoHealer 自动生成的策略（标记为 auto_generated: true）
+#  你可以手动编辑、删除或重新排序策略。
+#  自动生成的策略会追加到列表末尾。
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: flow
+extends: default
+icon_strategies:
+- name: flow_ellipsis_row_action
+  description: Flow row-action ellipsis (Ant Design MoreOutlined rendered as anticon-more)
+  condition: icon_name in ('ellipsis', 'more', 'three-dots', '...') or (target_text and icon_name == 'ellipsis')
+  selectors:
+  - button.ant-btn-icon-only:has(.anticon-more)
+  - button.ant-btn-icon-only:has(.anticon-ellipsis)
+  - span.anticon-more
+  - span.anticon-ellipsis
+  - button[aria-label='ellipsis']
+  - button[aria-label='more']
+  - .ant-btn-icon-only .anticon-more
+  - .anticon-more
+  - .anticon-ellipsis
+  require_visible: true
+  timeout_ms: 1000
+  priority: 75
+- name: flow_document_header_switch
+  description: Flow ctf-trigger icon — Labels display switch
+  condition: target_text and 'switch' in target_text.lower()
+  selectors:
+  - button.ctf-trigger.ant-btn-icon-only
+  - button.ctf-trigger
+  - button:has(svg.ctf-config-icon)
+  require_visible: true
+  timeout_ms: 500
+  priority: 60
+- name: flow_hover_tooltip_scan
+  description: Hover all icon-only buttons, check tooltip text for match
+  condition: target_text
+  strategy_type: hover_scan
+  scan_selectors:
+  - button.ant-btn-icon-only
+  - .ant-btn-icon-only
+  tooltip_selectors:
+  - .ant-tooltip-inner
+  - '[role=''tooltip'']'
+  hover_delay_ms: 800
+  match_text: '{target_text}'
+  case_insensitive: true
+  require_visible: true
+  timeout_ms: 3000
+  priority: 55
+switch_strategies:
+- name: flow_ctf_row_split_label
+  description: Flow ctf-row switch with split label (ctf-label + doc-status-tag)
+  condition: target_text and ' ' in target_text
+  selectors:
+  - .ctf-row:has(.ctf-label:has-text('{label_first_part}')):has(.doc-status-tag:has-text('{label_rest_part}'))
+    button.ant-switch
+  - .ctf-row:has(.ctf-label:has-text('{label_first_part}')):has(.doc-status-tag:has-text('{label_rest_part}'))
+    button[role='switch']
+  require_visible: true
+  timeout_ms: 1000
+  priority: 70
+- name: flow_ctf_row_full_label
+  description: Flow ctf-row switch with full label in ctf-label
+  condition: target_text
+  selectors:
+  - .ctf-row:has(.ctf-label:has-text('{target_text}')) button.ant-switch
+  - .ctf-row:has(.ctf-label:has-text('{target_text}')) button[role='switch']
+  require_visible: true
+  timeout_ms: 1000
+  priority: 65
+- name: flow_ant_switch_generic
+  description: Generic Ant Design switch locator
+  condition: target_text
+  selectors:
+  - button.ant-switch[aria-checked='true']
+  - button.ant-switch
+  - button[role='switch']
+  require_visible: true
+  timeout_ms: 500
+  priority: 50

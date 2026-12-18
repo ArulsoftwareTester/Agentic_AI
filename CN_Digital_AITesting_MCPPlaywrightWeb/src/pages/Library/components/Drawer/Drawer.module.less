@@ -1,0 +1,65 @@
+.settingsDrawer {
+  :global(.ant-drawer-header) {
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 24px;
+  }
+
+  :global(.ant-drawer-body) {
+    padding: 24px;
+  }
+
+  :global(.fontStyle) {
+    font-weight: 600;
+    font-size: 16px;
+    color: #333;
+    margin-right: 12px;
+  }
+
+  :global(.lineStyle) {
+    flex: 1;
+    height: 1px;
+    background-color: #e8e8e8;
+    margin: 0 12px;
+  }
+
+  :global(.iconStyle) {
+    color: #666;
+    font-size: 12px;
+    transition: transform 0.3s ease;
+  }
+
+  :global(.nameLable) {
+    font-weight: 500;
+    color: #333;
+    font-size: 14px;
+  }
+
+  :global(.ant-form-item) {
+    margin-bottom: 16px;
+  }
+
+  :global(.ant-input) {
+    border-radius: 6px;
+    border: 1px solid #d9d9d9;
+    transition: all 0.3s;
+
+    &:hover {
+      border-color: #40a9ff;
+    }
+
+    &:focus {
+      border-color: #40a9ff;
+      box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+    }
+  }
+
+  :global(.ant-btn-text) {
+    &:hover {
+      background-color: rgba(24, 144, 255, 0.1);
+    }
+  }
+
+  :global(.ant-upload) {
+    display: inline-block;
+  }
+}

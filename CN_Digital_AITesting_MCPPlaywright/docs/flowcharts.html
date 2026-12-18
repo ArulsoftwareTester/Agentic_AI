@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Test CLI & CI/CD 数据流程图</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 40px 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .header { text-align: center; color: white; margin-bottom: 40px; }
+        .header h1 { font-size: 2.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 1.1rem; opacity: 0.9; }
+        .chart-card { background: white; border-radius: 16px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); }
+        .chart-card h2 { font-size: 1.5rem; color: #333; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #667eea; }
+        .chart-card h3 { font-size: 1.2rem; color: #555; margin: 20px 0 10px; }
+        .chart-card p { color: #666; line-height: 1.6; margin-bottom: 15px; }
+        .chart-card ul { color: #666; line-height: 1.8; margin-left: 20px; margin-bottom: 15px; }
+        .mermaid { background: #f8f9fa; border-radius: 8px; padding: 20px; margin: 15px 0; overflow-x: auto; }
+        .risk-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 0.9rem; }
+        .risk-table th, .risk-table td { border: 1px solid #ddd; padding: 12px 15px; text-align: left; }
+        .risk-table th { background: #667eea; color: white; font-weight: 600; }
+        .risk-table tr:nth-child(even) { background: #f8f9fa; }
+        .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 8px; }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .legend-color { width: 20px; height: 20px; border-radius: 4px; }
+        .nav-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 30px; }
+        .nav-links a { background: white; color: #667eea; padding: 10px 20px; border-radius: 25px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-links a:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .step-comment { background: #fff3cd; border-left: 4px solid #ffc107; padding: 10px 15px; margin: 10px 0; border-radius: 0 4px 4px 0; font-size: 0.9rem; color: #856404; }
+        .info-box { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; border-radius: 0 4px 4px 0; }
+        .info-box h4 { color: #155724; margin-bottom: 5px; }
+        .info-box p { color: #155724; margin: 0; }
+        .status-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 600; margin-left: 10px; }
+        .status-current { background: #28a745; color: white; }
+        .status-planned { background: #ffc107; color: #856404; }
+        .status-future { background: #6c757d; color: white; }
+        .status-section { margin: 10px 0; padding: 10px; background: #e9ecef; border-radius: 6px; }
+        .layer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin: 20px 0; }
+        .layer-card { border-radius: 8px; padding: 15px; border-left: 4px solid; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .layer-card h4 { font-size: 1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .layer-card .layer-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; color: white; }
+        .layer-card p { font-size: 0.9rem; color: #555; line-height: 1.5; margin: 0; }
+        .layer-card ul { font-size: 0.88rem; color: #555; margin: 8px 0 0 16px; line-height: 1.6; }
+        .layer-card .layer-purpose { display: inline-block; background: #e9ecef; padding: 2px 8px; border-radius: 4px; font-size: 0.78rem; color: #495057; margin-bottom: 6px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>MCP Test CLI & CI/CD 数据流程图</h1>
+            <p>文档版本: v3.4 · 每层增加详细解释 | 支持双场景多项目架构</p>
+        </div>
+        <div class="nav-links">
+            <a href="#cli-flow">1. CLI 命令执行数据流（当前实现）</a>
+            <a href="#run-detail">2. Run 命令完整执行流程（当前实现）</a>
+            <a href="#config-flow">3. 配置与认证数据流（当前实现）</a>
+            <a href="#cicd-flow">4. CI/CD Pipeline 数据流（规划中）</a>
+            <a href="#incremental-flow">5. 增量回归数据流（规划中）</a>
+            <a href="#external-flow">6. 外部系统集成数据流（规划中）</a>
+            <a href="#multi-server-flow">7. 多服务器架构数据流（规划中）</a>
+        </div>
+
+        <!-- ============ 流程图 1: CLI 命令执行数据流（当前实现） ============ -->
+        <div class="chart-card" id="cli-flow">
+            <h2>6.1 CLI 命令执行数据流 <span class="status-badge status-current">当前实现</span></h2>
+            <p><strong>概述：</strong>准确反映当前 CLI 工具从用户输入到后端 API 调用的完整数据流转过程，包含配置加载、凭证管理、命令分发、API 调用等关键环节。</p>
+            <div class="step-comment">流程说明：用户或 CI Pipeline 通过 CLI 工具发送命令，首先加载配置文件和环境变量（ConfigManager），获取认证凭证（CredentialStore），然后命令分发器根据命令类型路由到对应处理逻辑，最终通过 ApiClient 调用后端 RESTful 接口。</div>
+            <div class="mermaid">
+                flowchart TD
+                    subgraph Input["输入层"]
+                        A["用户手动输入"]
+                        CI["CI Pipeline触发"]
+                        Script["Shell/Python脚本"]
+                    end
+                    subgraph ConfigLayer["配置与认证层"]
+                        B["ConfigManager<br/>加载 .mcp-test.yml"]
+                        B1["用户级配置<br/>~/.mcp-test/config.yml"]
+                        B2["项目级配置<br/>.mcp-test.yml"]
+                        B3["环境变量覆盖<br/>MCP_TEST_TOKEN等"]
+                        C["CredentialStore<br/>获取认证Token"]
+                    end
+                    subgraph Dispatcher["命令分发层"]
+                        D{"命令分发器<br/>Program.Main"}
+                        D1["auth<br/>认证管理"]
+                        D2["projects list<br/>项目列表"]
+                        D3["modules/suites/<br/>environments list"]
+                        D4["run<br/>触发测试"]
+                        D5["status<br/>查询状态"]
+                        D6["results<br/>获取结果"]
+                        D7["cancel<br/>取消任务"]
+                        D8["report<br/>生成报告"]
+                        D9["config/open/<br/>commands等"]
+                    end
+                    subgraph ApiClientLayer["API客户端层"]
+                        E["ApiClient<br/>HTTP客户端"]
+                    end
+                    subgraph Backend["后端API（YiSha.Admin.WebApi）"]
+                        F1["/User/Login<br/>登录获取Token"]
+                        F2["/Project/Get<br/>获取项目列表"]
+                        F3["/Cli/Modules<br/>/Cli/Suites<br/>/Cli/Environments<br/>查询模块/套件/环境"]
+                        F4["/Cli/Run<br/>触发批量测试"]
+                        F5["/Cli/Run/id/Status<br/>查询执行状态"]
+                        F6["/Cli/Run/id/Results<br/>获取详细结果"]
+                        F7["/Cli/Run/id/Cancel<br/>取消测试"]
+                    end
+                    subgraph LocalProcess["本地处理"]
+                        G1["Reporters<br/>JUnit/HTML/Summary<br/>本地生成报告"]
+                        G2["CiDetector<br/>检测CI环境"]
+                        G3["浏览器打开<br/>open命令"]
+                    end
+                    A --> B; CI --> B; Script --> B
+                    B1 --> B; B2 --> B; B3 --> B
+                    B --> C
+                    C --> D
+                    D --> D1; D --> D2; D --> D3; D --> D4; D --> D5; D --> D6; D --> D7; D --> D8; D --> D9
+                    D1 --> E; D2 --> E; D3 --> E; D4 --> E; D5 --> E; D6 --> E; D7 --> E
+                    D8 --> G1
+                    D4 --> G2
+                    D9 --> G3
+                    E --> F1; E --> F2; E --> F3; E --> F4; E --> F5; E --> F6; E --> F7
+                    style Input fill:#f9f,stroke:#333,stroke-width:2px
+                    style ConfigLayer fill:#ffe6e6,stroke:#333,stroke-width:2px
+                    style Dispatcher fill:#bbf,stroke:#333,stroke-width:2px
+                    style ApiClientLayer fill:#bfb,stroke:#333,stroke-width:2px
+                    style Backend fill:#fbb,stroke:#333,stroke-width:2px
+                    style LocalProcess fill:#fff,stroke:#333,stroke-width:2px
+            </div>
+            <h3>层级详解：每层的作用与职责</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #f9f; background: #fff5ff;">
+                    <h4><span class="layer-tag" style="background:#e099e0">L1</span>输入层</h4>
+                    <span class="layer-purpose">作用：统一入口</span>
+                    <p>接收外部触发信号，将用户意图转化为 CLI 命令。无论哪种触发方式，后续处理路径完全一致，保证行为一致性。</p>
+                    <ul>
+                        <li>用户手动输入：开发者本地执行</li>
+                        <li>CI Pipeline：自动触发，注入环境变量</li>
+                        <li>Shell/Python 脚本：批量编排场景</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #ffe6e6; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#e89999">L2</span>配置与认证层</h4>
+                    <span class="layer-purpose">作用：环境感知与身份凭证</span>
+                    <p>工具的"大脑"，负责加载和合并配置、管理认证凭证。决定了 CLI 用哪个服务器、用哪个项目、用什么 Token。</p>
+                    <ul>
+                        <li>ConfigManager：三层合并 + 变量插值</li>
+                        <li>CredentialStore：Token 读取与存储</li>
+                        <li>输出：完整的 McpTestConfig 对象</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #bbf; background: #f5f5ff;">
+                    <h4><span class="layer-tag" style="background:#7788cc">L3</span>命令分发层</h4>
+                    <span class="layer-purpose">作用：路由与解析</span>
+                    <p>解析命令名（args[0]），路由到对应 Command 处理类。每个命令独立封装，互不影响，便于扩展新命令。</p>
+                    <ul>
+                        <li>支持命令：auth/projects/run/status 等</li>
+                        <li>参数解析：--project/--modules/--ci 等</li>
+                        <li>错误处理：未知命令返回帮助文档</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #bfb; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#77cc77">L4</span>API 客户端层</h4>
+                    <span class="layer-purpose">作用：网络通信</span>
+                    <p>封装 HTTP 通信细节，统一处理认证头、超时、重试、响应反序列化。上层命令只需调用方法，无需关心网络细节。</p>
+                    <ul>
+                        <li>自动添加 Bearer + ApiToken 双头</li>
+                        <li>统一错误处理与日志</li>
+                        <li>支持超时与重试策略</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #fbb; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#cc7777">L5</span>后端 API 层</h4>
+                    <span class="layer-purpose">作用：业务执行</span>
+                    <p>YiSha.Admin.WebApi 提供的 RESTful 接口，处理实际业务逻辑：认证、项目管理、测试触发、状态查询、结果获取。</p>
+                    <ul>
+                        <li>/Cli/Run：触发批量测试</li>
+                        <li>/Cli/Run/{id}/Status：查询状态</li>
+                        <li>/Cli/Run/{id}/Results：获取结果</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #999; background: #f9f9f9;">
+                    <h4><span class="layer-tag" style="background:#888">L6</span>本地处理层</h4>
+                    <span class="layer-purpose">作用：本地加工</span>
+                    <p>不依赖后端 API 的本地操作：生成测试报告、检测 CI 环境、打开浏览器。这些操作在客户端完成，提升响应速度。</p>
+                    <ul>
+                        <li>Reporters：JUnit/HTML/Summary 本地生成</li>
+                        <li>CiDetector：识别 CI 环境</li>
+                        <li>open：自动打开浏览器</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="info-box">
+                <h4>关键修正点（与旧版流程图差异）</h4>
+                <p>1. 移除了不存在的 plan、analyze 命令<br/>2. 补充了 auth/projects/modules/suites/environments/status/open/config 等实际命令<br/>3. API 端点更正为实际路径（/Cli/Run 等，非 /api/v1/cli/run）<br/>4. report 命令是本地生成，不调用后端 API<br/>5. 增加了 ConfigManager 和 CredentialStore 两个关键组件</p>
+            </div>
+            <div class="legend">
+                <div class="legend-item"><div class="legend-color" style="background:#f9f"></div><span>输入层</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#ffe6e6"></div><span>配置与认证层</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#bbf"></div><span>命令分发层</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#bfb"></div><span>API客户端</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#fbb"></div><span>后端API</span></div>
+                <div class="legend-item"><div class="legend-color" style="background:#fff; border:1px solid #333"></div><span>本地处理</span></div>
+            </div>
+        </div>
+
+        <!-- ============ 流程图 2: Run 命令完整执行流程（当前实现） ============ -->
+        <div class="chart-card" id="run-detail">
+            <h2>6.2 Run 命令完整执行流程 <span class="status-badge status-current">当前实现</span></h2>
+            <p><strong>概述：</strong>展示 run 命令从参数解析到结果导出的完整执行流程，包含项目ID解析、CI环境检测、异步轮询等关键逻辑。</p>
+            <div class="step-comment">流程说明：run 命令先加载配置和验证认证，然后解析项目名称为ID（如需要则调用 /Project/Get），检测CI环境决定是否等待，触发 /Cli/Run 后根据 --wait 参数决定是否轮询状态，完成后导出本地报告。</div>
+            <div class="mermaid">
+                flowchart TD
+                    Start["用户执行<br/>mcp-test run --project X"] --> LoadConfig["加载ConfigManager<br/>读取 .mcp-test.yml"]
+                    LoadConfig --> Validate["验证配置<br/>Server和ApiKey必填"]
+                    Validate -->|"失败"| AuthError["返回未认证错误<br/>ExitCodes.NotAuthenticated"]
+                    Validate -->|"通过"| CreateClient["创建ApiClient<br/>设置Bearer Token"]
+                    CreateClient --> ResolveProject{"--project<br/>是ID还是名称?"}
+                    ResolveProject -->|"数字ID"| UseId["直接使用projectId"]
+                    ResolveProject -->|"名称"| QueryProject["调用 /Project/Get<br/>查询项目列表"]
+                    QueryProject -->|"找到"| MatchProject["匹配名称获取ID"]
+                    QueryProject -->|"未找到"| ProjectError["返回错误<br/>列出可用项目"]
+                    UseId --> DetectCi["CiDetector.Detect<br/>检测CI环境"]
+                    MatchProject --> DetectCi
+                    DetectCi --> BuildRequest["构建 CliTriggerRunRequest<br/>包含ProjectId/Modules/SuiteId<br/>CallbackUrl/CiContext"]
+                    BuildRequest --> TriggerRun["POST /Cli/Run<br/>触发批量测试"]
+                    TriggerRun -->|"失败"| RunError["返回错误信息"]
+                    TriggerRun -->|"成功"| ShowResult["显示 BatchRunId<br/>TotalCases等"]
+                    ShowResult --> WaitCheck{"--wait 或<br/>CI环境?"}
+                    WaitCheck -->|"否"| Exit["返回成功<br/>提示用status命令跟踪"]
+                    WaitCheck -->|"是"| PollLoop["进入轮询循环"]
+                    PollLoop --> QueryStatus["GET /Cli/Run/id/Status<br/>查询状态"]
+                    QueryStatus --> ShowProgress["显示进度条<br/>FinishedCases/TotalCases"]
+                    ShowProgress --> StatusCheck{"状态?"}
+                    StatusCheck -->|"Running"| WaitDelay["等待 pollInterval 秒"]
+                    WaitDelay --> PollLoop
+                    StatusCheck -->|"Finished/<br/>Cancelled"| GetResults["GET /Cli/Run/id/Results<br/>获取详细结果"]
+                    GetResults --> CheckFailed{"有失败用例?"}
+                    CheckFailed -->|"是"| PrintFailed["打印失败用例详情<br/>包含详情链接"]
+                    CheckFailed -->|"否"| PrintSuccess["打印 ALL PASSED"]
+                    PrintFailed --> ExportReport["导出本地报告<br/>JUnit/Summary格式"]
+                    PrintSuccess --> ExportReport
+                    ExportReport --> CiBlockCheck{"CI模式且<br/>BlockPipeline?"}
+                    CiBlockCheck -->|"是且超阈值"| BlockPipeline["返回 TestFailed<br/>阻塞流水线"]
+                    CiBlockCheck -->|"否"| Done["完成"]
+                    style Start fill:#f9f,stroke:#333,stroke-width:2px
+                    style LoadConfig fill:#ffe6e6,stroke:#333,stroke-width:2px
+                    style CreateClient fill:#bfb,stroke:#333,stroke-width:2px
+                    style TriggerRun fill:#fbb,stroke:#333,stroke-width:2px
+                    style PollLoop fill:#fffacd,stroke:#333,stroke-width:2px
+                    style ExportReport fill:#d4edda,stroke:#333,stroke-width:2px
+            </div>
+            <h3>阶段详解：Run 命令的7个执行阶段</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #ffe6e6; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#e89999">P1</span>配置加载</h4>
+                    <span class="layer-purpose">作用：环境初始化</span>
+                    <p>读取 .mcp-test.yml 配置文件，验证 Server 和 ApiKey 是否就绪。这是执行的前置条件，缺失则直接报错退出。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #bfb; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#77cc77">P2</span>项目ID解析</h4>
+                    <span class="layer-purpose">作用：名称到ID转换</span>
+                    <p>支持 --project 1（数字）或 --project OneForma（名称）。名称模式会调用 /Project/Get 查询并匹配，未找到时列出可用项目帮助纠正。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #ffd700; background: #fffdf0;">
+                    <h4><span class="layer-tag" style="background:#cca830">P3</span>CI环境检测</h4>
+                    <span class="layer-purpose">作用：自适应执行模式</span>
+                    <p>检测 TF_BUILD/GITHUB_ACTIONS 等环境变量，识别 CI 环境后自动启用 --wait --headless，无需用户手动配置。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #fbb; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#cc7777">P4</span>触发测试</h4>
+                    <span class="layer-purpose">作用：提交执行请求</span>
+                    <p>POST /Cli/Run 提交测试任务，构建 CliTriggerRunRequest 包含 ProjectId/Modules/SuiteId/CallbackUrl 等，返回 BatchRunId。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #fffacd; background: #fffef5;">
+                    <h4><span class="layer-tag" style="background:#d4c040">P5</span>轮询循环</h4>
+                    <span class="layer-purpose">作用：进度跟踪</span>
+                    <p>按 pollInterval（默认10秒）轮询 /Cli/Run/{id}/Status，实时显示进度条，直到状态变为 Finished 或 Cancelled。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #87ceeb; background: #f5fcff;">
+                    <h4><span class="layer-tag" style="background:#5fa8c8">P6</span>结果处理</h4>
+                    <span class="layer-purpose">作用：结果展示与链接生成</span>
+                    <p>调用 /Cli/Run/{id}/Results 获取详细结果。失败用例打印详情并生成带 Token 的免登录链接，全部通过则显示 ALL PASSED。</p>
+                </div>
+                <div class="layer-card" style="border-left-color: #d4edda; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#28a745">P7</span>报告导出</h4>
+                    <span class="layer-purpose">作用：CI 集成与决策</span>
+                    <p>根据 config.Reporting.Formats 导出 JUnit/Summary 到本地 artifactDir。CI 模式下根据 BlockPipeline 和 FailThreshold 决定是否阻塞流水线。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ 流程图 3: 配置与认证数据流（当前实现） ============ -->
+        <div class="chart-card" id="config-flow">
+            <h2>6.3 配置与认证数据流 <span class="status-badge status-current">当前实现</span></h2>
+            <p><strong>概述：</strong>展示配置文件的加载优先级和认证 Token 的管理流程，这是 CLI 工具正常运行的基础。</p>
+            <div class="step-comment">流程说明：配置采用三层合并机制（默认配置 ← 用户级配置 ← 项目级配置 ← 环境变量），认证 Token 通过 auth login 命令获取后存储于本地凭证文件。</div>
+            <div class="mermaid">
+                flowchart TD
+                    subgraph ConfigSources["配置来源（按优先级）"]
+                        S1["默认配置<br/>McpTestConfig类"]
+                        S2["用户级配置<br/>~/.mcp-test/config.yml"]
+                        S3["项目级配置<br/>.mcp-test.yml<br/>当前目录及父目录搜索"]
+                        S4["环境变量<br/>MCP_TEST_*"]
+                    end
+                    subgraph ConfigMerge["ConfigManager.LoadConfig"]
+                        M1["加载默认配置"]
+                        M2["合并用户级配置"]
+                        M3["合并项目级配置"]
+                        M4["应用环境变量覆盖"]
+                        M5["最终 McpTestConfig"]
+                    end
+                    subgraph AuthFlow["认证流程"]
+                        A1["mcp-test auth login<br/>server user pwd"]
+                        A2["POST /User/Login<br/>获取Token"]
+                        A3["CredentialStore.Save<br/>存储到 ~/.mcp-test/credentials"]
+                        A4["ApiClient 读取<br/>添加 Bearer + ApiToken 头"]
+                    end
+                    subgraph EnvVars["支持的环境变量"]
+                        E1["MCP_TEST_SERVER<br/>服务器地址"]
+                        E2["MCP_TEST_TOKEN<br/>认证Token"]
+                        E3["MCP_TEST_PROJECT<br/>默认项目"]
+                        E4["MCP_TEST_ENVIRONMENT<br/>默认环境"]
+                        E5["MCP_TEST_TIMEOUT<br/>超时时间"]
+                        E6["MCP_CI_ENABLED<br/>CI模式开关"]
+                    end
+                    S1 --> M1; S2 --> M2; S3 --> M3; S4 --> M4
+                    M1 --> M2 --> M3 --> M4 --> M5
+                    A1 --> A2 --> A3 --> A4
+                    E1 --> S4; E2 --> S4; E3 --> S4; E4 --> S4; E5 --> S4; E6 --> S4
+                    style ConfigSources fill:#ffe6e6,stroke:#333,stroke-width:2px
+                    style ConfigMerge fill:#bbf,stroke:#333,stroke-width:2px
+                    style AuthFlow fill:#bfb,stroke:#333,stroke-width:2px
+                    style EnvVars fill:#fff,stroke:#333,stroke-width:2px
+            </div>
+            <h3>层级详解：4个子图的作用与协作</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #ffe6e6; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#e89999">S1</span>配置来源层</h4>
+                    <span class="layer-purpose">作用：提供原始配置数据</span>
+                    <p>四个来源按优先级从低到高排列，每层覆盖前一层，最终形成完整配置。这种分层让本地、团队、CI 环境的配置互不冲突。</p>
+                    <ul>
+                        <li>默认配置：代码内置合理默认值</li>
+                        <li>用户级：开发者个人偏好（~/.mcp-test/）</li>
+                        <li>项目级：团队共享（.mcp-test.yml）</li>
+                        <li>环境变量：CI 注入敏感信息</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #bbf; background: #f5f5ff;">
+                    <h4><span class="layer-tag" style="background:#7788cc">S2</span>配置合并层</h4>
+                    <span class="layer-purpose">作用：合并与插值</span>
+                    <p>ConfigManager.LoadConfig 按"默认 ← 用户级 ← 项目级 ← 环境变量"顺序合并，并对 ${VAR} 进行变量插值，输出最终的 McpTestConfig 对象。</p>
+                    <ul>
+                        <li>顺序合并：低优先级被高优先级覆盖</li>
+                        <li>变量插值：${VAR} → 环境变量值</li>
+                        <li>向上搜索：从当前目录递归找配置文件</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #bfb; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#77cc77">S3</span>认证流程层</h4>
+                    <span class="layer-purpose">作用：身份凭证管理</span>
+                    <p>通过 auth login 命令获取 Token 并存储到本地。后续所有请求由 ApiClient 自动携带 Bearer + ApiToken 双头认证，无需手动管理。</p>
+                    <ul>
+                        <li>login → POST /User/Login → 获取 Token</li>
+                        <li>存储到 ~/.mcp-test/credentials</li>
+                        <li>ApiClient 读取并自动添加认证头</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #999; background: #f9f9f9;">
+                    <h4><span class="layer-tag" style="background:#888">S4</span>环境变量层</h4>
+                    <span class="layer-purpose">作用：CI 友好与安全注入</span>
+                    <p>6 个核心环境变量覆盖所有关键配置项，CI 环境通过环境变量注入敏感信息（如 Token），避免在配置文件中硬编码。</p>
+                    <ul>
+                        <li>MCP_TEST_SERVER/TOKEN/PROJECT</li>
+                        <li>MCP_TEST_ENVIRONMENT/TIMEOUT</li>
+                        <li>MCP_CI_ENABLED：CI 模式开关</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>配置合并规则</h3>
+            <ul>
+                <li><strong>优先级</strong>：环境变量 > 项目级配置 > 用户级配置 > 默认值</li>
+                <li><strong>变量插值</strong>：配置值支持 ${VAR_NAME} 语法，运行时从环境变量替换</li>
+                <li><strong>项目级配置搜索</strong>：从当前目录向上递归搜索 .mcp-test.yml/.mcp-test.yaml</li>
+                <li><strong>Token 双头发送</strong>：ApiClient 同时添加 Authorization: Bearer 和自定义 ApiToken 头</li>
+            </ul>
+        </div>
+
+        <!-- ============ 流程图 4: CI/CD Pipeline 数据流（规划中） ============ -->
+        <div class="chart-card" id="cicd-flow">
+            <h2>6.4 CI/CD Pipeline 数据流 <span class="status-badge status-planned">规划中</span></h2>
+            <p><strong>概述：</strong>展示规划的 Azure DevOps Pipeline 完整流程，包含风险驱动的测试策略选择和质量门禁机制。当前版本已实现基础 CI 模式，风险等级判断为规划功能。</p>
+            <div class="step-comment">规划说明：当前 run --ci 已支持自动等待和报告导出，未来将增加 Analyze 任务分析代码变更，根据风险等级自动选择测试策略。</div>
+            <div class="mermaid">
+                flowchart TD
+                    subgraph Current["当前已实现"]
+                        A1["代码推送"]
+                        A2["CI环境检测<br/>CiDetector"]
+                        A3["mcp-test run --ci<br/>自动 --wait --headless"]
+                        A4["轮询 /Cli/Run/id/Status"]
+                        A5["导出 JUnit 报告"]
+                        A6["BlockPipeline 决策"]
+                        A7["部署到生产"]
+                    end
+                    subgraph Planned["规划中功能"]
+                        B1["Analyze 任务<br/>分析代码变更"]
+                        B2{"风险等级判断"}
+                        B3["风险1-2: 增量回归"]
+                        B4["风险3: 增量+核心"]
+                        B5["风险4-5: 全量回归"]
+                        B6["质量门禁<br/>通过率>=90%"]
+                        B7["Jira自动创建Issue"]
+                        B8["Teams通知"]
+                    end
+                    A1 --> A2 --> A3 --> A4 --> A5 --> A6
+                    A6 -->|"通过"| A7
+                    A6 -->|"失败"| B7
+                    A1 -.->|"规划中"| B1
+                    B1 -.-> B2
+                    B2 -.-> B3; B2 -.-> B4; B2 -.-> B5
+                    B3 -.-> A3; B4 -.-> A3; B5 -.-> A3
+                    A6 -.-> B6
+                    B7 -.-> B8
+                    style Current fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style Planned fill:#fff3cd,stroke:#ffc107,stroke-width:2px,stroke-dasharray: 5 5
+            </div>
+            <h3>层级详解：当前实现 vs 规划中的协作关系</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #28a745; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#28a745">绿色区</span>当前已实现</h4>
+                    <span class="layer-purpose">作用：端到端自动化测试</span>
+                    <p>完整的 CI 测试闭环：代码推送 → CI 检测 → 触发测试 → 轮询状态 → 导出报告 → 阻塞决策 → 部署。这是当前已能跑通的核心路径。</p>
+                    <ul>
+                        <li>7 个环节全部已实现</li>
+                        <li>支持 Azure DevOps/GitHub/GitLab/Jenkins</li>
+                        <li>JUnit 报告 CI 可解析</li>
+                        <li>BlockPipeline 决策阻塞部署</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #ffc107; background: #fffdf5;">
+                    <h4><span class="layer-tag" style="background:#cca830">黄色区</span>规划中功能</h4>
+                    <span class="layer-purpose">作用：智能增量与外部集成</span>
+                    <p>在已实现基础上叠加智能能力：Analyze 分析变更、风险等级自动判断、智能测试策略、Jira/Teams 自动通知，将效率提升 50-70%。</p>
+                    <ul>
+                        <li>Analyze：分析 Git 代码变更范围</li>
+                        <li>风险等级：1-5 级自动判断</li>
+                        <li>智能策略：增量/混合/全量自动切换</li>
+                        <li>外部集成：Jira Issue + Teams 通知</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>当前已实现 vs 规划中</h3>
+            <table class="risk-table">
+                <thead><tr><th>功能</th><th>状态</th><th>说明</th></tr></thead>
+                <tbody>
+                    <tr><td>CI 环境自动检测</td><td><span class="status-badge status-current">已实现</span></td><td>支持 GitHub Actions/Azure DevOps/GitLab/Jenkins</td></tr>
+                    <tr><td>--ci 模式</td><td><span class="status-badge status-current">已实现</span></td><td>自动 --headless --wait</td></tr>
+                    <tr><td>JUnit 报告导出</td><td><span class="status-badge status-current">已实现</span></td><td>本地生成 XML，CI 可解析</td></tr>
+                    <tr><td>BlockPipeline 决策</td><td><span class="status-badge status-current">已实现</span></td><td>根据 FailThreshold 决定是否阻塞</td></tr>
+                    <tr><td>Analyze 代码变更分析</td><td><span class="status-badge status-planned">规划中</span></td><td>需要新增 analyze 命令和后端 API</td></tr>
+                    <tr><td>风险等级自动判断</td><td><span class="status-badge status-planned">规划中</span></td><td>根据变更文件数和模块自动选择策略</td></tr>
+                    <tr><td>Jira 自动创建 Issue</td><td><span class="status-badge status-future">未来</span></td><td>需要 Jira API 集成</td></tr>
+                    <tr><td>Teams 自动通知</td><td><span class="status-badge status-future">未来</span></td><td>需要 Teams Webhook 集成</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ============ 流程图 5: 增量回归数据流（规划中） ============ -->
+        <div class="chart-card" id="incremental-flow">
+            <h2>6.5 增量回归数据流 <span class="status-badge status-planned">规划中</span></h2>
+            <p><strong>概述：</strong>展示规划的增量回归完整流程，包含详细的风险等级判定标准。当前版本仅支持全量执行，增量回归为未来演进方向。</p>
+            <div class="step-comment">规划说明：未来将通过 analyze 命令分析 Git Diff，计算变更影响范围和风险等级，选择对应执行策略，实现测试效率提升。</div>
+            <div class="mermaid">
+                flowchart TD
+                    Start["用户/CI触发<br/>mcp-test run --incremental"] -.-> CommitCheck{"是否指定<br/>commit范围?"}
+                    CommitCheck -.->|"是"| UseCommit["使用指定 commit"]
+                    CommitCheck -.->|"否"| AutoDiff["自动获取差异"]
+                    UseCommit -.-> Analyze["调用 analyze 命令<br/>规划中"]
+                    AutoDiff -.-> Analyze
+                    Analyze -.-> AnalyzeApi["POST /Cli/Analyze<br/>规划中 API"]
+                    AnalyzeApi -.-> GitDiff["Git Diff 解析"]
+                    GitDiff -.-> PathMap["代码路径映射"]
+                    PathMap -.-> GetCases["获取受影响用例"]
+                    GetCases -.-> CalcRisk["计算风险等级"]
+                    CalcRisk -.-> RiskDecision{"风险等级判定"}
+                    RiskDecision -.->|"等级1-2"| IncrementalRun["增量回归<br/>仅受影响用例"]
+                    RiskDecision -.->|"等级3"| MixedRun["增量+核心模块"]
+                    RiskDecision -.->|"等级4-5"| FullRun["全量回归"]
+                    IncrementalRun -.-> CurrentRun["调用当前 /Cli/Run"]
+                    MixedRun -.-> CurrentRun
+                    FullRun -.-> CurrentRun
+                    CurrentRun -.-> PollStatus["轮询状态<br/>已实现"]
+                    PollStatus -.-> GetResults["获取结果<br/>已实现"]
+                    GetResults -.-> GenReport["生成报告<br/>已实现"]
+                    style Start fill:#fff3cd,stroke:#ffc107,stroke-width:2px,stroke-dasharray: 5 5
+                    style CurrentRun fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style PollStatus fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style GetResults fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style GenReport fill:#d4edda,stroke:#28a745,stroke-width:2px
+            </div>
+            <h3>阶段详解：增量回归的4个执行阶段</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #ffc107; background: #fffdf5;">
+                    <h4><span class="layer-tag" style="background:#cca830">R1</span>触发与解析</h4>
+                    <span class="layer-purpose">作用：确定变更范围</span>
+                    <p>支持指定 commit 范围或自动获取 Git Diff，调用 analyze 命令分析代码变更。这是增量回归的入口，决定后续用例筛选范围。</p>
+                    <ul>
+                        <li>支持 --base/--target 指定 commit</li>
+                        <li>自动模式：获取最近一次推送的差异</li>
+                        <li>调用 POST /Cli/Analyze（规划中）</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #87ceeb; background: #f5fcff;">
+                    <h4><span class="layer-tag" style="background:#5fa8c8">R2</span>影响分析</h4>
+                    <span class="layer-purpose">作用：识别受影响用例</span>
+                    <p>将代码变更路径映射到测试用例，通过路径映射规则识别哪些用例受影响。这是增量回归的核心，决定了"测什么"。</p>
+                    <ul>
+                        <li>Git Diff → 变更文件路径</li>
+                        <li>路径映射 → 受影响的测试用例</li>
+                        <li>支持模块级和用例级映射</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #fbb; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#cc7777">R3</span>风险评级</h4>
+                    <span class="layer-purpose">作用：决定执行策略</span>
+                    <p>根据变更文件数和影响模块计算风险等级（1-5级），选择对应执行策略。低风险用增量，高风险用全量，平衡效率与质量。</p>
+                    <ul>
+                        <li>等级1-2：增量回归（仅受影响用例）</li>
+                        <li>等级3：增量+核心模块全量</li>
+                        <li>等级4-5：全量回归保障质量</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #28a745; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#28a745">R4</span>执行与报告</h4>
+                    <span class="layer-purpose">作用：复用已实现能力</span>
+                    <p>根据风险评级结果调用现有的 /Cli/Run 执行测试，复用已实现的轮询、结果获取、报告生成能力，无需重复开发。</p>
+                    <ul>
+                        <li>调用 /Cli/Run（已实现）</li>
+                        <li>轮询 Status（已实现）</li>
+                        <li>获取 Results + 生成报告（已实现）</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>风险等级判定标准（规划中）</h3>
+            <table class="risk-table">
+                <thead><tr><th>风险等级</th><th>判定条件</th><th>执行策略</th><th>预期效果</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>等级 1</strong></td><td>变更文件数 &lt;= 5个；仅修改非核心模块；无测试框架变更</td><td>增量回归（仅执行受影响用例）</td><td>执行时间缩短 70%+，资源消耗降低 60%</td></tr>
+                    <tr><td><strong>等级 2</strong></td><td>变更文件数 6-20个；无核心模块修改；无基础框架变更</td><td>增量回归（仅执行受影响用例）</td><td>执行时间缩短 50%+，资源消耗降低 40%</td></tr>
+                    <tr><td><strong>等级 3</strong></td><td>变更文件数 21-50个；或包含核心模块修改；或修改配置文件</td><td>增量+核心模块（增量用例 + 核心模块全量）</td><td>平衡效率与覆盖率，核心模块覆盖率 100%</td></tr>
+                    <tr><td><strong>等级 4</strong></td><td>变更文件数 51-100个；或修改基础框架；或修改数据库迁移</td><td>全量回归（执行所有用例）</td><td>确保质量，牺牲效率，覆盖率 100%</td></tr>
+                    <tr><td><strong>等级 5</strong></td><td>变更文件数 &gt; 100个；或修改核心架构；或涉及安全相关代码</td><td>全量回归（执行所有用例）</td><td>最高质量保障，执行时间最长</td></tr>
+                </tbody>
+            </table>
+            <div class="info-box">
+                <h4>核心模块定义（规划中）</h4>
+                <p>核心模块包括：认证模块(Auth)、用户管理(User)、订单系统(Order)、支付模块(Payment)、数据访问层(DAL)、公共框架(Framework)</p>
+            </div>
+        </div>
+
+        <!-- ============ 流程图 6: 外部系统集成数据流（规划中） ============ -->
+        <div class="chart-card" id="external-flow">
+            <h2>6.6 外部系统集成数据流 <span class="status-badge status-future">未来演进</span></h2>
+            <p><strong>概述：</strong>展示未来测试结果同步到 Jira、Teams、Azure DevOps 等外部系统的反馈闭环规划。当前版本仅支持本地报告生成。</p>
+            <div class="step-comment">规划说明：测试失败后，未来将通过 CLI 自动创建 Jira Issue、发送 Teams 通知、更新 Azure DevOps 工作项，形成完整反馈闭环。</div>
+            <div class="mermaid">
+                flowchart TD
+                    subgraph Current["当前已实现"]
+                        A1["测试执行完成"]
+                        A2["mcp-test results<br/>获取结果"]
+                        A3["本地生成报告<br/>JUnit/HTML/Summary"]
+                        A4["控制台输出<br/>失败用例详情"]
+                        A5["生成可点击链接<br/>含token免登录"]
+                    end
+                    subgraph Planned["规划中集成"]
+                        B1["解析失败用例"]
+                        B2{"是否有失败?"}
+                        B3["触发外部通知"]
+                        B4["Jira API<br/>创建Issue"]
+                        B5["Teams Webhook<br/>发送通知"]
+                        B6["Azure DevOps API<br/>关联工作项"]
+                    end
+                    subgraph Loop["反馈闭环"]
+                        C1["开发者收到通知"]
+                        C2["修复缺陷"]
+                        C3["代码提交"]
+                        C4["触发新一轮测试"]
+                    end
+                    A1 --> A2 --> A3
+                    A2 --> A4 --> A5
+                    A1 -.-> B1
+                    B1 -.-> B2
+                    B2 -.->|"是"| B3
+                    B2 -.->|"否"| A3
+                    B3 -.-> B4; B3 -.-> B5; B3 -.-> B6
+                    B4 -.-> C1; B5 -.-> C1; B6 -.-> C1
+                    C1 -.-> C2 -.-> C3 -.-> C4 -.-> A1
+                    style Current fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style Planned fill:#fff3cd,stroke:#ffc107,stroke-width:2px,stroke-dasharray: 5 5
+                    style Loop fill:#f8d7da,stroke:#dc3545,stroke-width:2px,stroke-dasharray: 5 5
+            </div>
+            <h3>层级详解：3个子图的作用与反馈闭环</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #28a745; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#28a745">绿色区</span>当前已实现</h4>
+                    <span class="layer-purpose">作用：本地结果输出</span>
+                    <p>测试完成后在本地完成结果获取、报告生成和链接创建，无需依赖外部系统。这是当前已能独立完成的能力闭环。</p>
+                    <ul>
+                        <li>results 获取详细结果</li>
+                        <li>JUnit/HTML/Summary 三格式报告</li>
+                        <li>控制台输出失败详情</li>
+                        <li>生成带 Token 的免登录链接</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #ffc107; background: #fffdf5;">
+                    <h4><span class="layer-tag" style="background:#cca830">黄色区</span>规划中集成</h4>
+                    <span class="layer-purpose">作用：多渠道通知</span>
+                    <p>当检测到失败用例时，自动向 Jira、Teams、Azure DevOps 三个外部系统同步信息，实现多渠道通知，确保开发者不会错过任何失败。</p>
+                    <ul>
+                        <li>Jira：自动创建 Issue 关联报告</li>
+                        <li>Teams：Webhook 发送结果卡片</li>
+                        <li>Azure DevOps：更新工作项状态</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #dc3545; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#dc3545">红色区</span>反馈闭环</h4>
+                    <span class="layer-purpose">作用：质量驱动开发</span>
+                    <p>从"测试失败 → 通知 → 修复 → 重新测试 → 通过关闭 Issue"形成完整闭环，让测试结果真正驱动开发流程，而非一次性输出。</p>
+                    <ul>
+                        <li>开发者收到通知 → 修复缺陷</li>
+                        <li>代码提交 → 触发新一轮测试</li>
+                        <li>测试通过 → 自动关闭 Jira Issue</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>当前已实现的外部交互</h3>
+            <ul>
+                <li><strong>本地报告导出</strong>：JUnit XML（CI 可解析）、HTML（可浏览器查看）、Summary JSON</li>
+                <li><strong>Web 链接生成</strong>：失败用例生成带 Token 的详情链接，支持免登录访问</li>
+                <li><strong>open 命令</strong>：自动打开浏览器访问详情页</li>
+                <li><strong>CI 阻塞决策</strong>：通过退出码控制 Pipeline 是否继续</li>
+            </ul>
+        </div>
+
+        <!-- ============ 流程图 7: 多服务器架构数据流（规划中） ============ -->
+        <div class="chart-card" id="multi-server-flow">
+            <h2>6.7 多服务器架构数据流 <span class="status-badge status-planned">规划中</span></h2>
+            <p><strong>概述：</strong>展示支持两种项目部署场景的架构设计：场景一为单服务器多子项目（同源），场景二为多服务器多项目（异源）。当前版本仅支持单服务器，多服务器为规划能力。</p>
+            <div class="step-comment">架构说明：场景一中所有子项目共享同一 Server 和 Token，通过 projectId 区分；场景二中每个服务器有独立的 Server、Token 和项目列表，需要独立认证，结果通过 ResultAggregator 聚合展示。</div>
+            <div class="mermaid">
+                flowchart TD
+                    subgraph CLI["CLI 命令层"]
+                        CMD["mcp-test 命令"]
+                        SERVERS_CMD["servers list/select/login<br/>多服务器管理"]
+                        RUN_ALL["run --all-servers<br/>跨服务器执行"]
+                        RESULTS_ALL["results --all-servers<br/>跨服务器汇总"]
+                    end
+                    subgraph Scene1["场景一：单服务器多子项目（同源）"]
+                        S1_SERVER["服务器A<br/>http://143.64.213.113:82/"]
+                        S1_TOKEN["共享 Token"]
+                        S1_API["ApiClient A"]
+                        S1_P1["项目1: FlowCore<br/>projectId=1"]
+                        S1_P2["项目2: FlowReport<br/>projectId=2"]
+                        S1_SERVER --> S1_TOKEN --> S1_API
+                        S1_API --> S1_P1
+                        S1_API --> S1_P2
+                    end
+                    subgraph Scene2["场景二：多服务器多项目（异源）"]
+                        S2_SERVER_A["服务器A<br/>http://143.64.213.113:82/<br/>部署 Flow"]
+                        S2_TOKEN_A["Token A<br/>独立认证"]
+                        S2_API_A["ApiClient A"]
+                        S2_SERVER_B["服务器B<br/>http://143.64.213.113:84/<br/>部署 OneForm"]
+                        S2_TOKEN_B["Token B<br/>独立认证"]
+                        S2_API_B["ApiClient B"]
+                        S2_SERVER_A --> S2_TOKEN_A --> S2_API_A
+                        S2_SERVER_B --> S2_TOKEN_B --> S2_API_B
+                    end
+                    subgraph Aggregator["结果聚合层（规划中）"]
+                        AGG["ResultAggregator<br/>跨服务器聚合"]
+                        MERGE["合并结果<br/>标识服务器+项目"]
+                        REPORT["生成综合报告"]
+                        AGG --> MERGE --> REPORT
+                    end
+                    CMD --> S1_API
+                    CMD --> S2_API_A
+                    CMD --> S2_API_B
+                    SERVERS_CMD --> S2_SERVER_A
+                    SERVERS_CMD --> S2_SERVER_B
+                    RUN_ALL --> S2_API_A
+                    RUN_ALL --> S2_API_B
+                    S1_API --> AGG
+                    S2_API_A --> AGG
+                    S2_API_B --> AGG
+                    RESULTS_ALL --> AGG
+                    style CLI fill:#bbf,stroke:#333,stroke-width:2px
+                    style Scene1 fill:#d4edda,stroke:#28a745,stroke-width:2px
+                    style Scene2 fill:#fff3cd,stroke:#ffc107,stroke-width:2px
+                    style Aggregator fill:#f8d7da,stroke:#dc3545,stroke-width:2px
+            </div>
+            <h3>层级详解：4个子图的作用与协作关系</h3>
+            <div class="layer-grid">
+                <div class="layer-card" style="border-left-color: #bbf; background: #f5f5ff;">
+                    <h4><span class="layer-tag" style="background:#7788cc">CLI 层</span>命令入口</h4>
+                    <span class="layer-purpose">作用：统一命令接口</span>
+                    <p>所有操作入口，包含 servers 多服务器管理、run --all-servers 跨服务器执行、results --all-servers 跨服务器汇总三大命令组。</p>
+                    <ul>
+                        <li>servers list/select/login：服务器管理</li>
+                        <li>run --all-servers：跨服务器批量执行</li>
+                        <li>results --all-servers：跨服务器结果汇总</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #28a745; background: #f5fff5;">
+                    <h4><span class="layer-tag" style="background:#28a745">场景一</span>单服务器多子项目</h4>
+                    <span class="layer-purpose">作用：同源项目分类</span>
+                    <p>同一后端实例中通过 projectId 区分子项目，共享 Server 和 Token。适用于同一系统的多业务模块场景，API 调用通过 projectId 参数路由。</p>
+                    <ul>
+                        <li>共享 Server + Token</li>
+                        <li>projectId 区分项目</li>
+                        <li>同一 ApiClient 实例</li>
+                        <li>示例：:82 下 FlowCore + FlowReport</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #ffc107; background: #fffdf5;">
+                    <h4><span class="layer-tag" style="background:#cca830">场景二</span>多服务器多项目</h4>
+                    <span class="layer-purpose">作用：异源系统集中管理</span>
+                    <p>不同业务系统部署在独立服务器，各自有独立 Server、Token 和认证体系。每个服务器需要独立 ApiClient 实例和独立认证。</p>
+                    <ul>
+                        <li>独立 Server + Token</li>
+                        <li>serverId + projectId 复合标识</li>
+                        <li>每服务器独立 ApiClient</li>
+                        <li>示例：:82 Flow + :84 OneForm</li>
+                    </ul>
+                </div>
+                <div class="layer-card" style="border-left-color: #dc3545; background: #fff5f5;">
+                    <h4><span class="layer-tag" style="background:#dc3545">聚合层</span>结果聚合</h4>
+                    <span class="layer-purpose">作用：跨服务器汇总</span>
+                    <p>ResultAggregator 将多个服务器的结果合并展示，每条结果同时携带 serverId 和 projectId，确保不会混淆结果归属。这是双场景的核心价值。</p>
+                    <ul>
+                        <li>跨服务器结果合并</li>
+                        <li>双标识：serverId + projectId</li>
+                        <li>生成综合通过率</li>
+                        <li>按服务器/项目分组展示</li>
+                    </ul>
+                </div>
+            </div>
+            <h3>两种场景对比</h3>
+            <table class="risk-table">
+                <thead><tr><th>维度</th><th>场景一：单服务器多子项目</th><th>场景二：多服务器多项目</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>Server 地址</strong></td><td>共享一个</td><td>每个项目独立</td></tr>
+                    <tr><td><strong>认证 Token</strong></td><td>共享一份</td><td>每个服务器独立</td></tr>
+                    <tr><td><strong>项目标识</strong></td><td>projectId（数字）</td><td>serverId + projectId（复合）</td></tr>
+                    <tr><td><strong>API 调用</strong></td><td>同一端点，projectId 参数</td><td>不同端点，需切换 ApiClient</td></tr>
+                    <tr><td><strong>结果归属</strong></td><td>通过 projectId 区分</td><td>通过 serverId + projectId 区分</td></tr>
+                    <tr><td><strong>典型用法</strong></td><td>同一系统的多业务模块</td><td>不同业务系统的集中管理</td></tr>
+                    <tr><td><strong>示例</strong></td><td>:82 下 FlowCore + FlowReport</td><td>:82 Flow + :84 OneForm</td></tr>
+                </tbody>
+            </table>
+            <h3>命令示例</h3>
+            <ul>
+                <li><strong>场景一</strong>：<code>mcp-test run --project FlowCore</code>（使用默认服务器）</li>
+                <li><strong>场景二</strong>：<code>mcp-test run --server flow-server --project FlowCore</code>（指定服务器）</li>
+                <li><strong>跨服务器批量</strong>：<code>mcp-test run --all-servers --ci</code>（所有服务器并发执行）</li>
+                <li><strong>跨服务器汇总</strong>：<code>mcp-test results --all-servers</code>（聚合所有服务器结果）</li>
+            </ul>
+        </div>
+
+        <div class="header" style="margin-top: 40px;">
+            <p style="font-size: 0.9rem; opacity: 0.8;">文档版本: v3.4 | 更新时间: 2026-07-02 | 每层增加详细解释说明</p>
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default', flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'linear' } });
+    </script>
+</body>
+</html>

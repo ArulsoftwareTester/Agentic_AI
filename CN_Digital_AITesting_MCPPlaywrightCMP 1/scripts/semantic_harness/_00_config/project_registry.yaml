@@ -1,0 +1,43 @@
+# Project ID registry for the harness DB layer.
+#
+# Replaces the hardcoded _PROJECT_IDS / _GAP_PROJECT_KEY constants in the
+# OLD runtime_enricher.py (per spec §2 "ADDED: Project Registry" and §7.7).
+#
+# Each project declares:
+#   case_run_project_ids: list of project IDs used in TestCaseRunHistoryEntity.ProjectId
+#                         (first ID is primary; remaining are legacy/back-compat)
+#   gap_project_key:      normalized key used in CapabilityGapEntity.Project
+#                         (NOT the numeric project ID — it's a string like "testing")
+#
+# PyYAML 5.1+ preserves mapping insertion order (per spec §9.3). IDs are
+# deduplicated via dict.fromkeys() at resolve time — duplicates here are
+# logged as WARNING but won't break anything.
+#
+# To add a new project: copy the testing_coworker entry, replace the IDs
+# and gap_project_key with real values from your DB.
+
+testing_coworker:
+  case_run_project_ids:
+    - "1001196378115809280"   # primary — actual case runs (TestName matches generated_cases_v2)
+    - "864893288526651392"     # legacy "WCX Testing" — keep for back-compat (empty RunHistory)
+  gap_project_key: "testing"
+
+# ── Placeholders for other projects ──────────────────────────────────────
+# Replace the "TBD" values with real IDs from your DB before using these
+# projects with the harness. Each project must have at least one
+# case_run_project_id and a non-empty gap_project_key.
+
+oneforma:
+  case_run_project_ids:
+    - "TBD"   # TODO: replace with real oneforma project ID
+  gap_project_key: "oneforma"
+
+flow:
+  case_run_project_ids:
+    - "TBD"   # TODO: replace with real flow project ID
+  gap_project_key: "flow"
+
+ups:
+  case_run_project_ids:
+    - "TBD"   # TODO: replace with real ups project ID
+  gap_project_key: "ups"

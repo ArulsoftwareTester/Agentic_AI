@@ -1,0 +1,179 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Dealforce Project Locator Profile
+# ═══════════════════════════════════════════════════════════════════════
+#  Tech Stack: Tailwind CSS + standard HTML + some Ant Design components
+#  URL: https://trustproxy.oneforma2.com/apps/dealforce-test/
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: dealforce
+extends: default
+
+button_strategies:
+- name: dealforce_text_button
+  description: Tailwind-styled button matched by visible text
+  condition: target_text
+  selectors:
+  - "button:has-text('{target_text}')"
+  - "header button:has-text('{target_text}')"
+  - "main button:has-text('{target_text}')"
+  - "a:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 70
+
+- name: dealforce_primary_button
+  description: Primary action button (bg-sky-500 class)
+  condition: target_text
+  selectors:
+  - "button.bg-sky-500:has-text('{target_text}')"
+  - "button[class*='bg-sky']:has-text('{target_text}')"
+  - "button[class*='bg-blue']:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 75
+
+- name: dealforce_nav_button
+  description: Side navigation button (emoji + text)
+  condition: target_text
+  selectors:
+  - "nav button:has-text('{target_text}')"
+  - "nav a:has-text('{target_text}')"
+  - "button.relative.flex.w-full:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 72
+
+- name: dealforce_ant_button
+  description: Ant Design button
+  condition: target_text
+  selectors:
+  - "button.ant-btn:has-text('{target_text}')"
+  - "button.ant-btn-primary:has-text('{target_text}')"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 68
+
+- name: dealforce_icon_button
+  description: Icon-only button (svg inside button)
+  condition: icon_name
+  selectors:
+  - "button:has(svg.lucide-{icon_name})"
+  - "button:has(svg[class*='lucide-{icon_name}'])"
+  - "tbody tr:has-text('{row_text}') button:has(svg)"
+  - "tbody tr td:last-child button:has(svg)"
+  require_visible: true
+  timeout_ms: 1200
+  priority: 66
+
+form_strategies:
+- name: dealforce_label_input
+  description: Input located via label[for] binding
+  condition: target_text
+  selectors:
+  - "label:has-text('{target_text}')"
+  - "label:has-text('{target_text}') ~ input"
+  - "label:has-text('{target_text}') + input"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 65
+
+- name: dealforce_placeholder_input
+  description: Input located by placeholder
+  condition: placeholder
+  selectors:
+  - "input[placeholder*='{placeholder}']"
+  - "input[type='text']"
+  - "input[type='email']"
+  - "input[type='password']"
+  - "input[type='search']"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 66
+
+- name: dealforce_ant_input
+  description: Ant Design input
+  condition: target_text
+  selectors:
+  - "input.ant-input"
+  - ".ant-form-item input"
+  - "label:has-text('{target_text}') ~ .ant-input"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 64
+
+- name: dealforce_select
+  description: Standard or Ant Design select dropdown
+  condition: target_text
+  selectors:
+  - "select:has(option:has-text('{target_text}'))"
+  - ".ant-select"
+  - "label:has-text('{target_text}') ~ .ant-select"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 63
+
+table_strategies:
+- name: dealforce_html_table_row
+  description: Standard HTML table row
+  condition: row_text
+  selectors:
+  - "table tbody tr:has-text('{row_text}')"
+  - "table tbody tr:first-child"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 70
+
+- name: dealforce_table_header
+  description: Table column header
+  condition: target_text
+  selectors:
+  - "table thead th:has-text('{target_text}')"
+  - "table thead tr th"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 68
+
+- name: dealforce_actions_cell
+  description: Actions column cell in a table row
+  condition: row_text
+  selectors:
+  - "table tbody tr:has-text('{row_text}') td:last-child"
+  - "table tbody tr:first-child td:last-child"
+  require_visible: true
+  timeout_ms: 1200
+  priority: 67
+
+- name: dealforce_card_grid
+  description: Grid card layout
+  condition: row_text
+  selectors:
+  - "div.grid > div:has-text('{row_text}')"
+  - "div[class*='grid'] > div:has-text('{row_text}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 65
+
+modal_strategies:
+- name: dealforce_dialog
+  description: Ant Design or standard dialog
+  condition: dialog_title
+  selectors:
+  - ".ant-modal:visible"
+  - "[role='dialog']:visible"
+  - ".ant-modal:has-text('{dialog_title}')"
+  - "[role='dialog']:has-text('{dialog_title}')"
+  require_visible: true
+  timeout_ms: 1500
+  priority: 75
+
+- name: dealforce_dialog_button
+  description: Button inside dialog
+  condition: target_text
+  selectors:
+  - ".ant-modal button:has-text('{target_text}')"
+  - "[role='dialog'] button:has-text('{target_text}')"
+  - ".ant-modal button.ant-btn-primary"
+  require_visible: true
+  timeout_ms: 1000
+  priority: 70

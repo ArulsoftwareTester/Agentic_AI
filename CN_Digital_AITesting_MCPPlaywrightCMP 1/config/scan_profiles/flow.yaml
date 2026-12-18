@@ -1,0 +1,48 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Flow 项目扫描配置 (Flow Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 flow-qa.centific.com / flow.centific.com 时，
+#  会自动加载这个文件，和 default.yaml 深度合并。
+#  这里只写 Flow 独有的扫描类别，通用的在 default.yaml 里。
+#
+#  【怎么扩展？】
+#  场景：Flow 页面有个新类型的自定义图标，default 扫描不到
+#  步骤：
+#    1. 在 categories 下加一个新类别（名字随便起）
+#    2. 写 selectors（CSS 选择器，告诉系统去哪找）
+#    3. 写 fields（找到后提取哪些信息）
+#    4. 保存即可，不用重启服务（热加载）
+#
+#  【合并规则】
+#  - categories 下的新类别：直接追加到 default 的 categories
+#  - 同名类别：Flow 的配置覆盖 default 的
+#  - 其他字段（version, profile_name）：Flow 的覆盖
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: flow
+extends: default
+
+categories:
+  # ── Flow 文档头部图标 ──
+  # 用途：Flow 文档编辑页面的自定义图标按钮（如 Labels display switch）
+  # 这些图标不是标准 button/a 标签，需要用 class 定位
+  flow_document_icons:
+    description: "Flow document header custom icon buttons"
+    selectors:
+      - "button.document-header-switch"           # switch 切换类按钮
+      - "button[class*='document-header']"        # 所有文档头部按钮
+      - "svg.document-header-switch-icon"         # svg 图标
+      - ".document-header-action"                 # 文档头部操作区
+    filters:
+      max_count: 20
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: aria_label, attr: "aria-label", max_length: 50 }
+      - { name: title, attr: "title", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+      - { name: cursor, expr: "window.getComputedStyle(el).cursor" }
+      - { name: outer_html, expr: "el.outerHTML", max_length: 200 }

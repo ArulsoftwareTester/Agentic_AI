@@ -1,0 +1,1548 @@
+app:
+  description: Flow MM 运行已锁定的测试用例，请勿删除
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: FlowMM_RunLockedTestCase
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables:
+  - description: ''
+    id: 55bd887a-5a48-4171-a997-154351f76d98
+    name: API_BASE_URL
+    selector:
+    - env
+    - API_BASE_URL
+    value: http://143.64.213.113
+    value_type: string
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: http-request
+      id: 1747409523662-source-1747574544475-target
+      source: '1747409523662'
+      sourceHandle: source
+      target: '1747574544475'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1747296290803-source-1747806505278-target
+      source: '1747296290803'
+      sourceHandle: source
+      target: '1747806505278'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: iteration-start
+        targetType: http-request
+      id: 1747296193052start-source-1747817843175-target
+      source: 1747296193052start
+      sourceHandle: source
+      target: '1747817843175'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: http-request
+        targetType: code
+      id: 1747817843175-source-1747894049225-target
+      source: '1747817843175'
+      sourceHandle: source
+      target: '1747894049225'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: if-else
+      id: 1747894049225-source-1748331386313-target
+      source: '1747894049225'
+      sourceHandle: source
+      target: '1748331386313'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: end
+      id: 1747706193967-source-1747322939528-target
+      source: '1747706193967'
+      sourceHandle: source
+      target: '1747322939528'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1749542085499-source-1747706193967-target
+      source: '1749542085499'
+      sourceHandle: source
+      target: '1747706193967'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: http-request
+      id: 1746780950001-source-1750317882359-target
+      source: '1746780950001'
+      sourceHandle: source
+      target: '1750317882359'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1750317882359-source-1750319317655-target
+      source: '1750317882359'
+      sourceHandle: source
+      target: '1750319317655'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1750319317655-source-1749610049128-target
+      source: '1750319317655'
+      sourceHandle: source
+      target: '1749610049128'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: if-else
+        targetType: code
+      id: 1748331386313-true-1748325918463-target
+      source: '1748331386313'
+      sourceHandle: 'true'
+      target: '1748325918463'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: http-request
+        targetType: tool
+      id: 1749610049128-source-1763007711258-target
+      source: '1749610049128'
+      sourceHandle: source
+      target: '1763007711258'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1763007711258-source-1747296290803-target
+      source: '1763007711258'
+      sourceHandle: source
+      target: '1747296290803'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: code
+        targetType: tool
+      id: 1748325918463-source-1763007784778-target
+      source: '1748325918463'
+      sourceHandle: source
+      target: '1763007784778'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        sourceType: tool
+        targetType: code
+      id: 1763007784778-source-1747409523662-target
+      source: '1763007784778'
+      sourceHandle: source
+      target: '1747409523662'
+      targetHandle: target
+      type: custom
+      zIndex: 1002
+    - data:
+        isInLoop: false
+        sourceType: iteration
+        targetType: tool
+      id: 1747296193052-source-1763007960178-target
+      source: '1747296193052'
+      sourceHandle: source
+      target: '1763007960178'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: code
+      id: 1763007960178-source-1749542085499-target
+      source: '1763007960178'
+      sourceHandle: source
+      target: '1749542085499'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: tool
+        targetType: tool
+      id: 1763007711258-fail-branch-1763007960178-target
+      source: '1763007711258'
+      sourceHandle: fail-branch
+      target: '1763007960178'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: iteration
+      id: 1764137876201-source-1747296193052-target
+      source: '1764137876201'
+      sourceHandle: source
+      target: '1747296193052'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: http-request
+        targetType: code
+      id: 1747806505278-source-1764552371456-target
+      source: '1747806505278'
+      sourceHandle: source
+      target: '1764552371456'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: http-request
+      id: 1764552371456-source-1764137876201-target
+      source: '1764552371456'
+      sourceHandle: source
+      target: '1764137876201'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - label: runGuid
+          max_length: 50
+          options: []
+          required: true
+          type: text-input
+          variable: runGuid
+        - label: module
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: module
+        - label: testCase
+          max_length: 10000
+          options: []
+          required: true
+          type: paragraph
+          variable: testCase
+        - label: userCredentials
+          max_length: 10000
+          options: []
+          required: true
+          type: paragraph
+          variable: userCredentials
+        - label: isMonitor
+          max_length: 48
+          options: []
+          required: true
+          type: number
+          variable: isMonitor
+        - label: testCaseId
+          max_length: 48
+          options: []
+          required: true
+          type: text-input
+          variable: testCaseId
+        - default: ''
+          hint: ''
+          label: environmentId
+          max_length: 48
+          options: []
+          placeholder: ''
+          required: true
+          type: text-input
+          variable: environmentId
+      height: 265
+      id: '1746780950001'
+      position:
+        x: 0
+        y: 36
+      positionAbsolute:
+        x: 0
+        y: 36
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        error_handle_mode: continue-on-error
+        height: 298
+        is_parallel: false
+        iterator_selector:
+        - '1747296290803'
+        - result_array
+        output_selector:
+        - '1747817843175'
+        - body
+        output_type: array[string]
+        parallel_nums: 10
+        selected: false
+        start_node_id: 1747296193052start
+        title: 迭代
+        type: iteration
+        width: 2418
+      height: 298
+      id: '1747296193052'
+      position:
+        x: 3098
+        y: 0
+      positionAbsolute:
+        x: 3098
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 2418
+      zIndex: 1
+    - data:
+        desc: ''
+        isInIteration: true
+        selected: false
+        title: ''
+        type: iteration-start
+      draggable: false
+      height: 48
+      id: 1747296193052start
+      parentId: '1747296193052'
+      position:
+        x: 60
+        y: 124
+      positionAbsolute:
+        x: 3158
+        y: 124
+      selectable: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-iteration-start
+      width: 44
+      zIndex: 1002
+    - data:
+        code: "import json\nimport base64\nfrom typing import List, Dict\n\ndef main(lockedTestData:\
+          \ str, loginResult: List[Dict], workflowSteps: str) -> dict:\n    try:\n\
+          \        decoded_workflowSteps = base64.b64decode(workflowSteps).decode('utf-8')\n\
+          \        data_steps = json.loads(decoded_workflowSteps)\n        steps =\
+          \ data_steps.get('steps', [])\n        data = json.loads(lockedTestData)\n\
+          \        lockedTestSteps = data.get(\"Data\", [])\n        lockedTestSteps\
+          \ = [item for item in lockedTestSteps if not item.get(\"TestSteps\", \"\"\
+          ).startswith(('start', 'end', 'Workflow', '0. Login'))]\n        result\
+          \ = []\n        for index, item in enumerate(steps, 0):\n            step_info\
+          \ = {\n                \"step_no\": item.get(\"step_no\", \"\"),\n     \
+          \           \"action\": item.get(\"action\", \"\"),\n                \"\
+          expectation\": item.get(\"expectation\", \"\"),\n                \"script\"\
+          : lockedTestSteps[index].get(\"TestScript\", \"\")\n            }\n    \
+          \        result.append(step_info)\n\n        first_result = loginResult[0]\n\
+          \        domeFileUrl = first_result.get(\"html\", \"\")\n        screenshotUrl\
+          \ = first_result.get(\"img\", \"\")\n        login = first_result.get(\"\
+          status\", \"success\")\n        if login == \"success\":\n            login_info\
+          \ = json.dumps({\"status\": \"passed\"})\n        else:\n            login_info\
+          \ = first_result.get(\"error\",\"\")\n        return {\n            'result_array':\
+          \ result,\n            'result_domeFileUrl': domeFileUrl,\n            'result_screenshotUrl':\
+          \ screenshotUrl,\n            'result_login': base64.b64encode(login_info.encode('utf-8')).decode('utf-8')\n\
+          \        }\n    except json.JSONDecodeError:\n        return {\n       \
+          \     'result_array': [],\n            'result_domeFileUrl': \"\",\n   \
+          \         'result_screenshotUrl': \"\",\n            'result_login': \"\"\
+          \n        }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result_array:
+            children: null
+            type: array[object]
+          result_domeFileUrl:
+            children: null
+            type: string
+          result_login:
+            children: null
+            type: string
+          result_screenshotUrl:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        title: StructuredArray
+        type: code
+        variables:
+        - value_selector:
+          - '1750317882359'
+          - body
+          variable: lockedTestData
+        - value_selector:
+          - '1763007711258'
+          - json
+          value_type: array[object]
+          variable: loginResult
+        - value_selector:
+          - '1750319317655'
+          - result_testscript
+          value_type: string
+          variable: workflowSteps
+      height: 52
+      id: '1747296290803'
+      position:
+        x: 1730
+        y: 123
+      positionAbsolute:
+        x: 1730
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        isInIteration: true
+        isInLoop: false
+        is_team_authorization: true
+        iteration_id: '1747296193052'
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: code
+            ja_JP: code
+            pt_BR: code
+            zh_Hans: code
+          llm_description: ''
+          max: null
+          min: null
+          name: code
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          code: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: flowmm_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: execute_script
+        tool_configurations: {}
+        tool_description: "执行Python代码并返回结果。\n\nArgs:\n    browser_id: 浏览器ID\n    code:\
+          \ 要执行的Python代码（base64编码）\n    isMonitor: 是否监控模式\nReturns:\n    包含执行结果的字典\n"
+        tool_label: execute_script
+        tool_name: execute_script
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          code:
+            type: mixed
+            value: '{{#1748325918463.result#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+        type: tool
+      height: 84
+      id: '1763007784778'
+      parentId: '1747296193052'
+      position:
+        x: 1472
+        y: 106
+      positionAbsolute:
+        x: 4570
+        y: 106
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1747296193052'
+          - output
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1747322939528'
+      position:
+        x: 6662
+        y: 119
+      positionAbsolute:
+        x: 6662
+        y: 119
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\nfrom typing import List, Dict\n\ndef main(item:\
+          \ dict, base64Script: str, scriptResult: List[Dict]) -> dict:\n    result\
+          \ = {\n        \"result_action\": \"\",\n        \"result_expectation\"\
+          : \"\",\n        \"result_script\": \"\",\n        \"result_actualresult\"\
+          :\"\",\n        \"result_domeFileUrl\": \"\",\n        \"result_screenshotUrl\"\
+          : \"\"\n    }\n    \n    step_no = item.get(\"step_no\", \"\")\n    action\
+          \ = item.get(\"action\", \"\")\n    result[\"result_action\"] = f\"{step_no}.\
+          \ {action}\"\n    result[\"result_expectation\"] = item.get(\"expectation\"\
+          , \"\")\n    result[\"result_script\"] = base64Script\n\n    # 处理 actual_result\n\
+          \    try:\n        actual_result = scriptResult[0]\n        success = actual_result.get(\"\
+          status\", \"success\")\n        if success == \"success\":\n           \
+          \ # 成功时只保留 success 字段\n            result_actual = json.dumps({\"status\"\
+          : \"passed\"})\n        else:\n            # 失败时保留 errors 字段\n         \
+          \   result_actual = actual_result.get(\"error\",\"\")\n\n        result[\"\
+          result_actualresult\"] = base64.b64encode(result_actual.encode('utf-8')).decode('utf-8')\n\
+          \        result[\"result_domeFileUrl\"] = actual_result.get(\"html\", \"\
+          \")\n        result[\"result_screenshotUrl\"] = actual_result.get(\"img\"\
+          , \"\")\n    except json.JSONDecodeError:\n        result[\"result_actualresult\"\
+          ] = str({\"errors\": \"Abnormal data format\"})\n\n    return result"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result_action:
+            children: null
+            type: string
+          result_actualresult:
+            children: null
+            type: string
+          result_domeFileUrl:
+            children: null
+            type: string
+          result_expectation:
+            children: null
+            type: string
+          result_screenshotUrl:
+            children: null
+            type: string
+          result_script:
+            children: null
+            type: string
+        selected: false
+        title: Processing execution results
+        type: code
+        variables:
+        - value_selector:
+          - '1747296193052'
+          - item
+          variable: item
+        - value_selector:
+          - '1748325918463'
+          - result
+          variable: base64Script
+        - value_selector:
+          - '1763007784778'
+          - json
+          value_type: array[object]
+          variable: scriptResult
+      height: 52
+      id: '1747409523662'
+      parentId: '1747296193052'
+      position:
+        x: 1794
+        y: 122
+      positionAbsolute:
+        x: 4892
+        y: 122
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-529
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"{{#1747409523662.result_action#}}\",\n  \"expectResult\"\
+              : \"{{#1747409523662.result_expectation#}}\",\n  \"testScript\": \"\
+              {{#1747409523662.result_script#}}\",\n  \"actualResult\": \"{{#1747409523662.result_actualresult#}}\"\
+              ,\n  \"url\": \"\",\n  \"domeFileUrl\":\"{{#1747409523662.result_domeFileUrl#}}\"\
+              ,\n  \"screenShortUrl\": \"{{#1747409523662.result_screenshotUrl#}}\"\
+              ,\n  \"tokenConsume\": 0,\n  \"environmentId\": \"{{#1746780950001.environmentId#}}\"\
+              ,\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747574544475'
+      parentId: '1747296193052'
+      position:
+        x: 2116
+        y: 77
+      positionAbsolute:
+        x: 5214
+        y: 77
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        error_strategy: fail-branch
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: config_data
+            ja_JP: config_data
+            pt_BR: config_data
+            zh_Hans: config_data
+          llm_description: ''
+          max: null
+          min: null
+          name: config_data
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          config_data: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: flowmm_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: login_FlowMM
+        tool_configurations: {}
+        tool_description: "登录FlowMM。\n\nArgs:\n    browser_id: 浏览器唯一id\n    config_data:\
+          \ base64账号密码等配置\n    isMonitor: 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: login_FlowMM
+        tool_name: login_FlowMM
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          config:
+            type: mixed
+            value: '{{#1746780950001.userCredentials#}}'
+          config_data:
+            type: mixed
+            value: '{{#1746780950001.userCredentials#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+        type: tool
+      height: 120
+      id: '1763007711258'
+      position:
+        x: 1368
+        y: 109
+      positionAbsolute:
+        x: 1368
+        y: 109
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-540
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"end\",\n  \"expectResult\": \"\",\n  \"testScript\":\
+              \ \"\",\n  \"actualResult\": \"\",\n  \"url\": \"\",\n  \"tokenConsume\"\
+              : 0,\n  \"domeFileUrl\":\"{{#1749542085499.video_file_url#}}\",\n  \"\
+              environmentId\": \"{{#1746780950001.environmentId#}}\",\n  \"testCaseId\"\
+              : \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: true
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747706193967'
+      position:
+        x: 6320
+        y: 92
+      positionAbsolute:
+        x: 6320
+        y: 92
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        is_team_authorization: true
+        paramSchemas:
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: browser_id
+            ja_JP: browser_id
+            pt_BR: browser_id
+            zh_Hans: browser_id
+          llm_description: ''
+          max: null
+          min: null
+          name: browser_id
+          options: []
+          placeholder: null
+          precision: null
+          required: true
+          scope: null
+          template: null
+          type: string
+        - auto_generate: null
+          default: null
+          form: llm
+          human_description:
+            en_US: ''
+            ja_JP: ''
+            pt_BR: ''
+            zh_Hans: ''
+          label:
+            en_US: isMonitor
+            ja_JP: isMonitor
+            pt_BR: isMonitor
+            zh_Hans: isMonitor
+          llm_description: ''
+          max: null
+          min: null
+          name: isMonitor
+          options: []
+          placeholder: null
+          precision: null
+          required: false
+          scope: null
+          template: null
+          type: number
+        params:
+          browser_id: ''
+          isMonitor: ''
+        provider_id: my-apimcp-server
+        provider_name: flowmm_playwright_mcptool
+        provider_type: mcp
+        selected: false
+        title: close_browser
+        tool_configurations: {}
+        tool_description: "关闭指定浏览器。\n\nArgs:\n    browser_id: 浏览器ID\n    isMonitor:\
+          \ 是否监控模式（默认1）\nReturns:\n    包含执行结果的字典\n"
+        tool_label: close_browser
+        tool_name: close_browser
+        tool_node_version: '2'
+        tool_parameters:
+          browser_id:
+            type: mixed
+            value: '{{#1746780950001.runGuid#}}'
+          isMonitor:
+            type: variable
+            value:
+            - '1746780950001'
+            - isMonitor
+        type: tool
+      height: 84
+      id: '1763007960178'
+      position:
+        x: 5636
+        y: 121
+      positionAbsolute:
+        x: 5636
+        y: 121
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-505
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"start: {{#1750319317655.result_stepcount#}}\",\n  \"\
+              expectResult\": \"\",\n  \"testScript\": \"\",\n  \"actualResult\":\
+              \ \"\",\n  \"url\": \"\",\n  \"tokenConsume\": 0,\n  \"domeFileUrl\"\
+              :\"\",\n  \"screenShortUrl\": \"\",\n  \"environmentId\": \"{{#1746780950001.environmentId#}}\"\
+              ,\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1747806505278'
+      position:
+        x: 2072
+        y: 78
+      positionAbsolute:
+        x: 2072
+        y: 78
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GetLastDomeFileUrl
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/GetLastDomeFileUrl?BatchDetailId={{#1746780950001.runGuid#}}'
+        variables: []
+      height: 175
+      id: '1747817843175'
+      parentId: '1747296193052'
+      position:
+        x: 184
+        y: 60
+      positionAbsolute:
+        x: 3282
+        y: 60
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\ndef main(arg1: str) -> dict:\n    data = json.loads(arg1)\n\
+          \    domeFileUrl = data.get('Data', '')\n    return {\n        \"result_domeFileUrl\"\
+          : domeFileUrl,\n    }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result_domeFileUrl:
+            children: null
+            type: string
+        selected: false
+        title: Extract DomeFileURL
+        type: code
+        variables:
+        - value_selector:
+          - '1747817843175'
+          - body
+          variable: arg1
+      height: 52
+      id: '1747894049225'
+      parentId: '1747296193052'
+      position:
+        x: 506
+        y: 122
+      positionAbsolute:
+        x: 3604
+        y: 122
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\nimport base64\nfrom urllib.parse import urlparse\n\ndef\
+          \ main(step: dict, userCredentials: str) -> dict:\n    decoded_code = base64.b64decode(userCredentials).decode('utf-8')\n\
+          \    json_data = json.loads(decoded_code)\n    test_url = json_data.get('url',\
+          \ '')\n    parsed = urlparse(test_url)\n    testscript = step.get(\"script\"\
+          ,\"\")\n    testscript = base64.b64decode(testscript).decode('utf-8')\n\
+          \    testscript = testscript.replace(\"{{host}}\", parsed.hostname)\n  \
+          \  testscript = base64.b64encode(testscript.encode('utf-8')).decode('utf-8')\n\
+          \    return { \"result\": testscript }"
+        code_language: python3
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Scriptb64encode
+        type: code
+        variables:
+        - value_selector:
+          - '1747296193052'
+          - item
+          variable: step
+        - value_selector:
+          - '1746780950001'
+          - userCredentials
+          value_type: string
+          variable: userCredentials
+      height: 52
+      id: '1748325918463'
+      parentId: '1747296193052'
+      position:
+        x: 1150
+        y: 121.05749434944795
+      positionAbsolute:
+        x: 4248
+        y: 121.05749434944795
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        cases:
+        - case_id: 'true'
+          conditions:
+          - comparison_operator: not empty
+            id: ca235b3e-e1bd-4535-ae12-9fec0077a9e0
+            value: ''
+            varType: string
+            variable_selector:
+            - '1747894049225'
+            - result_domeFileUrl
+          id: 'true'
+          logical_operator: and
+        desc: ''
+        isInIteration: true
+        isInLoop: false
+        iteration_id: '1747296193052'
+        selected: false
+        title: 条件分支
+        type: if-else
+      height: 124
+      id: '1748331386313'
+      parentId: '1747296193052'
+      position:
+        x: 828
+        y: 86
+      positionAbsolute:
+        x: 3926
+        y: 86
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 1002
+    - data:
+        code: "import json\nfrom typing import List, Dict\n\ndef main(data: List[Dict])\
+          \ -> dict:\n    try:\n        status = data[0].get('status', '')\n     \
+          \   if status != 'success':\n            return {\"video_file_url\": \"\"\
+          }\n        result = data[0].get('result')\n        video_file_url = result\
+          \ if isinstance(result, str) else \"\"\n        return {\"video_file_url\"\
+          : video_file_url}\n    except Exception:\n        return {\"video_file_url\"\
+          : \"\"}\t"
+        code_language: python3
+        desc: ''
+        outputs:
+          video_file_url:
+            children: null
+            type: string
+        selected: false
+        title: GetVideoPath
+        type: code
+        variables:
+        - value_selector:
+          - '1763007960178'
+          - json
+          value_type: array[object]
+          variable: data
+      height: 52
+      id: '1749542085499'
+      position:
+        x: 5978
+        y: 137
+      positionAbsolute:
+        x: 5978
+        y: 137
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-490
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"Workflow formatted prompt words\",\n  \"expectResult\"\
+              : \"\",\n  \"testScript\": \"{{#1750319317655.result_testscript#}}\"\
+              ,\n  \"actualResult\": \"\",\n  \"url\": \"\",\n  \"tokenConsume\":\
+              \ 0,\n  \"domeFileUrl\":\"\",\n  \"screenShortUrl\": \"\",\n  \"environmentId\"\
+              : \"{{#1746780950001.environmentId#}}\",\n  \"testCaseId\": \"{{#1746780950001.testCaseId#}}\"\
+              \n}"
+          type: json
+        desc: ''
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1749610049128'
+      position:
+        x: 1026
+        y: 98
+      positionAbsolute:
+        x: 1026
+        y: 98
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data: []
+          type: none
+        desc: ''
+        headers: ''
+        method: get
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: GetLockedTestCase
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCase/GetLockTestCaseScript?testCaseId={{#1746780950001.testCaseId#}}'
+        variables: []
+      height: 159
+      id: '1750317882359'
+      position:
+        x: 342
+        y: 72
+      positionAbsolute:
+        x: 342
+        y: 72
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\nfrom urllib.parse import urlparse\n\ndef\
+          \ main(lockedTestData: str, userCredentials: str) -> dict:\n    try:\n \
+          \       decoded_code = base64.b64decode(userCredentials).decode('utf-8')\n\
+          \        json_data = json.loads(decoded_code)\n        test_url = json_data.get('url',\
+          \ '')\n        parsed = urlparse(test_url)\n        data = json.loads(lockedTestData)\n\
+          \        lockedTestSteps = data.get(\"Data\", [])\n        \n        # Initialize\
+          \ default values\n        testscript = \"\"\n        stepcount = 0\n\n \
+          \       # Find Workflow step (case-insensitive check)\n        workflow_steps\
+          \ = [\n            item for item in lockedTestSteps \n            if str(item.get(\"\
+          TestSteps\", \"\")).lower().startswith(\"workflow\")\n        ]\n      \
+          \  if workflow_steps:\n            testscript = workflow_steps[0].get(\"\
+          TestScript\", \"\")\n            testscript = base64.b64decode(testscript).decode('utf-8')\n\
+          \            testscript = testscript.replace(\"{{host}}\", parsed.hostname)\n\
+          \            testscript = base64.b64encode(testscript.encode('utf-8')).decode('utf-8')\n\
+          \n        # Find start step (case-insensitive check)\n        start_steps\
+          \ = [\n            item for item in lockedTestSteps \n            if str(item.get(\"\
+          TestSteps\", \"\")).lower().startswith(\"start:\")\n        ]\n        if\
+          \ start_steps:\n            try:\n                stepcount_str = start_steps[0].get(\"\
+          TestSteps\", \"\").split(\":\")[1].strip()\n                stepcount =\
+          \ int(stepcount_str)\n            except (IndexError, ValueError):\n   \
+          \             stepcount = 0\n\n        return {\n            'result_testscript':\
+          \ testscript,\n            'result_stepcount': stepcount\n        }\n  \
+          \  except json.JSONDecodeError:\n        return {\n            'result_testscript':\
+          \ \"\",\n            'result_stepcount': 0\n        }"
+        code_language: python3
+        desc: ''
+        outputs:
+          result_stepcount:
+            children: null
+            type: number
+          result_testscript:
+            children: null
+            type: string
+        selected: false
+        title: TestCaseb64encode
+        type: code
+        variables:
+        - value_selector:
+          - '1750317882359'
+          - body
+          variable: lockedTestData
+      height: 52
+      id: '1750319317655'
+      position:
+        x: 684
+        y: 143
+      positionAbsolute:
+        x: 684
+        y: 143
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        authorization:
+          config: null
+          type: no-auth
+        body:
+          data:
+          - id: key-value-517
+            key: ''
+            type: text
+            value: "{\n  \"batchDetailId\": \"{{#1746780950001.runGuid#}}\",\n  \"\
+              scheme\": \"{{#1746780950001.module#}}\",\n  \"testCase\": \"{{#1746780950001.testCase#}}\"\
+              ,\n  \"certificate\": \"{{#1746780950001.userCredentials#}}\",\n  \"\
+              testSteps\": \"0. Login\",\n  \"expectResult\": \"\",\n  \"testScript\"\
+              : \"{{#1764552371456.result_base64script#}}\",\n   \"actualResult\"\
+              : \"{{#1747296290803.result_login#}}\",\n  \"url\": \"\",\n  \"tokenConsume\"\
+              : 0,\n  \"domeFileUrl\":\"{{#1747296290803.result_domeFileUrl#}}\",\n\
+              \  \"screenShortUrl\": \"{{#1747296290803.result_screenshotUrl#}}\"\
+              ,\n  \"environmentId\": \"{{#1746780950001.environmentId#}}\",\n  \"\
+              testCaseId\": \"{{#1746780950001.testCaseId#}}\"\n}"
+          type: json
+        headers: 'accept:text/plain
+
+          Content-Type:application/json-patch+json'
+        method: post
+        params: ''
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 100
+        selected: false
+        ssl_verify: true
+        timeout:
+          max_connect_timeout: 0
+          max_read_timeout: 0
+          max_write_timeout: 0
+        title: PostTestCaseRunResult
+        type: http-request
+        url: '{{#env.API_BASE_URL#}}/TestCaseRunResult/Create'
+        variables: []
+      height: 141
+      id: '1764137876201'
+      position:
+        x: 2756
+        y: 78
+      positionAbsolute:
+        x: 2756
+        y: 78
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import json\nimport base64\n\ndef main(userCredentials: str) -> dict:\n\
+          \    decoded_bytes = base64.b64decode(userCredentials)\n    decoded_code\
+          \ = decoded_bytes.decode('utf-8')\n    json_data = json.loads(decoded_code)\n\
+          \    test_url = json_data.get('url', '')\n    username = json_data.get('name',\
+          \ '')\n    password = json_data.get('password', '')\n    \n    original_code\
+          \ = \"\"\"\n    # 导航到登录页面\n    await page.goto(\"<TEST_URL_PLACEHOLDER>\"\
+          , timeout=60000)\n    print(\"等待登录页面加载...\")\n    # 等待页面加载完成\n    await\
+          \ page.wait_for_load_state(\"networkidle\", timeout=60000)\n    # 填写用户名和密码\n\
+          \    await page.fill(\"#normal_login_username\", \"<USERNAME_PLACEHOLDER>\"\
+          )\n    await page.fill(\"#normal_login_password\", \"<PASSWORD_PLACEHOLDER>\"\
+          )\n    # 点击登录按钮\n    await page.click(\"button[type='submit']\")\n    #\
+          \ 等待登录成功\n    await page.wait_for_load_state(\"networkidle\", timeout=60000)\n\
+          \    print(\"登录成功！\")\"\"\"\n    actual_values = {\n        '<TEST_URL_PLACEHOLDER>':\
+          \ test_url,\n        '<USERNAME_PLACEHOLDER>': username,\n        '<PASSWORD_PLACEHOLDER>':\
+          \ password\n    }\n    # 替换占位符为实际值\n    for placeholder, value in actual_values.items():\n\
+          \        original_code = original_code.replace(placeholder, value)\n   \
+          \ print(original_code)\n    base64_encoded = base64.b64encode(original_code.encode('utf-8')).decode('utf-8')\n\
+          \    return {\n        \"result_base64script\": base64_encoded,\n    }"
+        code_language: python3
+        outputs:
+          result_base64script:
+            children: null
+            type: string
+        selected: false
+        title: GenerateLoginScript
+        type: code
+        variables:
+        - value_selector:
+          - '1746780950001'
+          - userCredentials
+          value_type: string
+          variable: userCredentials
+      height: 52
+      id: '1764552371456'
+      position:
+        x: 2414
+        y: 123
+      positionAbsolute:
+        x: 2414
+        y: 123
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -6375.116936185706
+      y: 0.7897345571322489
+      zoom: 1.0610015965572788
+  rag_pipeline_variables: []

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Helper Manifest · Template Segment Inventory</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-light.min.css" />
+  <style>
+    /* === Design tokens (match mockup) === */
+    :root {
+      --primary: #0066ff;
+      --primary-dark: #0052cc;
+      --primary-light: #e6f0ff;
+      --bg-page: #f5f7fa;
+      --bg-card: #ffffff;
+      --border: #eef2f6;
+      --text-1: #1a1f36;
+      --text-2: #4a5568;
+      --text-3: #718096;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 4px 12px rgba(16, 24, 40, 0.06);
+      --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.08);
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --orange: #ea580c;
+      --orange-bg: #ffedd5;
+      --purple: #9333ea;
+      --purple-bg: #f3e8ff;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --teal: #0d9488;
+      --teal-bg: #ccfbf1;
+      --pink: #db2777;
+      --pink-bg: #fce7f3;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-page);
+      color: var(--text-1);
+      font-size: 14px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* === Top nav === */
+    .topNav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+    }
+    .topNavInner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .topNavBrand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 16px; font-weight: 700; color: var(--text-1);
+    }
+    .topNavBrand i { color: var(--primary); font-size: 20px; }
+    .topNavMeta {
+      font-size: 12px; color: var(--text-3);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); margin-right: 4px;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
+    }
+
+    /* === Hero === */
+    .hero { padding: 36px 32px 16px; background: linear-gradient(180deg, #f5f7fa 0%, #ffffff 100%); }
+    .heroInner { max-width: 1200px; margin: 0 auto; }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; color: var(--text-1); }
+    .hero p { margin: 0; color: var(--text-2); font-size: 14px; max-width: 720px; }
+    .heroBadges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .heroBadge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 999px;
+      background: var(--primary-light); color: var(--primary-dark);
+      font-size: 12px; font-weight: 500;
+    }
+
+    /* === Stats === */
+    .statsRow { padding: 16px 32px; }
+    .statsGrid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px;
+    }
+    .statCard {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .statCard .statLabel {
+      font-size: 11px; color: var(--text-3); text-transform: uppercase;
+      letter-spacing: 0.5px; font-weight: 600; margin-bottom: 4px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .statCard .statValue { font-size: 24px; font-weight: 700; color: var(--text-1); }
+    .statCard .statHint { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+    .statCard.total { border-left: 3px solid var(--primary); }
+    .statCard.shared { border-left: 3px solid var(--green); }
+    .statCard.overridden { border-left: 3px solid var(--orange); }
+    .statCard.orphan { border-left: 3px solid var(--red); }
+    .statCard.templates { border-left: 3px solid var(--teal); }
+    .statCard.duplicates { border-left: 3px solid var(--purple); }
+    .statCard.dead { border-left: 3px solid var(--pink); }
+
+    /* === Container === */
+    .container { max-width: 1200px; margin: 0 auto; padding: 8px 32px 32px; }
+
+    /* === Control bar === */
+    .controlBar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border);
+      margin-bottom: 16px; flex-wrap: wrap;
+    }
+    .filterTabs { display: flex; gap: 4px; }
+    .filterTab {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 14px; border: 1px solid var(--border); background: var(--bg-card);
+      border-radius: 999px; cursor: pointer; font-size: 13px; color: var(--text-2);
+      transition: all 0.15s;
+    }
+    .filterTab:hover { border-color: var(--primary); color: var(--primary); }
+    .filterTab.active {
+      background: var(--primary); color: #fff; border-color: var(--primary);
+    }
+    .filterTab .count {
+      background: rgba(0, 0, 0, 0.06); padding: 1px 6px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+    }
+    .filterTab.active .count { background: rgba(255, 255, 255, 0.2); }
+    .rightControls { display: flex; gap: 8px; align-items: center; }
+    .projectSelect, .sortSelect {
+      padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px;
+      background: var(--bg-card); color: var(--text-1); font-size: 13px;
+    }
+    .searchBox {
+      position: relative; flex: 1; min-width: 220px; max-width: 320px;
+    }
+    .searchBox i {
+      position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+      color: var(--text-3); font-size: 12px;
+    }
+    .searchBox input {
+      width: 100%; padding: 7px 10px 7px 28px; border: 1px solid var(--border);
+      border-radius: 6px; font-size: 13px; background: var(--bg-card);
+    }
+    .searchBox input:focus { outline: none; border-color: var(--primary); }
+
+    /* === Segment card === */
+    .segmentList { display: flex; flex-direction: column; gap: 8px; }
+    .segmentCard {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .segmentCard:hover { box-shadow: var(--shadow-md); border-color: #d8dee5; }
+    .segmentCardHead {
+      display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+      cursor: pointer;
+    }
+    .segmentIcon {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .segmentIcon.helper { background: var(--primary-light); color: var(--primary); }
+    .segmentIcon.shared { background: var(--green-bg); color: var(--green); }
+    .segmentIcon.overridden { background: var(--orange-bg); color: var(--orange); }
+    .segmentIcon.orphan { background: var(--red-bg); color: var(--red); }
+    .segmentIcon.duplicate { background: var(--purple-bg); color: var(--purple); }
+    .segmentIcon.dead { background: var(--pink-bg); color: var(--pink); }
+    .segmentTitle { flex: 1; min-width: 0; }
+    .segmentName {
+      font-size: 14px; font-weight: 600; color: var(--text-1);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .segmentName code {
+      font-family: "SF Mono", Monaco, Consolas, monospace;
+      background: var(--bg-page); padding: 1px 6px; border-radius: 4px;
+      font-size: 13px; color: var(--primary-dark);
+    }
+    .segmentSubtitle {
+      font-size: 12px; color: var(--text-3); margin-top: 2px;
+      display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+    }
+    .segmentSubtitle .file { color: var(--text-2); }
+    .segmentBadges { display: flex; gap: 4px; flex-wrap: wrap; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge.shared { background: var(--green-bg); color: var(--green); }
+    .badge.overridden { background: var(--orange-bg); color: var(--orange); }
+    .badge.orphan { background: var(--red-bg); color: var(--red); }
+    .badge.duplicate { background: var(--purple-bg); color: var(--purple); }
+    .badge.dead { background: var(--pink-bg); color: var(--pink); }
+    .badge.projects { background: var(--teal-bg); color: var(--teal); }
+    .badge.loc { background: var(--bg-page); color: var(--text-2); }
+    .segmentMeta {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 12px; color: var(--text-3); flex-shrink: 0;
+    }
+    .chevron { transition: transform 0.15s; color: var(--text-3); }
+    .segmentCard.expanded .chevron { transform: rotate(180deg); }
+    .segmentCardBody {
+      display: none; padding: 0 16px 16px;
+      border-top: 1px solid var(--border); margin-top: 0;
+    }
+    .segmentCard.expanded .segmentCardBody { display: block; }
+    .bodyGrid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      padding-top: 12px;
+    }
+    .bodySection h4 {
+      margin: 0 0 8px; font-size: 12px; color: var(--text-3);
+      text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .metaList { list-style: none; padding: 0; margin: 0; }
+    .metaList li {
+      padding: 6px 0; border-bottom: 1px dashed var(--border);
+      font-size: 13px; display: flex; gap: 8px; align-items: center;
+    }
+    .metaList li:last-child { border-bottom: none; }
+    .metaList .label { color: var(--text-3); font-size: 12px; min-width: 80px; }
+    .metaList .value { color: var(--text-1); font-weight: 500; }
+    .metaList .value code {
+      background: var(--bg-page); padding: 1px 6px; border-radius: 4px;
+      font-family: "SF Mono", Monaco, Consolas, monospace; font-size: 12px;
+    }
+    .projList { display: flex; flex-wrap: wrap; gap: 4px; }
+    .projChip {
+      background: var(--primary-light); color: var(--primary-dark);
+      padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 500;
+    }
+
+    /* === Loading / error states === */
+    .loadingState, .errorState, .emptyState {
+      max-width: 1200px; margin: 40px auto; padding: 40px;
+      text-align: center; color: var(--text-3);
+    }
+    .errorState { color: var(--red); }
+    .spinner {
+      width: 32px; height: 32px; border: 3px solid var(--border);
+      border-top-color: var(--primary); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* === Footer === */
+    .footer {
+      max-width: 1200px; margin: 0 auto; padding: 24px 32px 40px;
+      text-align: center; font-size: 12px; color: var(--text-3);
+      border-top: 1px solid var(--border); margin-top: 40px;
+    }
+    .footer a { color: var(--primary); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .statsGrid { grid-template-columns: repeat(2, 1fr); }
+      .bodyGrid { grid-template-columns: 1fr; }
+      .controlBar { flex-direction: column; align-items: stretch; }
+      .rightControls { flex-direction: column; align-items: stretch; }
+      .searchBox { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top nav -->
+  <div class="topNav">
+    <div class="topNavInner">
+      <div class="topNavBrand">
+        <i class="fas fa-puzzle-piece"></i>
+        Template Segment Inventory · Helper Manifest
+      </div>
+      <div class="topNavMeta">
+        <span id="liveStatus"><span class="dot"></span>Loading...</span>
+        <span>·</span>
+        <span><i class="far fa-clock"></i> <span id="generatedAt">—</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="heroInner">
+      <h1>Helper Manifest Knowledge Panel</h1>
+      <p>
+        Browse every helper function across all project templates. Each entry shows
+        where it is <strong>defined</strong>, which projects <strong>use</strong> it,
+        whether it is <strong>shared</strong>, <strong>overridden</strong>,
+        <strong>orphan</strong>, <strong>duplicated</strong>, or <strong>dead code</strong>.
+        Sourced live from <code>GET /api2/helper-manifest</code>.
+      </p>
+      <div class="heroBadges" id="heroBadges">
+        <span class="heroBadge"><i class="fas fa-bolt"></i>auto-generated at MCP startup</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="statsRow">
+    <div class="statsGrid" id="statsGrid">
+      <div class="statCard total">
+        <div class="statLabel"><i class="fas fa-cubes"></i>Total Helpers</div>
+        <div class="statValue" id="statTotal">—</div>
+        <div class="statHint">All helper functions</div>
+      </div>
+      <div class="statCard shared">
+        <div class="statLabel"><i class="fas fa-share-alt"></i>Shared</div>
+        <div class="statValue" id="statShared">—</div>
+        <div class="statHint">Used by 2+ projects</div>
+      </div>
+      <div class="statCard overridden">
+        <div class="statLabel"><i class="fas fa-code-branch"></i>Overridden</div>
+        <div class="statValue" id="statOverridden">—</div>
+        <div class="statHint">Per-project override</div>
+      </div>
+      <div class="statCard orphan">
+        <div class="statLabel"><i class="fas fa-unlink"></i>Orphan</div>
+        <div class="statValue" id="statOrphan">—</div>
+        <div class="statHint">Defined but unused</div>
+      </div>
+      <div class="statCard templates">
+        <div class="statLabel"><i class="fas fa-file-code"></i>Templates</div>
+        <div class="statValue" id="statTemplates">—</div>
+        <div class="statHint">Template files</div>
+      </div>
+      <div class="statCard duplicates">
+        <div class="statLabel"><i class="fas fa-copy"></i>Duplicates</div>
+        <div class="statValue" id="statDuplicates">—</div>
+        <div class="statHint">Same code, multiple files</div>
+      </div>
+      <div class="statCard dead">
+        <div class="statLabel"><i class="fas fa-skull"></i>Dead Code</div>
+        <div class="statValue" id="statDead">—</div>
+        <div class="statHint">Candidates for removal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main container -->
+  <div class="container">
+    <!-- Control bar -->
+    <div class="controlBar">
+      <div class="filterTabs" id="filterTabs">
+        <button class="filterTab active" data-filter="all">
+          <i class="fas fa-list"></i>All <span class="count" id="cntAll">0</span>
+        </button>
+        <button class="filterTab" data-filter="shared">
+          <i class="fas fa-share-alt"></i>Shared <span class="count" id="cntShared">0</span>
+        </button>
+        <button class="filterTab" data-filter="overridden">
+          <i class="fas fa-code-branch"></i>Overridden <span class="count" id="cntOverridden">0</span>
+        </button>
+        <button class="filterTab" data-filter="orphan">
+          <i class="fas fa-unlink"></i>Orphan <span class="count" id="cntOrphan">0</span>
+        </button>
+        <button class="filterTab" data-filter="duplicate">
+          <i class="fas fa-copy"></i>Duplicates <span class="count" id="cntDuplicate">0</span>
+        </button>
+        <button class="filterTab" data-filter="dead">
+          <i class="fas fa-skull"></i>Dead <span class="count" id="cntDead">0</span>
+        </button>
+      </div>
+      <div class="rightControls">
+        <select class="projectSelect" id="projectSelect">
+          <option value="all">All projects</option>
+        </select>
+        <select class="sortSelect" id="sortSelect">
+          <option value="name">Sort: Name</option>
+          <option value="usage">Sort: Usage (desc)</option>
+          <option value="projects">Sort: Projects (desc)</option>
+        </select>
+        <div class="searchBox">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search helper name..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- Segment list -->
+    <div id="segmentList">
+      <div class="loadingState">
+        <div class="spinner"></div>
+        Loading helper manifest from MCP...
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Powered by <a href="/api2/helper-manifest" target="_blank">/api2/helper-manifest</a> ·
+    Generated by P7 (Helper Manifest) + P8 (Test Impact Map) at MCP startup.
+  </div>
+
+  <script>
+    // ============================================================
+    // State
+    // ============================================================
+    const state = {
+      data: null,           // full response from /api2/helper-manifest
+      helpers: [],          // state.data.manifest.helpers (with derived flags)
+      duplicates: [],       // state.data.manifest.duplicates
+      deadCode: [],         // state.data.manifest.dead_code
+      stats: {},            // state.data.stats
+      filter: 'all',
+      project: 'all',
+      sort: 'name',
+      search: '',
+      projects: new Set(),
+    };
+
+    // ============================================================
+    // Fetch + render
+    // ============================================================
+    async function loadManifest() {
+      try {
+        const res = await fetch('/api2/helper-manifest', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json.status !== 'ok' && json.status !== 'success') {
+          throw new Error(`Response status: ${json.status}`);
+        }
+        state.data = json;
+        state.stats = json.stats || {};
+        state.helpers = (json.manifest?.helpers || []).map(h => ({
+          ...h,
+          // Derive: isShared = used_by >= 2 projects
+          isShared: (h.used_by || []).length >= 2,
+          // isOrphan = used_by is empty (defined but not used)
+          isOrphan: (h.used_by || []).length === 0,
+          // isDuplicate = duplicated_in not empty
+          isDuplicate: (h.duplicated_in || []).length > 0,
+        }));
+        state.duplicates = json.manifest?.duplicates || [];
+        state.deadCode = json.manifest?.dead_code || [];
+
+        // Collect project list from defined_in / used_by
+        const projectSet = new Set();
+        state.helpers.forEach(h => {
+          (h.defined_in || []).forEach(p => projectSet.add(p.split('.')[0]));
+          (h.used_by || []).forEach(p => projectSet.add(p.split('.')[0]));
+          (h.duplicated_in || []).forEach(p => projectSet.add(p.split('.')[0]));
+        });
+        state.projects = projectSet;
+
+        renderStats();
+        renderProjectSelector();
+        renderHeroBadges();
+        renderFilterCounts();
+        renderSegmentList();
+        document.getElementById('liveStatus').innerHTML =
+          '<span class="dot"></span>Live · auto-generated at MCP startup';
+        document.getElementById('generatedAt').textContent =
+          json.manifest?.generated_at || json.generated_at || '—';
+      } catch (err) {
+        console.error('Failed to load manifest:', err);
+        document.getElementById('segmentList').innerHTML = `
+          <div class="errorState">
+            <i class="fas fa-exclamation-triangle" style="font-size: 32px;"></i>
+            <h3>Failed to load helper manifest</h3>
+            <p>${err.message}</p>
+            <p style="margin-top: 12px; color: var(--text-3); font-size: 12px;">
+              Check that MCP server is running on port 8002 and
+              <code>/api2/helper-manifest</code> responds.
+            </p>
+          </div>`;
+        document.getElementById('liveStatus').innerHTML =
+          '<span class="dot" style="background: var(--red); box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.18);"></span>Error';
+      }
+    }
+
+    function renderStats() {
+      const s = state.stats;
+      document.getElementById('statTotal').textContent = s.total_helpers ?? '—';
+      document.getElementById('statShared').textContent = s.shared_helpers ?? '—';
+      document.getElementById('statOverridden').textContent = s.overridden_helpers ?? '—';
+      document.getElementById('statOrphan').textContent = s.orphan_helpers ?? '—';
+      document.getElementById('statTemplates').textContent = s.total_templates ?? '—';
+      document.getElementById('statDuplicates').textContent = s.total_duplicates ?? '—';
+      document.getElementById('statDead').textContent = s.total_dead_code ?? '—';
+    }
+
+    function renderProjectSelector() {
+      const sel = document.getElementById('projectSelect');
+      const currentValue = state.project;
+      const projects = Array.from(state.projects).sort();
+      sel.innerHTML = `<option value="all">All projects (${projects.length})</option>` +
+        projects.map(p => `<option value="${p}">${p}</option>`).join('');
+      sel.value = currentValue;
+    }
+
+    function renderHeroBadges() {
+      const s = state.stats;
+      const projects = state.projects.size;
+      const totalHelpers = s.total_helpers ?? 0;
+      const duplicates = s.total_duplicates ?? 0;
+      const dead = s.total_dead_code ?? 0;
+      document.getElementById('heroBadges').innerHTML = `
+        <span class="heroBadge"><i class="fas fa-project-diagram"></i>${projects} projects</span>
+        <span class="heroBadge"><i class="fas fa-cubes"></i>${totalHelpers} helpers</span>
+        <span class="heroBadge"><i class="fas fa-copy"></i>${duplicates} duplicates</span>
+        <span class="heroBadge"><i class="fas fa-skull"></i>${dead} dead code</span>
+        <span class="heroBadge"><i class="fas fa-bolt"></i>regenerated on MCP restart</span>
+      `;
+    }
+
+    function renderFilterCounts() {
+      const h = state.helpers;
+      document.getElementById('cntAll').textContent = h.length;
+      document.getElementById('cntShared').textContent = h.filter(x => x.isShared).length;
+      document.getElementById('cntOverridden').textContent = h.filter(x => x.has_override).length;
+      document.getElementById('cntOrphan').textContent = h.filter(x => x.isOrphan).length;
+      document.getElementById('cntDuplicate').textContent = h.filter(x => x.isDuplicate).length;
+      document.getElementById('cntDead').textContent = h.filter(x => x.dead_code).length;
+    }
+
+    function getFilteredHelpers() {
+      let list = state.helpers.slice();
+      // Filter
+      if (state.filter === 'shared') list = list.filter(h => h.isShared);
+      else if (state.filter === 'overridden') list = list.filter(h => h.has_override);
+      else if (state.filter === 'orphan') list = list.filter(h => h.isOrphan);
+      else if (state.filter === 'duplicate') list = list.filter(h => h.isDuplicate);
+      else if (state.filter === 'dead') list = list.filter(h => h.dead_code);
+      // Project filter
+      if (state.project !== 'all') {
+        list = list.filter(h =>
+          (h.defined_in || []).some(p => p.split('.')[0] === state.project) ||
+          (h.used_by || []).some(p => p.split('.')[0] === state.project) ||
+          (h.duplicated_in || []).some(p => p.split('.')[0] === state.project)
+        );
+      }
+      // Search
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        list = list.filter(h =>
+          h.name.toLowerCase().includes(q) ||
+          (h.defined_in || []).some(p => p.toLowerCase().includes(q)) ||
+          (h.used_by || []).some(p => p.toLowerCase().includes(q))
+        );
+      }
+      // Sort
+      if (state.sort === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
+      else if (state.sort === 'usage') list.sort((a, b) => (b.used_by?.length || 0) - (a.used_by?.length || 0));
+      else if (state.sort === 'projects') list.sort((a, b) => {
+        const bp = new Set((b.defined_in || []).concat(b.used_by || []).map(p => p.split('.')[0])).size;
+        const ap = new Set((a.defined_in || []).concat(a.used_by || []).map(p => p.split('.')[0])).size;
+        return bp - ap;
+      });
+      return list;
+    }
+
+    function escapeHtml(s) {
+      if (s == null) return '';
+      return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function renderSegmentList() {
+      const list = getFilteredHelpers();
+      const container = document.getElementById('segmentList');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="emptyState">
+            <i class="fas fa-folder-open" style="font-size: 32px; color: var(--text-3);"></i>
+            <h3>No helpers match the current filters</h3>
+            <p>Try adjusting the filter tabs, project selector, or search query.</p>
+          </div>`;
+        return;
+      }
+      container.innerHTML = list.map(h => renderHelperCard(h)).join('');
+      // Attach click handlers
+      container.querySelectorAll('.segmentCardHead').forEach(head => {
+        head.addEventListener('click', () => {
+          const card = head.closest('.segmentCard');
+          card.classList.toggle('expanded');
+        });
+      });
+    }
+
+    function renderHelperCard(h) {
+      const definedIn = (h.defined_in || []).map(p =>
+        `<span class="projChip">${escapeHtml(p)}</span>`).join('');
+      const usedBy = (h.used_by || []).map(p =>
+        `<span class="projChip">${escapeHtml(p)}</span>`).join('');
+      const duplicatedIn = (h.duplicated_in || []).map(p =>
+        `<span class="projChip">${escapeHtml(p)}</span>`).join('');
+
+      // Badges
+      const badges = [];
+      if (h.isShared) badges.push('<span class="badge shared"><i class="fas fa-share-alt"></i>SHARED</span>');
+      if (h.has_override) badges.push('<span class="badge overridden"><i class="fas fa-code-branch"></i>OVERRIDE</span>');
+      if (h.isOrphan) badges.push('<span class="badge orphan"><i class="fas fa-unlink"></i>ORPHAN</span>');
+      if (h.isDuplicate) badges.push('<span class="badge duplicate"><i class="fas fa-copy"></i>DUPLICATE</span>');
+      if (h.dead_code) badges.push('<span class="badge dead"><i class="fas fa-skull"></i>DEAD</span>');
+      const projectCount = new Set(
+        (h.defined_in || []).concat(h.used_by || []).map(p => p.split('.')[0])
+      ).size;
+      badges.push(`<span class="badge projects"><i class="fas fa-project-diagram"></i> ${projectCount} project${projectCount === 1 ? '' : 's'}</span>`);
+
+      // Icon variant
+      let iconClass = 'helper';
+      if (h.dead_code) iconClass = 'dead';
+      else if (h.isOrphan) iconClass = 'orphan';
+      else if (h.isDuplicate) iconClass = 'duplicate';
+      else if (h.has_override) iconClass = 'overridden';
+      else if (h.isShared) iconClass = 'shared';
+
+      const iconMap = {
+        helper: 'fa-cog', shared: 'fa-share-alt', overridden: 'fa-code-branch',
+        orphan: 'fa-unlink', duplicate: 'fa-copy', dead: 'fa-skull',
+      };
+
+      return `
+        <div class="segmentCard">
+          <div class="segmentCardHead">
+            <div class="segmentIcon ${iconClass}"><i class="fas ${iconMap[iconClass]}"></i></div>
+            <div class="segmentTitle">
+              <div class="segmentName">
+                <code>${escapeHtml(h.name)}</code>
+              </div>
+              <div class="segmentSubtitle">
+                <span class="file"><i class="far fa-file-code"></i> ${(h.defined_in || [])[0] || '—'}</span>
+                <span>·</span>
+                <span>Used by <strong>${(h.used_by || []).length}</strong> project(s)</span>
+              </div>
+            </div>
+            <div class="segmentBadges">${badges.join('')}</div>
+            <div class="segmentMeta">
+              <i class="fas fa-chevron-down chevron"></i>
+            </div>
+          </div>
+          <div class="segmentCardBody">
+            <div class="bodyGrid">
+              <div class="bodySection">
+                <h4><i class="fas fa-code"></i>Definition</h4>
+                <ul class="metaList">
+                  <li>
+                    <span class="label">Name</span>
+                    <span class="value"><code>${escapeHtml(h.name)}</code></span>
+                  </li>
+                  <li>
+                    <span class="label">Defined in</span>
+                    <span class="value"><div class="projList">${definedIn || '<em style="color:var(--text-3)">—</em>'}</div></span>
+                  </li>
+                  <li>
+                    <span class="label">Has override</span>
+                    <span class="value">${h.has_override ? '<span style="color: var(--orange)">Yes</span>' : 'No'}</span>
+                  </li>
+                  <li>
+                    <span class="label">Dead code</span>
+                    <span class="value">${h.dead_code ? '<span style="color: var(--pink)">Yes</span>' : 'No'}</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="bodySection">
+                <h4><i class="fas fa-sitemap"></i>Usage</h4>
+                <ul class="metaList">
+                  <li>
+                    <span class="label">Used by</span>
+                    <span class="value"><div class="projList">${usedBy || '<em style="color:var(--text-3)">— orphan —</em>'}</div></span>
+                  </li>
+                  <li>
+                    <span class="label">Duplicated in</span>
+                    <span class="value"><div class="projList">${duplicatedIn || '<em style="color:var(--text-3)">—</em>'}</div></span>
+                  </li>
+                  <li>
+                    <span class="label">Project count</span>
+                    <span class="value">${projectCount}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // ============================================================
+    // Event handlers
+    // ============================================================
+    document.getElementById('filterTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filterTab');
+      if (!btn) return;
+      document.querySelectorAll('.filterTab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filter = btn.dataset.filter;
+      renderSegmentList();
+    });
+    document.getElementById('projectSelect').addEventListener('change', (e) => {
+      state.project = e.target.value;
+      renderSegmentList();
+    });
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderSegmentList();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderSegmentList();
+    });
+
+    // ============================================================
+    // Init
+    // ============================================================
+    loadManifest();
+  </script>
+</body>
+</html>

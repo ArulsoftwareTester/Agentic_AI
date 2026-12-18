@@ -1,0 +1,95 @@
+# Element DNA Registry Schema
+# Defines the structure of DNA YAML files
+
+version: "1.0"
+
+fields:
+  id:
+    type: string
+    required: true
+    description: "Unique DNA identifier (e.g., 'project_selector')"
+
+  description:
+    type: string
+    required: true
+    description: "Human-readable description of the element"
+
+  component_type:
+    type: string
+    required: true
+    description: "Component framework type (e.g., 'ant_design_dropdown_button')"
+
+  confidence:
+    type: float
+    required: true
+    min: 0.0
+    max: 1.0
+    description: "DNA confidence score (0-1)"
+
+  needs_human_review:
+    type: bool
+    required: true
+    default: true
+    description: "Whether this DNA needs manual review before use"
+
+  dom_signature:
+    type: object
+    required: true
+    fields:
+      trigger_pattern:
+        type: string
+        required: true
+      menu_pattern:
+        type: string
+        required: false
+      dynamic_text:
+        type: bool
+        required: false
+      stable_attributes:
+        type: array
+        items: string
+
+  localization_strategies:
+    type: array
+    required: true
+    min_items: 1
+    items:
+      fields:
+        id:
+          type: string
+          required: true
+        strategy_ref:
+          type: string
+          required: false
+          description: "Reference to L1-L13 locator strategy"
+        custom_steps:
+          type: array
+          required: false
+          description: "Custom DSL steps (max 1, last fallback only)"
+        params:
+          type: object
+          required: false
+
+  params_schema:
+    type: object
+    required: true
+    description: "Parameter schema for variable substitution"
+
+  fallback_ead_alias:
+    type: string
+    required: false
+    description: "EAD alias to use if all DNA strategies fail"
+
+  maintenance:
+    type: object
+    required: true
+    fields:
+      source_files:
+        type: array
+        items: string
+      source_hash:
+        type: string
+      last_verified:
+        type: string
+      auto_update_pending:
+        type: bool

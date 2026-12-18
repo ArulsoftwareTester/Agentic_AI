@@ -1,0 +1,441 @@
+{
+  "updated_at": "2026-09-25",
+  "description": "External SUT bootstrap (no FE source in repo, static probe chain is always empty). Live UI truth probed from https://flow-qa.centific.com/tms via in-context adapter login (FlowLoginStrategy + OTP auto-fetch). Page keys = live sidebar menu labels (AntD menu: SPAN.ant-menu-title-content <- LI.ant-menu-item <- UL.ant-menu.c-menu) so census menu-click navigation (Strategy 1) works WITHOUT page.goto — any document reload drops the SPA session. Expander menus (Skills & Tools / Assets / Users / Settings) are intentionally excluded: clicking them does not navigate (no URL change, no captured child-page routes).",
+  "evidence": [
+    "notes/flow_tms/harness/_probe_nav_full.py (v4 focused probe: in-context login + sidebar DOM chains + 5-page detail collection, no BFS, 2026-09-22)",
+    "notes/flow_tms/harness/_live_nav_inventory.json (9 live menu URLs + AntD sidebar DOM chains + full sidebar leaf texts, 2026-09-22)",
+    "notes/flow_tms/harness/_live_pages_inventory.json (per-page live element details: buttons/placeholders/table_headers for 5 confirmed pages; 4 expander menus recorded as non-navigating, 2026-09-22)",
+    "notes/flow_tms/harness/runtime_dom_inventory.json (2026-09-25): 'Document Translation' was RENAMED to 'Text Content Localization' on the live sidebar (URL /tms/document unchanged; click-verified). nav_menu value updated to the live label; nav_menu_aliases section added mapping drifted menu names + semantic page descriptions to live labels (consumed by IntentResolver._resolve_menu_label; batch B-family ~45 cases failed on exactly this)."
+  ],
+  "nav_menu": {
+    "Dashboard": "Dashboard",
+    "AI Agent Localization": "AI Agent Localization",
+    "Document Translation": "Text Content Localization",
+    "Video Translation": "Video Translation",
+    "Image Translation": "Image Translation"
+  },
+  "nav_menu_aliases": {
+    "document translation": "Text Content Localization",
+    "document translation page": "Text Content Localization",
+    "document translation页面": "Text Content Localization",
+    "document translation 页面": "Text Content Localization",
+    "document translation tasks": "Text Content Localization",
+    "document translation task": "Text Content Localization",
+    "document translation tasks page": "Text Content Localization",
+    "access document translation page": "Text Content Localization",
+    "video translation projects": "Video Translation",
+    "video translation project": "Video Translation",
+    "projects list": "Video Translation",
+    "project list page": "Video Translation",
+    "the project list page": "Video Translation",
+    "main page of the system": "Dashboard",
+    "the main page of the system": "Dashboard",
+    "主导航页面": "Dashboard",
+    "centific flow project management page": "Dashboard"
+  },
+  "route_url": {
+    "Dashboard": "/dashboard",
+    "AI Agent Localization": "/agent-localization",
+    "Document Translation": "/document",
+    "Video Translation": "/projects",
+    "Image Translation": "/image-translation"
+  },
+  "element_add": [
+    {
+      "page": "Dashboard",
+      "element_type": "dropdown",
+      "label": "Date Range",
+      "container": "Dashboard"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "button",
+      "label": "Create New Project",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "search_input",
+      "label": "Search by Project Name / Creator",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "form_field",
+      "label": "Start Date",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "form_field",
+      "label": "End Date",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "checkbox",
+      "label": "Only view my projects",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "#",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Action",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Created Time",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Creator",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Due Date",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "File Count",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Progress",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Project Description",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Project Name",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "AI Agent Localization",
+      "element_type": "table_column",
+      "label": "Vendor",
+      "container": "AI Agent Localization"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "button",
+      "label": "Create New Project",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "search_input",
+      "label": "Search by Project Name / Creator",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "form_field",
+      "label": "Start Date",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "form_field",
+      "label": "End Date",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "checkbox",
+      "label": "Only view my projects",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "#",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Action",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Created Time",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Creator",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Due Date",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "File Count",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Progress",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Project Description",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Project Name",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Type",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Document Translation",
+      "element_type": "table_column",
+      "label": "Vendor",
+      "container": "Document Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "button",
+      "label": "Create New Project",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "search_input",
+      "label": "Search by Project Name / Creator",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "form_field",
+      "label": "Start Date",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "form_field",
+      "label": "End Date",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "checkbox",
+      "label": "Only view my projects",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "#",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Action",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Created Time",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Creator",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Due Date",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "File Count",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Progress",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Project Description",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Project Name",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Video Translation",
+      "element_type": "table_column",
+      "label": "Vendor",
+      "container": "Video Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "button",
+      "label": "Create New Project",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "search_input",
+      "label": "Search by Project Name / Creator",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "form_field",
+      "label": "Start Date",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "form_field",
+      "label": "End Date",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "checkbox",
+      "label": "Only view my projects",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "#",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Action",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Created Time",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Creator",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Due Date",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "File Count",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Progress",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Project Description",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Project Name",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Status",
+      "container": "Image Translation"
+    },
+    {
+      "page": "Image Translation",
+      "element_type": "table_column",
+      "label": "Vendor",
+      "container": "Image Translation"
+    }
+  ]
+}

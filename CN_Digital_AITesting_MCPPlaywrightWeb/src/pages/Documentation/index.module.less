@@ -1,0 +1,661 @@
+/* Documentation Page - Feature Reference Hub with Sidebar Navigation */
+
+.docs-page {
+  display: flex;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* ===================== Sidebar ===================== */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: #f8fafd;
+  border-right: 1px solid #eef2f6;
+  z-index: 100;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d0d5dd transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 4px;
+}
+
+.sidebar-inner {
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1f36;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0 8px 16px;
+  border-bottom: 1px solid #eef2f6;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4a5568;
+  transition: all 0.15s ease;
+  text-align: left;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-link i {
+  font-size: 14px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.sidebar-link-active {
+  background: #e6f0ff;
+  color: #0066ff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #0066ff;
+}
+
+.sidebar-link-active i {
+  color: #0066ff;
+}
+
+.sidebar-stats {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid #eef2f6;
+}
+
+.sidebar-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.sidebar-stat-value {
+  font-weight: 700;
+  color: #0066ff;
+  font-size: 13px;
+}
+
+/* ===================== Main Content ===================== */
+
+.main-content {
+  margin-left: 240px;
+  flex: 1;
+  min-width: 0;
+}
+
+.docs-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 40px;
+}
+
+/* ===================== Hero ===================== */
+
+.docs-hero {
+  text-align: center;
+  margin-bottom: 56px;
+  padding: 40px 0 32px;
+}
+
+.hero-badge {
+  background: #e6f0ff;
+  color: #0066ff;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 42px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.hero-desc {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  color: #4a5568;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.hero-tech-pills {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f8fafd;
+  border: 1px solid #eef2f6;
+  padding: 8px 20px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a1f36;
+}
+
+.tech-pill i {
+  color: #0066ff;
+}
+
+/* ===================== Feature Sections ===================== */
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.feature-doc-section {
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 24px;
+  padding: 32px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  scroll-margin-top: 24px;
+}
+
+.feature-doc-section:hover {
+  border-color: #c0d0ff;
+  box-shadow: 0 8px 24px rgba(0, 102, 255, 0.06);
+}
+
+.feature-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.feature-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 0;
+  flex: 1;
+  min-width: 200px;
+}
+
+/* ===================== Status Badges ===================== */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-complete {
+  background: #e6f7e6;
+  color: #00a63e;
+}
+
+.status-progress {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.status-design {
+  background: #f0e6ff;
+  color: #6b21b0;
+}
+
+/* ===================== Feature Body ===================== */
+
+.feature-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.feature-overview h3,
+.feature-capabilities h3,
+.feature-architecture h3,
+.feature-specs h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1f36;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feature-overview h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: #0066ff;
+  border-radius: 2px;
+}
+
+.feature-capabilities h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: #00a63e;
+  border-radius: 2px;
+}
+
+.feature-architecture h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: #6b21b0;
+  border-radius: 2px;
+}
+
+.feature-specs h3::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 16px;
+  background: #ff9f7f;
+  border-radius: 2px;
+}
+
+.feature-overview p {
+  font-size: 15px;
+  color: #4a5568;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===================== Capabilities List ===================== */
+
+.feature-capabilities ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.feature-capabilities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+}
+
+.feature-capabilities li i {
+  color: #00a63e;
+  font-size: 14px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+/* ===================== Architecture Mini Diagram ===================== */
+
+.arch-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #f8fafd;
+  border: 1px solid #eef2f6;
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+
+.arch-step-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: #ffffff;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1f36;
+  white-space: nowrap;
+}
+
+.arch-arrow {
+  color: #0066ff;
+  font-size: 16px;
+}
+
+/* ===================== Spec Badges ===================== */
+
+.feature-specs {
+  padding-top: 4px;
+}
+
+.spec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: #f0f2f5;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4a5568;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  transition: background 0.15s ease;
+}
+
+.spec-badge:hover {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+/* ===================== CLI Link Card ===================== */
+
+.feature-extra {
+  margin-top: 4px;
+}
+
+.cli-link-card {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #e6f0ff, #f0e6ff);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0066ff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cli-link-card:hover {
+  background: linear-gradient(135deg, #d0e4ff, #e0d6ff);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* ===================== Back to Top ===================== */
+
+.back-to-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #0066ff;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 4px 16px rgba(0, 102, 255, 0.3);
+  transition: all 0.2s ease;
+  z-index: 200;
+}
+
+.back-to-top:hover {
+  background: #0052cc;
+  box-shadow: 0 6px 20px rgba(0, 102, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+/* ===================== Footer ===================== */
+
+.docs-footer {
+  margin-top: 64px;
+  padding: 32px 0;
+  border-top: 1px solid #eef2f6;
+  display: flex;
+  justify-content: space-between;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.docs-footer a {
+  color: #6b7280;
+  text-decoration: none;
+  margin-right: 24px;
+}
+
+.docs-footer a:hover {
+  color: #0066ff;
+}
+
+/* ===================== Typography ===================== */
+
+h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.text-large {
+  font-size: 18px;
+  color: #4a5568;
+}
+
+.text-secondary {
+  color: #6b7280;
+}
+
+.text-small {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ===================== Reusable Badges ===================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+  background: #f0f2f5;
+  color: #1a1f36;
+}
+
+.badge-blue {
+  background: #e6f0ff;
+  color: #0066ff;
+}
+
+.badge-success {
+  background: #e6f7e6;
+  color: #00a63e;
+}
+
+.badge-purple {
+  background: #f0e6ff;
+  color: #6b21b0;
+}
+
+/* ===================== Responsive ===================== */
+
+@media (max-width: 1200px) {
+  .docs-container {
+    max-width: 100%;
+    padding: 40px 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #eef2f6;
+  }
+
+  .sidebar-inner {
+    padding: 16px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar-link {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-link-active {
+    box-shadow: inset 0 -2px 0 #0066ff;
+  }
+
+  .sidebar-stats {
+    display: flex;
+    gap: 24px;
+    border-top: none;
+    padding-top: 8px;
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .docs-container {
+    padding: 24px 16px;
+  }
+
+  .feature-doc-section {
+    padding: 20px;
+  }
+
+  .feature-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .feature-header h2 {
+    font-size: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+  }
+
+  .arch-mini {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .arch-step-group {
+    flex-wrap: nowrap;
+  }
+
+  .docs-footer {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-tech-pills {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spec-list {
+    flex-direction: column;
+  }
+
+  .feature-capabilities li {
+    font-size: 13px;
+  }
+}

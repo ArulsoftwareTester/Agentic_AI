@@ -1,0 +1,865 @@
+project: flow_tms
+industry: ''
+entity_hierarchy:
+  page_dependencies: []
+  entities:
+  - name: User
+    parent: Vendor
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: My Profile
+      phantom: false
+  - name: Vendor
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Users > Vendors
+      phantom: false
+  - name: Resource
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Users > Resources
+      phantom: false
+  - name: Video Translation Project
+    parent: Vendor
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Video Translation Projects
+      phantom: false
+  - name: Video
+    parent: Video Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Video Translation Projects > Project Detail
+      phantom: false
+  - name: Video Translation Task
+    parent: Video Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Video Translation Projects > Create Translation Task
+      phantom: false
+  - name: Configure Template
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Video Translation Projects > Create Translation Task
+      phantom: false
+  - name: Term Base
+    parent: Document Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Term Base
+      phantom: false
+  - name: Term
+    parent: Term Base
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Term Base > Term Base Detail
+      phantom: false
+  - name: Concept Group
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Term Base > Term Base Detail
+      phantom: false
+  - name: Style Guide
+    parent: AI Agent Localization Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Style Guides
+      phantom: false
+  - name: Style Guide Rule
+    parent: Style Guide
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Style Guides > Style Guide Detail
+      phantom: false
+  - name: Translation Memory
+    parent: Document Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Translation Memories
+      phantom: false
+    - page_name: Assets > Translation Memories
+      phantom: false
+    - page_name: TM management page
+      phantom: false
+  - name: Document Translation Project
+    parent: Vendor
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Document Translation
+      phantom: false
+  - name: Document
+    parent: Document Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Document Translation > Project Detail
+      phantom: false
+  - name: Document Translation Task
+    parent: Document Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Document Translation > Project Detail
+      phantom: false
+    - page_name: Document Translation Tasks
+      phantom: false
+  - name: Image Translation Project
+    parent: Vendor
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Image Translation
+      phantom: false
+  - name: Image
+    parent: Image Translation Project
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Image Translation > Project Detail
+      phantom: false
+  - name: Image Translation Task
+    parent: Image
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Image Translation > Project Detail
+      phantom: false
+  - name: AI Agent Localization Project
+    parent: Vendor
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: AI Agent Localization
+      phantom: false
+  - name: Workspace Settings
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Settings > Workspace Settings
+      phantom: false
+  - name: Dashboard Metric
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Dashboard
+      phantom: false
+  - name: Pronunciation Dictionary
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Pronunciation Dictionary
+      phantom: false
+  - name: Translation Unit
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Translation unit list page
+      phantom: false
+    - page_name: Edit interface
+      phantom: false
+  - name: Translation Unit Comment
+    parent: null
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Comment popup
+      phantom: false
+  - name: Translation Task
+    parent: Translation Memory
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Project tasks
+      phantom: false
+    - page_name: New task page
+      phantom: false
+    - page_name: Task detail page
+      phantom: false
+  - name: TM Match Result
+    parent: Translation Task
+    id_field: Id
+    label_field: Name
+    properties: []
+    pages:
+    - page_name: Task detail page
+      phantom: false
+test_data_naming:
+  prefix: AutoTest
+  unique_strategy: timestamp
+  format: '{prefix}-{timestamp}'
+core_flows:
+- name: Apply More Filters
+  pages:
+  - Term Base > Term Base Detail
+  priority: P3
+  entity: Term
+  action: null
+  ui_selector: null
+- name: Cancel Profile Edit
+  pages:
+  - My Profile
+  priority: P3
+  entity: User
+  action: null
+  ui_selector: null
+- name: Clear Last Name
+  pages:
+  - My Profile
+  priority: P3
+  entity: User
+  action: null
+  ui_selector: null
+- name: Create AI Agent Localization Project
+  pages:
+  - AI Agent Localization
+  priority: P3
+  entity: AI Agent Localization Project
+  action: null
+  ui_selector: null
+- name: Create Document Translation Project
+  pages:
+  - Document Translation
+  priority: P3
+  entity: Document Translation Project
+  action: null
+  ui_selector: null
+- name: Create Document Translation Task
+  pages:
+  - Document Translation > Project Detail
+  priority: P3
+  entity: Document Translation Task
+  action: null
+  ui_selector: null
+- name: Create Image Translation Project
+  pages:
+  - Image Translation
+  priority: P3
+  entity: Image Translation Project
+  action: null
+  ui_selector: null
+- name: Create New Vendor
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Create Term Base
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Create Translation Memory
+  pages:
+  - Translation Memories
+  priority: P3
+  entity: Translation Memory
+  action: null
+  ui_selector: null
+- name: Create Translation Task
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Video Translation Task
+  action: null
+  ui_selector: null
+- name: Create Video Translation Project
+  pages:
+  - Video Translation Projects
+  priority: P3
+  entity: Video Translation Project
+  action: null
+  ui_selector: null
+- name: Delete Document Translation Task
+  pages:
+  - Document Translation > Project Detail
+  priority: P3
+  entity: Document Translation Task
+  action: null
+  ui_selector: null
+- name: Delete Style Guide
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Delete Term Base
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Delete Translation Memory
+  pages:
+  - Translation Memories
+  - TM management page
+  priority: P3
+  entity: Translation Memory
+  action: null
+  ui_selector: null
+- name: Delete Video Translation Project
+  pages:
+  - Video Translation Projects
+  priority: P3
+  entity: Video Translation Project
+  action: null
+  ui_selector: null
+- name: Disable Vendor
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Download Document Translation Output
+  pages:
+  - Document Translation > Project Detail
+  priority: P3
+  entity: Document Translation Task
+  action: null
+  ui_selector: null
+- name: Download Style Guide
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Edit AI Agent Localization Project
+  pages:
+  - AI Agent Localization
+  priority: P3
+  entity: AI Agent Localization Project
+  action: null
+  ui_selector: null
+- name: Edit Document Translation Project
+  pages:
+  - Document Translation
+  priority: P3
+  entity: Document Translation Project
+  action: null
+  ui_selector: null
+- name: Edit Image Target Text
+  pages:
+  - Image Translation > Image Detail
+  priority: P3
+  entity: Image
+  action: null
+  ui_selector: null
+- name: Edit Translation Unit
+  pages:
+  - Edit interface
+  - Translation unit list page
+  priority: P3
+  entity: Translation Unit
+  action: null
+  ui_selector: null
+- name: Edit Vendor
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Edit Video Translation Project
+  pages:
+  - Video Translation Projects
+  priority: P3
+  entity: Video Translation Project
+  action: null
+  ui_selector: null
+- name: Enable Vendor
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Fill Last Name
+  pages:
+  - My Profile
+  priority: P3
+  entity: User
+  action: null
+  ui_selector: null
+- name: Filter AI Agent Localization Projects By Status
+  pages:
+  - AI Agent Localization
+  priority: P3
+  entity: AI Agent Localization Project
+  action: null
+  ui_selector: null
+- name: Filter Document Translation Projects
+  pages:
+  - Document Translation
+  priority: P3
+  entity: Document Translation Project
+  action: null
+  ui_selector: null
+- name: Filter Image Tasks
+  pages:
+  - Image Translation > Project Detail
+  priority: P3
+  entity: Image Translation Task
+  action: null
+  ui_selector: null
+- name: Filter Image Translation Projects
+  pages:
+  - Image Translation
+  priority: P3
+  entity: Image Translation Project
+  action: null
+  ui_selector: null
+- name: Filter Images By Source Status
+  pages:
+  - Image Translation > Project Detail
+  priority: P3
+  entity: Image
+  action: null
+  ui_selector: null
+- name: Filter Style Guide Rules
+  pages:
+  - Style Guides > Style Guide Detail
+  priority: P3
+  entity: Style Guide Rule
+  action: null
+  ui_selector: null
+- name: Filter Style Guides By Created Date Range
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Filter Style Guides By Source Language
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Filter Style Guides By Target Language
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Filter Term Base Created Time
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Filter Term Base Languages
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Filter Terms By Status
+  pages:
+  - Term Base > Term Base Detail
+  priority: P3
+  entity: Term
+  action: null
+  ui_selector: null
+- name: Filter Vendor Status
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Import Translation Memory
+  pages:
+  - Translation Memories
+  priority: P3
+  entity: Translation Memory
+  action: null
+  ui_selector: null
+- name: Invite Resource
+  pages:
+  - Users > Resources
+  priority: P3
+  entity: Resource
+  action: null
+  ui_selector: null
+- name: Invite Vendor Member
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Navigate to Users
+  pages:
+  - Main Navigation
+  priority: P3
+  entity: User
+  action: null
+  ui_selector: null
+- name: Open Image Translation Project Detail
+  pages:
+  - Image Translation
+  priority: P3
+  entity: Image Translation Project
+  action: null
+  ui_selector: null
+- name: Open My Profile
+  pages:
+  - My Profile
+  priority: P3
+  entity: User
+  action: null
+  ui_selector: null
+- name: Open Style Guide Detail
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Open Term Base Detail
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Open Workspace Settings
+  pages:
+  - Settings > Workspace Settings
+  priority: P3
+  entity: Workspace Settings
+  action: null
+  ui_selector: null
+- name: Resend Vendor Invitation
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Retry Transcription
+  pages:
+  - Video Translation Projects > Project Detail
+  priority: P3
+  entity: Video
+  action: null
+  ui_selector: null
+- name: Rollback Translation Unit
+  pages:
+  - Edit interface
+  priority: P3
+  entity: Translation Unit
+  action: null
+  ui_selector: null
+- name: Save Configure Template
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Configure Template
+  action: null
+  ui_selector: null
+- name: Save Translation Unit
+  pages:
+  - Edit interface
+  - Translation unit list page
+  priority: P3
+  entity: Translation Unit
+  action: null
+  ui_selector: null
+- name: Search Document Translation Project
+  pages:
+  - Document Translation
+  priority: P3
+  entity: Document Translation Project
+  action: null
+  ui_selector: null
+- name: Search Image
+  pages:
+  - Image Translation > Project Detail
+  priority: P3
+  entity: Image
+  action: null
+  ui_selector: null
+- name: Search Image Translation Project
+  pages:
+  - Image Translation
+  priority: P3
+  entity: Image Translation Project
+  action: null
+  ui_selector: null
+- name: Search Style Guide
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Search Style Guide Rules
+  pages:
+  - Style Guides > Style Guide Detail
+  priority: P3
+  entity: Style Guide Rule
+  action: null
+  ui_selector: null
+- name: Search Term Base
+  pages:
+  - Term Base
+  priority: P3
+  entity: Term Base
+  action: null
+  ui_selector: null
+- name: Search Terms
+  pages:
+  - Term Base > Term Base Detail
+  priority: P3
+  entity: Term
+  action: null
+  ui_selector: null
+- name: Search Vendor
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Search Video Translation Project
+  pages:
+  - Video Translation Projects
+  priority: P3
+  entity: Video Translation Project
+  action: null
+  ui_selector: null
+- name: Select Configure Template
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Configure Template
+  action: null
+  ui_selector: null
+- name: Select Dashboard Date Range
+  pages:
+  - Dashboard
+  priority: P3
+  entity: Dashboard Metric
+  action: null
+  ui_selector: null
+- name: Select Dubbing Role
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Video Translation Task
+  action: null
+  ui_selector: null
+- name: Select TTS Engine
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Video Translation Task
+  action: null
+  ui_selector: null
+- name: Select Target Language
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Video Translation Task
+  action: null
+  ui_selector: null
+- name: Select Translation Engine
+  pages:
+  - Video Translation Projects > Create Translation Task
+  priority: P3
+  entity: Video Translation Task
+  action: null
+  ui_selector: null
+- name: Set Source Status Filter
+  pages:
+  - Video Translation Projects > Project Detail
+  priority: P3
+  entity: Video
+  action: null
+  ui_selector: null
+- name: Start Document Processing
+  pages:
+  - Document Translation > Project Detail
+  priority: P3
+  entity: Document
+  action: null
+  ui_selector: null
+- name: Submit Translation Unit Comment
+  pages:
+  - Comment popup
+  priority: P3
+  entity: Translation Unit Comment
+  action: null
+  ui_selector: null
+- name: Toggle QA Filters
+  pages:
+  - Document Translation > Editor
+  - Document Translation Tasks > Editor
+  priority: P3
+  entity: Document Translation Task
+  action: null
+  ui_selector: null
+- name: Upload Document Files
+  pages:
+  - Document Translation > Project Detail
+  priority: P3
+  entity: Document
+  action: null
+  ui_selector: null
+- name: Upload SRT File
+  pages:
+  - Video Translation Projects > Retry Transcription
+  priority: P3
+  entity: Video
+  action: null
+  ui_selector: null
+- name: Upload Style Guides
+  pages:
+  - Style Guides
+  priority: P3
+  entity: Style Guide
+  action: null
+  ui_selector: null
+- name: Verify Action Column Hidden For Delivered
+  pages:
+  - AI Agent Localization
+  priority: P3
+  entity: AI Agent Localization Project
+  action: null
+  ui_selector: null
+- name: Verify Dashboard Metrics Displayed
+  pages:
+  - Dashboard
+  priority: P3
+  entity: Dashboard Metric
+  action: null
+  ui_selector: null
+- name: Verify Navigation Menu Visibility
+  pages:
+  - Main Navigation
+  priority: P3
+  entity: Workspace Settings
+  action: null
+  ui_selector: null
+- name: Verify TM Cannot Be Deleted When Bound
+  pages:
+  - Translation Memories
+  - TM management page
+  priority: P3
+  entity: Translation Memory
+  action: null
+  ui_selector: null
+- name: Verify Terms Grouping
+  pages:
+  - Term Base > Term Base Detail
+  priority: P3
+  entity: Concept Group
+  action: null
+  ui_selector: null
+- name: Verify Vendor Status
+  pages:
+  - Users > Vendors
+  priority: P3
+  entity: Vendor
+  action: null
+  ui_selector: null
+- name: Verify Video Translation Projects Sorted By Created Time Desc
+  pages:
+  - Video Translation Projects
+  priority: P3
+  entity: Video Translation Project
+  action: null
+  ui_selector: null
+- name: View AIQA Executive Summary
+  pages:
+  - Document Translation > Editor
+  priority: P3
+  entity: Document Translation Task
+  action: null
+  ui_selector: null
+- name: View Image AI Report
+  pages:
+  - Image Translation > Image Detail
+  priority: P3
+  entity: Image
+  action: null
+  ui_selector: null
+triples: []
+scenario_templates: []
+intent_hints: []
+snapshots: []
+workflow_templates: []
+executors: []
+executor_contracts: []
+cross_object_flows: []
+create_flow_surfaces: {}
+navigation: []
+rebuilder_projection:
+  fake_mappings: []
+  unmapped_routes: []
+  domain_route_coverage: {}
+  summary: {}
+  domains: []
+user_tasks: []
+runtime_states: []
+action_preconditions: []
+write_permissions_ref: null

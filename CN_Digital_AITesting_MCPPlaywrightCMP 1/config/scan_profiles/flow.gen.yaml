@@ -1,0 +1,218 @@
+selectors:
+- selector: span.ant-menu-title-content
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 44
+  last_seen: '2026-07-10T04:04:29Z'
+  confidence: 0.7
+- selector: div.ant-picker ant-picker-range ant-picker-borderless range-picker css-jkp5gb
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 4
+  last_seen: '2026-07-12T08:03:43Z'
+  confidence: 0.7
+- selector: input
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 26
+  last_seen: '2026-07-12T08:03:51Z'
+  confidence: 0.7
+- selector: '#form_item_submittedTime'
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-09T16:19:21Z'
+  confidence: 0.7
+- selector: div.ant-tooltip-open ellipsis
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-10T03:42:19Z'
+  confidence: 0.7
+- selector: a:has-text("DTPNStartB-1783589703")
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-09T16:19:29Z'
+  confidence: 0.7
+- selector: div.ant-select-selection-overflow
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 9
+  last_seen: '2026-07-10T04:04:30Z'
+  confidence: 0.7
+- selector: div.ant-select-selector
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 4
+  last_seen: '2026-07-10T04:04:16Z'
+  confidence: 0.7
+- selector: span.list-table-empty
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-10T04:04:31Z'
+  confidence: 0.7
+- selector: span.special-btn-text
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-09T16:19:37Z'
+  confidence: 0.7
+- selector: div.ant-select-item-option-content
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 9
+  last_seen: '2026-07-16T05:38:26Z'
+  confidence: 0.7
+- selector: div.layout-content
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-09T22:58:47Z'
+  confidence: 0.7
+- selector: button:has-text("Add New")
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-09T22:58:49Z'
+  confidence: 0.7
+- selector: span.ant-select-selection-item
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-09T22:58:51Z'
+  confidence: 0.7
+- selector: div.ant-row ant-form-row css-jkp5gb
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T00:44:13Z'
+  confidence: 0.7
+- selector: a:has-text("DTPNStartB-1783589370")
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-10T04:04:10Z'
+  confidence: 0.7
+- selector: div.list-table-header-item
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-10T04:04:12Z'
+  confidence: 0.7
+- selector: div.pro-table-content
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-10T03:42:58Z'
+  confidence: 0.7
+- selector: div.ant-select-item ant-select-item-option ant-select-item-option-active
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 11
+  last_seen: '2026-07-10T04:04:25Z'
+  confidence: 0.7
+- selector: span.ant-input-affix-wrapper ant-input-affix-wrapper-focused css-jkp5gb
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-10T04:04:26Z'
+  confidence: 0.7
+- selector: ul.ant-picker-ranges
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T01:18:56Z'
+  confidence: 0.7
+- selector: main.ant-layout-content
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T01:36:30Z'
+  confidence: 0.7
+- selector: td.ant-table-cell ant-table-cell-row-hover
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 2
+  last_seen: '2026-07-10T03:03:48Z'
+  confidence: 0.7
+- selector: div.container
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T03:04:17Z'
+  confidence: 0.7
+- selector: a.tm-name-link
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T04:04:32Z'
+  confidence: 0.7
+- selector: div.title
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T04:04:33Z'
+  confidence: 0.7
+- selector: span:has-text("More Filters")
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T04:04:34Z'
+  confidence: 0.7
+- selector: button:has-text("OK")
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-10T04:05:06Z'
+  confidence: 0.7
+- selector: role=link[name="Video Translation"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-16T05:20:48Z'
+  confidence: 0.7
+- selector: role=textbox[name="Search by Project Name / Creator"]
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 3
+  last_seen: '2026-07-16T05:38:15Z'
+  confidence: 0.7
+- selector: span.option-label
+  intent_hint:
+    action: click
+    target_type: ''
+  occurrence_count: 1
+  last_seen: '2026-07-16T05:24:35Z'
+  confidence: 0.7

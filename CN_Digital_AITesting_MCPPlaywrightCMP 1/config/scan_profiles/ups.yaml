@@ -1,0 +1,177 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  UPS 项目扫描配置 (UPS Scan Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  当 URL 匹配 aphms-u.ups.com / aphms.ups.com / ups2.com 时自动加载。
+#  audit_dom (SCAN_ENGINE_ENABLED=1) 自动 detect_project → ups → 本文件。
+#
+#  Login:  https://aphms-u.ups.com (token API + Admin-Token)
+#  关键页: /sysconfig/handlingRule, /shipment/ruleSetup, /mawb/outbound/list
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: ups
+extends: default
+
+categories:
+  # ── UPS Element Plus 组件计数（audit_dom empty_dom 检测）──
+  ups_element_counts:
+    description: "UPS Element Plus component counts"
+    selectors: []
+    static_counts:
+      ups-sidebar-menu: [".menusConainer .menuitem", false]
+      ups-submenu-link: [".siderbarContainer .subMenu .subMenuItem a", false]
+      ups-user-icon: [".userContainer .userlink", false]
+      ups-condition-row: [".condition-row", false]
+      ups-custom-pagination: [".pagination", false]
+      ups-search-filter: [".search-filter", true]
+      el-table: [".el-table", false]
+      el-form-item: [".el-form-item", false]
+      el-dialog: [".el-dialog", true]
+      el-select: [".el-select", false]
+      el-button: [".el-button", false]
+      el-checkbox: [".el-checkbox", false]
+      el-switch: [".el-switch", false]
+      search-bar: [".search-bar", false]
+
+  ups_sidebar_menu:
+    description: "UPS left sidebar menu items (.menusConainer)"
+    selectors:
+      - ".menusConainer .menuitem"
+      - ".siderbarContainer .subMenu .subMenuItem a"
+    filters:
+      max_count: 40
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_hub_selector:
+    description: "UPS user location/hub popover (.accessible-hubs)"
+    selectors:
+      - ".userContainer .userlink"
+      - ".el-popover.user-popover"
+      - ".accessible-hubs"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 60 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_condition_row:
+    description: "UPS condition/filter builder rows (Special Handling Rule forms)"
+    selectors:
+      - ".condition-row"
+      - ".condition-row .el-select"
+      - ".condition-row label.el-checkbox"
+      - ".title-sty"
+    filters:
+      max_count: 20
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_custom_pagination:
+    description: "UPS custom pagination component (.pagination)"
+    selectors:
+      - ".pagination"
+      - ".pagination .currentpage input"
+      - ".pagination .prediv"
+      - ".pagination .nextdiv"
+      - ".pagination .pageContainer"
+      - "div.table-pagination > div.el-pagination"
+    filters:
+      max_count: 15
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 50 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_search_bar:
+    description: "UPS table search bar and tab navigation"
+    selectors:
+      - ".search-bar"
+      - ".el-tabs__nav.is-top"
+    filters:
+      max_count: 20
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 60 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_search_filter:
+    description: "UPS list page filter side panel (.search-filter + el-sub-menu accordion)"
+    selectors:
+      - ".search-filter"
+      - ".search-filter .el-sub-menu"
+      - ".search-filter .el-sub-menu__title"
+      - ".search-filter .filter-btn button.search-btn"
+      - ".search-filter .clear-all"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  ups_svg_icons:
+    description: "UPS SVG sprite icons (#icon-edit, #icon-add_circle)"
+    selectors:
+      - "use[href*='#icon-']"
+      - ".edit-pointer"
+      - "div.circle"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: href, expr: "el.getAttribute('href') || el.getAttribute('xlink:href') || ''", max_length: 60 }
+      - { name: class, expr: "el.className", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+
+# ── LMSL semantic_snapshot（executor 快速路径 + audit_dom 参考）──
+semantic_snapshot:
+  framework: element-plus
+  menu:
+    container: ".menusConainer"
+    top_item: ".menusConainer .menuitem"
+    submenu_container: ".siderbarContainer .subMenu"
+    submenu_link: ".siderbarContainer .subMenu .subMenuItem a"
+  form:
+    container: ".el-form"
+    form_item: ".el-form-item"
+    input: ".el-input input"
+    select: ".el-select"
+    checkbox: ".el-checkbox"
+    switch: ".el-switch"
+    condition_row: ".condition-row"
+    search_filter: ".search-filter"
+    submenu_section: ".search-filter .el-sub-menu"
+    submenu_title: ".el-sub-menu__title"
+    operation_status_switch: ".operation-status .el-switch"
+  table:
+    container: ".el-table"
+    header: ".el-table__header thead th"
+    body_row: ".el-table__body tbody tr.el-table__row"
+    selection_checkbox: "td.el-table-column--selection label.el-checkbox"
+    edit_icon: "use[href*='#icon-edit']"
+  page:
+    user_icon: ".userContainer .userlink"
+    hub_popover: ".el-popover.user-popover"
+    hub_list: ".accessible-hubs"
+    dialog: ".el-dialog"
+    tabs: ".el-tabs__nav.is-top"
+    search_bar: ".search-bar"
+  pagination:
+    custom: ".pagination"
+    page_input: ".pagination .currentpage input"
+    prev_button: ".pagination .prediv"
+    next_button: ".pagination .nextdiv"
+    size_trigger: ".pagination .pageContainer"
+    standard: "div.table-pagination > div.el-pagination"

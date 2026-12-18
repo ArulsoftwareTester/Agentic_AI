@@ -1,0 +1,202 @@
+/*
+ * Appium 设备路由配置页样式。
+ * 按钮硬约束：原生 HTML 元素 + 样式类（蓝底白字主操作 / 白底深灰次操作），
+ * 不用 antd Button，规避其样式覆盖问题（与 ActionModal 的 btnSave/btnCancel 同视觉口径）。
+ */
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.card {
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #8c8c8c;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  width: 220px;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+  user-select: none;
+
+  input[type='checkbox'] {
+    cursor: pointer;
+    accent-color: #2d82eb;
+  }
+}
+
+/* ── 原生按钮样式类（主操作蓝底白字 / 次操作白底深灰 / 行内链接式） ── */
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #7ec0f6 0%, #2d82eb 97%);
+  color: #fff;
+  padding: 8px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.5;
+
+  &:hover {
+    opacity: 0.92;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 13px;
+  border: 1px solid #d9d9d9;
+  background: #fff;
+  color: #262626;
+  padding: 8px 22px;
+  font-size: 14px;
+  cursor: pointer;
+  line-height: 1.5;
+
+  &:hover {
+    border-color: #2d82eb;
+    color: #2d82eb;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.btnLink {
+  border: none;
+  background: none;
+  padding: 2px 6px;
+  font-size: 13px;
+  color: #2d82eb;
+  cursor: pointer;
+  line-height: 1.6;
+
+  &:hover {
+    color: #5aa7f2;
+  }
+}
+
+.btnLinkDanger {
+  color: #ff4d4f;
+
+  &:hover {
+    color: #ff7875;
+  }
+}
+
+/* ── 表格内文本样式 ── */
+
+.roleName {
+  font-weight: 600;
+  color: #1f1f1f;
+}
+
+.mono {
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.muted {
+  color: #bfbfbf;
+}
+
+.testPass {
+  color: #16a34a;
+  font-size: 12px;
+}
+
+.testWarn {
+  color: #d97706;
+  font-size: 12px;
+}
+
+.testFail {
+  color: #dc2626;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+/* ── 抽屉内连通性测试区（三段式 ③） ── */
+
+.testSection {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px dashed #d9d9d9;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.testResult {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.drawerFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

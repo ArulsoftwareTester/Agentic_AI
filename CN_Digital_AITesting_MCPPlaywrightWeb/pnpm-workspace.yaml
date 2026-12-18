@@ -1,0 +1,10 @@
+# Single-package workspace settings.
+# - pnpm 10: package.json pnpm.onlyBuiltDependencies allows esbuild postinstall
+# - pnpm 11+: allowBuilds below is required (and needs Node >=22.13)
+# CI stays on Node 18 + pnpm 10.15.1 — do not bump to pnpm 11 without
+# upgrading the pipeline Node version.
+packages:
+  - '.'
+
+allowBuilds:
+  esbuild: true

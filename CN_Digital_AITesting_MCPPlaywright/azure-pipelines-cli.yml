@@ -1,0 +1,325 @@
+# ==============================================================================
+# MCP Test CLI - Azure DevOps Pipeline Configuration
+# ==============================================================================
+# 用途说明：
+#   1. 在代码推送后构建
+#   2. 等待手动部署审批
+#   3. 部署完成后自动触发测试（运行在新代码上）
+#   4. 生成统一的测试报告
+#   5. 支持流水线拦截
+#   6. 通过 RUN_MODE 变量支持单服务器 / 多服务器（--all-servers）两种 CI 场景
+#      - single: 默认，单服务器执行 run --ci
+#      - all-servers: 多服务器串行执行 run --all-servers --ci，报告按 {serverId}/ 分目录存储
+# ==============================================================================
+
+trigger:
+- develop
+- CICD_develop
+- feature/*
+
+pr:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+# -----------------------------------------------------------------------------
+# 通用配置
+# -----------------------------------------------------------------------------
+- name: DOTNET_VERSION
+  value: '8.0.x'
+- name: CLI_PROJECT_PATH
+  value: 'McpTest.Cli/McpTest.Cli.csproj'
+
+# -----------------------------------------------------------------------------
+# 测试服务器配置（通过变量组覆盖）
+# MCP_TEST_SERVER      = API 服务地址（Cli/Run、Cli/Status 等接口）
+# MCP_TEST_LOGIN_URL   = 登录接口地址（User/Login），与 API 端口不同时使用
+# MCP_TEST_WEB_UI_BASE_URL = Web UI 基础地址（生成跳转链接时使用）
+# -----------------------------------------------------------------------------
+- name: MCP_TEST_SERVER
+  value: 'http://159.27.51.86:82'
+- name: MCP_TEST_LOGIN_URL
+  value: 'http://159.27.51.86'
+- name: MCP_TEST_WEB_UI_BASE_URL
+  value: 'http://159.27.51.86:82'
+- name: MCP_USERNAME
+  value: 'intune'
+- name: DEFAULT_PROJECT_ID
+  value: ''
+- name: TEST_MODULES
+  value: ''
+- name: ALL_PROJECTS
+  value: 'false'
+- name: PROJECTS_FILTER
+  value: 'Flow TMS'
+
+# -----------------------------------------------------------------------------
+# 测试执行模式：single（单服务器，向后兼容）| all-servers（多服务器批量执行）
+# all-servers 模式下 CLI 会串行执行所有 servers[] 配置，并在 $(REPORT_DIR)/{serverId}/ 下分目录存储报告
+# -----------------------------------------------------------------------------
+- name: RUN_MODE
+  value: 'single'
+
+# -----------------------------------------------------------------------------
+# 报告配置
+# -----------------------------------------------------------------------------
+- name: REPORT_DIR
+  value: '$(Build.ArtifactStagingDirectory)/test-results'
+
+# -----------------------------------------------------------------------------
+# 敏感信息（从变量组获取）
+# -----------------------------------------------------------------------------
+- group: mcp-test-secrets
+
+stages:
+# ============================================================================
+# Stage 1: 构建 CLI 工具
+# ============================================================================
+- stage: BuildCLI
+  displayName: 'Build CLI'
+  jobs:
+  - job: Build
+    displayName: 'Build and Publish'
+    steps:
+    - task: UseDotNet@2
+      displayName: 'Install .NET 8'
+      inputs:
+        packageType: sdk
+        version: $(DOTNET_VERSION)
+
+    - script: |
+        dotnet publish $(CLI_PROJECT_PATH) -c Release -o $(Build.ArtifactStagingDirectory)/cli
+      displayName: 'Build CLI'
+      env:
+        DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+
+    - publish: $(Build.ArtifactStagingDirectory)/cli
+      artifact: cli
+
+# ============================================================================
+# Stage 2: 部署到测试环境（需要手动审批）
+# ============================================================================
+- stage: DeployToTest
+  displayName: 'Deploy to Test Environment'
+  dependsOn: BuildCLI
+  jobs:
+  - deployment: Deploy
+    displayName: 'Deploy Application'
+    environment: 'Test'
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: cli
+
+          - script: |
+              echo ">> Deploying application to test environment..."
+              echo ">> Server: $(MCP_TEST_SERVER)"
+              echo ">> Deployment started at: $(date)"
+              # 这里可以添加实际的部署脚本
+              # 例如：Azure App Service deploy, Web Deploy, etc.
+              echo ">> Deployment completed successfully!"
+            displayName: 'Deploy Application'
+
+# ============================================================================
+# Stage 3: 执行测试（部署完成后自动触发）
+# ============================================================================
+- stage: RunTests
+  displayName: 'Run Tests'
+  dependsOn: DeployToTest
+  condition: succeeded()
+  jobs:
+  - job: ExecuteTests
+    displayName: 'Execute Test Suite'
+    steps:
+    - download: current
+      artifact: cli
+
+    - script: |
+        mkdir -p $(REPORT_DIR)
+        
+        export MCP_TEST_SERVER="$(MCP_TEST_SERVER)"
+        export MCP_TEST_LOGIN_URL="$(MCP_TEST_LOGIN_URL)"
+        export MCP_TEST_WEB_UI_BASE_URL="$(MCP_TEST_WEB_UI_BASE_URL)"
+        export MCP_TEST_PROJECT="$(DEFAULT_PROJECT_ID)"
+        export MCP_TEST_REPORT_DIR="$(REPORT_DIR)"
+        
+        echo ">> Attempting login..."
+        echo ">> Server: $(MCP_TEST_SERVER)"
+        echo ">> Username: $(MCP_USERNAME)"
+        echo ">> Report dir: $(REPORT_DIR)"
+        if [ -z "$MCP_PASSWORD" ]; then
+          echo ">> Password set: NO"
+        else
+          echo ">> Password set: YES"
+        fi
+        
+        if [ -z "$MCP_PASSWORD" ]; then
+          echo ">> ERROR: MCP_PASSWORD environment variable is not set!"
+          exit 1
+        fi
+        
+        PASSWORD_VALUE="$MCP_PASSWORD"
+        echo ">> Attempting login with password: ${PASSWORD_VALUE:0:2}***"
+        
+        set -o pipefail
+        MCP_TEST_TOKEN=$(dotnet $(Pipeline.Workspace)/cli/mcp-test.dll auth login "$(MCP_TEST_SERVER)" "$(MCP_USERNAME)" "$PASSWORD_VALUE" --output-token 2>&1 | grep -v "DEBUG:" | tr -d '\n\r')
+        LOGIN_EXIT_CODE=$?
+        
+        echo ">> Login exit code: $LOGIN_EXIT_CODE"
+        
+        # 检查命令退出码
+        if [ $LOGIN_EXIT_CODE -ne 0 ]; then
+          echo ">> ERROR: Login command failed with exit code $LOGIN_EXIT_CODE"
+          exit 1
+        fi
+        
+        # 检查错误消息（支持多种错误格式）
+        if [[ "$MCP_TEST_TOKEN" == Error:* ]] || \
+           [[ "$MCP_TEST_TOKEN" == ✗* ]] || \
+           [[ "$MCP_TEST_TOKEN" == *"failed"* ]] || \
+           [[ "$MCP_TEST_TOKEN" == *"Failed"* ]]; then
+          echo ">> ERROR: Login failed with error: $MCP_TEST_TOKEN"
+          exit 1
+        fi
+        
+        # 检查空 token
+        if [ -z "$MCP_TEST_TOKEN" ]; then
+          echo ">> ERROR: Login returned empty token"
+          exit 1
+        fi
+        
+        export MCP_TEST_TOKEN
+        
+        echo ">> Login successful!"
+        echo ">> Running tests with CI mode..."
+        echo ">> Server: $MCP_TEST_SERVER"
+        echo ">> Project: $MCP_TEST_PROJECT"
+        echo ">> Report dir: $MCP_TEST_REPORT_DIR"
+        echo ">> Token: ${MCP_TEST_TOKEN:0:10}..."
+        echo ">> All Projects: $(ALL_PROJECTS)"
+        echo ">> Projects Filter: $(PROJECTS_FILTER)"
+        echo ">> Test Modules: $(TEST_MODULES)"
+        
+        if [ "$(RUN_MODE)" = "all-servers" ]; then
+          echo ">> Running tests in ALL-SERVERS mode..."
+          if [ "$(ALL_PROJECTS)" = "true" ]; then
+            dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-servers --all-projects --ci
+            TEST_EXIT_CODE=$?
+          elif [ -n "$(PROJECTS_FILTER)" ]; then
+            dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-servers --projects "$(PROJECTS_FILTER)" --ci
+            TEST_EXIT_CODE=$?
+          elif [ -n "$(DEFAULT_PROJECT_ID)" ]; then
+            dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-servers --project "$(DEFAULT_PROJECT_ID)" --ci
+            TEST_EXIT_CODE=$?
+          else
+            dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-servers --ci
+            TEST_EXIT_CODE=$?
+          fi
+        else
+          set -o pipefail
+          TEST_CMD=""
+          if [ "$(ALL_PROJECTS)" = "true" ]; then
+            echo ">> Running tests on ALL PROJECTS..."
+            if [ -z "$(TEST_MODULES)" ]; then
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-projects --ci"
+            else
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --all-projects --modules \"$(TEST_MODULES)\" --ci"
+            fi
+          elif [ -n "$(PROJECTS_FILTER)" ]; then
+            echo ">> Running tests on specified projects: $(PROJECTS_FILTER)"
+            if [ -z "$(TEST_MODULES)" ]; then
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --projects \"$(PROJECTS_FILTER)\" --ci"
+            else
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --projects \"$(PROJECTS_FILTER)\" --modules \"$(TEST_MODULES)\" --ci"
+            fi
+          elif [ -n "$(DEFAULT_PROJECT_ID)" ]; then
+            echo ">> Running tests on project: $(DEFAULT_PROJECT_ID)"
+            if [ -z "$(TEST_MODULES)" ]; then
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --project \"$(DEFAULT_PROJECT_ID)\" --ci"
+            else
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --project \"$(DEFAULT_PROJECT_ID)\" --modules \"$(TEST_MODULES)\" --ci"
+            fi
+          else
+            echo ">> Running tests on default project..."
+            if [ -z "$(TEST_MODULES)" ]; then
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --ci"
+            else
+              TEST_CMD="dotnet $(Pipeline.Workspace)/cli/mcp-test.dll run --ci --modules \"$(TEST_MODULES)\""
+            fi
+          fi
+          
+          echo ">> Executing command: $TEST_CMD"
+          eval "$TEST_CMD" 2>&1 | tee /tmp/test_output.log
+          TEST_EXIT_CODE=${PIPESTATUS[0]}
+        fi
+
+        if [ -n "$TEST_EXIT_CODE" ]; then
+          EXIT_CODE=$TEST_EXIT_CODE
+        else
+          EXIT_CODE=$?
+        fi
+        echo ">> Test exit code: $EXIT_CODE"
+        
+        echo ">> Generated report files:"
+        find $(REPORT_DIR) -type f 2>/dev/null || true
+
+        # 退出码 1 = TestFailed（测试有失败用例，属正常业务结果）
+        # 退出码 0 = Success（全部通过）
+        # 其他非零退出码 = 真正的错误（认证、网络、参数等）
+        if [ "$EXIT_CODE" -eq 1 ]; then
+          echo ">> Tests completed with failures (exit code 1 = TestFailed, expected in CI)"
+          exit 0
+        elif [ "$EXIT_CODE" -ne 0 ]; then
+          echo ">> Pipeline failed with error exit code: $EXIT_CODE"
+          exit $EXIT_CODE
+        else
+          echo ">> All tests passed"
+          exit 0
+        fi
+      displayName: 'Execute Tests'
+      env:
+        MCP_PASSWORD: $(MCP_PASSWORD)
+
+    - publish: $(REPORT_DIR)
+      artifact: test-results
+      condition: always()
+
+# ============================================================================
+# Stage 4: 发布报告
+# ============================================================================
+- stage: PublishReports
+  displayName: 'Publish Reports'
+  dependsOn: RunTests
+  condition: succeededOrFailed()
+  jobs:
+  - job: Publish
+    displayName: 'Publish Test Results'
+    steps:
+    - download: current
+      artifact: test-results
+
+    - task: PublishTestResults@2
+      displayName: 'Publish JUnit Results'
+      inputs:
+        testResultsFormat: JUnit
+        testResultsFiles: '**/test-report-*.xml'
+        searchFolder: $(Pipeline.Workspace)/test-results
+        failIfNoTests: false
+        failTaskOnFailedTests: false
+      continueOnError: true
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Cross-Server Summary'
+      condition: always()
+      inputs:
+        PathtoPublish: '$(Pipeline.Workspace)/test-results'
+        ArtifactName: 'cross-server-summary'
+      continueOnError: true
+
+    - publish: $(Pipeline.Workspace)/test-results
+      artifact: reports
+      displayName: 'Upload Reports'

@@ -1,0 +1,39 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  OneForma 项目定位配置 (OneForma Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  当系统检测到 URL 包含 oneforma.com / oneforma2.com 时，
+#  会自动加载这个文件，和 default.yaml 深度合并。
+#  这里只写 OneForma 独有的定位策略，通用的在 default.yaml 里。
+#
+#  【怎么扩展？】
+#  场景：OneForma 有个 Element UI 图标用默认策略找不到
+#  步骤：
+#    1. 在 icon_strategies 下加一个新策略
+#    2. 写 condition（什么时候用）
+#    3. 写 selectors（如 "i[class*='el-icon-{icon_lower}']"）
+#    4. 保存即可，不用重启服务
+#
+#  【合并规则】
+#  - icon_strategies：OneForma 的策略追加到 default 后面
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: oneforma
+extends: default
+
+# ── OneForma 独有图标定位策略 ──
+# 这些策略会追加到 default 的 icon_strategies 后面
+icon_strategies:
+  # 策略：OneForma Element UI 图标
+  # 用途：通过 el-icon-xxx class 定位 Element UI 图标
+  - name: "oneforma_el_icon"
+    description: "OneForma Element UI icon — el-icon class based"
+    condition: "icon_name"
+    selectors:
+      - "i[class*='el-icon-{icon_lower}']"        # el-icon-edit, el-icon-delete 等
+      - ".el-icon-{icon_lower}"                   # 精确 class
+    require_visible: true
+    timeout_ms: 1000
+    return_ancestor: "button[1] | a[1] | *[@role='button'][1]"

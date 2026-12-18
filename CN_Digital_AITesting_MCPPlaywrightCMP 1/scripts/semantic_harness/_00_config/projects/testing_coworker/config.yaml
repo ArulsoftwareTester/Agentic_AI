@@ -1,0 +1,25 @@
+# Testing Coworker project configuration for semantic harness.
+# Paths are relative to the CMP repo root.
+project_name: testing_coworker
+project_id: 1001196378115809280
+
+# Frontend source (sibling repo: ../CN_Digital_AITesting_MCPPlaywrightWeb)
+fe_src_path: ../CN_Digital_AITesting_MCPPlaywrightWeb/src
+routes_config_path: ../CN_Digital_AITesting_MCPPlaywrightWeb/src/routes/routes.config.tsx
+layout_path: ../CN_Digital_AITesting_MCPPlaywrightWeb/src/components/Layout/Layout.tsx
+
+# Backend source (sibling repo: ../cn_digital_aitesting_mcpplaywright)
+be_src_path: ../cn_digital_aitesting_mcpplaywright/YiSha.Web/YiSha.Admin.WebApi/Controllers
+
+# Entity source: be_src_path points to
+# Controllers (for API contract probing), but entity classes live in YiSha.Entity.
+# ontology_inference scans this path for `class Foo : BaseExtensionEntity` to
+# extract entity relationships (id_field, label_field, parent).
+entity_src_path: ../cn_digital_aitesting_mcpplaywright/YiSha.Entity/YiSha.Entity
+
+# Output directory (within CMP repo: notes/testing_coworker/harness)
+output_dir: notes/testing_coworker/harness
+
+# Login configuration
+login_url: http://localhost:5173/login
+dashboard_url: http://localhost:5173/home

@@ -1,0 +1,301 @@
+.topHead {
+  display: flex;
+  margin-bottom: 28px;
+  position: relative;
+  gap: 16px;
+  overflow: visible;
+
+  .topList {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topItem {
+      flex: 1 1 140px;
+      min-width: 140px;
+      max-width: 220px;
+      min-height: 104px;
+      border-radius: 14px;
+      color: #fff;
+      padding: 18px 20px 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        filter: brightness(1.04);
+      }
+
+      .topItemBody {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+      }
+
+      .kpiLabel {
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        opacity: 0.95;
+        line-height: 1.2;
+      }
+
+      .kpiValue {
+        margin-top: 10px;
+        font-size: 30px;
+        font-weight: 700;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .kpiFoot {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        align-items: baseline;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        opacity: 0.92;
+        line-height: 1.3;
+      }
+
+      .kpiFootLabel {
+        white-space: nowrap;
+      }
+
+      .kpiFootTime {
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      &:nth-child(1) {
+        background: linear-gradient(135deg, #79b2ea 0%, #2d82d4 100%);
+      }
+
+      &:nth-child(2) {
+        background: linear-gradient(135deg, #b3e09c 0%, #6bbf4a 100%);
+      }
+
+      &:nth-child(3) {
+        background: linear-gradient(135deg, #fab5b5 0%, #e88888 100%);
+      }
+    }
+
+    .combinedSection {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 104px;
+      background: #eef1f4;
+      border: 1px solid var(--oneforma-border, #e5e7eb);
+      border-radius: 16px;
+      padding: 14px 8px 14px 16px;
+      display: flex;
+      align-items: stretch;
+      flex-wrap: nowrap;
+      gap: 0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+      .testPassRunTimeWrap {
+        flex: 1;
+        min-width: 0;
+        position: relative;
+        align-self: stretch;
+        display: flex;
+
+        > .combinedItem {
+          flex: 1;
+          min-width: 0;
+        }
+      }
+
+      .combinedItem {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 0 12px;
+
+        .sectionLabel {
+          font-size: 13px;
+          font-weight: 700;
+          color: var(--oneforma-purple, #00359b);
+          line-height: 1.3;
+          margin: 0;
+          width: 100%;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          word-break: normal;
+        }
+
+        .passRow {
+          width: 100%;
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
+          gap: 10px 14px;
+          min-width: 0;
+        }
+
+        .passChip {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          padding: 0 14px;
+          height: 34px;
+          background: #fff;
+          border-radius: 999px;
+          border: 1px solid #e5e7eb;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+          flex-shrink: 0;
+
+          img {
+            width: 16px;
+            height: 16px;
+          }
+
+          .passChipText {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1f2937;
+            white-space: nowrap;
+          }
+        }
+
+        .passTime {
+          font-size: 13px;
+          font-weight: 700;
+          color: #1f2937;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+
+        &.lockedItem .switchContainer {
+          margin-top: 0;
+        }
+
+        &.envAccountItem {
+          cursor: pointer;
+
+          .envSection {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 6px;
+            min-height: 34px;
+            padding: 4px 12px;
+            background: #fff;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2937;
+            max-width: 100%;
+            min-width: 0;
+
+            .anticon {
+              color: var(--oneforma-purple, #00359b);
+              font-size: 14px;
+            }
+
+            .envName {
+              flex: 1;
+              min-width: 0;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+            }
+
+            .envSep {
+              color: #d1d5db;
+              font-weight: 400;
+              user-select: none;
+            }
+
+            .accountCount {
+              color: #4b5563;
+              font-weight: 600;
+              white-space: nowrap;
+            }
+          }
+        }
+      }
+
+      .divider {
+        flex-shrink: 0;
+        width: 1px;
+        align-self: stretch;
+        margin: 8px 0;
+        background: #d1d5db;
+      }
+    }
+  }
+
+  .histroy {
+    width: 74px;
+    height: 80px;
+    border-radius: 10px;
+    background: #ffffff;
+    margin-left: 15px;
+    padding: 14.5px 10px;
+    cursor: pointer;
+
+    img {
+      width: 18px;
+      height: 18px;
+    }
+
+    div {
+      font-size: 16px;
+      margin-top: 14px;
+    }
+  }
+}
+
+.topDesc {
+  width: 288px;
+  max-width: min(288px, 100vw - 24px);
+  min-height: 179px;
+  background: #ffffff;
+  box-shadow: 0px 4px 8px 0px rgba(6, 31, 55, 0.1);
+  z-index: 1050;
+  border-radius: 12px;
+  padding: 24px;
+  transition: box-shadow 0.2s, opacity 0.2s;
+  border: 1px solid var(--oneforma-border, #e5e7eb);
+  box-sizing: border-box;
+
+  .descTitle {
+    font-family: Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    margin-bottom: 8px;
+    color: var(--oneforma-purple, #00359b);
+  }
+}
+
+.topBtn {
+  display: flex;
+  margin-top: 24px;
+  justify-content: space-between;
+}

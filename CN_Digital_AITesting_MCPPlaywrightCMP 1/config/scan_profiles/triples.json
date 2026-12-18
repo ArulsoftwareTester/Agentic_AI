@@ -1,0 +1,164 @@
+[
+  {
+    "subject": "User",
+    "predicate": "has_parent",
+    "object": "Vendor",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Video Translation Project",
+    "predicate": "has_parent",
+    "object": "Vendor",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Video",
+    "predicate": "has_parent",
+    "object": "Video Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Video Translation Task",
+    "predicate": "has_parent",
+    "object": "Video Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Term Base",
+    "predicate": "has_parent",
+    "object": "Document Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Term",
+    "predicate": "has_parent",
+    "object": "Term Base",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Style Guide",
+    "predicate": "has_parent",
+    "object": "AI Agent Localization Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Style Guide Rule",
+    "predicate": "has_parent",
+    "object": "Style Guide",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Translation Memory",
+    "predicate": "has_parent",
+    "object": "Document Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Document Translation Project",
+    "predicate": "has_parent",
+    "object": "Vendor",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Document",
+    "predicate": "has_parent",
+    "object": "Document Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Document Translation Task",
+    "predicate": "has_parent",
+    "object": "Document Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Image Translation Project",
+    "predicate": "has_parent",
+    "object": "Vendor",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Image",
+    "predicate": "has_parent",
+    "object": "Image Translation Project",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Image Translation Task",
+    "predicate": "has_parent",
+    "object": "Image",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "AI Agent Localization Project",
+    "predicate": "has_parent",
+    "object": "Vendor",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "Translation Task",
+    "predicate": "has_parent",
+    "object": "Translation Memory",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  },
+  {
+    "subject": "TM Match Result",
+    "predicate": "has_parent",
+    "object": "Translation Task",
+    "attributes": {
+      "id_field": "Id",
+      "label_field": "Name"
+    }
+  }
+]

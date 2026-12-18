@@ -1,0 +1,93 @@
+pipeline {
+    agent any
+
+    environment {
+        MCP_TEST_SERVER = credentials('mcp-test-server')
+        MCP_TEST_API_KEY = credentials('mcp-test-api-key')
+    }
+
+    options {
+        timestamps()
+        timeout(time: 20, unit: 'MINUTES')
+    }
+
+    stages {
+        stage('Install MCP Test CLI') {
+            steps {
+                echo 'Installing MCP Test CLI...'
+                sh '''
+                    dotnet tool install -g McpTest.Cli --version 1.0.0
+                    export PATH="$PATH:/root/.dotnet/tools"
+                    mcp-test --version
+                '''
+            }
+        }
+
+        stage('Authenticate') {
+            steps {
+                echo 'Authenticating to MCP Test Platform...'
+                sh '''
+                    export PATH="$PATH:/root/.dotnet/tools"
+                    mcp-test auth login ${MCP_TEST_SERVER} ${MCP_TEST_API_KEY}
+                '''
+            }
+        }
+
+        stage('List Resources') {
+            steps {
+                echo 'Listing available projects and modules...'
+                sh '''
+                    export PATH="$PATH:/root/.dotnet/tools"
+                    mcp-test projects list
+                    mcp-test modules list --project 1
+                '''
+            }
+        }
+
+        stage('Run MCP Tests') {
+            steps {
+                echo 'Starting MCP Test Run...'
+                sh '''
+                    export PATH="$PATH:/root/.dotnet/tools"
+                    mcp-test run --project 1 --wait --timeout 600
+                '''
+            }
+        }
+
+        stage('Generate Report') {
+            steps {
+                echo 'Generating JUnit Report...'
+                sh '''
+                    export PATH="$PATH:/root/.dotnet/tools"
+                    mkdir -p reports
+                    LATEST_RUN=$(ls -t batch_run_* 2>/dev/null | head -1 || echo "")
+                    if [ -n "$LATEST_RUN" ]; then
+                        mcp-test report "$LATEST_RUN" --format junit --output reports/junit.xml
+                        echo "Report generated: $LATEST_RUN"
+                    fi
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            echo 'Publishing test results...'
+            junit 'reports/junit.xml'
+
+            echo 'Archiving test artifacts...'
+            archiveArtifacts artifacts: 'reports/**/*', fingerprint: true
+
+            echo 'Cleaning up workspace...'
+            cleanWs()
+        }
+
+        success {
+            echo 'MCP Test Pipeline completed successfully!'
+        }
+
+        failure {
+            echo 'MCP Test Pipeline failed!'
+        }
+    }
+}

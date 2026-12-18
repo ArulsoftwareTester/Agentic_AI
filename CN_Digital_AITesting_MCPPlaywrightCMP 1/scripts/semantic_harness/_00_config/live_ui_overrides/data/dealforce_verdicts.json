@@ -1,0 +1,171 @@
+{
+  "generated_at": "2026-09-20",
+  "project": "dealforce",
+  "app_url": "https://trustproxy.oneforma2.com/apps/dealforce-test/",
+  "session": "authenticated (storage_state.json 2026-09-18, account junquan.chen@centific.com · Member)",
+  "probe_artifact": "notes/dealforce/harness/_census_verdicts_20260920.json",
+  "probe_script": "notes/dealforce/harness/_census_verdicts_20260920.py",
+  "context_rbac_change_20260920": {
+    "sidebar_buttons_live": ["📊 Intelligence Hub", "🧭 RFP Signals", "🗂️ Deals", "✅ TaskBoard", "📄 RFP Analysis", "💰 Estimate & Quote", "🏆 Win / Loss Learning", "⭐ Reference Library"],
+    "sidebar_absent_since": ["📈 Pipeline & Risk", "🔒 Audit Log", "👥 Teams", "👤 Users", "🛡️ Roles & Permissions", "⚙️Configuration"],
+    "new_nav_item": { "label": "🧭 RFP Signals", "route": "?view=signals" },
+    "guard_expansion": {
+      "?view=pipelinedash": "No access to Pipeline & Risk (Required capability: pipeline:read)",
+      "?view=audit": "No access to Audit Log (Required capability: audit:read)"
+    }
+  },
+  "verdict_a_roles_users_columns": {
+    "RolesView": {
+      "url": "?view=roles",
+      "dom_state": "guard screen 'No access to Roles' (Required capability: workspace_role:read 或 team_role:create 或 team_role:update 或 team_role:assign)",
+      "table_count": 0,
+      "th_texts_live": [],
+      "absent_columns_confirmed": ["Role", "Kind", "Data scope", "Permissions", "Object", "Action (functional)", "Condition"],
+      "real_column_list": [],
+      "verdict": "all 7 expected columns ABSENT — no table rendered at runtime"
+    },
+    "UsersView": {
+      "url": "?view=users",
+      "dom_state": "guard screen 'No access to Users' (Required capability: user:read)",
+      "table_count": 0,
+      "th_texts_live": [],
+      "absent_columns_confirmed": ["Email", "Global role", "User"],
+      "real_column_list": [],
+      "verdict": "all 3 expected columns ABSENT — no table rendered at runtime"
+    }
+  },
+  "verdict_b_rfp_analyzer_cell_formats": {
+    "url": "?view=wizard",
+    "headers_raw": ["ID", "RFP", "Deal ID", "Opportunity Name", "Status", "Versions", "Amount", "Created", "Updated", ""],
+    "Created_format": "Sep 18, 2026, 13:54",
+    "Updated_format": "Sep 18, 2026, 13:54",
+    "Amount_format": "$77,169",
+    "placeholder_value": "— (em-dash, in Amount / Deal ID / Opportunity Name cells)",
+    "Status_format": "pending_review",
+    "Versions_format": "1",
+    "sample_row": ["557d238d", "RFP_Physical_AI_Robotics", "DEAL-2026-0097", "Sep.18 testing", "pending_review", "1", "—", "Sep 18, 2026, 13:54", "Sep 18, 2026, 13:54", "Review"],
+    "verdict": "executor-probe must accept date 'Sep 18, 2026, 13:54', currency '$77,169', em-dash '—' as rendered cell values"
+  },
+  "verdict_c_versions_column": {
+    "url": "?view=wizard",
+    "case_id": "1020772492811309056",
+    "column_exists": true,
+    "header_evidence": { "tag": "th", "text_content": "Versions", "inner_text": "VERSIONS", "index": 5 },
+    "cell_evidence": { "tag": "td", "html": "1", "inputs_inside": 0, "buttons_inside": 0 },
+    "fillable": false,
+    "verdict": "column EXISTS at runtime as a read-only display table column (plain td text, no input) — fill is impossible; 'Input not found for column Versions' is truth-correct"
+  },
+  "verdict_d_p72_elements": {
+    "go_back_pipeline_risk": {
+      "url": "?view=pipelinedash",
+      "exists": true,
+      "count": 1,
+      "evidence": { "tag": "button", "class": "mt-6 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold", "text": "Go back" },
+      "page_context": "guard screen 'No access to Pipeline & Risk'",
+      "selector": "get_by_role(\"button\", name=\"Go back\")"
+    },
+    "go_back_audit_log": {
+      "url": "?view=audit",
+      "exists": true,
+      "count": 1,
+      "evidence": { "tag": "button", "class": "mt-6 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold", "text": "Go back" },
+      "page_context": "guard screen 'No access to Audit Log'",
+      "selector": "get_by_role(\"button\", name=\"Go back\")"
+    },
+    "learning_pattern_winloss": {
+      "url": "?view=winloss",
+      "exists": true,
+      "count": 2,
+      "evidence": [
+        { "tag": "button", "class": "px-3 py-2 text-sm font-medium border-b-2 border-blue-600 text-blue-700", "text": "Learning Pattern", "note": "active tab" },
+        { "tag": "h2", "text": "Active Learning Patterns" }
+      ],
+      "selector": "get_by_role(\"button\", name=\"Learning Pattern\")",
+      "verdict": "all 3 P72 targets EXIST at runtime — batch fail 'Text not found: Go back' is not element absence"
+    }
+  },
+  "verdict_e_placeholder_and_identity": {
+    "number_of_resources_intake": {
+      "url": "?view=intake",
+      "identity": "placeholder-only",
+      "evidence": { "tag": "input", "type": "number", "placeholder": "Number of resources", "aria_label": "", "get_by_text_count": 0, "get_by_placeholder_count": 1, "disabled": false, "readonly": false },
+      "real_label": "Estimated Headcount *",
+      "verdict": "no accessible name / no <label> text 'Number of resources' — target via get_by_placeholder or real label 'Estimated Headcount *'"
+    },
+    "eg_1200000_intake": {
+      "url": "?view=intake",
+      "identity": "placeholder-only",
+      "evidence": { "tag": "input", "type": "number", "placeholder": "e.g., 1200000", "aria_label": "", "get_by_text_count": 0, "get_by_placeholder_count": 1, "disabled": false, "readonly": false },
+      "real_label": "Estimated ACV ($)",
+      "verdict": "no accessible name — target via get_by_placeholder or real label 'Estimated ACV ($)'"
+    },
+    "tcv_restricted_l2_reference": {
+      "url": "?view=references (after clicking '＋ New Case' → 'New Archive Case' form)",
+      "identity": "placeholder on editable input",
+      "evidence": { "tag": "input", "type": "number", "placeholder": "TCV (restricted · L2)", "aria_label": "", "disabled": false, "readonly": false },
+      "verdict": "EDITABLE input[type=number] in the New Archive Case form as of 2026-09-20 — supersedes 2026-09-13 'restricted display data, non-fillable' evidence; non_fill_form_fields entry now contradicts live truth (left unchanged, flagged)"
+    },
+    "title_field_reference": {
+      "url": "?view=references (New Archive Case form)",
+      "evidence": { "selector": "input[placeholder*='Title']", "placeholder": "Title *", "disabled": false, "readonly": false, "aria_disabled": "" },
+      "verdict": "ENABLED at runtime — a case asserting 'Title *' disabled is wrong"
+    },
+    "p70_create_your_first_deal": {
+      "url": "?view=pipeline",
+      "exists": false,
+      "get_by_text_count_default": 0,
+      "get_by_text_count_filtered_empty": 0,
+      "filtered_empty_state_text": "No deals match the current filters.",
+      "verdict": "'Create your first deal' ABSENT in both default and forced-filtered empty states"
+    },
+    "nj2_autotest_button": {
+      "url": "?view=references",
+      "evidence": { "row_title_tag": "span", "row_title_class": "min-w-0 truncate text-sm font-semibold text-slate-800", "row_card_tag": "button", "live_values": ["AutoTest-1788941089", "AutoTest-1788941093", "AutoTest-1788941094", "AutoTest-1788941095", "AutoTest-1788941096", "AutoTest-1788941097", "AutoTest-1789probe65418", "AutoTest-1789probe65451"] },
+      "verdict": "target IS a timestamp-value row title (unix-ts inside a span wrapped by the clickable row-card button) — data-dependent label, never stable; 'Button AutoTest-1789854841 not found' is expected once the timestamp no longer matches any row"
+    }
+  },
+  "verdict_p4_no2_case_1021214954637889536": {
+    "case": "⭐ Reference Library - Search/Filter (P4) - Search title, account, CRM ID… #2",
+    "failure": "Step3: No data rows found in table for filter match",
+    "case_criteria_extracted": {
+      "step2": "Fill 'test_query' into 'Search title, account, CRM ID…'",
+      "step3_assertion": "table shows rows matching 'test_query'",
+      "source": "generated_cases_v2_standardized.json (case_name match, page ReferencePage, start_url ?view=references)"
+    },
+    "live_reproduction": {
+      "url": "?view=references",
+      "rows_before_filter": 20,
+      "rows_after_real_term_EMC": 1,
+      "rows_after_test_query": 0,
+      "rows_after_clear": 20,
+      "total_label": "713 cases",
+      "tables_on_page": 0,
+      "note": "search works correctly; 'test_query' matches no existing record (titles are EMC…/DEAL/AutoTest-…); page renders card buttons, no semantic <table>"
+    },
+    "verdict": "CASE DEFECT — SUT search is honest (real term filters 20→1, no-match term → 0 rows, clear restores 20). The case expects rows for a term that matches no data AND targets a nonexistent <table>; regenerate against the real rule (no-match → empty result set; row assertions must use the card list, not table selectors). Not a SUT defect."
+  },
+  "verdict_p72_element_add_completeness": {
+    "checked_in_dealforce_json": { "element_add_before": "no 'Go back' / 'Learning Pattern' entries existed", "element_remap": "none" },
+    "entries_added": [
+      { "page": "PipelineDashboardPage", "element_type": "button", "label": "Go back", "container": "PipelineDashboardPage" },
+      { "page": "GovernancePage", "element_type": "button", "label": "Go back", "container": "GovernancePage" },
+      { "page": "WinLossView", "element_type": "button", "label": "Learning Pattern", "container": "WinLossView" }
+    ],
+    "registry_refresh": { "script": "notes/dealforce/harness/_apply_live_ui_overrides.py", "entries_before": 113, "entries_after": 116, "backup": "element_registry.json.pre_live_ui_overrides.bak", "verified_labels": ["PipelineDashboardPage|Go back", "GovernancePage|Go back", "WinLossView|Learning Pattern", "RfpAnalyzerPage|Versions (table_column)"] },
+    "verdict": "was INCOMPLETE — three entries added and registry re-refreshed via the sanctioned applier"
+  },
+  "verdict_search_input_presence": {
+    "rfp_analyzer": {
+      "cases": ["1020772488952549376", "1020772490890317824"],
+      "exists": true,
+      "evidence": { "url": "?view=wizard", "selector": "input[placeholder='Search RFP Name, ppportunity Name or deal ID…']", "position": "above the table", "table_count": 1, "placeholder_typo_ppportunity_is_live_truth": true },
+      "verdict": "search input EXISTS above the RfpAnalyzer table — failure was not element absence"
+    },
+    "historical": {
+      "case": ["1020772487010586624"],
+      "exists": true,
+      "evidence": { "url": "?view=historical", "selector": "input[placeholder='Account, project or client…']", "visible_on_default_Summary_tab": false, "visible_after_clicking_Deal_List_tab": true, "companion_buttons": ["🔍 Search", "Reset", "⚙ Columns (9/13) ▾"] },
+      "verdict": "search input EXISTS but is tab-gated to 'Deal List' — regeneration must insert a Deal List tab click before search steps"
+    }
+  }
+}

@@ -1,0 +1,896 @@
+[
+  {
+    "id": "mcp-guide/executor-architecture",
+    "title": "Executor Architecture (Form / Table / Page)",
+    "summary": "Three context executors replace the legacy 39-tool approach. Each executor owns a page context (form, table, page) and exposes semantic verbs (click, fill, select, navigate, get_text). The LLM routes IntentHint JSON to the matching executor via context field. Executors never hardcode project selectors — they resolve via UI_FRAMEWORK_REGISTRY so Element Plus, Ant Design, and planned Naive UI coexist. Output carries structured fields (filled, clicked, selected, navigated, via) that flow back to the frontend actual-result panel.",
+    "keyPoints": [
+      "Context executors are CLI-like commands assembled by the LLM per run — never monolithic scripts",
+      "Semantic locators (context/column/row/label) survive page redesigns; never use locator('..').locator('input') DOM chains",
+      "Executors return structured result fields for the frontend actual-result panel — do not swallow them",
+      "Adding a new UI framework = 1 selector file + 1 registry line, all executors inherit support"
+    ]
+  },
+  {
+    "id": "mcp-guide/mcp-tools",
+    "title": "MCP Tool Registry (Generic Verbs)",
+    "summary": "The MCP server exposes generic verbs (click, fill, navigate, audit_dom, verify, login) that are project-agnostic. The C# Orchestrator calls these via JSON-RPC. Adding a new generic verb (e.g. drag_drop) requires touching both nl_tools_registry.py and C# OrchestratorMcpService — this is a core-engine change, not a plug-in. Project-specific behavior lives in plug-in adapters, not in the tool registry.",
+    "keyPoints": [
+      "Generic verbs are shared across all projects — never add project logic here",
+      "Tool Router caches (action+html_hash) → 256 entries, L1 hit skips LLM routing",
+      "audit_dom has dual mode: summary (<2KB, every step) vs full (~50KB, failure-triggered)",
+      "New generic verb = core change; new project = plug-in only"
+    ]
+  },
+  {
+    "id": "mcp-guide/error-context",
+    "title": "Error Context & DiagnosticClueJson",
+    "summary": "On step failure, the MCP captures DiagnosticClueJson — a structured scene snapshot with page.url, framework detection, dropdown open state, skeleton visibility, modal blocking, and visible error overlays. Budget is ≤2000 chars. P2 retry LLM receives this clue via audit_clue injection (ExtractAuditClueForRetry) so it can generate a targeted recovery script instead of blind retry.",
+    "keyPoints": [
+      "DiagnosticClueJson budget is ≤2000 chars — oversized payloads are truncated",
+      "Clue types: Framework detection, Dropdown closed, Skeleton visible, Modal blocking, Error overlay",
+      "P2 retry injects audit_clue into GeneratePlaywrightScript for targeted recovery",
+      "Inspect audit-dom JSON files (Glob: **/audit-dom-{date}-*.json) before guessing root cause"
+    ]
+  },
+  {
+    "id": "mcp-guide/placeholder-safety",
+    "title": "Three-Semantics Collision (Placeholder Safety)",
+    "summary": "Python f-string {var}, MCP placeholder {var}, C# {UserVarName}, and JSON literal {} collide. Templates must escape literal braces as {{ }}. BuiltinVariableManager is the single source for {timestamp}/{guid}/{uuid} — never re-implement substitution in MCP Python. Out variables must regenerate on each run; SetSuiteContext must TryRemove before TryAdd to invalidate stale cache.",
+    "keyPoints": [
+      "Literal braces in templates must be escaped as {{ }} to survive Python f-string rendering",
+      "BuiltinVariableManager is the ONLY generator of {timestamp}/{guid}/{uuid} — never duplicate in MCP",
+      "Out variables regenerate per run — SetSuiteContext uses TryRemove+TryAdd, never TryAdd alone",
+      "LockVariableReplacementService reads DB variables then replaces — stale ResolvedValue breaks locked steps"
+    ]
+  },
+  {
+    "id": "mcp-guide/script-trimming",
+    "title": "Script Trimming 4-Stage Pipeline",
+    "summary": "LLM sample_code goes through 4 stages: dedent → indent → embed in try block → base64 encode. The IsPassiveAction gate prevents destructive preambles (scroll, click) on wait/verify steps — the Step12 incident. Locating code MUST live inside __exec__ main body, never after a return statement (unreachable). Strict mode retry wraps with error context for targeted second attempts.",
+    "keyPoints": [
+      "Pipeline order: sample_code → dedent → indent → try-block embed → base64",
+      "IsPassiveAction gate blocks scroll/click preambles on wait/verify steps (Step12 incident fix)",
+      "Locating code must be inside __exec__ body — code after return is unreachable",
+      "Strict mode retry re-generates with error context, not blind retry"
+    ]
+  },
+  {
+    "id": "mcp-guide/tool-refactoring",
+    "title": "Tool Refactoring History (Legacy → Executors)",
+    "summary": "The legacy 39-tool approach (fill_input_by_label, click_button_by_text, etc.) was replaced by 3 context executors. universal_verify_executor was removed as redundant — structured_intent_executor already integrates verify_engine. New MCP tools must follow the spec documentation process to prevent redundant implementations.",
+    "keyPoints": [
+      "39 legacy tools → 3 context executors (Form/Table/Page)",
+      "universal_verify_executor removed — verify_engine integrated into structured_intent_executor",
+      "New MCP tools require spec documentation first to prevent redundancy",
+      "Read-only verify steps use StructuredIntentBuilder, not a separate verify executor"
+    ]
+  },
+  {
+    "id": "mcp-guide/scan-locator-config",
+    "title": "Scan Engine & Locator Engine (YAML-driven)",
+    "summary": "DOM scanning is config-driven via YAML files. recording.gen.yaml has the HIGHEST priority in config_loader deep-merge (overrides manual > probe). Selector priority: data-testid > aria-label > tag:text > class. The Locator Engine uses semantic_snapshot from config to find elements without LLM calls.",
+    "keyPoints": [
+      "recording.gen.yaml > *.gen.yaml > *.yaml in config_loader deep-merge priority",
+      "Selector priority chain: data-testid > aria-label > tag:text > class",
+      "Scan Engine produces semantic_snapshot consumed by Locator Engine (no LLM needed)",
+      "recording_gen_yaml_writer writes to config/scan_profiles/{project}.gen.yaml to align with read path"
+    ]
+  },
+  {
+    "id": "mcp-guide/probe-mechanism",
+    "title": "Probe Mechanism (PROBES_CODE 4-Step Pattern)",
+    "summary": "PROBES_CODE is a string constant with a 4-step pattern: Detect → Verify → Decide → Recover. The probe inspects DOM for framework, form, table, menu, and button structures. Probe results feed semantic_snapshot and _ACTION_BUILDERS registration. Probes run automatically during NewProjectOnline onboarding (17 pages for OneForma).",
+    "keyPoints": [
+      "4-step pattern: Detect (DOM probe JS) → Verify (framework markers) → Decide (executor) → Recover (fallback)",
+      "DOM_PROBE_JS detects framework (Element Plus / Ant Design / FluentUI) + form/table/menu/button structures",
+      "Probe output seeds semantic_snapshot and registers _ACTION_BUILDERS entries",
+      "CapabilityProbeService checks _ACTION_BUILDERS + semantic_snapshot before recording learned"
+    ]
+  },
+  {
+    "id": "mcp-guide/verify-engine",
+    "title": "Verify Engine (L1 Verification)",
+    "summary": "L1 verification runs after each step. L1 failures (except PageCrashed/ErrorToast) only add warning markers and DO NOT interrupt case execution. NAV_NOT_TRIGGERED (click succeeded but URL unchanged) is skipped only if the script returns a 'navigated' field. Template click code blocks MUST return a 'clicked' field to enable NO_SIDE_EFFECT exemption, otherwise false positives block execution.",
+    "keyPoints": [
+      "L1 failures (except PageCrashed/ErrorToast) → warning marker, execution continues",
+      "NAV_NOT_TRIGGERED skipped only if script returns 'navigated' field",
+      "Template click code blocks must return 'clicked' field to prevent NO_SIDE_EFFECT false positives",
+      "Read-only verify steps handled by StructuredIntentBuilder, not OrchestratorStepExecutor verify block"
+    ]
+  },
+  {
+    "id": "mcp-guide/lmsl-memory",
+    "title": "LMSL (Live Memory Semantic Layer)",
+    "summary": "LMSL is the AI Agent long-memory layer using AuditDomRecordEntity as the DB-first knowledge base. Dedup key is Project + UrlHash + Category. The success path writes DomSignature (element DNA: tag/classes/aria_pattern/data_pattern) to EAD; the failure path reads by similarity. Label-drift survival is the core value — when text labels change, structure-based matching still finds the element.",
+    "keyPoints": [
+      "AuditDomRecordEntity dedup key = Project + UrlHash + Category (DB-first, not file-based)",
+      "DomSignature = element DNA (tag/classes/aria_pattern/data_pattern) survives label drift",
+      "Success path writes signature to EAD; failure path reads by structural similarity",
+      "L3 CapabilityGap aggregation: ≥3 similar failures = ALERT for developer attention"
+    ]
+  },
+  {
+    "id": "mcp-guide/nvr-cascade",
+    "title": "NVR (Navigation Verification Rule) & Cascade Detection",
+    "summary": "NVR detects false-pass where click succeeds but URL doesn't change. click(wait_navigation=True) checks page.wait_for_url; if unchanged, enters hover-retry (O5: hover + sleep + force click). If still unchanged → WARNING state (changed=false). Cascade Detection marks downstream failures from NVR warning as IsCascadedFailure=true so HealRouter can fail-fast instead of retrying cascaded symptoms.",
+    "keyPoints": [
+      "NVR flow: click → URL check (8s) → hover-retry (O5) if unchanged → WARNING if still unchanged",
+      "Cascaded failures (IsCascadedFailure=true) trigger HealRouter FailFast — skip retry",
+      "C# retry checks URL state before re-issuing navigation (O4) to prevent duplicate actions",
+      "status='warning' with changed=false → step passes with warning, retry skipped if URL already changed"
+    ]
+  },
+  {
+    "id": "mcp-guide/prefetch-pipeline",
+    "title": "Two-Layer Prefetch Pipeline",
+    "summary": "Layer 1: Tool Router parallel LLM routing during Step N execution via IToolDefinitionProvider DI isolation. Layer 2: LLM script prefetch for read-only steps. Strict mode auto-retry with error context (+5-15s on failure). Prompt guardrails prevent script injection. Tool Router cache (256 entries) — cache hit = 0ms vs ~3-5s LLM call.",
+    "keyPoints": [
+      "Layer 1 prefetch: Tool Router routing runs in parallel with Step N execution",
+      "Layer 2 prefetch: LLM script generation for read-only steps runs ahead",
+      "Tool Router cache = 256 entries, L1 hit = 0ms (saves ~3-5s/step)",
+      "Strict mode retry re-generates with error context, not blind retry"
+    ]
+  },
+  {
+    "id": "evolve-guide/evolution",
+    "title": "Evolution Path (Legacy → Semantic Layer)",
+    "summary": "Documents the migration from brittle selector-based scripts to the semantic layer. The v2.0 direction correction moved from 'sediment cache' (storing scripts) to 'sediment capability' (storing IntentHint + selector + action_pattern). Scripts are disposable; capabilities are persistent. More scripts = more fragile; more runs = smarter.",
+    "keyPoints": [
+      "v2.0 pivot: sediment capability (IntentHint+selector+pattern), not sediment cache (scripts)",
+      "Scripts are disposable per run; capabilities persist across runs in DB + YAML",
+      "Paradigm shift: more scripts = more fragile; more runs = smarter",
+      "Recording feeds capabilities, execution uses capabilities — recording does NOT produce scripts"
+    ]
+  },
+  {
+    "id": "evolve-guide/infrastructure",
+    "title": "Infrastructure (C# Orchestrator + MCP + Frontend)",
+    "summary": "Three-tier architecture: Frontend (Vite+React+AntD, port 5173) → Backend (ASP.NET Core 8+EF, port 5001) → MCP Server (Python+Playwright, port 8002). C# Orchestrator is project-agnostic. MCP exposes generic verbs. Frontend test case editor lives in pages/SiteDetail/commponents/testCasePage/.",
+    "keyPoints": [
+      "Frontend port 5173, Backend port 5001, MCP port 8002 — restart commands differ per service",
+      "C# Orchestrator never knows project specifics — delegates to MCP via JSON-RPC",
+      "Frontend test case editor: src/pages/SiteDetail/commponents/testCasePage/",
+      "Communication: HTTP /api/* (frontend↔backend), MCP StreamableHTTP (backend↔MCP)"
+    ]
+  },
+  {
+    "id": "evolve-guide/intent-parser",
+    "title": "Intent Parser (NLConverter 3-Layer Fallback)",
+    "summary": "NLConverter converts natural language to IntentHint using 3-layer fallback: rule engine → template → LLM. Rule handles common patterns in <20ms; template matches known action types; LLM is the slowest fallback. IntentHint carries action, target, context, project info. fallback_infer may generate incorrect intent context, leading to Unsupported action errors — always validate.",
+    "keyPoints": [
+      "3-layer fallback: rule (<20ms) → template → LLM (slowest)",
+      "IntentHint = {action, target, context, project} — the structured signal replacing string context",
+      "fallback_infer can generate wrong intent context → 'Unsupported action' errors — validate input",
+      "When action contains 'check'+'checkbox/option', intent_hint.action must be 'click' (not 'check'/'verify')"
+    ]
+  },
+  {
+    "id": "evolve-guide/routing-logic",
+    "title": "Routing Logic (CapabilityLearned fast-path → LLM)",
+    "summary": "OrchestratorStepExecutor implements fast-path query for CapabilityLearned BEFORE LLM routing. Hit with confidence ≥ 0.5 skips LLM and uses learned IntentHint (~1.5s vs ~9s). SemanticCache query occurs before OrchestratorToolRouter routing to maximize LLM bypass. On step success: confidence +=0.15 (max 1.0), HitCount++. On failure: confidence -=0.3, mark stale if <0.3.",
+    "keyPoints": [
+      "Fast-path: query CapabilityLearned first; confidence ≥0.5 skips LLM (~1.5s vs ~9s)",
+      "SemanticCache query runs BEFORE OrchestratorToolRouter to maximize LLM bypass",
+      "Success: confidence +=0.15 (max 1.0), HitCount++; Failure: confidence -=0.3, stale if <0.3",
+      "RouteViaLlmAsync must receive non-null IntentHint — null causes script generation errors"
+    ]
+  },
+  {
+    "id": "evolve-guide/template-architecture",
+    "title": "Template Architecture (ActionCodegen Builders)",
+    "summary": "Templates are .py.tpl files rendered with __INTENT_JSON__ placeholder. ActionCodegen builders convert IntentHint to executable sample_code. _ACTION_BUILDERS dict registers builders via __init_subclass__ auto-population. No builder = the operation cannot execute (CapabilityGap). TemplateScript is passed as INPUT to ActionCodegen, not directly executed — this preserves existing Executor probe mechanisms and HealRouter integration.",
+    "keyPoints": [
+      "Templates (.py.tpl) render __INTENT_JSON__ placeholder with IntentHint JSON",
+      "_ACTION_BUILDERS auto-populated via __init_subclass__ — no builder = gap",
+      "TemplateScript is INPUT to ActionCodegen, never directly executed (preserves HealRouter integration)",
+      "Templates read from recording.gen.yaml, fall back to hardcoded values if unavailable"
+    ]
+  },
+  {
+    "id": "evolve-guide/scan-engine",
+    "title": "Scan Engine (YAML Config-Driven DOM Scan)",
+    "summary": "The Scan Engine produces semantic_snapshot consumed by Locator Engine. Config-driven via YAML with 3-tier deep-merge: recording.gen.yaml (highest) > *.gen.yaml > *.yaml. DomSignature (tag/classes/aria_pattern/data_pattern) is the element DNA fingerprint for structure-based matching. Survives label drift — when text changes, structure still matches.",
+    "keyPoints": [
+      "3-tier deep-merge: recording.gen.yaml > *.gen.yaml > *.yaml",
+      "DomSignature fingerprint: tag/classes/aria_pattern/data_pattern — survives label drift",
+      "Scan Engine output (semantic_snapshot) feeds Locator Engine without LLM calls",
+      "Recording-learned content has initial confidence 0.7, strengthened by execution validation"
+    ]
+  },
+  {
+    "id": "evolve-guide/knowledge-base",
+    "title": "Knowledge Base (DB-First, AuditDomRecordEntity)",
+    "summary": "AuditDomRecordEntity is the storage location for recording-learned IntentHint and TemplateScript, separated from Gap records. Dedup on Project + UrlHash + Category prevents duplicates. SemanticCacheEntity stores recording-learned content. CapabilityGap records what the system CANNOT do; CapabilityLearned records what it HAS learned. The closed loop: Gap → developer fills → Learned → execution validates → strengthen/degrade.",
+    "keyPoints": [
+      "AuditDomRecordEntity dedup = Project + UrlHash + Category (DB-first, not file-based)",
+      "SemanticCacheEntity stores recording-learned IntentHint + TemplateScript (separate from Gap)",
+      "CapabilityGap = cannot do X (GapType=3 for recording-discovered); CapabilityLearned = learned Y",
+      "Closed loop: Gap → fill → Learned → validate → strengthen(+=0.15) or degrade(-=0.3)"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/overview",
+    "title": "Case Failure Diagnostic SOP — Core Principles",
+    "summary": "Four mandatory rules: (1) Evidence first, not guess-driven. (2) Don't spin at symptom level (button didn't click → wrong to add modal validation; right to fix is_visible false negative). (3) Don't over-modify — only fix truly needed code, no defensive modal validation or scroll_into_view. (4) Fix ALL similar issues at once (if _locate_page_button has is_visible bug, also fix _locate_page_link; check oneforma AND flow AND ups).",
+    "keyPoints": [
+      "Evidence-driven: query backend log, MCP log, audit-dom JSON, CapabilityGap table BEFORE guessing",
+      "Symptom vs root cause: 'button not clicked' → fix is_visible false negative, NOT add modal validation",
+      "Minimal changes: no defensive modal/scroll logic unless audit confirms the issue",
+      "Fix all similar at once: same bug in _locate_page_button → also fix _locate_page_link; check all projects"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/sop-flow",
+    "title": "6-Step Mandatory Diagnostic Flow",
+    "summary": "Step 1: Grep backend log by runGuid (find failing StepNo, resultStatus, error msg, strict mode retry, HealRouter strategy). Step 2: Grep MCP log (decode sample_code base64, find Python Traceback, check audit_dom). Step 3: Read audit-dom JSON (element count>0? visible true/false?). Step 4: Query CapabilityGap API (project field oneforma/flow or pid_xxx? ErrorPattern? IsCascadedFailure?). Step 5: Locate root cause (specific function+line). Step 6: Fix + verify (ast.parse syntax check, restart services, rerun case).",
+    "keyPoints": [
+      "Step 1: Grep backend log 'runGuid={runGuid}.*Step[0-9]' — find failing step + resultStatus + error",
+      "Step 2: Grep MCP log — decode sample_code base64, find Python Traceback, check audit_dom capture",
+      "Step 3: Read audit-dom JSON — count>0 but visible=false → is_visible false negative (position:fixed/transform)",
+      "Step 4: GET /api/capabilitygap/list?project={oneforma|flow} — check project field + IsCascadedFailure",
+      "Step 5-6: Locate specific function+line, fix, ast.parse verify, restart, rerun"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/known-breakpoints",
+    "title": "Known Breakpoints (B1-B4 All Fixed)",
+    "summary": "B1 (FIXED): CapabilityGap project field inconsistency (pid_xxx vs oneforma) — NormalizeProjectKey in BLL. B2 (FIXED): strict mode retry bypassed HealRouter — retry block now calls HealRouter.Classify. B3 (FIXED): cascaded_failure didn't early-fail — FailFast enum + IsCascadedFailure check. B4 (FIXED): AutoLockHealedStepsAsync dead code — ClosedLoopService RecordHealedStep cache + FinalizeAsync calls AutoLockHealedStepsAsync. B5 (PENDING): ClosedLoopService doesn't check Recording status — may incorrectly mark as Finished.",
+    "keyPoints": [
+      "B1 FIXED: NormalizeProjectKey in BLL — DB stores 'oneforma', logs show pid_xxx as input only",
+      "B2 FIXED: strict retry now routes through HealRouter.Classify with caseContext",
+      "B3 FIXED: FailFast enum + IsCascadedFailure → skip retry on cascaded failures",
+      "B4 FIXED: RecordHealedStep static cache + FinalizeAsync → AutoLockHealedStepsAsync",
+      "B5 PENDING: ClosedLoopService L112 only checks RunStatus=Finished, not Recording — needs skip"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/is-visible-pattern",
+    "title": "is_visible False Negative Fix Pattern",
+    "summary": "Root cause: position:fixed/transform containers make offsetParent null → Playwright's is_visible() returns false even when element is on screen. Fix pattern: in _locate_page_button/_locate_page_link priority chains, when is_visible()=false, fall back to count()>0 to return the locator, then let _click_with_spa_wait handle force click. Applied to oneforma/flow/ups page_template.py.tpl files.",
+    "keyPoints": [
+      "Root cause: position:fixed/transform → offsetParent null → is_visible() false negative",
+      "Fix: count()>0 fallback returns locator, force click in _click_with_spa_wait handles visibility",
+      "Applied to all _locate_page_button AND _locate_page_link priority chains (not just one)",
+      "Fixed in oneforma/page_template.py.tpl, flow/page_template.py.tpl, ups/page_template.py.tpl"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/find-do-split",
+    "title": "Find/Do Phase Split (O(N×timeout) → O(N))",
+    "summary": "Current problem: P0 snap_btn 0.8s, P0 modal ~14s, P1-P3 +5.5s, worst-case ~20s per find. Target architecture: FIND phase uses count() snapshot (instant), DO phase uses Playwright auto-wait (wait_for state=visible). Expert review: complexity is O(N×timeout) not O(N²) — N elements × timeout per element. Keep count() in find, use wait_for(state=) in do phase.",
+    "keyPoints": [
+      "FIND phase: count() snapshot — instant, no per-element wait",
+      "DO phase: Playwright auto-wait with wait_for(state=visible) — single element wait",
+      "Current worst-case ~20s/find (P0 modal ~14s); target eliminates per-element timeout multiplication",
+      "Complexity is O(N×timeout) — N elements × timeout, not O(N²)"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/honest-audit",
+    "title": "Honest Audit (Find/Do Phase Plan)",
+    "summary": "Phase plan for find/do split: P1 fix __exec__ priorities (88 fixes), P2 add scroll_into_view (15 fixes), P3 replace asyncio.sleep with wait_for (9 fixes), P4 fix _click_with_spa_wait URL short-circuit. Core principle: count() in find phase (snapshot), wait_for(state=) in do phase (action). Don't add defensive modal validation or scroll unless audit confirms the issue.",
+    "keyPoints": [
+      "P1: __exec__ priority fixes (88 instances), P2: scroll_into_view (15), P3: asyncio.sleep→wait_for (9), P4: URL short-circuit",
+      "Core principle: count() for find (snapshot), wait_for(state=) for do (action)",
+      "Don't add defensive logic unless audit_dom confirms the specific issue",
+      "Honest about gaps — Phase 2 execution-side fast-path for CapabilityLearned is NOT yet implemented"
+    ]
+  },
+  {
+    "id": "troubleshoot-sop/restart-commands",
+    "title": "Service Restart Commands",
+    "summary": "MCP Server (port 8002): find PID via netstat, Stop-Process, cd CN_Digital_AITesting_MCPPlaywrightCMP, python main.py. Backend (port 5001): Stop-Process, cd YiSha.Admin.WebApi, dotnet run. Frontend (port 5173): cd CN_Digital_AITesting_MCPPlaywrightWeb, npm run dev. Rule: do NOT restart services during case execution — only between runs. Use Get-NetTCPConnection -LocalPort to check occupancy first; $PID is read-only in PowerShell, use $procId.",
+    "keyPoints": [
+      "MCP: netstat -ano | findstr :8002 → Stop-Process → cd CMP → python main.py",
+      "Backend: findstr :5001 → Stop-Process → cd WebApi → dotnet run",
+      "Frontend: findstr :5173 → cd Web → npm run dev",
+      "NEVER restart during case execution — only between runs; check port occupancy first"
+    ]
+  },
+  {
+    "id": "context-capture/overview",
+    "title": "Context Capture Overview",
+    "summary": "ContextCapture documents the structured intent capture pipeline: IntentHint (what user wants) → semantic_snapshot (where elements are) → ActionCodegen (intent→code) → IExecutor Adapter (platform-agnostic interface). The 9-stage pipeline: Standardize → Parse → Init → Execute → Cache → Route → Normalize → Run → Update. Recording produces structured data (IntentHint+selector+action_pattern), NOT raw scripts.",
+    "keyPoints": [
+      "Pipeline: IntentHint → semantic_snapshot → ActionCodegen → IExecutor Adapter",
+      "9-stage execution: Standardize → Parse → Init → Execute → Cache → Route → Normalize → Run → Update",
+      "Recording produces structured data (IntentHint+selector+pattern), NOT scripts",
+      "CapabilityLearned stores hit IntentHint+selector; next run hits fast-path (Phase 2 pending)"
+    ]
+  },
+  {
+    "id": "context-capture/intent-hint",
+    "title": "IntentHint (Structured Intent Signal)",
+    "summary": "IntentHint is the P0-A structured signal replacing string-based context. It carries action, target (with type), context (form/table/page/modal), and project info. Intent Normalization shims transform legacy fields: target_type→target.type, wait_navigation→post_action.wait_navigation, expected string→bool. RouteViaLlmAsync must receive non-null IntentHint — null causes script generation errors.",
+    "keyPoints": [
+      "IntentHint = {action, target:{type}, context, project} — replaces string context",
+      "Normalization shims: target_type→target.type, wait_navigation→post_action.wait_navigation, expected→bool",
+      "RouteViaLlmAsync requires non-null IntentHint — null = script generation error",
+      "[IntentPropagation] diagnostic logs must include source and hasJson status"
+    ]
+  },
+  {
+    "id": "context-capture/context-flow",
+    "title": "Context Flow (IntentHint → Executor)",
+    "summary": "IntentHint flows from NLConverter (rule→template→LLM) through CaseExecutionContext to the matching executor via context field. The 5-Level Resolution Chain for fill_input: label[for] → aria-labelledby → placeholder → get_by_text→form-item → div:has-text. Never use fragile locator('..').locator('input') DOM hierarchy chains.",
+    "keyPoints": [
+      "IntentHint flows: NLConverter → CaseExecutionContext → Executor (routed by context field)",
+      "5-Level Resolution: label[for] → aria-labelledby → placeholder → get_by_text→form-item → div:has-text",
+      "NEVER use locator('..').locator('input') — DOM hierarchy chains are fragile",
+      "fill_input_by_label_or_placeholder locates via label[for] → aria-labelledby → placeholder"
+    ]
+  },
+  {
+    "id": "context-capture/router",
+    "title": "OrchestratorToolRouter & Routing Strategies",
+    "summary": "Three routing strategies: LockRoute (lockedStepScript → direct execute), AIRoute (LLM generates script), AIWithLockedRoute (hybrid). Route Decision Matrix determines path. Two-layer prefetch: Tool Router (Layer 1) + LLM script (Layer 2) run in parallel during Step N. Tool Router cache (256 entries) — L1 hit = 0ms. Execution source tracking records which path was taken.",
+    "keyPoints": [
+      "Three routes: LockRoute (direct), AIRoute (LLM), AIWithLockedRoute (hybrid)",
+      "Route Decision Matrix based on lockedStepScript presence + IsVerifyStep flag",
+      "Two-layer prefetch: Tool Router + LLM script in parallel during Step N",
+      "Tool Router cache = 256 entries; L1 hit = 0ms vs ~3-5s LLM call"
+    ]
+  },
+  {
+    "id": "context-capture/executor",
+    "title": "Context Executors & Platform Specialization",
+    "summary": "Context-Based Dispatch: table/form/page/menu/modal → matching executor. Platform Specialization: Flow uses Ant Design, OneForma uses Element Plus, Intune uses FluentUI, UPS TBD. Executors never hardcode project selectors — they resolve via UI_FRAMEWORK_REGISTRY. Intent Normalization shims ensure backward compatibility: target_type→target.type, wait_navigation→post_action.wait_navigation.",
+    "keyPoints": [
+      "Context dispatch: table→TableExecutor, form→FormExecutor, page→PageExecutor, modal→FormExecutor",
+      "Platform matrix: Flow=Ant Design, OneForma=Element Plus, Intune=FluentUI, UPS=TBD",
+      "Executors resolve selectors via UI_FRAMEWORK_REGISTRY, never hardcode project selectors",
+      "Normalization shims maintain backward compatibility with legacy intent formats"
+    ]
+  },
+  {
+    "id": "context-capture/autohealing",
+    "title": "Auto-Healing (P0-D Failure Scene + P2 audit_clue)",
+    "summary": "P0-D captures failure scene: screenshot + HTML + DiagnosticClueJson (≤2000 char budget). P2 retry injects audit_clue via ExtractAuditClueForRetry → GeneratePlaywrightScript(auditClue). Clue types: Framework detection, Dropdown closed, Skeleton visible, Modal blocking, Error overlay. McpAuditDom → ExtractAuditClueForRetry → targeted recovery script (not blind retry).",
+    "keyPoints": [
+      "P0-D failure scene: screenshot + HTML + DiagnosticClueJson (budget ≤2000 chars)",
+      "P2 retry: McpAuditDom → ExtractAuditClueForRetry → GeneratePlaywrightScript(auditClue param)",
+      "Clue types: Framework, Dropdown closed, Skeleton visible, Modal blocking, Error overlay",
+      "audit_clue enables targeted recovery, not blind retry"
+    ]
+  },
+  {
+    "id": "context-capture/dom-signature",
+    "title": "DomSignature (Element DNA Fingerprint)",
+    "summary": "DomSignature is the element DNA: tag + classes + aria_pattern + data_pattern. Success-path writes DomSignature to EAD; failure-path reads by structural similarity. Survives label drift — when visible text changes, structure-based matching still finds the element. This is the core value of LMSL (Live Memory Semantic Layer).",
+    "keyPoints": [
+      "DomSignature = tag + classes + aria_pattern + data_pattern (element DNA)",
+      "Success path writes to EAD; failure path reads by structural similarity",
+      "Survives label drift — text changes but structure matches",
+      "Core value of LMSL: structure-based matching, not text-based"
+    ]
+  },
+  {
+    "id": "context-capture/apex-architecture",
+    "title": "APEX (Adaptive Playwright Execution Architecture)",
+    "summary": "APEX is a 9-step closed loop unifying 4 platforms: Pre-condition → LLM Intent → Cache-First → Scan+Locate+Probe+AutoHeal → ActionCodegen → Execute → Verdict+EAD Learn → Adapt&Retry → Fallback. Two execution paths: form_executor (semantic) vs LocatorEngine (config-driven). P5 phase status table tracks implementation state per phase.",
+    "keyPoints": [
+      "9-step loop: Pre-condition → Intent → Cache-First → Scan/Locate/Probe/Heal → Codegen → Execute → Verdict/Learn → Retry → Fallback",
+      "Two paths: form_executor (semantic locators) vs LocatorEngine (YAML config-driven)",
+      "Unifies 4 platforms: OneForma, Flow, UPS, Intune",
+      "Cache-First checks CapabilityLearned before LLM routing"
+    ]
+  },
+  {
+    "id": "context-capture/verification",
+    "title": "StructuredIntent Verification Checklist",
+    "summary": "4-point checklist for IntentHint migration: (1) Determinism — same input → same output. (2) Context inheritance — child steps inherit parent context. (3) Cache isolation — per-runGuid, no cross-contamination. (4) Backward compatibility — legacy string context still works via shims. Log inspection: grep for intent_hint/contextHash/structured_intent_executor.",
+    "keyPoints": [
+      "4-point checklist: Determinism, Context inheritance, Cache isolation, Backward compatibility",
+      "Verify via logs: grep 'intent_hint', 'contextHash', 'structured_intent_executor'",
+      "Rollback plan: shims can be disabled to fall back to string context",
+      "Cache isolation is per-runGuid — ConcurrentDictionary prevents cross-run contamination"
+    ]
+  },
+  {
+    "id": "context-capture/self-heal-radar",
+    "title": "Self-Heal Radar (Three-Layer Architecture)",
+    "summary": "L1: EAD pre-route (DomSignature lookup before LLM). L2: HealRouter classify with caseContext → AutoHealScript/DefaultRetry/LmslReRoute/FailFast. L3: CapabilityGap aggregation (≥3 similar = ALERT). Control Inspector (inspect_control) walks DOM with 5 strategies. Step12 gap case study: IsPassiveAction gate prevents destructive preambles. DebugInfo 5-category reference for failure forensics.",
+    "keyPoints": [
+      "L1: EAD pre-route (DomSignature before LLM), L2: HealRouter classify (AutoHeal/DefaultRetry/LmslReRoute/FailFast), L3: CapabilityGap ≥3=ALERT",
+      "inspect_control walks DOM with 5 strategies for control identification",
+      "Step12 incident: IsPassiveAction gate blocks scroll/click preambles on wait/verify steps",
+      "DebugInfo has 5 categories for failure forensics reference"
+    ]
+  },
+  {
+    "id": "new-project-online/pipeline",
+    "title": "New Project Onboarding 6-Step Pipeline",
+    "summary": "6-step onboarding: (1) Register URL (PM) → (2) Configure Login Strategy (Dev, 10min) → (3) Probe 17 Pages (Auto, 5min) → (4) Sample Recording (User, 5min) ★NEW → (5) Wire Fast-Path (Dev, 15min) → (6) Smoke Run (QA, 10min). Sample Recording seeds initial recording.gen.yaml for cold-hot consistency check. OneForma case: 17 pages, ElementUI+ofmain custom, 9s→1.5s per locator (6x speedup).",
+    "keyPoints": [
+      "6 steps: Register URL → Login Strategy → Probe 17 Pages → Sample Recording → Wire Fast-Path → Smoke Run",
+      "Sample Recording (step 4) is NEW — seeds recording.gen.yaml for cold-hot consistency check",
+      "OneForma: 17 pages, 5 modules (PM/RM/PYM/UM/EMT), ElementUI+ofmain-* custom layer",
+      "Fast-Path principle: 9s→1.5s per locator (6x speedup) via semantic_snapshot cache hit"
+    ]
+  },
+  {
+    "id": "new-project-online/login-routing",
+    "title": "Login Strategy Router (URL-Based Routing)",
+    "summary": "Login routing is URL hostname-based, NOT project-name-based. LoginRouter.route(url) matches hostname against _STRATEGY_REGISTRY. OneForma: Element UI + TOTP (pyotp) + MFA Trust/Continue. Flow: Ant Design + username/password. UPS/Intune: PLANNED. Session reuse: _is_already_logged_in() checks dashboard indicators before re-login. Recoverable errors (OTP timeout) retry; fatal errors (wrong credentials) destroy session.",
+    "keyPoints": [
+      "URL-based routing: LoginRouter matches hostname, not project name — C# stays project-agnostic",
+      "OneForma: Element UI form + pyotp.TOTP(secret).now() + MFA Trust/Continue (6 buttons × 3s scan)",
+      "Session reuse: _is_already_logged_in() checks dashboard indicators → skip login if cookies valid",
+      "Recoverable (OTP timeout) = retry; Fatal (wrong creds, browser crash) = destroy session"
+    ]
+  },
+  {
+    "id": "new-project-online/probe-flow",
+    "title": "Probe Flow (DOM_PROBE_JS Framework Detection)",
+    "summary": "DOM_PROBE_JS detects framework (Element Plus / Ant Design / FluentUI) + structure (form/table/menu/button). Probe results feed semantic_snapshot and _ACTION_BUILDERS registration. 17 pages probed for OneForma across 5 modules (PM/RM/PYM/UM/EMT). Probe runs automatically in 5 minutes during onboarding.",
+    "keyPoints": [
+      "DOM_PROBE_JS detects: framework (Element Plus/Ant Design/FluentUI) + structure (form/table/menu/button)",
+      "Probe output seeds semantic_snapshot + registers _ACTION_BUILDERS entries",
+      "OneForma: 17 pages across 5 modules (PM/RM/PYM/UM/EMT) probed in ~5 minutes",
+      "Probe runs automatically — no manual page-by-page configuration needed"
+    ]
+  },
+  {
+    "id": "new-project-online/fast-path",
+    "title": "Fast-Path Wiring (9s→1.5s, 6x Speedup)",
+    "summary": "Fast-Path principle: semantic_snapshot cache hit = 1.5s vs 9s LLM fallback (6x speedup). Last-mile wiring: YAML → config_loader → template placeholder. Recording 3-channel feedback: IntentHint→SemanticCache, selector_hint→recording.gen.yaml, action_pattern→CapabilityLearned. Templates read from recording.gen.yaml, fall back to hardcoded values.",
+    "keyPoints": [
+      "Fast-Path: semantic_snapshot cache hit = 1.5s vs 9s LLM fallback (6x speedup)",
+      "Last-mile: YAML → config_loader deep-merge → template __INTENT_JSON__ placeholder",
+      "3-channel feedback: IntentHint→SemanticCache, selector→recording.gen.yaml, action_pattern→CapabilityLearned",
+      "Templates read recording.gen.yaml, fall back to hardcoded values if unavailable"
+    ]
+  },
+  {
+    "id": "new-project-online/recording-feedback",
+    "title": "Recording 3-Channel Feedback Architecture",
+    "summary": "Recording captures 3 types of data per user action: (1) IntentHint → SemanticCacheEntity (what user wanted). (2) selector_hint → recording.gen.yaml (where element is). (3) action_pattern → CapabilityLearned (how operation is done). Recording compares user actual操作元素 with probe-provided selectors; mismatches marked stale with _audit_trail. Recording captures behavior_params (observed_timeouts, popup_dismiss_selectors, input_priority_hits).",
+    "keyPoints": [
+      "3 channels: IntentHint→SemanticCache, selector→recording.gen.yaml, action_pattern→CapabilityLearned",
+      "Recording compares user elements with probe selectors; mismatches → stale + _audit_trail",
+      "behavior_params captured: observed_timeouts, popup_dismiss_selectors, input_priority_hits",
+      "Phase 1 cross-project reuse = per-project only; Phase 2 requires same framework + confidence ≥0.9"
+    ]
+  },
+  {
+    "id": "how-works/pain",
+    "title": "Debug Hell Loop (Pain Point)",
+    "summary": "The 'debug hell' cycle: probe pages → run case → Step 3 fails → find wrong selector → fix YAML → rerun → Step 5 fails → no builder → write template → rerun → Step 7 fails → repeat N times. Each failure is one-time; the system doesn't actively learn. N problems = N debugging sessions = N hours. This is the pain point the semantic layer + stepwise sedimentation solves.",
+    "keyPoints": [
+      "Debug hell loop: probe → run → fail → fix selector → rerun → fail → write builder → repeat",
+      "Each failure is one-time — system doesn't actively learn from past failures",
+      "N problems = N debugging sessions = N hours of wasted effort",
+      "Solution: stepwise sedimentation makes recording feed 4 layers of capability per action"
+    ]
+  },
+  {
+    "id": "how-works/what",
+    "title": "What is Stepwise Sedimentation",
+    "summary": "Stepwise sedimentation: each user action during recording triggers 4 things — (1) Gap Probe: 'can I do this?' check builder+snapshot. (2) Sediment semantic definition: write selector to recording.gen.yaml. (3) Sediment capability: write IntentHint+selector to CapabilityLearned. (4) Template snippet suggestion (P1 optional). v2.0 direction correction: sediment CAPABILITY not CACHE (scripts are disposable, capabilities persist).",
+    "keyPoints": [
+      "4 things per action: Gap Probe → Semantic Snapshot → Capability Learning → Template Snippet",
+      "v2.0 correction: sediment capability (IntentHint+selector+pattern), not cache (scripts)",
+      "CapabilityLearned records 'learned to do Y' with Confidence 0.7→1.0 after execution validation",
+      "CapabilityGap records 'cannot do X' (GapType=3 RecordingDiscovered) for developer batch-fill"
+    ]
+  },
+  {
+    "id": "how-works/why",
+    "title": "Why Stepwise Sedimentation Solves Debug Hell",
+    "summary": "Active gap discovery during recording (not passive failure during execution) means gaps are found before they cause failures. The closed loop: recording discovers gap → Gap table → developer fills → Learned table → execution validates → strengthen (success) or degrade (failure). 'Smarter each run' — more runs = more learned capabilities = fewer failures.",
+    "keyPoints": [
+      "Active gap discovery: found during recording, not during execution failure",
+      "Closed loop: Gap → fill → Learned → validate → strengthen(+=0.15) or degrade(-=0.3)",
+      "Confidence <0.3 → Status=stale + reopen Gap for re-learning",
+      "'Smarter each run': more runs = more learned capabilities = fewer failures"
+    ]
+  },
+  {
+    "id": "how-works/four",
+    "title": "4 Things Detailed (Per Recording Action)",
+    "summary": "(1) Gap Discovery: actively query builder table + snapshot table → cannot → Gap table (GapType=3 RecordingDiscovered). (2) Semantic Snapshot: extract selector → recording.gen.yaml (highest priority map). (3) Capability Learning: package IntentHint+selector+element features → CapabilityLearned (Confidence=0.7). (4) Template Snippet (P1 optional): generate template fragment suggestion for developer reference.",
+    "keyPoints": [
+      "Thing 1: Gap Probe — query _ACTION_BUILDERS + semantic_snapshot, cannot → Gap (GapType=3)",
+      "Thing 2: Semantic Snapshot — write selector to recording.gen.yaml (priority > manual > probe)",
+      "Thing 3: Capability Learning — package IntentHint+selector+features → CapabilityLearned (0.7)",
+      "Thing 4: Template Snippet (P1 optional) — suggest template fragment for new operation types"
+    ]
+  },
+  {
+    "id": "how-works/tables",
+    "title": "Two Tables: Gap ↔ Learned Closed Loop",
+    "summary": "CapabilityGap = 'what I cannot do' (GapType=3, Status=open/closed). CapabilityLearned = 'what I learned to do' (Source=recording, Confidence=0.7→1.0, Status=active/stale). Closed loop: recording learns → execution validates → success strengthens (Confidence↑, HitCount++) → failure degrades (Confidence↓, <0.3→stale+reopen Gap). Developer fills Gap → writes builder/snapshot → Learned strengthens.",
+    "keyPoints": [
+      "Gap table: GapType=3 RecordingDiscovered, Status=open (waiting for developer)",
+      "Learned table: Source=recording, Confidence=0.7→1.0, HitCount=0→N, Status=active/stale",
+      "Success: Confidence +=0.15 (max 1.0), HitCount++; Failure: Confidence -=0.3, <0.3→stale+reopen Gap",
+      "Developer fills Gap → writes builder/snapshot → Learned available for fast-path"
+    ]
+  },
+  {
+    "id": "how-works/relation",
+    "title": "Concept Relations (Intent → Execution)",
+    "summary": "User intent (NL) → IntentHint (action+target+context) → semantic_snapshot (selector set) → sample_code (ActionCodegen builder generates) → IExecutor Adapter (platform-agnostic: click/fill/get_text). Sediment回流: CapabilityLearned records hit IntentHint+selector. Next execution queries Learned → fast-path skips LLM (Phase 2 pending). NLConverter: rule→template→LLM 3-layer fallback.",
+    "keyPoints": [
+      "Flow: NL → IntentHint → semantic_snapshot → sample_code → IExecutor Adapter → Playwright",
+      "Sediment回流: CapabilityLearned stores hit IntentHint+selector for next run fast-path",
+      "NLConverter 3-layer fallback: rule (<20ms) → template → LLM (slowest)",
+      "Phase 2 fast-path (query Learned before LLM) is NOT yet implemented — honestly marked"
+    ]
+  },
+  {
+    "id": "how-works/onboard",
+    "title": "Onboarding (Coach Mode)",
+    "summary": "Coach mode = 'coach walks new employee through once'. Recording is the coach mode: user operates once, system learns 4 layers. Failure-triggered recording: step fails → enter Recording state → user records correct operation → system learns. Recording does NOT replace case writing; recording supplements case execution — recording feeds capabilities, execution uses capabilities.",
+    "keyPoints": [
+      "Coach metaphor: recording = coach walks new employee through once, system learns 4 layers",
+      "Failure-triggered recording: step fails → Recording state → user records → system learns",
+      "Recording supplements (not replaces) case writing — feeds capabilities, execution uses them",
+      "Recording produces structured data (IntentHint+selector+pattern), NOT raw scripts"
+    ]
+  },
+  {
+    "id": "how-works/summary",
+    "title": "Stepwise Sedimentation Summary",
+    "summary": "Core thesis: semantic layer architecture + stepwise sedimentation transforms the system from 'waiting for failure to learn once' to 'coach walks through once, learn 4 layers'. Paradigm shift: from passive failure-learning (one-time, occasional, slow) to active capability sedimentation (proactive, normal, fast). 'They heal. We evolve.' — more scripts = more fragile; more runs = smarter.",
+    "keyPoints": [
+      "Thesis: semantic layer + stepwise sedimentation → coach walks once, learn 4 layers",
+      "Paradigm shift: passive failure-learning → active capability sedimentation",
+      "Passive: one-time, occasional, slow; Active: proactive, normal, fast",
+      "'They heal. We evolve.' — more scripts=fragile; more runs=smarter"
+    ]
+  },
+  {
+    "id": "how-works/summary-en",
+    "title": "English Summary (For International Audience)",
+    "summary": "English-language summary of the stepwise sedimentation methodology. The system learns 4 things per user action during recording: (1) capability gaps (what it cannot do), (2) semantic selectors (where elements are), (3) learned capabilities (what it can now do), (4) template snippets (optional patterns). Next run hits fast-path, skipping LLM. Target: 9s→1.5s per locator.",
+    "keyPoints": [
+      "4 things learned per action: gaps, selectors, capabilities, template snippets",
+      "Next run fast-path: query CapabilityLearned → skip LLM (1.5s vs 9s)",
+      "Closed loop: Gap → fill → Learned → validate → strengthen/degrade",
+      "6x speedup target: 9s→1.5s per locator via semantic_snapshot cache hit"
+    ]
+  },
+  {
+    "id": "how-works/cross-platform",
+    "title": "Cross-Platform Support",
+    "summary": "Platform support matrix: Web (Desktop) = YES (Playwright native Chromium/Firefox/WebKit), Mobile Web = YES (device emulation + responsive viewport), Native App (iOS/Android) = NO (use Appium adapter, semantic layer reusable), Desktop Native (Win/macOS) = NO (use WinAppDriver/macOS adapter). Semantic layer (IntentHint+snapshot+builder) is platform-agnostic — only the IExecutor adapter changes.",
+    "keyPoints": [
+      "Web Desktop: YES (Playwright native), Mobile Web: YES (device emulation)",
+      "Native App: NO — use Appium adapter, but semantic layer is reusable",
+      "Desktop Native: NO — use WinAppDriver/macOS adapter",
+      "Semantic layer is platform-agnostic — only IExecutor adapter changes per platform"
+    ]
+  },
+  {
+    "id": "how-works/how-semantic",
+    "title": "How Semantic Definitions Work",
+    "summary": "Semantic definitions bridge user intent and DOM execution. IntentHint ('what user wants') + semantic_snapshot ('where elements are') + builder ('how to do it') = the semantic triangle. config_loader 3-tier deep-merge: recording.gen.yaml > *.gen.yaml > *.yaml. Templates render __INTENT_JSON__ placeholder. Builders auto-register via __init_subclass__ into _ACTION_BUILDERS.",
+    "keyPoints": [
+      "Semantic triangle: IntentHint (what) + semantic_snapshot (where) + builder (how)",
+      "config_loader 3-tier merge: recording.gen.yaml (highest) > *.gen.yaml > *.yaml",
+      "Templates render __INTENT_JSON__ placeholder with IntentHint JSON",
+      "Builders auto-register via __init_subclass__ into _ACTION_BUILDERS dict"
+    ]
+  },
+  {
+    "id": "coach-once/purpose",
+    "title": "Doc Engineering Guide Purpose",
+    "summary": "CoachOnce is a doc engineering guide for converting the Stepwise Sedimentation spec into visual HTML. Target audience: developers who need to present architecture to PM/BA. Goal: every claim has code evidence (file path + line number), breakpoints honestly marked (✅ implemented / ⚠️ partial / ❌ not implemented). Design principle: one core message per section, technical details in collapsible.",
+    "keyPoints": [
+      "Purpose: convert spec to visual HTML for PM/BA audience",
+      "Every claim must have code evidence (file path + line number)",
+      "Breakpoints honestly marked: ✅ implemented / ⚠️ partial / ❌ not implemented",
+      "Design: one core message per section, technical details in Collapse (default collapsed)"
+    ]
+  },
+  {
+    "id": "coach-once/summary",
+    "title": "CoachOnce Summary (4 Things + 3 Defense Lines)",
+    "summary": "Core: each recording step does 4 things (Gap Probe → Semantic Snapshot → Capability Learning → Template Snippet). 3 Defense Lines protect recording integrity: (1) Async Queue (deadlock guard), (2) I/O Buffer (throttle writes), (3) Unique Key + query-before-write (dedup). 2 Tables form closed loop: CapabilityGap (cannot do) ↔ CapabilityLearned (learned).",
+    "keyPoints": [
+      "4 Things per step: Gap Probe → Semantic Snapshot → Capability Learning → Template Snippet",
+      "Defense Line 1: Async Queue (deadlock guard) — on_step_recorded only calls queue.put",
+      "Defense Line 2: I/O Buffer (throttle writes to prevent lag)",
+      "Defense Line 3: selector_hash = md5(selector)[:8] + query-before-write dedup"
+    ]
+  },
+  {
+    "id": "coach-once/defense",
+    "title": "3 Defense Lines (Recording Integrity)",
+    "summary": "Line 1: Async Queue — on_step_recorded ONLY calls queue.put, never blocks (deadlock guard). Line 2: I/O Buffer — batch writes to prevent recording lag. Line 3: Unique Key + query-before-write — selector_hash=md5(selector)[:8], check existing before insert. These prevent the recording from blocking user actions and prevent duplicate entries.",
+    "keyPoints": [
+      "Line 1 (Async Queue): on_step_recorded only calls queue.put — never blocks user action",
+      "Line 2 (I/O Buffer): batch writes to prevent recording lag behind user actions",
+      "Line 3 (Unique Key): selector_hash=md5(selector)[:8] + query-before-write prevents duplicates",
+      "Together: recording never blocks user + no duplicate entries in DB/YAML"
+    ]
+  },
+  {
+    "id": "coach-once/four-things",
+    "title": "4 Things Per Recording Step (Detailed)",
+    "summary": "(1) Gap Discovery: CapabilityProbeService checks _ACTION_BUILDERS + semantic_snapshot before recording learned. (2) Semantic Snapshot: extract selector → recording.gen.yaml (highest priority). (3) Capability Learning: package IntentHint+selector+element_features → CapabilityLearned (Confidence=0.7 initial). (4) Template Snippet: generate template fragment suggestion for developer (P1 optional). Each thing has a specific writer service.",
+    "keyPoints": [
+      "Thing 1: CapabilityProbeService checks _ACTION_BUILDERS + semantic_snapshot (active gap probe)",
+      "Thing 2: YamlWriter → recording.gen.yaml (priority > manual > probe in config_loader)",
+      "Thing 3: CapabilityLearnedWriter → DB (IntentHint+selector+features, Confidence=0.7)",
+      "Thing 4: TemplateSnippet suggestion for developer (P1 optional)"
+    ]
+  },
+  {
+    "id": "coach-once/tables",
+    "title": "Two Tables (CapabilityGap + CapabilityLearned Schema)",
+    "summary": "CapabilityGap schema: Id, Project, Context, Action, TargetType, GapType (1=NoBuilder, 2=BuilderFailure, 3=RecordingDiscovered), ErrorPattern, IntentSnippet, DomSummary, Status (open/closed), FailedScript. CapabilityLearned schema: Id, Project, Context, Action, TargetType, Selector, SelectorHash (md5[:8]), IntentHintJson, ElementFeatures, TemplateSnippet. Both use same Project/Context/Action/TargetType fields for matching.",
+    "keyPoints": [
+      "Gap table fields: GapType (1=NoBuilder, 2=BuilderFailure, 3=RecordingDiscovered), Status (open/closed)",
+      "Learned table fields: SelectorHash (md5[:8] for unique index), IntentHintJson, ElementFeatures",
+      "Both tables share Project/Context/Action/TargetType for matching (same semantic vocabulary)",
+      "Gap.IntentSnippet truncated to 256 chars; Learned.TemplateSnippet for P1 template suggestion"
+    ]
+  },
+  {
+    "id": "coach-once/html",
+    "title": "HTML Doc Engineering Guide",
+    "summary": "Patterns for converting spec to visual HTML: (1) Card + Typography.Title for sections, (2) Tabs (type='card') for multi-part content, (3) Collapse for technical details (default collapsed). Status tags: ✅ green (implemented), ⚠️ orange (partial), ❌ red (not implemented). Breakpoints use Alert (type=error/warning). Every claim has file path + line number evidence.",
+    "keyPoints": [
+      "Patterns: Card+Title for sections, Tabs for multi-part, Collapse for technical details",
+      "Status tags: ✅ green (implemented), ⚠️ orange (partial), ❌ red (not implemented)",
+      "Breakpoints use Alert component (type=error/warning) for visual emphasis",
+      "Every claim needs code evidence: file path + line number citation"
+    ]
+  },
+  {
+    "id": "coach-once/cookbook",
+    "title": "Doc Engineering Cookbook (Code Patterns)",
+    "summary": "Code patterns for recording integrity. Defense Line 1 (Async Queue): on_step_recorded ONLY calls queue.put, processing happens in background task. Defense Line 3 (Unique Key): selector_hash = md5(selector)[:8], query existing before write. CapabilityProbeService: check _ACTION_BUILDERS + semantic_snapshot before recording learned. These patterns prevent blocking and duplicates.",
+    "keyPoints": [
+      "Defense Line 1 code: on_step_recorded → queue.put only (background task processes)",
+      "Defense Line 3 code: selector_hash=md5(selector)[:8] → query before write → dedup",
+      "CapabilityProbeService code: check _ACTION_BUILDERS + semantic_snapshot → gap if missing",
+      "Patterns prevent: user action blocking (Line 1), recording lag (Line 2), duplicates (Line 3)"
+    ]
+  },
+  {
+    "id": "coach-once/checklist",
+    "title": "Doc Engineering Checklist",
+    "summary": "Verification checklist for doc engineering: every section has one core message, technical details in Collapse, status tags accurate (✅/⚠️/❌), breakpoints use Alert, code evidence cited (file+line). Recording 3-channel feedback documented (IntentHint→SemanticCache, selector→recording.gen.yaml, action_pattern→CapabilityLearned). 3 Defense Lines explained. Closed loop (Gap↔Learned) illustrated.",
+    "keyPoints": [
+      "Every section: one core message, technical details in Collapse, status tag accurate",
+      "Breakpoints use Alert (type=error/warning); code evidence cited (file path + line number)",
+      "3-channel feedback documented: IntentHint→SemanticCache, selector→YAML, action_pattern→Learned",
+      "3 Defense Lines + Gap↔Learned closed loop illustrated"
+    ]
+  },
+  {
+    "id": "tech-share/concept",
+    "title": "14 Core Concepts (TechShare)",
+    "summary": "14 core concepts of the semantic layer architecture: (1) IntentHint (intent sticky note), (2) semantic_snapshot (selector set), (3) ActionCodegen builder (intent→code), (4) CapabilityGap (cannot-do list), (5) CapabilityLearned (learned list), (6) recording.gen.yaml (recording output, highest priority), (7) NLConverter (NL→IntentHint 3-layer), (8) Template (operation manual), (9) IExecutor Adapter (platform-agnostic), (10) CapabilityProbeService (gap prober), (11) config_loader (3-tier merge), (12) _ACTION_BUILDERS (builder registry), (13) Playwright (executor), (14) fast-path (CapabilityLearned hit skips LLM).",
+    "keyPoints": [
+      "IntentHint = sticky note of 'what user wants'; semantic_snapshot = map of 'where elements are'",
+      "recording.gen.yaml > manual > probe in config_loader priority",
+      "_ACTION_BUILDERS auto-populated via __init_subclass__; no builder = gap",
+      "fast-path: CapabilityLearned hit → skip LLM (~1.5s vs ~9s, Phase 2 pending)"
+    ]
+  },
+  {
+    "id": "tech-share/core",
+    "title": "Heal vs Evolve (Repair vs Sediment)",
+    "summary": "Comparison: Heal (passive, failure-triggered, fixes one selector, no retention, cannot reuse) vs Evolve (active, recording-triggered, sediments 4 layers, DB+YAML retention, fast-path reuse). Analogy: heal = 'only remember wrong questions'; evolve = 'coach teaches once, remember everything'. Recording misconception: produces raw scripts. Correct: produces structured data (IntentHint+selector+pattern) fed to existing execution chain.",
+    "keyPoints": [
+      "Heal: passive (failure-triggered), one selector, no retention, cannot reuse",
+      "Evolve: active (recording-triggered), 4 layers, DB+YAML retention, fast-path reuse",
+      "Misconception: recording produces raw scripts; Correct: produces structured data for execution chain",
+      "Recording also discovers builder gaps (GapType=3 RecordingDiscovered), not just selector fixes"
+    ]
+  },
+  {
+    "id": "tech-share/stages",
+    "title": "5 Core Stages (Semantic Definition → Learning)",
+    "summary": "5 stages: (1) Semantic Definition (config_loader.py — recognize?), (2) Intent Inference (nl_converter.py — understand?), (3) Capability Discovery (action_codegen.py — can do?), (4) Execution (projects/*template — act?), (5) Learning Sedimentation (sedimentation_service.py — smarter?). Each stage has a specific Python module and a question it answers.",
+    "keyPoints": [
+      "Stage 1: Semantic Definition (config_loader.py) — 'recognize the concept?'",
+      "Stage 2: Intent Inference (nl_converter.py) — 'understand the intent?'",
+      "Stage 3: Capability Discovery (action_codegen.py) — 'can do this operation?'",
+      "Stage 4: Execution (projects/*template.py.tpl) — 'act correctly?'",
+      "Stage 5: Learning Sedimentation (sedimentation_service.py) — 'smarter each run?'"
+    ]
+  },
+  {
+    "id": "tech-share/closedloop",
+    "title": "Closed Loop Status (10 Stages, Honest Breakpoint Marking)",
+    "summary": "10-stage closed loop status with honest breakpoint marking: stages 1-8 ✅ implemented (recording→features→NLConverter→Probe→LearnedWriter→YamlWriter→config_loader→ActionCodegen→Template→Playwright). Stage 9 ❌ NOT implemented (execution-side fast-path query CapabilityLearned before LLM — Phase 2 pending). Stage 10 ✅ (backend API complete: CapabilityLearnedController 5 endpoints). Backend endpoints exist but execution side has no caller.",
+    "keyPoints": [
+      "Stages 1-8 ✅: recording → NLConverter → Probe → LearnedWriter → YamlWriter → config → Codegen → Template → Playwright",
+      "Stage 9 ❌: execution-side fast-path (query Learned before LLM) — Phase 2 NOT implemented",
+      "Stage 10 ✅: backend API complete (CapabilityLearnedController 5 endpoints)",
+      "Honestly marked: backend has endpoints, but execution side has no caller — gap is real"
+    ]
+  },
+  {
+    "id": "tech-share/summary",
+    "title": "Paradigm Comparison (Before vs After)",
+    "summary": "Before (passive failure-learning): discover problem on failure, fix one script, no retention, cannot reuse, more scripts = more fragile. After (active capability sedimentation): discover gap during recording, sediment one capability, DB+YAML retention, fast-path reuse, more runs = smarter. System behavior: from 'more scripts = more fragile' to 'more runs = smarter'. Recording misconception: produces scripts; correct: feeds capabilities.",
+    "keyPoints": [
+      "Before: passive (failure), one script, no retention, cannot reuse, fragile",
+      "After: active (recording), one capability, DB+YAML retention, fast-path reuse, smarter",
+      "System behavior: 'more scripts = fragile' → 'more runs = smarter'",
+      "Recording feeds capabilities, execution uses capabilities — not script production"
+    ]
+  },
+  {
+    "id": "documentation/variable-management",
+    "title": "V3.0 Three-Phase Variable Architecture",
+    "summary": "Variable management has 4 phases: Edit → PreExec → Exec → PostExec. 7 Iron Rules govern variable lifecycle. Phase Rules: D1-D4 (definition), R1-R16 (resolution), P1-P6 (propagation). Write Path Decision matrix determines when/how variables are written. Out variables must regenerate per run (timestamp/guid/uuid via BuiltinVariableManager). SetSuiteContext must TryRemove before TryAdd to invalidate stale cache.",
+    "keyPoints": [
+      "4 phases: Edit → PreExec → Exec → PostExec (V3.0 architecture)",
+      "7 Iron Rules + Phase Rules (D1-D4 definition, R1-R16 resolution, P1-P6 propagation)",
+      "Out variables regenerate per run — BuiltinVariableManager is the ONLY generator",
+      "SetSuiteContext: TryRemove before TryAdd (never TryAdd alone — keeps stale cache)"
+    ]
+  },
+  {
+    "id": "documentation/data-structure-flow",
+    "title": "TestStepComplete Atomic Exchange & VariablePool",
+    "summary": "TestStepComplete is the atomic exchange unit between layers (Controller↔Service↔MCP). Suite-scoped VariablePool stores Out variables within a suite run. TestStepComplete must be written to BOTH TestCase and RunHistory tables — otherwise frontend shows stale variables after refresh. EnvironmentId is required in SyncVariablesFromStepsInput DTO to locate the correct RunHistory record.",
+    "keyPoints": [
+      "TestStepComplete = atomic exchange unit between all layers",
+      "Suite-scoped VariablePool stores Out variables within a suite run",
+      "Write TestStepComplete to BOTH TestCase AND RunHistory tables (frontend refresh needs both)",
+      "EnvironmentId required in SyncVariablesFromStepsInput DTO to find correct RunHistory"
+    ]
+  },
+  {
+    "id": "documentation/step-lock",
+    "title": "Progressive Step Lock System",
+    "summary": "3 Iron Rules: (1) Lock is a RESULT not a prerequisite — lock happens after successful execution. (2) lockedStepScript is the ONLY routing signal for LockRoute. (3) TestScript is Base64-encoded, lockedStepScript is Plaintext. Route Decision Matrix: LockRoute (lockedScript present → direct execute), AIRoute (no lock → LLM generate), AIWithLockedRoute (hybrid). AutoLockPassedStepsAsync must NOT lock failed steps (preserve自愈机会).",
+    "keyPoints": [
+      "3 Iron Rules: Lock=result not prerequisite; lockedStepScript=only routing signal; TestScript=Base64/lockedStepScript=Plaintext",
+      "Route Matrix: LockRoute (locked→direct), AIRoute (no lock→LLM), AIWithLockedRoute (hybrid)",
+      "AutoLockPassedStepsAsync must NOT lock failed steps — preserve self-healing opportunity",
+      "Locking failed steps causes Run Standard to reuse failed script → cannot self-heal"
+    ]
+  },
+  {
+    "id": "documentation/execution-scenarios",
+    "title": "6 Execution Scenarios & RunHistoryFactory",
+    "summary": "6 execution scenarios: Single Run, Run From Start, Run Standard, Batch Run, Batch Lock, Deferred (dependency-waiting). RunHistoryFactory creates run records per scenario. Dynamic Execution Plan adapts based on scenario. Run From Start and Run Standard use the SAME StandardizeTestSteps method with different inputs. Run Standard re-generates intent_hint via LLM based on current edited TestStepComplete.",
+    "keyPoints": [
+      "6 scenarios: Single, Run From Start, Run Standard, Batch Run, Batch Lock, Deferred",
+      "Run From Start and Run Standard use SAME StandardizeTestSteps with different inputs",
+      "Run Standard re-generates intent_hint via LLM based on current edited steps (not reuse from Run From Start)",
+      "StandardizeTestSteps must NOT split/merge steps or rewrite action/expectation text in Run Standard"
+    ]
+  },
+  {
+    "id": "documentation/nl-step-template",
+    "title": "NL Step Template (WriteBack Flow)",
+    "summary": "WriteBack flow: Approve → Solidify → Sync. IsWriteBackCompleted flag prevents re-processing. Auto-archive to CaseArchive on completion. NL template protection: standardized steps must preserve all fields (including parameter and contractType) — LLM standardization that only focuses on intent_hint loses parameter/contractType, causing SaveVariableContractsFromStepsAsync to extract no variable contracts and overwrite/delete TestCaseVariable OriginalValue.",
+    "keyPoints": [
+      "WriteBack flow: Approve → Solidify → Sync; IsWriteBackCompleted flag prevents re-processing",
+      "Auto-archive to CaseArchive on WriteBack completion",
+      "Standardized steps must preserve ALL fields (parameter + contractType), not just intent_hint",
+      "LLM standardization losing parameter/contractType → variable contracts lost → OriginalValue overwritten/deleted"
+    ]
+  },
+  {
+    "id": "documentation/execution-trace",
+    "title": "ExecutionTrace & DebugInfo Multi-Point Writing",
+    "summary": "ExecutionTraceEntity records step execution trace. FailureContext captures failure scene. DebugInfo is written to multiple points (not single) for comprehensive forensics. Multi-point writing ensures failure context survives even if one storage point is lost. DebugInfo 5-category reference covers: page state, framework detection, element status, error overlays, action context.",
+    "keyPoints": [
+      "ExecutionTraceEntity records per-step execution trace",
+      "FailureContext captures failure scene for forensics",
+      "DebugInfo written to MULTIPLE points (not single) for redundancy",
+      "DebugInfo 5 categories: page state, framework, element status, error overlays, action context"
+    ]
+  },
+  {
+    "id": "documentation/security-auth",
+    "title": "Security & Authentication (JWT + AuthorizeFilter)",
+    "summary": "JWT Bearer token authentication. AuthorizeFilterAttribute enforces global auth. CORS configured for frontend. All authenticated routes must use AuthRoute wrapper to prevent unauthorized access. JWT token validation must be enforced globally, INCLUDING for requests with skipTagValidation: true. The /api/capabilitylearned/ route is in IgnoreToken whitelist to allow data insertion without auth.",
+    "keyPoints": [
+      "JWT Bearer token + AuthorizeFilterAttribute for global auth enforcement",
+      "All authenticated routes must use AuthRoute wrapper",
+      "JWT validation enforced even for skipTagValidation:true requests",
+      "/api/capabilitylearned/ in IgnoreToken whitelist (allows data insertion without auth)"
+    ]
+  },
+  {
+    "id": "documentation/cicd-cli",
+    "title": "CI/CD CLI (mcp-test Tool)",
+    "summary": "mcp-test CLI tool for CI/CD integration. Service Account API keys for auth. 11 CLI commands for test case operations. 4 CI/CD integration patterns. Enables automated test execution in pipelines without manual UI interaction. Service Account authentication bypasses JWT for machine-to-machine scenarios.",
+    "keyPoints": [
+      "mcp-test CLI tool with 11 commands for test case operations",
+      "Service Account API keys for CI/CD auth (bypasses JWT for machine-to-machine)",
+      "4 CI/CD integration patterns supported",
+      "Enables automated test execution in pipelines without manual UI"
+    ]
+  },
+  {
+    "id": "documentation/job-system-reliability",
+    "title": "Job System Reliability (Eventual Consistency)",
+    "summary": "Eventual Consistency model for job system. IsRunning Deadlock Auto-Recovery: liveness-based detection only (not status-based). If a job's process is dead but IsRunning=true, the system auto-recovers. StartupConsistencyCheckService checks for and recovers from RunStatus=Recording to resolve stuck cases. Do NOT use status-based detection — it produces false positives.",
+    "keyPoints": [
+      "Eventual Consistency model for job reliability",
+      "IsRunning Deadlock Auto-Recovery uses liveness-based detection ONLY (not status-based)",
+      "StartupConsistencyCheckService recovers stuck RunStatus=Recording cases on startup",
+      "Status-based detection produces false positives — always use liveness (process alive?)"
+    ]
+  },
+  {
+    "id": "documentation/simulation-test-suite",
+    "title": "Simulation Test Suite (300 Cases)",
+    "summary": "300 test cases: 294 PASS, 6 NOTE, 0 FAIL. 6 categories cover: variable management, step lock, execution scenarios, NL step template, execution trace, security auth. NOTE cases document known limitations or edge cases, not failures. The suite validates the core engine behavior across all major features.",
+    "keyPoints": [
+      "300 test cases: 294 PASS, 6 NOTE, 0 FAIL",
+      "6 categories: variable management, step lock, execution scenarios, NL template, trace, security",
+      "NOTE = known limitation/edge case, NOT a failure",
+      "Suite validates core engine behavior across all major features"
+    ]
+  },
+  {
+    "id": "documentation/orchestrator",
+    "title": "Orchestrator Four-Phase Pipeline",
+    "summary": "Four-phase pipeline: Standardize → Login → Step Execution → Cleanup. Three routing strategies (LockRoute/AIRoute/AIWithLockedRoute). Dual MCP server for load balancing. Three-tier fallback: MCP re-route → LLM → Failed. Lock table self-update on execution. Two-layer prefetch (Tool Router + LLM script). Execution source tracking. Dify standardization removed (decision: backend handles standardization, not external service).",
+    "keyPoints": [
+      "Four phases: Standardize → Login → Step Execution → Cleanup",
+      "Three routing strategies: LockRoute, AIRoute, AIWithLockedRoute",
+      "Three-tier fallback: MCP re-route → LLM → Failed",
+      "Dify standardization REMOVED — backend handles standardization directly (not external service)"
+    ]
+  },
+  {
+    "id": "documentation/runtime-optimization",
+    "title": "Runtime Optimization (Two-Layer Prefetch + Strict Mode)",
+    "summary": "Two-layer prefetch: Tool Router (Layer 1, parallel during Step N) + LLM script (Layer 2, read-only steps). Strict mode auto-retry with error context (+5-15s on failure). Prompt guardrails prevent script injection. Tool Router cache (256 entries). Performance bottleneck: Phase 3 Step Execution (Tool Router ~3-5s, LLM ~5-15s, Execute ~1-5s). Future: HTML Smart Truncation (~2-5s saved), Step Script Cache (~5-15s), Streaming LLM (~2-4s).",
+    "keyPoints": [
+      "Two-layer prefetch: Tool Router + LLM script (read-only steps) in parallel during Step N",
+      "Strict mode auto-retry with error context (not blind retry, +5-15s on failure)",
+      "Tool Router cache = 256 entries (L1 hit = 0ms vs ~3-5s)",
+      "Phase 3 Step Execution is MAIN bottleneck; Phase 1 Standardization skipped for LockRoute/Standard"
+    ]
+  },
+  {
+    "id": "documentation/batch-run-scheduling",
+    "title": "Batch Run Scheduling (Deferred State Mechanism)",
+    "summary": "Deferred state (RunStatus=4) blocks dependent cases until upstream completes. AutoJob only picks NoStart (not Deferred) — queue itself encodes execution order, no skip logic needed. DownstreamTrigger.OnUpstreamFinishedAsync: mark edges IsResolved=true → check all upstreams resolved → Deferred→NoStart. Circular dependency fallback: timeout force-release. TestCaseDependencyEdge persists dependency graph per RunBatchGuid.",
+    "keyPoints": [
+      "Deferred state (RunStatus=4) blocks dependents — AutoJob only picks NoStart, no skip logic needed",
+      "DownstreamTrigger: upstream Finished → mark edges resolved → check all upstreams → Deferred→NoStart",
+      "Circular dependency: timeout → force-release (deadlock recovery)",
+      "TestCaseDependencyEdge: RunBatchGuid + TestCaseId + UpstreamCaseId + IsResolved (DB-backed graph)"
+    ]
+  },
+  {
+    "id": "documentation/browser-session-management",
+    "title": "Browser Session Pool & Crash Recovery",
+    "summary": "Session pool keyed by credential_hash + environment_id (per user+env browser reuse). Reference counting prevents premature closure. Page-level locks (_page_locks per runGuid) prevent race conditions. Crash recovery: page 'close' event → QUARANTINE (state=CLOSING) → CLEANUP (close old) → REBUILD (new browser+context+re-login) → RESTORE. If rebuild login fails, session removed from pool. Session reuse: _is_already_logged_in() checks dashboard indicators before re-login.",
+    "keyPoints": [
+      "Session key = credential_hash + environment_id (same user+env = same browser, login reuse)",
+      "Reference counting: browser closes only when ref_count=0 AND idle timeout expires",
+      "Page-level locks (_page_locks per runGuid) prevent concurrent step execution on same page",
+      "Crash = REBUILD not FAIL: new browser+context+re-login; login fail → remove session from pool"
+    ]
+  },
+  {
+    "id": "documentation/login-architecture",
+    "title": "Login Strategy Router & Authentication",
+    "summary": "Strategy pattern: BaseLoginStrategy interface (do_login + get_dashboard_indicators). LoginRouter matches URL hostname against _STRATEGY_REGISTRY (no manual project selection). OneForma: Element UI + TOTP (pyotp) + MFA Trust/Continue (6 buttons × 3s). Flow: Ant Design + username/password. UPS/Intune: PLANNED. Session reuse via _is_already_logged_in(). Recoverable errors (OTP/navigation timeout) retry; Fatal (wrong creds/crash) destroy session. OTP selector: input.el-input__inner[type='text'][placeholder='Six digit code'].",
+    "keyPoints": [
+      "URL-based routing: LoginRouter matches hostname, not project name — C# stays project-agnostic",
+      "OneForma OTP: pyotp.TOTP(secret).now(), selector input.el-input__inner[placeholder='Six digit code']",
+      "MFA: 6 buttons × 3s scan; if Trust/Continue found, click it; if not found, return True (wait redirect)",
+      "Recoverable (OTP/nav timeout) = retry preserving session; Fatal (wrong creds/crash) = destroy session"
+    ]
+  },
+  {
+    "id": "documentation/extensibility-architecture",
+    "title": "Extensibility & New Project Onboarding (Plug-in)",
+    "summary": "Stable Core (project-agnostic, DO NOT touch): C# Orchestrator, MCP Tool Registry, PlaywrightManager, Executors. Plug-in Slots (per-project, ADD here): Login Strategy (login/{proj}_login.py), Site Handler (project_handlers/{proj}_handler.py), UI Framework Selectors (ui_frameworks/{fw}.py). Zero-Touch Promise: onboarding steps 1-5 do NOT modify any core file. New UI framework = 1 file + 1 registry line. Extensibility Decision Matrix: new project/new framework = plug-in only; new verb/retry policy = core change.",
+    "keyPoints": [
+      "Stable Core (DO NOT touch): Orchestrator, MCP registry, PlaywrightManager, Executors",
+      "Plug-in Slots: Login Strategy, Site Handler, UI Framework Selectors",
+      "Zero-Touch Promise: onboarding never modifies core engine files",
+      "Decision Matrix: new project/framework = plug-in; new verb/retry policy = core change"
+    ]
+  }
+]

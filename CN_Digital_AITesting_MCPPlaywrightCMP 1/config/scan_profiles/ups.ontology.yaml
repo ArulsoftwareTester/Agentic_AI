@@ -1,0 +1,220 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  UPS Project Ontology
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Business context for UPS (UPS Air Freight Handling Management System):
+#  - URL: aphms-u.ups.com / aphms.ups.com
+#  - Tech: Vue + Element Plus (el-table / el-form / el-dialog / el-select)
+#  - Core: handling rules, shipment rule setup, MAWB outbound management
+#  - Sidebar navigation with hub/location selector
+#
+#  This file replaces degraded-mode inference with explicit authoring.
+#  Loaded by ontology_loader.load_ontology("ups").
+# ═══════════════════════════════════════════════════════════════════════
+
+project: ups
+
+entity_hierarchy:
+  page_dependencies:
+    - page: Dashboard
+      depends_on: [Login]
+    - page: HandlingRuleList
+      depends_on: [Login, Dashboard]
+    - page: HandlingRuleDetail
+      depends_on: [HandlingRuleList]
+    - page: HandlingRuleEdit
+      depends_on: [HandlingRuleList]
+    - page: ShipmentRuleSetup
+      depends_on: [Login, Dashboard]
+    - page: ShipmentRuleDetail
+      depends_on: [ShipmentRuleSetup]
+    - page: MawbOutboundList
+      depends_on: [Login, Dashboard]
+    - page: MawbOutboundDetail
+      depends_on: [MawbOutboundList]
+    - page: MawbOutboundCreate
+      depends_on: [MawbOutboundList]
+    - page: SystemConfig
+      depends_on: [Login, Dashboard]
+    - page: UserManagement
+      depends_on: [Login, Dashboard]
+
+  entities:
+    - name: HandlingRule
+      id_field: Id
+      label_field: RuleName
+    - name: ShipmentRule
+      id_field: Id
+      label_field: RuleName
+    - name: Mawb
+      id_field: MawbNumber
+      label_field: MawbNumber
+    - name: MawbOutbound
+      parent: Mawb
+      id_field: Id
+      label_field: MawbNumber
+    - name: Hub
+      id_field: Code
+      label_field: HubName
+    - name: User
+      id_field: Id
+      label_field: UserName
+    - name: SystemConfig
+      id_field: Key
+      label_field: ConfigName
+
+test_data_naming:
+  prefix: AutoUPS
+  unique_strategy: timestamp
+  format: "{prefix}-{timestamp}"
+
+core_flows:
+  # P1 — Authentication & core operations
+  - name: Login
+    pages: [Login, Dashboard]
+    priority: P1
+  - name: CreateHandlingRule
+    pages: [HandlingRuleList, HandlingRuleEdit]
+    priority: P1
+  - name: CreateMawbOutbound
+    pages: [MawbOutboundList, MawbOutboundCreate]
+    priority: P1
+  - name: SetupShipmentRule
+    pages: [ShipmentRuleSetup]
+    priority: P1
+  # P2 — Secondary operations
+  - name: EditHandlingRule
+    pages: [HandlingRuleList, HandlingRuleEdit]
+    priority: P2
+  - name: ViewMawbOutboundDetail
+    pages: [MawbOutboundList, MawbOutboundDetail]
+    priority: P2
+  - name: SearchMawbOutbound
+    pages: [MawbOutboundList]
+    priority: P2
+  - name: FilterHandlingRules
+    pages: [HandlingRuleList]
+    priority: P2
+  # P3 — Administrative
+  - name: ManageShipmentRules
+    pages: [ShipmentRuleSetup, ShipmentRuleDetail]
+    priority: P3
+  - name: ManageSystemConfig
+    pages: [SystemConfig]
+    priority: P3
+  - name: ManageUsers
+    pages: [UserManagement]
+    priority: P3
+  # P4 — Edge operations
+  - name: DeleteHandlingRule
+    pages: [HandlingRuleList]
+    priority: P4
+  - name: DeleteMawbOutbound
+    pages: [MawbOutboundList]
+    priority: P4
+  # P5 — View-only
+  - name: ViewDashboard
+    pages: [Dashboard]
+    priority: P5
+  - name: ViewHandlingRuleDetail
+    pages: [HandlingRuleList, HandlingRuleDetail]
+    priority: P5
+
+triples:
+  # ── Containment ──
+  - subject: Mawb
+    predicate: contains
+    object: MawbOutbound
+    attributes:
+      cardinality: one_to_many
+  # ── References ──
+  - subject: HandlingRule
+    predicate: references
+    object: Hub
+    attributes:
+      cardinality: many_to_one
+      note: "Rule applies to specific hub"
+  - subject: ShipmentRule
+    predicate: references
+    object: Hub
+    attributes:
+      cardinality: many_to_one
+  - subject: MawbOutbound
+    predicate: references
+    object: HandlingRule
+    attributes:
+      cardinality: many_to_one
+      note: "Outbound uses handling rule"
+  - subject: User
+    predicate: references
+    object: Hub
+    attributes:
+      cardinality: many_to_one
+      note: "User assigned to hub"
+  # ── Navigation ──
+  - subject: Login
+    predicate: navigates_to
+    object: Dashboard
+    attributes:
+      navigation_kind: redirect
+  - subject: Dashboard
+    predicate: navigates_to
+    object: HandlingRuleList
+    attributes:
+      navigation_kind: menu
+      menu_path: "System Config->Handling Rule"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: ShipmentRuleSetup
+    attributes:
+      navigation_kind: menu
+      menu_path: "Shipment->Rule Setup"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: MawbOutboundList
+    attributes:
+      navigation_kind: menu
+      menu_path: "MAWB->Outbound List"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: SystemConfig
+    attributes:
+      navigation_kind: menu
+      menu_path: "System Config"
+  - subject: Dashboard
+    predicate: navigates_to
+    object: UserManagement
+    attributes:
+      navigation_kind: menu
+      menu_path: "Administration->Users"
+  # ── Detail/edit navigation ──
+  - subject: HandlingRuleList
+    predicate: navigates_to
+    object: HandlingRuleDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: HandlingRuleList
+    predicate: navigates_to
+    object: HandlingRuleEdit
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: MawbOutboundList
+    predicate: navigates_to
+    object: MawbOutboundDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]
+  - subject: MawbOutboundList
+    predicate: navigates_to
+    object: MawbOutboundCreate
+    attributes:
+      navigation_kind: navigate
+      note: "Click 'Create MAWB Outbound' button"
+  - subject: ShipmentRuleSetup
+    predicate: navigates_to
+    object: ShipmentRuleDetail
+    attributes:
+      navigation_kind: navigate
+      path_params: [id]

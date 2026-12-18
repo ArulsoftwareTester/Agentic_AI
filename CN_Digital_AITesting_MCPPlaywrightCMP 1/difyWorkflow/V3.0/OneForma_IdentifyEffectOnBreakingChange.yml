@@ -1,0 +1,312 @@
+app:
+  description: 基于BreakingChange识别对测试用例的影响
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  mode: workflow
+  name: OneForma_IdentifyEffectOnBreakingChange
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/azure_openai:0.0.49@2cb475990a2f5fdf2d6dc570faac060a6c42ff594e5c33f328c209e05ea0af99
+    version: null
+kind: app
+version: 0.5.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1755767559003-source-1761547242677-target
+      source: '1755767559003'
+      sourceHandle: source
+      target: '1761547242677'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: end
+      id: 1761547242677-source-1755767561193-target
+      source: '1761547242677'
+      sourceHandle: source
+      target: '1755767561193'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1755767541955-source-1761631461213-target
+      source: '1755767541955'
+      sourceHandle: source
+      target: '1761631461213'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1761631461213-source-1755767559003-target
+      source: '1761631461213'
+      sourceHandle: source
+      target: '1755767559003'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: testCaseJsonList
+          max_length: 100000
+          options: []
+          required: true
+          type: paragraph
+          variable: testCaseJsonList
+        - label: breakingChangeId
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: breakingChangeId
+        - label: changeTitle
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: changeTitle
+        - label: changeDescription
+          max_length: 409600
+          options: []
+          required: true
+          type: paragraph
+          variable: changeDescription
+      height: 187
+      id: '1755767541955'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: ''
+        model:
+          completion_params:
+            max_tokens: 32768
+          mode: chat
+          name: gpt-4.1
+          provider: langgenius/azure_openai/azure_openai
+        prompt_template:
+        - id: 0b296252-2e61-493c-8abf-2ae1808acb87
+          role: system
+          text: "请你作为测试用例分析助手，根据以下提供的测试用例集合信息和重大变革信息，完成以下任务：\n1. 分析重大变革对测试用例集合中每个测试用例的影响，判断该测试用例是否需要修改、删除或无需调整；\n\
+            2. 根据分析结果，输出一个JSON集合对象，包含TestCaseId，BreakingChangeID，Type和Effect字段，其中Effect内容必须用英文描述。\n\
+            \n# 输入信息：\n测试用例集合信息：包含以下属性\n- Module：[请填写测试用例所属模块]\n- TestCaseId：[请填写测试用例ID]\n\
+            - TestCase：[请填写测试用例名称]\n- TestSteps：[请填写测试用例的具体执行步骤，分点描述]\n- ExpectResult：[请填写测试用例的预期执行结果]\n\
+            \n重大变革信息：\n- 重大变革ID：[请填写重大变革ID]\n- 重大变革标题：[请填写重大变革的标题]\n- 重大变革描述：[请填写重大变革的详细内容，包括功能变更、接口调整、逻辑修改等具体信息]\n\
+            \n# 输出格式：\n请以JSON格式输出，结构如下：\n{\n\t\"BreakingChangeAndTestCaseMappingTable\"\
+            : [\n\t\t{\n\t\t\t\"TestCaseID\": \"TC001\",\n\t\t\t\"BreakingChangeID\"\
+            : \"BC001\",\n\t\t\t\"Type\": \"Update\", \"Delete\", or \"NoChange\"\
+            ,  // \"Update\"表示需要修改，\"Delete\"表示需要删除，\"NoChange\"表示无需调整\n\t\t\t\"Effect\"\
+            : \"Description in English\"  // 如果Type为\"Update\"，描述修改建议（例如受影响步骤或期望结果的具体调整）；如果为\"\
+            Delete\"，描述删除理由（例如功能已移除）；如果为\"NoChange\"，描述无影响理由。所有描述需用英文。\n\t\t},\n\t\
+            \t{\n\t\t\t\"TestCaseID\": \"TC002\",\n\t\t\t\"BreakingChangeID\": \"\
+            BC001\",\n\t\t\t\"Type\": \"Update\", \"Delete\", or \"NoChange\",  //\
+            \ \"Update\"表示需要修改，\"Delete\"表示需要删除，\"NoChange\"表示无需调整\n\t\t\t\"Effect\"\
+            : \"Description in English\"  // 如果Type为\"Update\"，描述修改建议（例如受影响步骤或期望结果的具体调整）；如果为\"\
+            Delete\"，描述删除理由（例如功能已移除）；如果为\"NoChange\"，描述无影响理由。所有描述需用英文。\n\t\t}\n\t\
+            ]\n}"
+        - id: cbc2a0b3-5baa-4086-93fc-099516270c44
+          role: user
+          text: '测试用例集合信息：{{#1761631461213.result#}}
+
+            重大变革信息：
+
+            重大变革ID：{{#1755767541955.breakingChangeId#}}
+
+            重大变革标题：{{#1755767541955.changeTitle#}}
+
+            重大变革描述：{{#1755767541955.changeDescription#}}'
+        selected: false
+        structured_output_enabled: false
+        title: LLM
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 88
+      id: '1755767559003'
+      position:
+        x: 684
+        y: 39
+      positionAbsolute:
+        x: 684
+        y: 39
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - '1761547242677'
+          - result
+          value_type: string
+          variable: output
+        selected: false
+        title: 结束
+        type: end
+      height: 88
+      id: '1755767561193'
+      position:
+        x: 1368
+        y: 39
+      positionAbsolute:
+        x: 1368
+        y: 39
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import base64\ndef main(arg1: str) -> dict:\n    try:\n        return\
+          \ { \"result\":base64.b64encode(arg1.encode('utf-8')).decode('utf-8')}\n\
+          \    except Exception as e:\n        return { \"result\":f\"Base64 encode\
+          \ failed: {str(e)},code:{arg1}\"}\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: true
+        title: Base64encodeoutput
+        type: code
+        variables:
+        - value_selector:
+          - '1755767559003'
+          - text
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1761547242677'
+      position:
+        x: 1026
+        y: 57
+      positionAbsolute:
+        x: 1026
+        y: 57
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        code: "import base64\ndef main(arg1: str) -> dict:\n    decoded_arg1 = base64.b64decode(arg1).decode('utf-8')\n\
+          \    return {\n        \"result\": decoded_arg1\n    }\n"
+        code_language: python3
+        desc: ''
+        outputs:
+          result:
+            children: null
+            type: string
+        selected: false
+        title: Base64Decode
+        type: code
+        variables:
+        - value_selector:
+          - '1755767541955'
+          - testCaseJsonList
+          value_type: string
+          variable: arg1
+      height: 52
+      id: '1761631461213'
+      position:
+        x: 342
+        y: 57
+      positionAbsolute:
+        x: 342
+        y: 57
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -895.0639811026622
+      y: 93.76368082384101
+      zoom: 1.0610015965572792
+  rag_pipeline_variables: []

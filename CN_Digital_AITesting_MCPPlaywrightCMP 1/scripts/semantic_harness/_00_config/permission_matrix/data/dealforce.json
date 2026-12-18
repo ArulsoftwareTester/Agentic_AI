@@ -1,0 +1,169 @@
+{
+  "project": "dealforce",
+  "version": "2026-09-14.1",
+  "generated_at": "2026-09-09",
+  "accounts": {
+    "test_account_role": "read_only"
+  },
+  "pages": [
+    {
+      "page": "DictionaryPage",
+      "capability": "guarded_ui_noaccess",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_guard_shape_probe_20260914.json",
+        "timestamp": "2026-09-14",
+        "notes": "SUPERSEDES the 2026-09-05 probed_readonly_403 cell. Live guard-shape probe (2026-09-14, read-only Playwright): ?view=dictionary renders the client guard screen 'No access to Configuration' (required_capability config:update/dictionary:update) with inputs=0, tables=0 — the page UI (search input, 'New client option...' create input, table) no longer renders for the test account. Writes are still 403 server-side, but wall cases that fill page inputs can never reach their assert (live executor evidence: P58 batch fail 2026-09-14 'Input New client option… not found', batch 8067cb76). Correct case shape: ONE guard-assert case (P71-Guard)."
+      }
+    },
+    {
+      "page": "UsersView",
+      "capability": "guarded_ui_noaccess",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_guard_shape_probe_20260914.json",
+        "timestamp": "2026-09-14",
+        "notes": "SUPERSEDES the 2026-09-05 probed_readonly_403 cell (which carried no dedicated probe artifact). Live guard-shape probe (2026-09-14): ?view=users renders the client guard screen 'No access to Users' (required_capability user:read) with inputs=0, tables=0 — the user table never renders for the test account. Correct case shape: ONE guard-assert case (P71-Guard)."
+      }
+    },
+    {
+      "page": "RolesView",
+      "capability": "guarded_ui_noaccess",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_guard_shape_probe_20260914.json",
+        "timestamp": "2026-09-14",
+        "notes": "SUPERSEDES the 2026-09-05 probed_readonly_403 cell (which carried no dedicated probe artifact). Live guard-shape probe (2026-09-14): ?view=roles renders the client guard screen 'No access to Roles' (required_capability workspace_role:read) with inputs=0, tables=0. Correct case shape: ONE guard-assert case (P71-Guard)."
+      }
+    },
+    {
+      "page": "TeamsView",
+      "capability": "guarded_ui_noaccess",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_guard_shape_probe_20260914.json",
+        "timestamp": "2026-09-14",
+        "notes": "SUPERSEDES the 2026-09-08 probed_readonly_403 cell (POST /api/v1/org/members → 403, _teams_add_and_rfp_date_probe_result.json). Live guard-shape probe (2026-09-14): ?view=teams renders the client guard screen 'No access to Members' (required_capability member:invite/update/remove) with inputs=0, tables=0 — the inline 'Member email' create form the 09-08 probe interacted with no longer renders. Correct case shape: ONE guard-assert case (P71-Guard)."
+      }
+    },
+    {
+      "page": "ReferencePage",
+      "capability": "probed_readonly_403",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_repro_ref_create_403_20260914.json",
+        "timestamp": "2026-09-14",
+        "notes": "SUPERSEDES the 2026-09-08 probed_write_noop verdict. Live repro x2 (labels a/b, 2026-09-14): '+ New Case' dialog filled with AutoTest-{timestamp} title (and account_name for b) -> POST /api/v1/reference/cases returned 403 (network-captured, request body carried the filled values) and the dialog surfaced the error '/api/v1/reference/cases failed: 403'; no row persisted. The earlier noop verdict rested on no POST being captured — the create flow now demonstrably fires the request and the wall rejects it. PB-DEALFORCE-REFCREATE-001 is refined accordingly: the product correctly blocks the write (RBAC wall holds); residual UX concern (if any) is how the modal surfaces the denial, not a data-integrity bug."
+      }
+    },
+    {
+      "page": "HistoricalPage",
+      "capability": "unknown"
+    },
+    {
+      "page": "PipelinePage",
+      "capability": "unknown"
+    },
+    {
+      "page": "RfpAnalyzerPage",
+      "capability": "unknown"
+    },
+    {
+      "page": "QuoteAnalyzerView",
+      "capability": "unknown"
+    },
+    {
+      "page": "WinLossView",
+      "capability": "unknown"
+    },
+    {
+      "page": "PipelineDashboardPage",
+      "capability": "unknown"
+    },
+    {
+      "page": "GovernancePage",
+      "capability": "unknown"
+    },
+    {
+      "page": "TaskBoardPage",
+      "capability": "unknown"
+    },
+    {
+      "page": "ExecSummaryView",
+      "capability": "unknown"
+    }
+  ],
+  "role_capabilities": [
+    {
+      "role": "Admin",
+      "page": "DictionaryPage",
+      "capability": "probed_readonly_403",
+      "evidence": {
+        "artifact": "notes/dealforce/harness/_p2_inline_rerun_report.json",
+        "timestamp": "2026-09-11",
+        "notes": "DOWNGRADED from probed_writable (2026-09-11, remodel-p2-edit-and-close-fail-ledger Task 3): the static policy row 'p, owner, config, write' (policy.csv:17) + executable guards (config/service.py:49,:74) and the Task 7 'runtime_confirmed' claim (2026-09-10 15:20, case 1018172223606886400 'write succeeded (no 403/denial in ActualResult)') were disconfirmed at runtime. Decisive evidence: (a) P2-InlineEditModel privileged rerun 13/13 failed at the verify step - the row-inline Save PATCH /api/v1/dictionaries/entries carried the new value in the body but returned 403 (network-captured by p2_patch_body_probe); (b) live write probes under BOTH junquan.chen (Admin) and jun.lu (SuperAdmin) storage states hit 403 on the row-inline Save, value never persisted, no AutoTest-* row ever appears in the table; (c) the Task 7 'no denial in ActualResult' observation is explained as weak verification: P3-Delete-Privileged's negative verify ('no row contains token') passes vacuously when the write never landed (matched_count=0), and the pre-fix P2 template filled the runtime-disabled CREATE input so no request fired at all. Runtime evidence outranks static policy analysis (seed rule, same as the TeamsView 2026-09-10 downgrade). Static policy rows remain on record in role_evidence_cache (entries now marked runtime_disconfirmed). Whether ANY environment role can write DictionaryPage is UNKNOWN - tracked in needs_role_evidence."
+      },
+      "pending_confirmation": false
+    },
+    {
+      "role": "SuperAdmin",
+      "page": "TeamsView",
+      "capability": "probed_readonly_403",
+      "pending_confirmation": false,
+      "evidence": {
+        "artifact": "notes/dealforce/harness/task9_batch_report.json",
+        "timestamp": "2026-09-10T13:28:31+08:00",
+        "notes": "DOWNGRADED from probed_writable (2026-09-10, Task 9 batch evidence): the pending_confirmation SuperAdmin cell from static policy.csv analysis ('p, platform_admin, *, *' at policy.csv:7) was disconfirmed at runtime - the 3 privileged Teams cases (RoleId='SuperAdmin' -> jun.lu@centific.com, the same default account the wall probe used) executed 2026-09-10 and failed with 403-style denial, matching the 2026-09-08 teams_add probe. Runtime evidence outranks static policy analysis. SuperAdmin (= default account) is read-only on TeamsView; no executable guard call exists for POST /api/v1/org/members. Whether Admin or PM can write TeamsView is UNKNOWN - tracked in needs_role_evidence."
+      }
+    }
+  ],
+  "needs_role_evidence": [
+    {
+      "page": "DictionaryPage",
+      "action": "PATCH /api/v1/dictionaries/entries + POST /api/v1/dictionaries/client (row-inline edit save / option add)",
+      "reason": "write scenarios P1/P2/P3 on DictionaryPage: all known roles return 403 Forbidden on Dictionary writes (2026-09-11 dual-account live probes under Admin junquan.chen + SuperAdmin jun.lu, and the 13/13 P2-InlineEditModel privileged rerun failures); the 13 privileged P2 variants are disposed as environment-blocked (needs_role_evidence), not test defects - the regenerated cases model the app's true row-inline edit flow and will pass once a probed-writable role is provisioned; static policy.csv 'owner config write' vs runtime 403 mismatch unresolved - RBAC forensics pending (fresh-session triage or server-side policy dump)",
+      "first_seen": "2026-09-11",
+      "last_seen": "2026-09-11"
+    },
+    {
+      "page": "TeamsView",
+      "action": "POST /api/v1/org/members (Teams member add)",
+      "reason": "write scenario(s) P1 Add x2 + P19 generated as wall-only: the only historical probed_writable claim (SuperAdmin, static policy.csv) was disconfirmed by Task 9 batch runtime 403 (2026-09-10); Admin/PM writability on TeamsView is unprobed - forensics pending (role-permission-triage or a dedicated teams_add probe under junquan.chen@centific.com)",
+      "first_seen": "2026-09-10T14:30:00+08:00",
+      "last_seen": "2026-09-10T14:30:00+08:00"
+    },
+    {
+      "page": "TeamsView",
+      "reason": "write scenario(s) P23,P3 generated as wall-only: no probed_writable role in the environment role domain (all known roles 403/unknown — forensics pending)",
+      "first_seen": "2026-09-10",
+      "last_seen": "2026-09-14"
+    },
+    {
+      "page": "UsersView",
+      "reason": "write scenario(s) P29 generated as wall-only: no probed_writable role in the environment role domain (all known roles 403/unknown — forensics pending)",
+      "first_seen": "2026-09-12",
+      "last_seen": "2026-09-14"
+    },
+    {
+      "page": "RolesView",
+      "reason": "write scenario(s) P29 generated as wall-only: no probed_writable role in the environment role domain (all known roles 403/unknown — forensics pending)",
+      "first_seen": "2026-09-12",
+      "last_seen": "2026-09-14"
+    },
+    {
+      "page": "DictionaryPage",
+      "reason": "write scenario(s) P1,P10 generated as wall-only: no probed_writable role in the environment role domain (all known roles 403/unknown — forensics pending)",
+      "first_seen": "2026-09-12",
+      "last_seen": "2026-09-14"
+    },
+    {
+      "page": "ReferencePage",
+      "action": "POST /api/v1/reference/cases (New Case create)",
+      "reason": "write scenario(s) P1 (Create Entity, 22 variants) generated as wall-only: the 2026-09-08 probed_write_noop verdict was superseded by the 2026-09-14 live repro x2 (POST /api/v1/reference/cases -> 403, dialog error surfaced, no row persisted); no probed_writable role known for ReferencePage — forensics pending",
+      "first_seen": "2026-09-14",
+      "last_seen": "2026-09-14"
+    },
+    {
+      "page": "ReferencePage",
+      "reason": "write scenario(s) P1,P10 generated as wall-only: no probed_writable role in the environment role domain (all known roles 403/unknown — forensics pending)",
+      "first_seen": "2026-09-14",
+      "last_seen": "2026-09-19"
+    }
+  ],
+  "notes": "unknown cells cover the full live nav surface: all nav_menu keys plus the route_url-only key (ExecSummaryView) from live_ui_overrides/data/dealforce.json (updated_at 2026-09-06). DashboardPage and ScorecardPage are excluded - dead routes removed from the live app via page_remove. UsersView/RolesView have no dedicated write-probe artifact: their 403 rests on the same-role RBAC evidence as DictionaryPage (see per-cell notes); replace with per-page probe artifacts in Phase P1. The account role name is not recorded in any probe artifact; probes confirm the test session is read-only (all write attempts 403) and is not platform_admin, hence accounts.test_account_role = 'read_only' as a capability summary rather than an app role name. v2 (2026-09-10): role_capabilities / needs_role_evidence added per spec role-aware-case-execution-matrix-v2. Backfilled by role-permission-triage forensics (env role domain [Admin, PM, SuperAdmin] verified in AgentAccountSecret): DictionaryPage=Admin probed_writable (high, auto-enrolled), TeamsView=SuperAdmin probed_writable (medium, pending_confirmation — no executable guard call for /api/v1/org/members; Task 7 runtime run to confirm). v2.1 (2026-09-10, Task 9): TeamsView SuperAdmin cell DOWNGRADED to probed_readonly_403 per the seed's own rule (batch runtime 403 → downgrade) and TeamsView moved to needs_role_evidence — Admin/PM writability unprobed; the 3 privileged Teams cases built on the disconfirmed cell are disposed as confirmed duplicates of the Teams wall cases (same scenario × same effective identity jun.lu), per spec §5 duplicate exception. v2.2 (2026-09-11, remodel-p2-edit-and-close-fail-ledger Task 3): DictionaryPage Admin cell DOWNGRADED to probed_readonly_403 — the Task 7 'runtime_confirmed' claim rested on weak verification (P3-Delete-Privileged's negative verify passes vacuously when the write 403s and never lands; the pre-fix P2 template filled the runtime-disabled CREATE input so no request fired), and 2026-09-11 dual-account live probes + the P2-InlineEditModel privileged rerun (13/13 fail, PATCH 403 network-captured) proved no known role can write DictionaryPage; the 13 privileged P2 variants are disposed as environment-blocked via needs_role_evidence (regenerated cases model the true row-inline edit flow and turn green once a writable role exists); role_triage cache entries for the dictionaries write family are marked runtime_disconfirmed so the static scan cannot silently re-derive 'Admin writable'."
+}

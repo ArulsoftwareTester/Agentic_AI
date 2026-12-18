@@ -1,0 +1,208 @@
+// Environment & Account Modal Styles
+.envAccountModal {
+    .ant-modal-content {
+        padding: 24px;
+    }
+
+    .modalHeader {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid #f0f0f0;
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .modalHeaderRight {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #666;
+
+            .goSettingBtn {
+                color: #006BD3;
+                padding: 8px 16px;
+                border: 1px solid #006BD3;
+                border-radius: 8px;
+                margin-right: 20px;
+            }
+        }
+    }
+
+    .modalContent {
+        .selectedInfo {
+            background: #f5f5f5;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+
+            .selectedItem {
+                margin-bottom: 8px;
+                font-size: 14px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                .label {
+                    font-weight: 500;
+                    color: #333;
+                    margin-right: 8px;
+                }
+
+                .value {
+                    color: #666;
+                }
+            }
+        }
+
+        .mainContent {
+            display: flex;
+            gap: 24px;
+            min-height: 400px;
+
+            .environmentSection {
+                flex: 0 0 320px;
+                border-right: 1px solid #f0f0f0;
+                padding-right: 24px;
+
+                .envRadioGroup {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 12px;
+                    width: 100%;
+
+                    .envItem {
+                        border: 1px solid #d9d9d9;
+                        border-radius: 8px;
+                        padding: 20px;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        position: relative;
+
+                        &.selected {
+                            border-color: #1890ff;
+                            background: #e6f7ff;
+                        }
+
+                        &:hover {
+                            border-color: #1890ff;
+                        }
+
+                        .ant-radio-wrapper {
+                            width: 100%;
+                            white-space: normal;
+                        }
+
+                        .envItemContent {
+                            margin-left: 24px;
+
+                            .defaultBadge {
+                                background: #0452bf;
+                                color: white;
+                                padding: 2px 8px;
+                                border-radius: 4px;
+                                font-size: 10px;
+                                display: inline-block;
+                                margin-bottom: 8px;
+                                position: absolute;
+                                left: 0;
+                                top: 0;
+                            }
+
+                            .envName {
+                                font-size: 16px;
+                                font-weight: 600;
+                                color: #000;
+                                margin-bottom: 4px;
+                            }
+
+                            .envLabel {
+                                font-size: 14px;
+                                color: #666;
+                                margin-bottom: 4px;
+                            }
+
+                            .envUrl {
+                                font-size: 12px;
+                                color: #999;
+                                word-break: break-all;
+                            }
+                        }
+                    }
+                }
+            }
+
+            .accountSection {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                width: 400px;
+
+                .accountTable {
+                    flex: 1;
+
+                    .ant-table {
+                        font-size: 14px;
+                    }
+
+                    .ant-table-thead>tr>th {
+                        background: #fafafa;
+                        font-weight: 500;
+                        color: #333;
+                        padding: 12px 16px;
+                    }
+
+                    .ant-table-tbody>tr>td {
+                        padding: 12px 16px;
+                        color: #666;
+                    }
+
+                    .ant-table-tbody>tr:hover>td {
+                        background: #fafafa;
+                    }
+
+                    .defaultTag {
+                        background: #4FC2B0;
+                        color: white;
+                        height: 18px;
+                        padding: 0 8px;
+                        border-radius: 12px;
+                        font-size: 12px;
+                        display: inline-block;
+                    }
+
+                    .ant-table-selection-column {
+                        padding-left: 16px;
+                    }
+
+                    .ant-checkbox-wrapper {
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+
+    .modalFooter {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #f0f0f0;
+
+        .confirmBtn {
+            background: var(--oneforma-gradient);
+            width: 93px;
+            height: 36px;
+            border-radius: 13px;
+        }
+    }
+}

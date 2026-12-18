@@ -1,0 +1,15 @@
+# OneForma project configuration (reference for case format).
+# Used as the source of PASSING cases for format reference.
+project_name: oneforma
+project_id: 0  # resolved from DB by name
+
+# Frontend source (not used for harness — OneForma is the reference project)
+fe_src_path: ""
+routes_config_path: ""
+layout_path: ""
+
+# Backend source (not used)
+be_src_path: ""
+
+# Output directory (not used — OneForma is reference only)
+output_dir: ""

@@ -1,0 +1,52 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  UPS 项目定位配置 (UPS Locator Profile)
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: ups
+extends: default
+
+icon_strategies:
+  - name: "ups_svg_sprite_icon"
+    description: "UPS SVG use[xlink:href] sprite icons (#icon-edit, #icon-add_circle)"
+    condition: "icon_name"
+    selectors:
+      - "xpath=.//*[local-name()='use' and (contains(@href, '#icon-{icon_lower}') or contains(@*[name()='xlink:href'], '#icon-{icon_lower}'))]"
+    require_visible: true
+    timeout_ms: 2000
+    return_ancestor: "svg[1] | div[contains(@class,'circle')][1] | div[contains(@class,'edit-pointer')][1] | span[contains(@class,'edit-pointer')][1]"
+
+menu_strategies:
+  - name: "ups_sidebar_menu"
+    description: "UPS .menusConainer two-level sidebar navigation"
+    selectors:
+      - ".menusConainer .menuitem"
+      - ".siderbarContainer .subMenu .subMenuItem a"
+    require_visible: true
+
+button_strategies:
+  - name: "ups_el_button"
+    description: "UPS Element Plus buttons in main content"
+    selectors:
+      - ".el-button:has-text('{text}')"
+      - "button.el-button"
+    require_visible: true
+    timeout_ms: 2000
+
+pagination_strategies:
+  - name: "ups_custom_pagination"
+    description: "UPS .pagination custom pager (non-standard el-pagination)"
+    selectors:
+      - ".pagination"
+    page_input: ".pagination .currentpage input"
+    prev_button: ".pagination .prediv"
+    next_button: ".pagination .nextdiv"
+    size_trigger: ".pagination .pageContainer"
+
+table_strategies:
+  - name: "ups_el_table_row"
+    description: "UPS Element Plus table row by index or text"
+    selectors:
+      - ".el-table__body tbody tr.el-table__row"
+    action_column: "Actions"
+    edit_icon: "xpath=.//*[local-name()='use' and contains(@href, '#icon-edit')]"

@@ -1,0 +1,69 @@
+.login {
+  height: 100%;
+  .left {
+    position: relative;
+    height: 100%;
+    background: linear-gradient(135deg, #00359b 0%, #0452bf 100%);
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(270deg, rgba(205, 18, 138, 0.15) -15.37%, rgba(0, 53, 155, 0) 53.85%);
+      pointer-events: none;
+    }
+    overflow: hidden;
+    &-title {
+      color: #fff;
+      font-size: 48px;
+      padding: 47px;
+      padding-left: 51px;
+      padding-right: 175px;
+    }
+    &-subTitle {
+      color: #fff;
+      font-size: 21px;
+      padding-left: 51px;
+      padding-right: 175px;
+      font-weight: normal;
+    }
+    &-bg-1 {
+      position: absolute;
+      width: 591px;
+      bottom: 0;
+      right: 0;
+    }
+    &-bg-2 {
+      position: absolute;
+      width: 144px;
+      bottom: 400px;
+      left: 69px;
+    }
+    &-bg-3 {
+      position: absolute;
+      width: 89px;
+      bottom: 522px;
+      left: 273px;
+    }
+    &-bg-4 {
+      position: absolute;
+      width: 194px;
+      left: 20px;
+      bottom: 18px;
+    }
+  }
+
+  .right {
+    padding: 40px 50px;
+    height: 100%;
+    &-content {
+      height: 90%;
+    }
+
+    &-title {
+      font-weight: bold;
+      margin-bottom: 52px;
+      color: #2c2c2c;
+    }
+  }
+}

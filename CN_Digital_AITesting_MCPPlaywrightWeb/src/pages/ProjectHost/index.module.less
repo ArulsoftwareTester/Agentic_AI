@@ -1,0 +1,1151 @@
+// ProjectHost — Fluent-inspired design tokens + layout styles.
+// Used by ProjectHostList (Home section) and ProjectHostDetail (detail page).
+//
+// Design principles:
+//   - Microsoft Fluent: rounded corners (8px), soft shadows, clear hierarchy
+//   - Brand color #00359B as accent
+//   - Compact density (8-16px paddings) — not airy
+//   - Dark-colored action buttons for visibility on white background
+//   - English text only (per workspace rule)
+
+@primary: #00359B;
+@primaryDark: #002372;
+@primaryLight: #e8eef8;
+@success: #52c41a;
+@warning: #faad14;
+@error: #ff4d4f;
+@textPrimary: #1f2937;
+@textSecondary: #6b7280;
+@textTertiary: #9ca3af;
+@border: #e5e7eb;
+@bgPage: #f7f8fa;
+@bgCard: #ffffff;
+@bgSubtle: #f9fafb;
+@radius: 8px;
+@radiusLg: 12px;
+@shadowSm: 0 1px 2px rgba(0, 0, 0, 0.04);
+@shadowMd: 0 4px 12px rgba(0, 0, 0, 0.06);
+@shadowLg: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+// ============================================================
+// ProjectHostList (Home page section)
+// ============================================================
+
+.hostSection {
+  background: @bgCard;
+  border-radius: @radiusLg;
+  padding: 20px 24px;
+  border: 1px solid @border;
+  box-shadow: @shadowSm;
+  margin-bottom: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid @bgSubtle;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: @textPrimary;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  :global(.anticon) {
+    color: @primary;
+  }
+}
+
+.sectionActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+// Explainer banner — what is AI Native Project Host?
+.explainer {
+  background: linear-gradient(135deg, @primaryLight 0%, #f0f4ff 100%);
+  border-left: 3px solid @primary;
+  border-radius: @radius;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: @textPrimary;
+  line-height: 1.6;
+
+  .explainerTitle {
+    font-weight: 600;
+    color: @primary;
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  .explainerBody {
+    color: @textSecondary;
+    font-size: 12px;
+  }
+}
+
+// Project cards grid
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+// Single project card — Fluent style
+.projectCard {
+  background: @bgCard;
+  border: 1px solid @border;
+  border-radius: @radius;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    border-color: @primary;
+    box-shadow: @shadowMd;
+    transform: translateY(-1px);
+  }
+
+  // Top accent bar — colored by status
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: @primary;
+  }
+
+  &.statusActive::before {
+    background: @primary;
+  }
+  &.statusLongTerm::before {
+    background: @success;
+  }
+  &.statusRemediation::before {
+    background: @error;
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.cardName {
+  font-size: 16px;
+  font-weight: 600;
+  color: @textPrimary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 220px;
+}
+
+.cardWaveRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cardProgress {
+  margin-bottom: 12px;
+}
+
+.cardMetrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  font-size: 12px;
+  color: @textSecondary;
+
+  strong {
+    color: @textPrimary;
+    font-weight: 600;
+  }
+
+  .viewDetailLink {
+    justify-self: end;
+    color: @primary;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+// ============================================================
+// ProjectHostDetail page
+// ============================================================
+
+@hostPrimary: #0066ff;
+@hostPrimaryDark: #0a1628;
+@hostSuccess: #16a34a;
+@hostWarning: #d97706;
+@hostError: #dc2626;
+@hostBorder: #e8edf5;
+@hostBgSubtle: #f8faff;
+@hostBgIdea: #f0f7ff;
+
+.detailPage {
+  padding: 24px 16px;
+  background: #f0f2f5;
+  min-height: calc(100vh - 64px);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #1a1a2e;
+  line-height: 1.5;
+}
+
+.detailContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+  padding: 32px 36px;
+}
+
+// Header inside the white container
+.detailHeaderRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.detailTitle {
+  margin: 0;
+  flex: 1;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0a1628;
+}
+
+.detailSubtitle {
+  font-size: 13px;
+  color: #6b7a8a;
+  margin-bottom: 24px;
+}
+
+// ============================================================
+// Section title (matches .section-title in reference HTML)
+// ============================================================
+
+.sectionTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a1628;
+  margin: 28px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 14px;
+    border-radius: 20px;
+    background: #e8f4fd;
+    color: @hostPrimary;
+  }
+
+  .badgeGreen {
+    background: #dcfce7;
+    color: @hostSuccess;
+  }
+}
+
+// ============================================================
+// Idea box — blue border, multi-line summary with real data
+// ============================================================
+
+.ideaBox {
+  background: @hostBgIdea;
+  border: 2px solid @hostPrimary;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin: 8px 0 20px 0;
+}
+
+.ideaLine {
+  font-size: 15px;
+  color: #0a1628;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(0, 102, 255, 0.1);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  .hl {
+    font-weight: 700;
+    color: @hostPrimary;
+  }
+
+  .hlGreen {
+    font-weight: 700;
+    color: @hostSuccess;
+  }
+
+  .hlWarn {
+    font-weight: 700;
+    color: @hostWarning;
+  }
+}
+
+// ============================================================
+// Compare bar — OLD vs NEW (3-col grid)
+// ============================================================
+
+.compareBar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: @hostBgSubtle;
+  border: 1px solid @hostBorder;
+  margin: 12px 0 0 0;
+}
+
+.cbItem {
+  .cbLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7a8a;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .cbLine {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .cbMeta {
+    font-size: 13px;
+    color: #6b7a8a;
+    margin-top: 2px;
+  }
+}
+
+.cbOld .cbLine {
+  color: @hostError;
+}
+
+.cbNew .cbLine {
+  color: @hostSuccess;
+}
+
+.cbArrow {
+  display: flex;
+  align-items: center;
+  font-size: 22px;
+  color: #8a9aaa;
+}
+
+// ============================================================
+// Flow grid — 5-col Wave cards
+// ============================================================
+
+.flowGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 12px 0 8px 0;
+}
+
+.flowCard {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid @hostBorder;
+  background: #fafbff;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    border-color: @hostPrimary;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.1);
+    transform: translateY(-1px);
+  }
+
+  &.merge {
+    border-color: @hostPrimary;
+    border-width: 2px;
+    background: @hostBgIdea;
+  }
+
+  &.completed {
+    background: #f6ffed;
+    border-color: @hostSuccess;
+  }
+
+  &.inProgress {
+    background: #fff7e6;
+    border-color: @hostWarning;
+    border-width: 2px;
+  }
+
+  &.blocked {
+    background: #fff1f0;
+    border-color: @hostError;
+  }
+
+  .fcNum {
+    font-size: 10px;
+    font-weight: 700;
+    color: @hostPrimary;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .fcTitle {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0a1628;
+    margin: 2px 0;
+  }
+
+  .fcOwner {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7a8a;
+    margin-bottom: 4px;
+  }
+
+  .fcDesc {
+    font-size: 12px;
+    color: #3a4a5a;
+    line-height: 1.5;
+  }
+
+  .fcOut {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .fcOutBlue {
+    background: #e8f4fd;
+    color: @hostPrimary;
+  }
+
+  .fcOutGreen {
+    background: #dcfce7;
+    color: @hostSuccess;
+  }
+
+  .fcOutOrange {
+    background: #fef3c7;
+    color: @hostWarning;
+  }
+
+  .fcOutRed {
+    background: #fee2e2;
+    color: @hostError;
+  }
+
+  .fcOutGray {
+    background: #f3f4f6;
+    color: #6b7a8a;
+  }
+
+  .mergeTag {
+    display: inline-block;
+    background: @hostPrimary;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 0 10px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+    margin-bottom: 4px;
+  }
+}
+
+// Responsive — collapse to 3 cols then 1 col
+@media (max-width: 1024px) {
+  .flowGrid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .flowGrid .flowCard:nth-child(4) {
+    grid-column: span 3;
+  }
+  .flowGrid .flowCard:nth-child(5) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  .flowGrid {
+    grid-template-columns: 1fr;
+  }
+  .flowGrid .flowCard:nth-child(n) {
+    grid-column: auto;
+  }
+}
+
+// ============================================================
+// Post-Wave section (separate, below flow grid)
+// ============================================================
+
+.postWaveSection {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px dashed @hostPrimary;
+  background: @hostBgIdea;
+}
+
+.postWaveHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.postWaveTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0a1628;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.postWaveDesc {
+  font-size: 13px;
+  color: #3a4a5a;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+// ============================================================
+// Step detail cards (6 cards below — What/How/Done/Outputs)
+// ============================================================
+
+.stepDetailsSection {
+  margin-top: 32px;
+}
+
+.stepDetailsTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a1628;
+  margin: 28px 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// Horizontal Wave progress — 6 dots connected by a line (kept for legacy/optional use)
+.waveProgress {
+  background: @bgCard;
+  border-radius: @radiusLg;
+  border: 1px solid @border;
+  box-shadow: @shadowSm;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.waveProgressTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: @textSecondary;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.waveProgressTrack {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 0 8px;
+}
+
+.waveNode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+
+  .waveDot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: @bgCard;
+    border: 2px solid @border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: @textTertiary;
+    transition: all 0.2s ease;
+  }
+
+  .waveLabel {
+    font-size: 11px;
+    color: @textTertiary;
+    font-weight: 500;
+  }
+
+  &.completed {
+    .waveDot {
+      background: @success;
+      border-color: @success;
+      color: #fff;
+    }
+    .waveLabel {
+      color: @success;
+    }
+  }
+
+  &.inProgress {
+    .waveDot {
+      background: @primary;
+      border-color: @primary;
+      color: #fff;
+      box-shadow: 0 0 0 4px @primaryLight;
+    }
+    .waveLabel {
+      color: @primary;
+      font-weight: 600;
+    }
+  }
+
+  &.blocked {
+    .waveDot {
+      background: @error;
+      border-color: @error;
+      color: #fff;
+    }
+    .waveLabel {
+      color: @error;
+    }
+  }
+}
+
+// Connector line between dots
+.waveConnector {
+  position: absolute;
+  top: 14px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: @border;
+  z-index: 1;
+}
+
+// Goals card — 3 progress bars in a row
+.goalsCard {
+  background: @bgCard;
+  border-radius: @radiusLg;
+  border: 1px solid @border;
+  box-shadow: @shadowSm;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+
+.goalsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.goalItem {
+  .goalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+  }
+
+  .goalTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: @textPrimary;
+  }
+
+  .goalPercent {
+    font-size: 12px;
+    color: @textSecondary;
+  }
+
+  .goalSubtitle {
+    margin-top: 4px;
+    font-size: 11px;
+    color: @textTertiary;
+  }
+}
+
+// Metrics card — single row of stat items
+.metricsCard {
+  background: @bgCard;
+  border-radius: @radiusLg;
+  border: 1px solid @border;
+  box-shadow: @shadowSm;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.metric {
+  .metricLabel {
+    color: @textTertiary;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 2px;
+  }
+
+  .metricValue {
+    font-size: 18px;
+    font-weight: 600;
+    color: @textPrimary;
+  }
+}
+
+// ============================================================
+// Step card — the main Wave step display
+// ============================================================
+
+.stepCard {
+  background: @bgCard;
+  border-radius: @radiusLg;
+  border: 1px solid @border;
+  box-shadow: @shadowSm;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: @shadowMd;
+  }
+
+  &.stepCompleted {
+    border-left: 3px solid @success;
+  }
+  &.stepInProgress {
+    border-left: 3px solid @primary;
+  }
+  &.stepBlocked {
+    border-left: 3px solid @error;
+  }
+  &.stepPending {
+    border-left: 3px solid @border;
+  }
+}
+
+.stepHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid @bgSubtle;
+  flex-wrap: wrap;
+}
+
+.stepIndex {
+  font-size: 12px;
+  color: @textTertiary;
+  font-weight: 500;
+  min-width: 24px;
+}
+
+.stepName {
+  font-size: 15px;
+  font-weight: 600;
+  color: @textPrimary;
+  flex: 1;
+}
+
+.stepBody {
+  padding: 16px 20px;
+}
+
+// 4-section grid: What / How / Done / Outputs
+.stepSections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.stepSection {
+  background: @bgSubtle;
+  border-radius: @radius;
+  padding: 12px 14px;
+
+  .sectionLabel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: @textSecondary;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 8px;
+
+    :global(.anticon) {
+      font-size: 13px;
+    }
+  }
+
+  &.whatSection .sectionLabel :global(.anticon) {
+    color: @primary;
+  }
+  &.howSection .sectionLabel :global(.anticon) {
+    color: #722ed1;
+  }
+  &.doneSection .sectionLabel :global(.anticon) {
+    color: @success;
+  }
+  &.outputsSection .sectionLabel :global(.anticon) {
+    color: @warning;
+  }
+
+  .sectionText {
+    font-size: 13px;
+    color: @textPrimary;
+    line-height: 1.6;
+  }
+
+  .sectionList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      font-size: 12px;
+      color: @textPrimary;
+      line-height: 1.7;
+      padding-left: 16px;
+      position: relative;
+
+      &::before {
+        content: '•';
+        position: absolute;
+        left: 4px;
+        color: @textTertiary;
+      }
+
+      &.mono {
+        font-family: 'Consolas', 'Monaco', monospace;
+        background: @bgCard;
+        padding: 2px 6px 2px 20px;
+        border-radius: 4px;
+        font-size: 11px;
+        color: @primary;
+        margin: 2px 0;
+
+        &::before {
+          content: '>';
+          left: 6px;
+          color: @primary;
+        }
+      }
+    }
+  }
+}
+
+.sectionPurpose {
+  font-size: 12px;
+  color: @textSecondary;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+// Tip / callout
+.stepTip {
+  border-radius: @radius;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  &.toneInfo {
+    background: @primaryLight;
+    color: @primary;
+  }
+  &.toneWarning {
+    background: #fffbe6;
+    color: @warning;
+  }
+  &.toneSuccess {
+    background: #f6ffed;
+    color: @success;
+  }
+}
+
+// Live execution progress (TC steps)
+.liveProgress {
+  margin-bottom: 12px;
+  padding: 12px;
+  background: @primaryLight;
+  border-radius: @radius;
+
+  .liveHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+
+  .liveMessage {
+    font-size: 12px;
+    color: @primary;
+    font-weight: 500;
+  }
+
+  .livePercent {
+    font-size: 12px;
+    color: @textSecondary;
+  }
+}
+
+// Footer action bar
+.stepFooter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid @bgSubtle;
+}
+
+// Blockers alert
+.blockersAlert {
+  margin-bottom: 12px;
+}
+
+// Completed timestamp
+.timestampRow {
+  font-size: 11px;
+  color: @textTertiary;
+  margin-bottom: 8px;
+}
+
+// Post-wave completion banner
+.postWaveBanner {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #f6ffed;
+  border-radius: @radius;
+  font-size: 12px;
+  color: @success;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+// ============================================================
+// Empty / loading states
+// ============================================================
+
+.emptyState {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+.loadingState {
+  padding: 48px 16px;
+  text-align: center;
+}
+
+// ============================================================
+// SHOWCASE — always-visible explainer for ProjectHostList
+// (idea-box + compare-bar + flow-grid shown even with 0 projects)
+// ============================================================
+
+.showcaseSectionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #0a1628;
+  margin: 24px 0 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  :global(.anticon) {
+    color: @hostPrimary;
+    font-size: 18px;
+  }
+}
+
+.showcaseBadge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: #e8f4fd;
+  color: @hostPrimary;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.showcaseBadgeGreen {
+  background: #dcfce7;
+  color: @hostSuccess;
+}
+
+// Flow grid — 3 columns x 2 rows for 6 Wave steps
+.showcaseFlowGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 8px 0 16px 0;
+}
+
+.showcaseFlowCard {
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid @hostBorder;
+  background: #fafbff;
+  position: relative;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    border-color: @hostPrimary;
+    box-shadow: 0 8px 20px rgba(0, 102, 255, 0.12);
+    transform: translateY(-2px);
+  }
+}
+
+.showcaseFlowCardMerge {
+  border-color: @hostPrimary;
+  border-width: 2px;
+  background: @hostBgIdea;
+}
+
+.showcaseFlowCardGreen {
+  border-color: @hostSuccess;
+  border-width: 2px;
+  background: #f6ffed;
+}
+
+.showcaseFlowNum {
+  font-size: 10px;
+  font-weight: 700;
+  color: @hostPrimary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.showcaseFlowTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.showcaseFlowIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #e8f4fd;
+  color: @hostPrimary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.showcaseFlowTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0a1628;
+}
+
+.showcaseFlowOwner {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7a8a;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.showcaseFlowDesc {
+  font-size: 12px;
+  color: #3a4a5a;
+  line-height: 1.55;
+  flex: 1;
+  margin-bottom: 8px;
+}
+
+.showcaseFlowOut {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+  letter-spacing: 0.3px;
+}
+
+.showcaseFlowOutBlue {
+  background: #e8f4fd;
+  color: @hostPrimary;
+}
+
+.showcaseFlowOutGreen {
+  background: #dcfce7;
+  color: @hostSuccess;
+}
+
+.emptyStateShowcase {
+  padding: 32px 16px;
+  text-align: center;
+  background: @hostBgSubtle;
+  border-radius: 12px;
+  border: 1px dashed @hostBorder;
+}
+
+// Responsive — collapse 3-col to 2-col then 1-col
+@media (max-width: 1024px) {
+  .showcaseFlowGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .showcaseFlowGrid {
+    grid-template-columns: 1fr;
+  }
+}

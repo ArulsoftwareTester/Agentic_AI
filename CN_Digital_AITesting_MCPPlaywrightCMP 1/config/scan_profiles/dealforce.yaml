@@ -1,0 +1,135 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Dealforce Project Scan Profile
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  Auto-loaded when URL matches trustproxy.oneforma2.com/apps/dealforce
+#  Tech Stack: Tailwind CSS + standard HTML + Ant Design components
+#
+#  Login URL:  https://trustproxy.oneforma2.com/apps/dealforce-test/?view=dashboard
+#  SSO: Microsoft Azure AD (storage_state replay via dealforceauth.json)
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: dealforce
+extends: default
+
+categories:
+  dealforce_component_counts:
+    description: "UI component counts for non-empty page verification"
+    selectors: []
+    static_counts:
+      html-table: ["table", false]
+      html-input: ["input", false]
+      html-button: ["button", false]
+      html-select: ["select", false]
+      ant-btn: ["button.ant-btn", false]
+      ant-modal: [".ant-modal", false]
+      nav-button: ["nav button", false]
+      grid-card: ["div.grid > div", false]
+
+  dealforce_nav_buttons:
+    description: "Side navigation buttons (emoji + text)"
+    selectors:
+      - "nav button"
+      - "nav a"
+    filters:
+      max_count: 20
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 60 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  dealforce_dashboard_buttons:
+    description: "Dashboard header and primary action buttons"
+    selectors:
+      - "header button"
+      - "main button"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  dealforce_inputs:
+    description: "Text/search/number inputs"
+    selectors:
+      - "input[type='text']"
+      - "input[type='search']"
+      - "input[type='email']"
+      - "input[type='password']"
+      - "input[type='number']"
+      - "input[placeholder]"
+      - "input.ant-input"
+      - "[role='dialog'] input"
+      - "form input"
+    filters:
+      max_count: 15
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: type, expr: "el.type || ''", max_length: 20 }
+      - { name: placeholder, expr: "el.placeholder || ''", max_length: 80 }
+      - { name: value, expr: "(el.value || '').substring(0, 40)" }
+      - { name: visible, expr: "isVisible(el)" }
+
+  dealforce_tables:
+    description: "HTML tables and grid layouts"
+    selectors:
+      - "table"
+      - "table thead th"
+      - "table tbody tr"
+      - "div.grid > div"
+    filters:
+      max_count: 80
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 120 }
+      - { name: class, expr: "el.className", max_length: 100 }
+      - { name: visible, expr: "isVisible(el)" }
+
+  dealforce_dialogs:
+    description: "Ant Design or standard dialogs"
+    selectors:
+      - "[role='dialog']"
+      - ".ant-modal"
+      - ".ant-modal button"
+      - "[role='dialog'] button"
+      - "[role='dialog'] input"
+    filters:
+      max_count: 30
+    fields:
+      - { name: tag, expr: "el.tagName.toLowerCase()" }
+      - { name: text, expr: "(el.innerText || '').trim()", max_length: 80 }
+      - { name: visible, expr: "isVisible(el)" }
+
+semantic_snapshot:
+  form:
+    container: "form"
+    input: "input"
+    label: "label"
+    submit_button: "button[type='submit']"
+    ant_input: "input.ant-input"
+    ant_select: ".ant-select"
+  page:
+    nav: "nav"
+    nav_button: "nav button"
+    header: "header"
+    main: "main"
+    sign_out: "button:has-text('Sign out')"
+    new_button: "button:has-text('New')"
+    new_deal: "button:has-text('New Deal')"
+  table:
+    container: "table"
+    row: "tbody tr"
+    header: "thead th"
+    cell: "td"
+    actions_cell: "td:last-child"
+    grid_container: "div.grid"
+    grid_card: "div.grid > div"
+  modal:
+    container: "[role='dialog'], .ant-modal"
+    button: "[role='dialog'] button, .ant-modal button"
+    primary_button: ".ant-modal button.ant-btn-primary"
+    input: "[role='dialog'] input, .ant-modal input"

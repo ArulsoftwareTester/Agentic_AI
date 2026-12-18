@@ -1,0 +1,45 @@
+# =============================================================================
+# MCP Playwright Testing - Azure DevOps Pipeline Template (Simple)
+# =============================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  MCP_TEST_SERVER: ''
+  MCP_TEST_API_KEY: ''
+  MCP_TEST_PROJECT_ID: ''
+  MCP_TEST_TIMEOUT: '600'
+
+stages:
+  - stage: RunTests
+    displayName: 'Run MCP Playwright Tests'
+    jobs:
+      - job: RunTestsJob
+        steps:
+          - task: UseDotNet@2
+            displayName: 'Install .NET 8 SDK'
+            inputs:
+              packageType: 'sdk'
+              version: '8.0.x'
+
+          - script: |
+              dotnet tool install --global McpTest.Cli || echo "CLI already installed"
+              dotnet tool update --global McpTest.Cli
+            displayName: 'Install MCP Test CLI'
+
+          - script: |
+              mcp-test run \
+                --project $(MCP_TEST_PROJECT_ID) \
+                --wait \
+                --timeout $(MCP_TEST_TIMEOUT)
+            displayName: 'Execute Tests'
+            env:
+              MCP_TEST_SERVER: $(MCP_TEST_SERVER)
+              MCP_TEST_API_KEY: $(MCP_TEST_API_KEY)

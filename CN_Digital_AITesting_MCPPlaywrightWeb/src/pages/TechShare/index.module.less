@@ -1,0 +1,155 @@
+.container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===================== Hero ===================== */
+.hero {
+  background: linear-gradient(135deg, #fff0f6 0%, #f0f5ff 60%, #f6ffed 100%);
+  border: 1px solid #ffadd2;
+  border-radius: 12px;
+  padding: 32px 28px;
+  margin-bottom: 16px;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(193, 39, 45, 0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+.heroInner {
+  position: relative;
+  z-index: 1;
+  max-width: 980px;
+}
+
+.heroBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: #fff;
+  border: 1px solid #c1272d;
+  border-radius: 16px;
+  color: #c1272d;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+
+  i {
+    font-size: 11px;
+  }
+}
+
+.heroTitle {
+  font-size: 28px !important;
+  font-weight: 700 !important;
+  color: #262626 !important;
+  margin: 0 0 8px 0 !important;
+  line-height: 1.3 !important;
+}
+
+.heroSubtitle {
+  font-size: 18px !important;
+  color: #595959 !important;
+  font-weight: 500 !important;
+  margin: 0 0 14px 0 !important;
+}
+
+.heroDesc {
+  font-size: 14px;
+  color: #595959;
+  line-height: 1.75;
+  margin: 0 0 16px 0;
+
+  strong {
+    color: #c1272d;
+  }
+
+  code {
+    background: rgba(193, 39, 45, 0.1);
+    color: #c41d7f;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+}
+
+.heroMetaRow {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+
+  i {
+    font-size: 11px;
+  }
+}
+
+.tagBlue {
+  background: #e6f7ff;
+  border-color: #91d5ff;
+  color: #096dd9;
+}
+
+.tagGreen {
+  background: #f6ffed;
+  border-color: #b7eb8f;
+  color: #389e0d;
+}
+
+.tagPurple {
+  background: #f9f0ff;
+  border-color: #d3adf7;
+  color: #531dab;
+}
+
+.tagOrange {
+  background: #fff7e6;
+  border-color: #ffd591;
+  color: #d46b08;
+}
+
+.tagMagenta {
+  background: #fff0f6;
+  border-color: #ffadd2;
+  color: #c41d7f;
+}
+
+/* ===================== Code block ===================== */
+.codeBlock {
+  background: #f6f8fa;
+  border: 1px solid #e1e4e8;
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 8px 0 0 0;
+  white-space: pre;
+
+  code {
+    color: #24292e;
+  }
+}

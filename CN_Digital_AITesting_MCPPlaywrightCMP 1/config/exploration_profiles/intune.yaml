@@ -1,0 +1,143 @@
+# ═══════════════════════════════════════════════════════════════════════
+#  Intune Exploration Trail Profile (P3 - Data-Driven Probe Strategies)
+# ═══════════════════════════════════════════════════════════════════════
+#
+#  【这个文件是干什么的？】
+#  定义 intune_formexecutor.py 中 _intune_locate_dropdown 的探路策略顺序。
+#  当前硬编码在 Python 代码中，P3 阶段将提取到此 YAML 文件，实现数据驱动。
+#
+#  【每个策略的字段】
+#  - name: 策略名称（写入 trail 的 strategy 字段）
+#  - selector: CSS/Playwright 选择器模板（{label} 会被替换为目标文本）
+#  - description: 策略说明（StarCraft 探地图类比）
+#  - enabled: 是否启用（false 可临时禁用某策略）
+#  - timeout: 等待超时（毫秒）
+#  - post_action: 找到元素后的额外操作（如 walk_up_to_ms_dropdown）
+#
+#  【合并规则】
+#  - 加载顺序：default.yaml → intune.yaml（覆盖同名策略）
+#  - 策略按列表顺序执行，第一个成功的返回
+# ═══════════════════════════════════════════════════════════════════════
+
+version: 1
+profile_name: intune_exploration
+extends: default_exploration
+
+# ── Dropdown 探路策略（10+1 个，按优先级排序）──
+dropdown_strategies:
+  - name: azc-label
+    description: "Azure portal label → combobox bridge"
+    selector: "label[id*='form-label'][class*='azc']:has-text('{label}')"
+    timeout: 1500
+    post_action: "get_for_attr_then_combobox"
+    enabled: true
+
+  - name: form-label-all
+    description: "Scan all form labels, match by text"
+    selector: "label[id*='form-label']"
+    timeout: 1500
+    post_action: "iterate_match_text_then_combobox"
+    enabled: true
+
+  - name: fxc-dropdown-placeholder
+    description: "FX portal dropdown placeholder"
+    selector: "div.fxc-dropdown-placeholder[role='combobox'], div.azc-formControl[role='combobox']"
+    timeout: 1500
+    post_action: "match_text_content"
+    enabled: true
+
+  - name: combobox-by-label
+    description: "Reverse-lookup label via aria-labelledby"
+    selector: "div[role='combobox'][aria-labelledby*='form-label']"
+    timeout: 1500
+    post_action: "iterate_aria_labelledby"
+    enabled: true
+
+  - name: data-automation-id
+    description: "Microsoft test-automation attribute"
+    selector: "[data-automation-id='{label}'][role='combobox'], [data-automation-id='{label}'] [role='combobox']"
+    timeout: 1500
+    enabled: true
+
+  - name: ms-Label-ancestor
+    description: "Fluent UI label → walk up to Dropdown container"
+    selector: ".ms-Label:has-text('{label}')"
+    timeout: 1500
+    post_action: "walk_up_to_ms_dropdown"
+    enabled: true
+
+  - name: ms-Dropdown-aria
+    description: "Dropdown with aria-label containing target text"
+    selector: ".ms-Dropdown[aria-label*='{label}']"
+    timeout: 1500
+    post_action: "find_button_ms_Dropdown_select"
+    enabled: true
+
+  - name: data-auto-ms-Dropdown
+    description: "Combine automation-id + ms-Dropdown class"
+    selector: "[data-automation-id='{label}'].ms-Dropdown, [data-automation-id='{label}'] .ms-Dropdown"
+    timeout: 1500
+    post_action: "find_button_ms_Dropdown_select"
+    enabled: true
+
+  - name: generic-label-for
+    description: "Generic HTML label → for attribute → Dropdown"
+    selector: "label:has-text('{label}')"
+    timeout: 1500
+    post_action: "get_for_attr_then_ancestor_ms_dropdown"
+    enabled: true
+
+  - name: ms-Dropdown-placeholder
+    description: "Placeholder text match (unselected dropdown)"
+    selector: ".ms-Dropdown-titleIsPlaceHolder:has-text('{label}')"
+    timeout: 1500
+    post_action: "walk_up_to_ms_dropdown"
+    enabled: true
+
+  - name: single-ms-Dropdown
+    description: "Last resort: if only 1 dropdown on page, use it"
+    selector: ".ms-Dropdown"
+    timeout: 1000
+    post_action: "check_count_eq_1"
+    enabled: true
+
+# ── Input 探路策略（未来扩展）──
+input_strategies:
+  - name: azc-label-input
+    description: "Azure portal label → input bridge"
+    selector: "label[id*='form-label'][class*='azc']:has-text('{label}')"
+    timeout: 1500
+    post_action: "get_for_attr_then_input"
+    enabled: true
+
+  - name: ms-TextField
+    description: "Fluent UI TextField by label"
+    selector: ".ms-TextField:has(.ms-Label:has-text('{label}'))"
+    timeout: 1500
+    enabled: true
+
+# ── 假通过检测配置 ──
+false_pass_detection:
+  # 导航类按钮关键词（click 后检查 URL/blade 变化）
+  nav_button_keywords:
+    - "next"
+    - "create"
+    - "submit"
+    - "save"
+    - "ok"
+    - "confirm"
+    - "review"
+    - "go"
+    - "continue"
+
+  # 页面状态变化检测点
+  state_indicators:
+    - type: "url"
+      description: "URL change"
+    - type: "blade"
+      selector: ".fxs-blade"
+      attribute: "id"
+      description: "Blade ID change"
+
+  # 假通过判定条件：导航按钮 + URL 未变 + blade 未变
+  condition: "nav_button AND NOT url_changed AND NOT blade_changed"

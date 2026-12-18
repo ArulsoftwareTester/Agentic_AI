@@ -1,0 +1,272 @@
+@{
+    Layout = "~/Views/Shared/_Index.cshtml";
+    var suiteId = ViewBag.SuiteId;
+}
+@* P7 (autojob-and-queue-redesign/spec.md v1.1.2): Suite Batch Progress Detail *@
+<div class="container-div">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="btn-group-sm" id="toolbar" style="margin-bottom:10px;">
+                <a id="btnBack" class="btn btn-default" onclick="window.history.back();"><i class="fa fa-arrow-left"></i>&nbsp;返回 Back</a>
+                <a id="btnRefresh" class="btn btn-primary" onclick="loadProgress();"><i class="fa fa-refresh"></i>&nbsp;刷新 Refresh</a>
+                <label style="margin-left:12px;line-height:30px;color:#444;">
+                    <input type="checkbox" id="autoRefresh" checked onchange="toggleAutoRefresh();" />&nbsp;自动刷新 Auto-refresh (5s)
+                </label>
+                <span id="lastRefreshedLabel" style="margin-left:12px;color:#888;font-size:12px;"></span>
+            </div>
+        </div>
+    </div>
+
+    @* P7: Aggregate Cards — Fluent design style, 中英文对照 *@
+    <div class="row" id="cardsRow" style="margin-bottom:14px;">
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-info" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#0078D4;" id="cardTotal">-</div>
+                    <div style="font-size:12px;color:#444;">总计 Total</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-warning" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#F5A623;" id="cardRunning">-</div>
+                    <div style="font-size:12px;color:#444;">运行中 Running</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#607D8B;" id="cardNoStart">-</div>
+                    <div style="font-size:12px;color:#444;">待运行 NoStart</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#9C27B0;" id="cardDeferred">-</div>
+                    <div style="font-size:12px;color:#444;">排队中 Deferred</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-success" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#107C10;" id="cardPass">-</div>
+                    <div style="font-size:12px;color:#444;">通过 Pass</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-danger" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#E81123;" id="cardFail">-</div>
+                    <div style="font-size:12px;color:#444;">失败 Fail</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#FF8C00;" id="cardBlocked">-</div>
+                    <div style="font-size:12px;color:#444;">阻塞 Blocked</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#607D8B;" id="cardCancelled">-</div>
+                    <div style="font-size:12px;color:#444;">已取消 Cancelled</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-info" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#0078D4;" id="cardCompleted">-</div>
+                    <div style="font-size:12px;color:#444;">已完成 Completed</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-1" style="min-width:110px;">
+            <div class="panel panel-default" style="margin-bottom:0;">
+                <div class="panel-body" style="text-align:center;padding:10px;">
+                    <div style="font-size:24px;font-weight:600;color:#107C10;" id="cardPassRate">-</div>
+                    <div style="font-size:12px;color:#444;">通过率 Pass Rate</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* P7: Running-first sorted case list *@
+    <div class="row">
+        <div class="col-sm-12 select-table table-striped">
+            <table id="caseTable" data-mobile-responsive="true" class="table table-bordered"
+                   style="table-layout:fixed;word-break:break-all;">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">序号 No</th>
+                        <th>用例名称 Test Case Name</th>
+                        <th style="width:120px;">运行状态 Run Status</th>
+                        <th style="width:120px;">结果 Result</th>
+                        <th style="width:160px;">开始时间 Start Time</th>
+                        <th style="width:100px;">耗时 Duration</th>
+                    </tr>
+                </thead>
+                <tbody id="caseTableBody">
+                    <tr><td colspan="6" style="text-align:center;color:#888;padding:20px;">加载中 Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    var suiteId = '@suiteId';
+    var refreshTimer = null;
+
+    $(function () {
+        loadProgress();
+        startAutoRefresh();
+    });
+
+    function loadProgress() {
+        if (!suiteId || suiteId <= 0) {
+            ys.msgError('suiteId is required');
+            return;
+        }
+        ys.ajax({
+            url: '@Url.Content("~/AIMCPPlaywright/Suite/GetSuiteBatchProgressJson")' + '?suiteId=' + suiteId,
+            type: 'get',
+            success: function (obj) {
+                if (obj.Tag == 1 && obj.Data) {
+                    renderProgress(obj.Data);
+                } else {
+                    ys.msgError(obj.Message || 'Failed to load batch progress');
+                }
+            }
+        });
+    }
+
+    function renderProgress(data) {
+        // Aggregate cards
+        $('#cardTotal').text(data.Total);
+        $('#cardRunning').text(data.Running);
+        $('#cardNoStart').text(data.NoStart);
+        $('#cardDeferred').text(data.Deferred);
+        $('#cardPass').text(data.Pass);
+        $('#cardFail').text(data.Fail);
+        $('#cardBlocked').text(data.Blocked);
+        $('#cardCancelled').text(data.Cancelled);
+        $('#cardCompleted').text(data.Completed);
+
+        var passRate = data.Completed > 0
+            ? Math.round(data.Pass * 100 / data.Completed) + '%'
+            : '-';
+        $('#cardPassRate').text(passRate);
+
+        var refreshed = data.LastRefreshedAt
+            ? new Date(data.LastRefreshedAt).toLocaleTimeString()
+            : new Date().toLocaleTimeString();
+        $('#lastRefreshedLabel').text('最近更新 Last refreshed: ' + refreshed);
+
+        // Case list (Running-first, already sorted server-side)
+        var tbody = $('#caseTableBody');
+        tbody.empty();
+        if (!data.Cases || data.Cases.length === 0) {
+            tbody.append('<tr><td colspan="6" style="text-align:center;color:#888;padding:20px;">暂无运行记录 No run history</td></tr>');
+            return;
+        }
+        $.each(data.Cases, function (idx, c) {
+            var statusBadge = renderStatusBadge(c.RunStatus);
+            var resultBadge = renderResultBadge(c.RunStatus, c.RunResult);
+            var startTime = c.StartRunTime
+                ? new Date(c.StartRunTime).toLocaleString()
+                : '-';
+            var duration = c.DurationSeconds != null
+                ? formatDuration(c.DurationSeconds)
+                : '-';
+            var name = c.TestName || ('TestCase_' + c.TestCaseId);
+            var row = '<tr>' +
+                '<td>' + (idx + 1) + '</td>' +
+                '<td title="' + escapeHtml(name) + '">' + escapeHtml(name) + '</td>' +
+                '<td>' + statusBadge + '</td>' +
+                '<td>' + resultBadge + '</td>' +
+                '<td>' + startTime + '</td>' +
+                '<td>' + duration + '</td>' +
+                '</tr>';
+            tbody.append(row);
+        });
+    }
+
+    // RunStatus enum: 0=NoRun, 1=NoStart, 2=Running, 3=Finished, 4=Deferred, 5=Recording
+    function renderStatusBadge(runStatus) {
+        switch (runStatus) {
+            case 0: return '<span class="label label-default">未运行 NoRun</span>';
+            case 1: return '<span class="label label-info">待运行 NoStart</span>';
+            case 2: return '<span class="label label-warning" style="background-color:#F5A623;">运行中 Running</span>';
+            case 3: return '<span class="label label-primary">已完成 Finished</span>';
+            case 4: return '<span class="label label-default" style="background-color:#9C27B0;">排队中 Deferred</span>';
+            case 5: return '<span class="label label-default">录制中 Recording</span>';
+            default: return '<span class="label label-default">未知 Unknown</span>';
+        }
+    }
+
+    // RunResult enum: 0=NotRun, 1=Success, 2=Failure, 3=Cancelled, 4=Blocked
+    function renderResultBadge(runStatus, runResult) {
+        if (runStatus !== 3) {
+            return '<span style="color:#999;">-</span>';
+        }
+        switch (runResult) {
+            case 1: return '<span class="label" style="background-color:#107C10;">通过 Pass</span>';
+            case 2: return '<span class="label" style="background-color:#E81123;">失败 Fail</span>';
+            case 3: return '<span class="label label-default">已取消 Cancelled</span>';
+            case 4: return '<span class="label" style="background-color:#FF8C00;">阻塞 Blocked</span>';
+            default: return '<span class="label label-default">未知 Unknown</span>';
+        }
+    }
+
+    function formatDuration(seconds) {
+        if (seconds < 60) return seconds + 's';
+        var m = Math.floor(seconds / 60);
+        var s = seconds % 60;
+        if (m < 60) return m + 'm ' + s + 's';
+        var h = Math.floor(m / 60);
+        m = m % 60;
+        return h + 'h ' + m + 'm';
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function toggleAutoRefresh() {
+        if ($('#autoRefresh').is(':checked')) {
+            startAutoRefresh();
+        } else {
+            stopAutoRefresh();
+        }
+    }
+
+    function startAutoRefresh() {
+        stopAutoRefresh();
+        refreshTimer = setInterval(function () {
+            loadProgress();
+        }, 5000);
+    }
+
+    function stopAutoRefresh() {
+        if (refreshTimer) {
+            clearInterval(refreshTimer);
+            refreshTimer = null;
+        }
+    }
+</script>
