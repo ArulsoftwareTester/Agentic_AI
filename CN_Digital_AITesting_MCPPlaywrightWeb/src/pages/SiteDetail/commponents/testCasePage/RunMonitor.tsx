@@ -10,6 +10,7 @@ import { getStepScreenshotIndex, getStepScreenShortUrls } from './useRunMonitor'
 import type { StepScreenshotEntry } from './useRunMonitor';
 import { getTipOfTheMoment } from './testCaseTips';
 import { normalizeCopilotCaseResults } from '@/utils/copilotCaseResults';
+import { buildCopilotRunReport } from '@/utils/copilotRunProgress';
 import { decodeActualResult } from '@/utils/decodeActualResult';
 import { fetchDailyTips } from '@/api/projectApi';
 
@@ -100,10 +101,27 @@ export const RunMonitor: React.FC<RunMonitorProps> = ({
   setVideoLoading, SCREENSHOT_ZOOM_MIN, SCREENSHOT_ZOOM_MAX, SCREENSHOT_ZOOM_STEP,
   runPhase, runMode, isRunLaunching,
 }) => {
-  const { steps: runResultStepDetails } = React.useMemo(
+  const copilotRunReport = React.useMemo(
+    () => buildCopilotRunReport(
+      aiAndUserMessage?.ExecutionTraces,
+      aiAndUserMessage?.StepsDetail,
+      !!aiAndUserMessage?.Finished,
+    ),
+    [aiAndUserMessage?.ExecutionTraces, aiAndUserMessage?.StepsDetail, aiAndUserMessage?.Finished],
+  );
+  const { steps: normalizedRunResultSteps } = React.useMemo(
     () => normalizeCopilotCaseResults(aiAndUserMessage?.StepsDetail),
     [aiAndUserMessage?.StepsDetail],
   );
+  const runResultStepDetails = copilotRunReport.hasSnapshot
+    ? copilotRunReport.stepsDetail : normalizedRunResultSteps;
+  const progressSteps = copilotRunReport.hasSnapshot
+    ? copilotRunReport.steps.map((step) => ({ step_no: step.stepNo, action: step.stepText }))
+    : displaySteps;
+  const progressTotalSteps = progressSteps.length || totalSteps;
+  const progressCurrentStep = copilotRunReport.hasSnapshot
+    ? copilotRunReport.activeStepNo ?? currentStep
+    : currentStep;
 
   // Daily smart tips: fetched from backend, cached 1h, falls back to static tips on error.
   const { data: dailyTipsData } = useQuery(
@@ -145,18 +163,18 @@ export const RunMonitor: React.FC<RunMonitorProps> = ({
       {/* Step progress bar (1,2,3,4,5 blocks). Step-driven design (spec
           step-driven-page-design): shows whenever totalSteps > 0, in both run
           and edit views. Click uses unified getStepScreenshotIndex. */}
-      {totalSteps > 0 && (
+      {progressTotalSteps > 0 && (
         <div className="step-progress-bar" style={{ padding: '8px 12px', background: '#f0f5ff', borderBottom: '1px solid #e8e8e8', marginBottom: '0' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 600, color: '#333' }}>Step {aiAndUserMessage?.Finished ? totalSteps : (currentStep ?? 0)}/{totalSteps}</span>
+            <span style={{ fontSize: '13px', fontWeight: 600, color: '#333' }}>Step {aiAndUserMessage?.Finished ? progressTotalSteps : (progressCurrentStep ?? 0)}/{progressTotalSteps}</span>
             {aiAndUserMessage?.Finished && (
               <span style={{ fontSize: '12px', color: (runResultStepDetails.length > 0 && runResultStepDetails.every(s => s.IsSuccess)) ? '#52c41a' : '#f5222d' }}>
-                {runResultStepDetails.filter(s => s.IsSuccess).length}/{totalSteps} Passed
+                {runResultStepDetails.filter(s => s.IsSuccess).length}/{progressTotalSteps} Passed
               </span>
             )}
           </div>
           <div style={{ display: 'flex', gap: '3px', flexWrap: 'wrap' }}>
-            {displaySteps.map((step, i) => {
+            {progressSteps.map((step, i) => {
               const stepNum = step.step_no;
               // P-Fix-StepOffset: match StepsDetail by StepNo (not by array index).
               // Backend filters auxiliary steps from StepsDetail, so index i doesn't
@@ -166,8 +184,8 @@ export const RunMonitor: React.FC<RunMonitorProps> = ({
                 ?? runResultStepDetails[i];
               const status = decodeActualResult(stepDetail?.ActualResult).status?.toLowerCase() || '';
               const isSkippedResult = ['skipped', 'blocked', 'not_attempted'].includes(status);
-              const isCompleted = currentStep !== null && stepNum < currentStep;
-              const isCurrent = currentStep !== null && stepNum === currentStep && !aiAndUserMessage?.Finished;
+              const isCompleted = progressCurrentStep !== null && progressCurrentStep !== undefined && stepNum < progressCurrentStep;
+              const isCurrent = progressCurrentStep !== null && progressCurrentStep !== undefined && stepNum === progressCurrentStep && !aiAndUserMessage?.Finished;
               const isFinished = aiAndUserMessage?.Finished && stepDetail;
               // Selected = the step whose screenshot is currently shown in the
               // left Carousel. Adds a blue ring so users see which step they're
@@ -190,7 +208,7 @@ export const RunMonitor: React.FC<RunMonitorProps> = ({
                     const resultRow = document.getElementById(`run-result-step-${stepNum}`);
                     if (resultRow) { resultRow.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
                   }}
-                  style={{ width: totalSteps <= 20 ? `${Math.floor((100 - (totalSteps - 1) * 1) / totalSteps)}%` : '24px', minWidth: '24px', height: '24px', borderRadius: '4px', background: bgColor, color: textColor, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 500, cursor: 'pointer', transition: 'background 0.3s, box-shadow 0.2s', position: 'relative', boxShadow: isSelected ? '0 0 0 2px #1890ff' : 'none' }}
+                  style={{ width: progressTotalSteps <= 20 ? `${Math.floor((100 - (progressTotalSteps - 1) * 1) / progressTotalSteps)}%` : '24px', minWidth: '24px', height: '24px', borderRadius: '4px', background: bgColor, color: textColor, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 500, cursor: 'pointer', transition: 'background 0.3s, box-shadow 0.2s', position: 'relative', boxShadow: isSelected ? '0 0 0 2px #1890ff' : 'none' }}
                   title={`Step ${stepNum}${stepDetail ? `: ${stepDetail.TestSteps}` : ''}`}
                 >
                   {isCurrent && !aiAndUserMessage?.Finished ? <LoadingOutlined style={{ fontSize: '12px' }} /> : stepNum}
@@ -201,7 +219,7 @@ export const RunMonitor: React.FC<RunMonitorProps> = ({
           </div>
         </div>
       )}
-      {currentView === 'run' && totalSteps === 0 && (
+      {currentView === 'run' && progressTotalSteps === 0 && (
         <div className="step-progress-bar" style={{ padding: '12px 16px', background: '#f0f5ff', borderBottom: '1px solid #e8e8e8', marginBottom: '0', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <LoadingOutlined style={{ fontSize: '16px', color: '#1890ff' }} />
           <span style={{ fontSize: '13px', color: '#555' }}>Preparing execution steps...</span>

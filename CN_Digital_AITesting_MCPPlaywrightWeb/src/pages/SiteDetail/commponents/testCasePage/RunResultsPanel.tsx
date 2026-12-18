@@ -11,6 +11,7 @@ import {
 import type { TestResult, PreprocessInfo } from '@/types/suite';
 import { decodeActualResult, formatL1Verify } from '@/utils/decodeActualResult';
 import { normalizeCopilotCaseResults } from '@/utils/copilotCaseResults';
+import { buildCopilotRunReport, selectCopilotProgressTraces } from '@/utils/copilotRunProgress';
 import { getStepScreenshotIndex } from './useRunMonitor';
 import { UndoWriteBackCompleted, GetOriginalSteps } from '@/api/projectApi';
 import CapabilityGapDrawer from '@/components/CapabilityGapDrawer';
@@ -245,17 +246,33 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
   // StepsDetail. The legacy runner's TestStepComplete can be stale (for example,
   // 11 script rows for a 13-instruction Copilot run), so prefer the case results.
   const runStepsDetail = aiAndUserMessage?.StepsDetail || [];
+  const copilotRunReport = React.useMemo(
+    () => buildCopilotRunReport(
+      aiAndUserMessage?.ExecutionTraces,
+      runStepsDetail,
+      !!aiAndUserMessage?.Finished,
+    ),
+    [aiAndUserMessage?.ExecutionTraces, runStepsDetail, aiAndUserMessage?.Finished],
+  );
   const {
-    isCopilotCaseResult,
-    steps: displayRunStepsDetail,
+    isCopilotCaseResult: hasPersistedCopilotResult,
+    steps: persistedRunStepsDetail,
   } = normalizeCopilotCaseResults(runStepsDetail);
-  const displayTotalSteps = isCopilotCaseResult ? displayRunStepsDetail.length : totalSteps;
-  const displayCompletedSteps = isCopilotCaseResult
+  const isCopilotCaseResult = copilotRunReport.hasSnapshot || hasPersistedCopilotResult;
+  const displayRunStepsDetail = copilotRunReport.hasSnapshot
+    ? copilotRunReport.stepsDetail : persistedRunStepsDetail;
+  const displayTotalSteps = copilotRunReport.hasSnapshot
+    ? copilotRunReport.steps.length
+    : hasPersistedCopilotResult ? displayRunStepsDetail.length : totalSteps;
+  const displayCurrentStep = copilotRunReport.hasSnapshot
+    ? (copilotRunReport.activeStepNo ?? currentStep) : currentStep;
+  const displayCompletedSteps = copilotRunReport.hasSnapshot
+    ? copilotRunReport.completedCount
+    : hasPersistedCopilotResult
     ? displayRunStepsDetail.filter((step) => !!step.ActualResult?.trim()).length
     : completedSteps;
-  const copilotActivityRows = (aiAndUserMessage?.ExecutionTraces || [])
-    .filter((trace) => trace.Phase === 'CopilotProgress')
-    .slice(-100)
+  const hasVisibleRunData = hasRunData || copilotRunReport.hasSnapshot;
+  const copilotActivityRows = selectCopilotProgressTraces(aiAndUserMessage?.ExecutionTraces)
     .reverse()
     .map((trace) => {
       try {
@@ -363,7 +380,9 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
       {isRunActionLocked && displayTotalSteps > 0 && (
         <div style={{ padding: '8px 16px', borderBottom: '1px solid #f0f0f0' }}>
           <Progress percent={displayTotalSteps > 0 ? Math.round((displayCompletedSteps / displayTotalSteps) * 100) : 0} size="small"
-            status={aiAndUserMessage?.Finished && aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'exception' : 'active'}
+            status={aiAndUserMessage?.Finished && (copilotRunReport.hasSnapshot
+              ? copilotRunReport.steps.some((step) => step.status === 'failed' || step.status === 'blocked')
+              : aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess)) ? 'exception' : 'active'}
             format={() => `${displayCompletedSteps}/${displayTotalSteps} steps`} />
         </div>
       )}
@@ -460,7 +479,7 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
             )}
           </div>
         </div>
-      ) : !hasRunData && aiAndUserMessage?.FailurePhase ? (
+      ) : !hasVisibleRunData && aiAndUserMessage?.FailurePhase ? (
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '12px 16px', background: '#fff2f0', borderRadius: 8, border: '1px solid #ffccc7' }}>
             <ExclamationCircleOutlined style={{ fontSize: 20, color: '#f5222d', flexShrink: 0 }} />
@@ -521,7 +540,7 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
             <Button size="small" icon={<ThunderboltOutlined />} onClick={() => setGapDrawerOpen(true)}>Action Gap Detector</Button>
           </div>
         </div>
-      ) : !hasRunData ? (
+      ) : !hasVisibleRunData ? (
         <div>
           {copilotActivityView}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '80px 20px', color: '#8D9299', textAlign: 'center' }}>
@@ -536,7 +555,7 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
         <>
           {currentView === 'run' && (
             <div style={{ background: '#e6f7ff', padding: '8px 16px', borderBottom: '1px solid #91d5ff', fontWeight: 600, fontSize: '14px', color: '#1890ff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <CaretRightOutlined /> Run Results — Step {aiAndUserMessage?.Finished ? displayTotalSteps : (currentStep ?? 0)}/{displayTotalSteps}
+              <CaretRightOutlined /> Run Results — Step {aiAndUserMessage?.Finished ? displayTotalSteps : (displayCurrentStep ?? 0)}/{displayTotalSteps}
               <div style={{ flex: 1 }} />
               {stepLockStatus && stepLockStatus.LockedStepCount > 0 && (
                 <Tooltip title={`${stepLockStatus.LockedStepCount}/${stepLockStatus.TotalStepCount} steps locked`}>
@@ -613,7 +632,8 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
                 // two rows to display the same RunResult content (duplicate rows).
                 // Now: undefined stepDetail → hasResult=false → renders as skipped/pending.
                 const stepDetail = stepDetailByNo.get(stepNum);
-                const isCurrent = currentStep !== null && stepNum === currentStep && !isFinished;
+                const isCurrent = displayCurrentStep !== null && displayCurrentStep !== undefined
+                  && stepNum === displayCurrentStep && !isFinished;
                 // P-Fix: a step "has a result" only when ActualResult is non-empty.
                 // A StepsDetail entry without ActualResult is the in-progress step — it must
                 // NOT render as ✅/❌ (would be misleading). Previously the `isCompleted`
@@ -866,6 +886,28 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
                             )}
                           </>
                         )}
+                        {(stepDetail.ScreenShortUrls || stepDetail.screenShortUrls || []).map((path, screenshotIndex) => {
+                          const screenshotUrl = resolveCopilotScreenshotUrl(path);
+                          if (!screenshotUrl) return null;
+                          return (
+                            <a
+                              key={`${stepNum}-copilot-shot-${screenshotIndex}`}
+                              href={screenshotUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              title={`Open screenshot for step ${stepNum}`}
+                              onClick={(event) => event.stopPropagation()}
+                              style={{ display: 'inline-block', marginTop: 6 }}
+                            >
+                              <img
+                                src={screenshotUrl}
+                                alt={`Copilot screenshot for step ${stepNum}`}
+                                loading="lazy"
+                                style={{ maxWidth: 180, maxHeight: 120, objectFit: 'contain', border: '1px solid #d9d9d9', borderRadius: 4, display: 'block' }}
+                              />
+                            </a>
+                          );
+                        })}
                       </div>
                       <div style={{ flex: '0 0 60px', paddingLeft: '8px' }}>
                         {stepDetail.IsMCPTool || stepDetail.isMCPTool ? (
@@ -891,7 +933,12 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
 
                 // Branch 2: run finished but no result for this step → skipped (not pending)
                 // P-Fix: previously these rows showed "⏸️ pending" even though the run had ended.
-                const pendingStep = testStepComplete?.find(s => s.step_no === stepNum);
+                const copilotInstruction = copilotRunReport.hasSnapshot
+                  ? copilotRunReport.steps.find((step) => step.stepNo === stepNum)
+                  : undefined;
+                const pendingStep = copilotInstruction
+                  ? { action: copilotInstruction.stepText, expectation: copilotInstruction.expectation }
+                  : testStepComplete?.find(s => s.step_no === stepNum);
                 if (isFinished) {
                   return (
                     <div key={i} id={`run-result-step-${stepNum}`} ref={(el) => { stepRefs.current[i] = el; }}
@@ -940,18 +987,18 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
             </div>
           )}
           {currentView === 'run' && (aiAndUserMessage?.TestStepsOptimized ?
-            <Collapse className={`${(aiAndUserMessage?.ScriptGenerated || aiAndUserMessage?.Finished) ? (aiAndUserMessage?.Finished && aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
+            <Collapse className={`${(aiAndUserMessage?.ScriptGenerated || aiAndUserMessage?.Finished) ? (aiAndUserMessage?.Finished && aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasVisibleRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
               items={[{ key: '1', label: (<div className='step-layout'>Generate Script</div>), children: <div><div className='step-item'><div className='step-content'>{aiAndUserMessage?.StepsDetail?.map(step => { return <div key={step.TestSteps}>{step.TestSteps} -- {step.IsSuccess.toString()}</div>; })}</div></div><div className="creatScript"><div className='scriptTitle'>Want to see running process in local？</div><div className="btn" onClick={downLoadScript}>Download Script</div></div></div> }]} />
             : '')}
           {currentView === 'run' && (aiAndUserMessage?.ScriptGenerated ?
-            <Collapse className={`${(aiAndUserMessage?.VideoSaved || aiAndUserMessage?.Finished) ? (aiAndUserMessage?.Finished && aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
+            <Collapse className={`${(aiAndUserMessage?.VideoSaved || aiAndUserMessage?.Finished) ? (aiAndUserMessage?.Finished && aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasVisibleRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
               items={[{ key: '1', label: (<div className='step-layout'>Save Video</div>), children: <div><div className=''>{aiAndUserMessage?.VideoSaved ? aiAndUserMessage?.VideoUrl?.split(',').map((url, index) => (<div key={index} className='step-content step-video' onClick={() => { setMediaMode('video'); setCurrentVideoUrl(url); }}><Button type="primary" size="large" icon={<PlayCircleOutlined />}>Watch video {index + 1}</Button></div>)) : <></>}</div></div> }]} />
             : '')}
           {currentView === 'run' && (aiAndUserMessage?.VideoSaved ?
-            <Collapse className={`${aiAndUserMessage?.Finished ? (aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
+            <Collapse className={`${aiAndUserMessage?.Finished ? (aiAndUserMessage.StepsDetail?.some((s) => !s.IsSuccess) ? 'step-collapse-failure' : 'step-contain-success') : (!hasVisibleRunData ? 'step-collapse-idle' : 'step-collapse-run')}`} expandIconPosition="end" defaultActiveKey={['1']}
               items={[{ key: '1', label: (<div className='step-layout'>Generate video of the running process</div>), children: <div><div className='step-item'><div className='step-content'></div></div></div> }]} />
             : '')}
-          {currentView === 'run' && hasRunData && (
+          {currentView === 'run' && hasVisibleRunData && (
             <div style={{ padding: '12px 16px', borderTop: '1px solid #f0f0f0', display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
               {/* WriteBack Completed 状态标签 */}
               {writeBackStatus?.IsWriteBackCompleted && (
@@ -991,7 +1038,7 @@ export const RunResultsPanel: React.FC<RunResultsPanelProps> = ({
               )}
             </div>
           )}
-          {currentView === 'run' && hasRunData && (
+          {currentView === 'run' && hasVisibleRunData && (
             <Modal
               title="Original Steps (Before WriteBack)"
               open={originalStepsVisible}

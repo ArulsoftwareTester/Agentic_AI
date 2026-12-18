@@ -22,6 +22,7 @@ import type { GhostHint, TestCaseVariableContract } from '@/api/projectApi';
 import { getIntentHints } from '@/api/harnessService';
 import { getStepVariableContractType } from './useStepEditor';
 import { buildSaveStepWithoutVariables } from './tscVariableAdapter';
+import { buildCopilotRunReport, selectCopilotProgressTraces } from '@/utils/copilotRunProgress';
 
 const initialRunResult: TestResult = {
   Started: false,
@@ -536,9 +537,7 @@ export function useRunMonitor({
             const traceResponse = await getExecutionTraceByRunGuid(latestRunResult.RunGuid);
             const traces = traceResponse.data?.Data;
             if (Array.isArray(traces)) {
-              latestRunResult.ExecutionTraces = traces
-                .filter((trace: any) => trace?.Phase === 'CopilotProgress')
-                .slice(-100);
+              latestRunResult.ExecutionTraces = selectCopilotProgressTraces(traces);
             }
           } catch {
             // The run-result poll remains authoritative; activity polling is best effort.
@@ -1209,6 +1208,15 @@ export function useRunMonitor({
     // matching the backend's StepsDetail array (indexed by step_no - 1).
   }, [selectTestCases]);
 
+  const copilotRunReport = useMemo(
+    () => buildCopilotRunReport(
+      aiAndUserMessage?.ExecutionTraces,
+      aiAndUserMessage?.StepsDetail,
+      !!aiAndUserMessage?.Finished,
+    ),
+    [aiAndUserMessage?.ExecutionTraces, aiAndUserMessage?.StepsDetail, aiAndUserMessage?.Finished],
+  );
+
   const displayStepNoToServerStepNo = useMemo(() => {
     const map = new Map<number, number>();
     const allSteps = selectTestCases.flatMap(tc => tc.TestStepComplete || []);
@@ -1304,7 +1312,9 @@ export function useRunMonitor({
   // unified per-step mapping. Execution shots come first (real-run evidence),
   // recording shots appended. Steps with no screenshots get an empty array.
   const stepScreenshots = useMemo(() => {
-    const stepsDetail = aiAndUserMessage?.StepsDetail ?? [];
+    const stepsDetail = copilotRunReport.hasSnapshot
+      ? copilotRunReport.stepsDetail
+      : aiAndUserMessage?.StepsDetail ?? [];
     const testStepComplete = selectTestCases.flatMap(tc => tc.TestStepComplete || []);
     // P-Fix-StepOffset: build lookup maps by step number (not by array index),
     // because backend filters auxiliary steps from StepsDetail → index != stepNo - 1.
@@ -1318,16 +1328,25 @@ export function useRunMonitor({
       const sno = s.step_no || (idx + 1);
       if (sno > 0) testStepByNo.set(sno, s);
     });
-    const maxSteps = Math.max(stepsDetail.length, testStepComplete.length, displaySteps.length);
-    return Array.from({ length: maxSteps }, (_, i) => {
-      const stepNo = i + 1;
+    const reportScreenshotByNo = new Map<number, string>();
+    copilotRunReport.steps.forEach((step) => {
+      if (step.screenshotUrl) reportScreenshotByNo.set(step.stepNo, step.screenshotUrl);
+    });
+    const stepNumbers = new Set<number>([
+      ...stepsDetail.map((step, idx) => Number((step as any).StepNo) || idx + 1),
+      ...testStepComplete.map((step, idx) => step.step_no || idx + 1),
+      ...displaySteps.map((step, idx) => step.step_no || idx + 1),
+      ...copilotRunReport.steps.map((step) => step.stepNo),
+    ]);
+    return Array.from(stepNumbers).filter((stepNo) => stepNo > 0).sort((a, b) => a - b).map((stepNo) => {
       const stepDetail = stepDetailByNo.get(stepNo);
       const execShots = getStepScreenShortUrls(stepDetail);
       const recShot = testStepByNo.get(stepNo)?.screenshotUrl;
-      const urls = [...execShots, ...(recShot ? [recShot] : [])];
+      const copilotShot = reportScreenshotByNo.get(stepNo);
+      const urls = Array.from(new Set([...execShots, ...(copilotShot ? [copilotShot] : []), ...(recShot ? [recShot] : [])]));
       return { stepNo, urls };
     });
-  }, [aiAndUserMessage, selectTestCases, displaySteps]);
+  }, [aiAndUserMessage, selectTestCases, displaySteps, copilotRunReport]);
 
   // Ref mirror so async callbacks (fetchData polling) can read the latest
   // stepScreenshots without re-creating the callback on every state change.
@@ -1347,10 +1366,20 @@ export function useRunMonitor({
     return { ScreenShortList: flatShots.length > 0 ? flatShots : fallbackShots, VideoUrl: videoUrl };
   }, [stepScreenshots, aiAndUserMessage, runDetail]);
 
-  const totalSteps = useMemo(() => displaySteps.length, [displaySteps]);
+  const totalSteps = useMemo(
+    () => copilotRunReport.hasSnapshot ? copilotRunReport.steps.length : displaySteps.length,
+    [copilotRunReport, displaySteps],
+  );
 
   const currentStep = useMemo(() => {
     if (aiAndUserMessage?.Finished) return totalSteps + 1;
+    if (copilotRunReport.hasSnapshot) {
+      if (copilotRunReport.activeStepNo != null) return copilotRunReport.activeStepNo;
+      const firstIncomplete = copilotRunReport.steps.find((step) =>
+        !['passed', 'failed', 'blocked'].includes(step.status),
+      );
+      return firstIncomplete?.stepNo ?? totalSteps + 1;
+    }
     if (aiAndUserMessage?.Started) {
       const stepsDetail = aiAndUserMessage.StepsDetail || [];
       // P-Fix-StepOffset: currentStep must return the ORIGINAL step_no (not index+1),
@@ -1377,12 +1406,13 @@ export function useRunMonitor({
       return displaySteps[displaySteps.length - 1]?.step_no ?? 0 + 1;
     }
     return null;
-  }, [aiAndUserMessage, totalSteps, displaySteps]);
+  }, [aiAndUserMessage, totalSteps, displaySteps, copilotRunReport]);
 
   const completedSteps = useMemo(() => {
+    if (copilotRunReport.hasSnapshot) return copilotRunReport.completedCount;
     if (!aiAndUserMessage?.StepsDetail) return 0;
     return aiAndUserMessage.StepsDetail.filter((s) => s.ActualResult && s.ActualResult.trim() !== '').length;
-  }, [aiAndUserMessage?.StepsDetail]);
+  }, [aiAndUserMessage?.StepsDetail, copilotRunReport]);
 
   useEffect(() => {
     if (!isRunActionLocked || currentStep === null || currentStep <= 0) return;

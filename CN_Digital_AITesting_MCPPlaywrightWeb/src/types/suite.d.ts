@@ -87,8 +87,11 @@ export type TestResult = {
 }
 
 export type ExecutionTraceItem = {
+    Id?: number | string;
     Phase: string;
     Status: string;
+    StartTime?: string | null;
+    EndTime?: string | null;
     OutputSnapshot?: string | null;
     DurationMs?: number | null;
     ErrorMessage?: string | null;

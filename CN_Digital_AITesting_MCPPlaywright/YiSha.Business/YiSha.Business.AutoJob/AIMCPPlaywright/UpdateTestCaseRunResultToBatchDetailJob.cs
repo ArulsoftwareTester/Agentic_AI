@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using YiSha.Business.AIMCPPlaywright;
 using YiSha.Entity.AIMCPPlaywright;
@@ -60,6 +61,13 @@ namespace YiSha.Business.AutoJob.AIMCPPlaywright
                             {
                                 continue;
                             }
+                            var copilotProgress = await GetCopilotProgressStateAsync(item.RunGuid);
+                            var copilotIsActive = copilotProgress.IsFresh(DateTime.Now);
+                            if (copilotIsActive && copilotProgress.LastActivityTime.HasValue)
+                            {
+                                await testCaseRunHistoryEntityBLL.UpdateLastStepTimeAsync(
+                                    item.RunGuid, copilotProgress.LastActivityTime.Value);
+                            }
                             var runResultList = await testCaseRunResultBLL.GetList(new TestCaseRunResultListParam { RunGuid = item.RunGuid });
                             bool IsFinish = false;
                             bool IsSuccess = false;
@@ -86,14 +94,32 @@ namespace YiSha.Business.AutoJob.AIMCPPlaywright
 
                                 IsFinish = runResultList.Data.Any(t => t.TestSteps.ToLower().StartsWith("end"));
 
-                                if (runResultList.Data.Last().BaseCreateTime.Value.AddMinutes(10) < DateTime.Now)
+                                bool staleRunResult = copilotProgress.IsFullCase
+                                    ? runResultList.Data
+                                        .Where(t => t.BaseCreateTime.HasValue)
+                                        .Select(t => t.BaseCreateTime.Value)
+                                        .DefaultIfEmpty(DateTime.MinValue)
+                                        .Max().AddMinutes(10) < DateTime.Now
+                                    : runResultList.Data.Last().BaseCreateTime.Value.AddMinutes(10) < DateTime.Now;
+                                if (copilotProgress.IsFullCase)
+                                {
+                                    // Phase3_AllSteps is the reconciliation barrier: every Copilot
+                                    // verdict has been written as a normal RunResult row. Until then,
+                                    // a fresh Copilot heartbeat owns completion and the stale row
+                                    // timer must not close the run under the active SDK session.
+                                    IsFinish = copilotProgress.IsReconciled
+                                        || (!copilotIsActive && (IsFinish || staleRunResult));
+                                }
+                                else if (staleRunResult)
                                 {
                                     IsFinish = true;
                                 }
                             }
                             else
                             {
-                                if (item.BaseCreateTime.HasValue && item.BaseCreateTime.Value.AddMinutes(5) < DateTime.Now)
+                                if (item.BaseCreateTime.HasValue
+                                    && item.BaseCreateTime.Value.AddMinutes(5) < DateTime.Now
+                                    && !copilotIsActive)
                                 {
                                     // Distinguish never-started (StartRunTime=null, scheduler never picked up)
                                     // from real zombie (StartRunTime set but execution hung).
@@ -194,13 +220,31 @@ namespace YiSha.Business.AutoJob.AIMCPPlaywright
                                         }
                                     }
 
+                                    if (copilotProgress.HasFrozenStepList && copilotProgress.CaseStepNumbers.Count > 0)
+                                    {
+                                        totalDefinedSteps = copilotProgress.CaseStepNumbers.Count;
+                                    }
+
                                     /* P-Fix-RowComposition: delegate outcome judgment to the pure helper
                                      * (unit-testable, no DB dependency). It counts bookkeeping rows
                                      * dynamically instead of the legacy fixed +4 that assumed a Login
                                      * result row always exists. */
+                                    IEnumerable<(string TestSteps, string ActualResult)> rowsForOutcome =
+                                        runResultList.Data.Select(t => (t.TestSteps, t.ActualResult));
+                                    if (copilotProgress.HasFrozenStepList && copilotProgress.CaseStepNumbers.Count > 0)
+                                    {
+                                        var authoredStepNumbers = new HashSet<int>(copilotProgress.CaseStepNumbers);
+                                        rowsForOutcome = runResultList.Data
+                                            .Select(row => new { Row = row, StepNo = ParseAuthoredStepNumber(row.TestSteps) })
+                                            .Where(item => item.StepNo.HasValue && authoredStepNumbers.Contains(item.StepNo.Value))
+                                            .GroupBy(item => item.StepNo.Value)
+                                            .Select(group => group
+                                                .OrderBy(item => item.Row.BaseCreateTime ?? DateTime.MinValue)
+                                                .Last().Row)
+                                            .Select(row => (row.TestSteps, row.ActualResult));
+                                    }
                                     var (judgedSuccess, stepsComplete, failCountOut) = EvaluateFinalOutcome(
-                                        runResultList.Data.Select(t => (t.TestSteps, t.ActualResult)),
-                                        totalDefinedSteps);
+                                        rowsForOutcome, totalDefinedSteps);
                                     int FailCount = failCountOut;
                                     IsSuccess = judgedSuccess && stepsComplete;
 
@@ -422,6 +466,20 @@ namespace YiSha.Business.AutoJob.AIMCPPlaywright
                         {
                             if (cr.BaseCreateTime.HasValue && cr.BaseCreateTime.Value.AddMinutes(5) < DateTime.Now)
                             {
+                                var copilotProgress = await GetCopilotProgressStateAsync(cr.RunGuid);
+                                if (copilotProgress.IsFresh(DateTime.Now))
+                                {
+                                    if (copilotProgress.LastActivityTime.HasValue)
+                                    {
+                                        await testCaseRunHistoryEntityBLL.UpdateLastStepTimeAsync(
+                                            cr.RunGuid, copilotProgress.LastActivityTime.Value);
+                                    }
+                                    LogHelper.Info(
+                                        $"[CopilotProgress] stale-row cleanup deferred for active full-case runGuid={cr.RunGuid}; " +
+                                        $"lastActivity={copilotProgress.LastActivityTime:O}");
+                                    continue;
+                                }
+
                                 var runResults = await testCaseRunResultBLL.GetList(new TestCaseRunResultListParam
                                 {
                                     RunGuid = cr.RunGuid
@@ -653,6 +711,83 @@ namespace YiSha.Business.AutoJob.AIMCPPlaywright
         }
 
         #region Zombie Classification
+
+        private sealed class CopilotProgressState
+        {
+            public bool IsFullCase { get; set; }
+            public bool HasFrozenStepList { get; set; }
+            public bool IsReconciled { get; set; }
+            public DateTime? LastActivityTime { get; set; }
+            public List<int> CaseStepNumbers { get; } = new List<int>();
+
+            public bool IsFresh(DateTime now)
+            {
+                return IsFullCase && !IsReconciled && LastActivityTime.HasValue
+                    && LastActivityTime.Value.AddMinutes(10) > now;
+            }
+        }
+
+        private async Task<CopilotProgressState> GetCopilotProgressStateAsync(string runGuid)
+        {
+            var state = new CopilotProgressState();
+            if (string.IsNullOrWhiteSpace(runGuid)) return state;
+
+            try
+            {
+                var traceResult = await _executionTraceBLL.GetByRunGuidAsync(runGuid);
+                var traces = traceResult?.Data ?? new List<ExecutionTraceEntity>();
+                foreach (var trace in traces)
+                {
+                    if (string.Equals(trace.Phase, "Phase3_AllSteps", StringComparison.Ordinal)
+                        && string.Equals(trace.Status, "Completed", StringComparison.OrdinalIgnoreCase))
+                    {
+                        state.IsReconciled = true;
+                    }
+
+                    if (!string.Equals(trace.Phase, "CopilotProgress", StringComparison.Ordinal))
+                        continue;
+
+                    var activityTime = trace.EndTime ?? trace.StartTime ?? trace.BaseCreateTime;
+                    if (activityTime.HasValue)
+                    {
+                        var normalizedTime = activityTime.Value.Kind == DateTimeKind.Utc
+                            ? activityTime.Value.ToLocalTime() : activityTime.Value;
+                        if (!state.LastActivityTime.HasValue || normalizedTime > state.LastActivityTime.Value)
+                            state.LastActivityTime = normalizedTime;
+                    }
+
+                    JObject payload;
+                    try { payload = JObject.Parse(trace.OutputSnapshot ?? "{}"); }
+                    catch { continue; }
+
+                    if (!string.Equals(payload["event"]?.ToString(), "case_started", StringComparison.Ordinal)
+                        || !(payload["case_steps"] is JArray caseSteps))
+                        continue;
+
+                    state.IsFullCase = true;
+                    state.HasFrozenStepList = true;
+                    foreach (var caseStep in caseSteps.OfType<JObject>())
+                    {
+                        if (int.TryParse(caseStep["step_no"]?.ToString(), out var stepNo) && stepNo > 0)
+                            state.CaseStepNumbers.Add(stepNo);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LogHelper.Warn($"[CopilotProgress] could not read run heartbeat for runGuid={runGuid}: {ex.Message}");
+            }
+
+            return state;
+        }
+
+        private static int? ParseAuthoredStepNumber(string testSteps)
+        {
+            if (string.IsNullOrWhiteSpace(testSteps)) return null;
+            var match = Regex.Match(testSteps, @"^\s*(\d+)[\.:：)]");
+            return match.Success && int.TryParse(match.Groups[1].Value, out var stepNo)
+                ? stepNo : (int?)null;
+        }
 
         /// <summary>
         /// Classify zombie cleanup outcome based on whether the case ever started

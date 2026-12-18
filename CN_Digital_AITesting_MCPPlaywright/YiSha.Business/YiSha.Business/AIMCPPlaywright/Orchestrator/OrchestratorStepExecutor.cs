@@ -2615,6 +2615,30 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
             }));
         }
 
+        private static string ValidateFrozenMobileCaseSteps(JArray caseSteps)
+        {
+            var frozenSteps = (caseSteps ?? new JArray()).OfType<JObject>().ToList();
+            var numbers = frozenSteps
+                .Select(step => int.TryParse(step["step_no"]?.ToString(), out var number) ? number : 0)
+                .ToList();
+            if (numbers.Count == 0)
+                return "No numbered case instructions could be frozen for this Copilot run.";
+            if (numbers.Any(number => number <= 0))
+                return "Every frozen case instruction must have a positive numeric step number.";
+            if (frozenSteps.Any(step => string.IsNullOrWhiteSpace(step["step_text"]?.ToString())))
+                return "Every frozen case instruction must include its step text.";
+            if (numbers.Count != numbers.Distinct().Count())
+                return "Frozen case instructions contain duplicate step numbers.";
+
+            var ordered = numbers.OrderBy(number => number).ToList();
+            var missing = Enumerable.Range(ordered[0], ordered[ordered.Count - 1] - ordered[0] + 1)
+                .Except(ordered)
+                .ToList();
+            return missing.Count == 0
+                ? null
+                : "Frozen case instructions have missing step numbers: " + string.Join(", ", missing);
+        }
+
         public async Task<List<StepExecutionResult>> ExecuteAllStepsAsync(
             string runGuid, List<TestStep> steps,
             string scheme, string testCase, string certificate,
@@ -2640,6 +2664,8 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
         {
             var phaseStart = DateTime.Now;
             var allStepResults = new List<StepExecutionResult>();
+            var copilotCaseWasHandled = false;
+            var copilotAuthoredStepCount = 0;
             var mobileStepHistory = new JArray();
             _mobileStepHistory.Value = mobileStepHistory;
             var fullMobileCaseContext = mobileCaseContext == null
@@ -2663,6 +2689,13 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
                         ["step_text"] = s.Action ?? "",
                         ["expectation"] = s.Expectation ?? ""
                     }));
+            }
+            if (testPlatform == 1 && fullMobileCaseContext["case_steps_validation_error"] == null)
+            {
+                var validationError = ValidateFrozenMobileCaseSteps(
+                    fullMobileCaseContext["case_steps"] as JArray);
+                if (!string.IsNullOrWhiteSpace(validationError))
+                    fullMobileCaseContext["case_steps_validation_error"] = validationError;
             }
             _mobileCaseContext.Value = fullMobileCaseContext;
 
@@ -3717,6 +3750,7 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
                  * number. A normal Appium step without this array remains runner-owned. */
                 if (result.CopilotCaseResults != null)
                 {
+                    copilotCaseWasHandled = true;
                     var runnerResultsByNo = allStepResults
                         .Where(x => x != null && x.StepNo > 0)
                         .GroupBy(x => x.StepNo)
@@ -3741,6 +3775,7 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
                             ["expectation"] = s.Expectation ?? ""
                         }).ToList();
                     }
+                    copilotAuthoredStepCount = copilotCaseSteps.Count;
 
                     var reconciledResults = new List<StepExecutionResult>(copilotCaseSteps.Count);
                     var reconciledStepNos = new HashSet<int>();
@@ -3988,7 +4023,8 @@ namespace YiSha.Business.AIMCPPlaywright.Orchestrator
                 startTime: phaseStart, endTime: DateTime.Now,
                 outputSnapshot: JsonConvert.SerializeObject(new
                 {
-                    totalSteps = steps.Count,
+                    totalSteps = copilotCaseWasHandled && copilotAuthoredStepCount > 0
+                        ? copilotAuthoredStepCount : steps.Count,
                     passed = allStepResults.FindAll(r => r.Status == "passed").Count,
                     failed = allStepResults.FindAll(r => r.Status == "failed").Count,
                     skipped = allStepResults.FindAll(r => r.Status == "skipped").Count,
